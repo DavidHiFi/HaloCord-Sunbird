@@ -26,6 +26,7 @@ members  = [
    "hc-toast-notifications",
    "hc-voice-count",
    "hc-voice-download",
+   "hc-zero-width-sanitizer",
 ]
 resolver = "3"
 

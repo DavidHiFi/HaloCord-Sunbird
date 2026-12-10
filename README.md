@@ -56,6 +56,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Dead Members:** marks messages from people who have since left the server.
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
+- **Zero Width Sanitizer:** takes zero-width spaces, direction marks and other hidden characters out of messages you send or edit, and leaves the joiners inside emoji alone. Off at first.
 
 ### Voice
 
