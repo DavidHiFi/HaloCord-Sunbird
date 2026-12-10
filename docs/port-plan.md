@@ -59,6 +59,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Hop On: the pattern and the link to open are settings, blocked people are skipped, with a cooldown and a skip-my-own switch added. Ships switched off because it opens another program.
 - Force Owner Crown: a crown beside the owner's name in the member list, from each server's owner id. By default only in large servers so it never shows twice; the color can be changed.
 - Fast Delete Channels (partial): a red right-click row deletes the channel at once, with an optional question first. The trash icon that appears on the channel row while a key is held needs a channel-row button and key state (fork change `new:channel-row-button`). Ships switched off because it deletes for the whole server.
+- Friend Invites: the three commands, worded like the original, with the command names as settings. Discord command names cannot hold spaces, so they use dashes. Ships switched off because create and revoke change your account.
 
 ## Cannot port (and why)
 
