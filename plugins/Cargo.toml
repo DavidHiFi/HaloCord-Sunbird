@@ -24,6 +24,7 @@ members  = [
    "hc-copy-user-mention",
    "hc-copy-user-url",
    "hc-dead-members",
+   "hc-decode-base64",
    "hc-forward-meta",
    "hc-last-online",
    "hc-lyrics-status",

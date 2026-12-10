@@ -39,3 +39,4 @@
 - Status Bypass: ported from Equicord's BypassStatus.
 - Cancel Friend Request: ported from Equicord's CancelFriendRequest.
 - Channel Badges: ported from Equicord's ChannelBadges.
+- Decode Base64: ported from Equicord's DecodeBase64 (baseDecoder).
