@@ -1,0 +1,1 @@
+- **Owner Crown:** new plugin, ported from Vencord's ForceOwnerCrown.

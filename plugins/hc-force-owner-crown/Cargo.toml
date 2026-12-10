@@ -1,0 +1,16 @@
+[package]
+name              = "hc-force-owner-crown"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Owner Crown:** shows the crown next to the server owner in the member list, even in large servers where Discord leaves it out.'''

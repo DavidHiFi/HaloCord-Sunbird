@@ -57,6 +57,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Decode Base64: a message row shows each decoded piece with copy buttons, and a second row copies it straight away. Which row comes first follows the click setting.
 - Google That: `/googlethat` sends a search link, with the engine, custom engine, hyperlink and embed settings. Ships switched off because it sends a message as you.
 - Hop On: the pattern and the link to open are settings, blocked people are skipped, with a cooldown and a skip-my-own switch added. Ships switched off because it opens another program.
+- Force Owner Crown: a crown beside the owner's name in the member list, from each server's owner id. By default only in large servers so it never shows twice; the color can be changed.
 
 ## Cannot port (and why)
 
