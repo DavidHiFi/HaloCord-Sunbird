@@ -99,12 +99,13 @@ fn sync_shortcut(text: &str) {
 
 async fn ask_and_restart() {
    if Options::load().confirm {
-      let options = [
+      let options = vec![
          Choice { label: "Restart".to_owned(), icon: None, danger: true },
          Choice { label: "Cancel".to_owned(), icon: None, danger: false },
       ];
-      let message = Some("Discord will close and open again.");
-      let picked = choose(Some("Restart Discord?"), message, &options).await;
+      let title = Some("Restart Discord?".to_owned());
+      let message = Some("Discord will close and open again.".to_owned());
+      let picked = choose(title, message, options).await;
       if picked != Some(0) {
          return;
       }
