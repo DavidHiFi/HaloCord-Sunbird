@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**First Message Guard:** holds back your first message after you move to another channel, puts it back in the box, and sends it when you press Enter again. Off until you switch it on.'''

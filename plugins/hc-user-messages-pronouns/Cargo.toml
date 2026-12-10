@@ -1,0 +1,16 @@
+[package]
+name              = "hc-user-messages-pronouns"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Pronouns:** shows pronouns beside names in chat, from their profile or their server profile, with the format, colour and separator your choice.'''

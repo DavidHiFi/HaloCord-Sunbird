@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Personify:** adds /persona: rewrites what you type in a voice you describe through an AI address you choose (Groq's free tier by default) with your own key, shows the rewrite with Send, Send my original and Cancel, and refuses empty or runaway rewrites. The key starts empty, so nothing leaves the PC until you add one. Ships switched off.'''

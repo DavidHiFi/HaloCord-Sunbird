@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Message Statistics:** counts the messages you send each day, and `/mystats` shows today, the week, month and year, your best day, average and streak against a daily goal. Counts stay on this computer.'''

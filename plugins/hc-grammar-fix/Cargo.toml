@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Grammar Fix:** your own word swaps, a capital at the start and a full stop at the end of messages you send, with an optional dictionary link. Off until you switch it on.'''

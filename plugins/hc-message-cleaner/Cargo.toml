@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Message Cleaner:** deletes your own messages in a channel, newest first: the last 10, 50 or 200, or all of them, from a channel's right-click menu or /purge with an amount, channel and gap. /stoppurge or Stop cleaning ends a run. Settings for the gap, an age limit, leaving system messages, retries with a check that the message is really gone, progress toasts and how far back to look. Only ever touches your own messages. Ships switched off.'''

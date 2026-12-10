@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Embed Builder:** `/embedbuild` and `/embedfield` build a rich embed as JSON for a webhook site such as Discohook, and copy it for you. Only you see the reply.'''

@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Message Tags:** adds Tags to a message's menu (TODO, Important, Question, Funny, or your own list) to put private labels on it or take them off, draws the tags under the message, and /tags lists tagged messages newest first with links that jump to each, filtered by tag or text. Tags stay on this PC.'''

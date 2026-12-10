@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Notifications"
+blurb   = '''**Mute Unmute Servers:** mutes or unmutes every server you're in, or your open DMs and group DMs, from a server's right-click menu or /muteall, /unmuteall, /muteprivate and /unmuteprivate. Asks first, waits between servers and retries once when Discord says slow down. Ships off.'''

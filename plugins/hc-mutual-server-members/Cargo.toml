@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Mutual Server Members:** adds Mutual Server Members to a server's right-click menu. Pick a second server and it lists everyone in both, with pictures, a search box, a bots switch, a click that copies a mention, ID or name, and Copy list for the lot.'''

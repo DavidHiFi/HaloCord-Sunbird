@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Profile Media:** right-click a person to open or copy their avatar or banner at full size, PNG, WebP or JPG, with an optional server profile.'''

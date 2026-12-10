@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Notifications"
+blurb   = '''**Friend joins note:** shows a notice with their picture when a friend joins a voice channel, naming the channel and server. Can also tell you when they move, skip channels you are already in, ignore people by ID, and wait a set time between notices per friend.'''

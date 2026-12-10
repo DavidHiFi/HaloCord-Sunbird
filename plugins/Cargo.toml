@@ -1,58 +1,10 @@
 # HaloCord-Sunbird plugins, each built for wasm and packed by Sunbird's plugin-pack.
 # Build them with `cargo hcs build` from the repo root.
 [workspace]
-# Each Rust plugin is listed by name, so a half-written or script-only folder
-# (like hc-deck, a single .js file) never breaks the build. Add new crates here.
-members  = [
-   "hc-better-blocked-users",
-   "hc-boost-counts",
-   "hc-copy-file-contents",
-   "hc-copy-media-link",
-   "hc-copy-profile-colors",
-   "hc-copy-sticker-link",
-   "hc-copy-user-mention",
-   "hc-copy-user-url",
-   "hc-dead-members",
-   "hc-embed-builder",
-   "hc-fast-pfp",
-   "hc-femboy-command",
-   "hc-first-message-guard",
-   "hc-forward-meta",
-   "hc-freaky",
-   "hc-friend-joins-note",
-   "hc-good-person",
-   "hc-grammar",
-   "hc-grammar-fix",
-   "hc-icon-export",
-   "hc-last-online",
-   "hc-leave-all-groups",
-   "hc-leet-text",
-   "hc-message-cleaner",
-   "hc-message-fetch-timer",
-   "hc-message-statistics",
-   "hc-message-tags",
-   "hc-metadata-scanner",
-   "hc-mini-games",
-   "hc-mocha-look",
-   "hc-mod-alert",
-   "hc-mute-unmute-servers",
-   "hc-mutual-server-members",
-   "hc-new-user-indicator",
-   "hc-normalize-links",
-   "hc-notify-user-changes",
-   "hc-nyaaa",
-   "hc-op-sec",
-   "hc-personify",
-   "hc-poll-maker",
-   "hc-profanity-filter",
-   "hc-profile-media",
-   "hc-quick-mention",
-   "hc-reaction-logger",
-   "hc-song-link",
-   "hc-toast-notifications",
-   "hc-voice-count",
-   "hc-voice-download",
-]
+# Every hc-* folder is a plugin, so a new plugin needs no line here and pull
+# requests never clash on this list. hc-deck is a single .js file, not a crate.
+members  = ["hc-*"]
+exclude  = ["hc-deck"]
 resolver = "3"
 
 [workspace.package]

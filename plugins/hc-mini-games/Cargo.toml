@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Mini Games:** plays tic-tac-toe and rock, paper, scissors in DMs. Start one from a person's right-click menu, then pick Play on the latest game message to move. The board and whose turn it is show under the message. Rock, paper, scissors seals your move first so nobody can peek, and it checks the reveal. Moves travel hidden in normal messages in TestCord's own format, so Sunbird and TestCord users can play each other. Off until you switch it on, because it sends messages.'''
