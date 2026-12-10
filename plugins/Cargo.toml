@@ -23,6 +23,7 @@ members  = [
    "hc-quick-mention",
    "hc-reaction-logger",
    "hc-restart-button",
+   "hc-roblox-filter",
    "hc-sent-from-my-uname",
    "hc-ship-calc",
    "hc-small-caps",

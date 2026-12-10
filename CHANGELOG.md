@@ -31,3 +31,4 @@
 - Wiki Lookup: ported from TestCord's WikiLookup.
 - Restart Button: ported from HaloCord's RestartButton.
 - Sent From My Uname: ported from TestCord's SentFromMyUname. Sunbird cannot read uname or a user agent, so the automatic signature names Sunbird and the system instead.
+- Roblox Filter: ported from TestCord's RobloxFilter. Holding Shift to override is now an override word, and the AutoMod word check holds the message back with a note in place of a confirm box.

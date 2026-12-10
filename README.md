@@ -58,6 +58,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **Zero Width Sanitizer:** takes zero-width spaces, direction marks and other hidden characters out of messages you send or edit, and leaves the joiners inside emoji alone. Off at first.
 - **Wiki Lookup:** /wiki shows the Wikipedia summary for a topic, only to you unless you switch on sending. It asks Wikipedia, so it is off at first.
+- **Roblox Filter:** checks what you send for things that break Discord's rules and blocks it, censors it or swaps in safe words, with an override word and an optional hold on AutoMod words in servers. Off at first.
 
 ### Fun commands
 
