@@ -190,8 +190,7 @@ fn ends_sentence(before: &str) -> bool {
 pub fn capitalise(text: &str, blocked: &[String]) -> String {
    let mut out = String::with_capacity(text.len());
    let mut start = true;
-   let mut chars = text.char_indices().peekable();
-   while let Some((at, c)) = chars.next() {
+   for (at, c) in text.char_indices() {
       if c == '\n' {
          start = true;
          out.push(c);
