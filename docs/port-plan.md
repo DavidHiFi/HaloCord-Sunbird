@@ -51,6 +51,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Better Poll Details (partial): counts, shares and bars under each poll from the message data. Discord's own "show results" button cannot be hidden from a plugin.
 - Better Time Mention (partial): `/time` with a list of every timestamp style as you type, which it types into your message box or replies with. Discord's own `@time` list cannot take plugin rows (fork change `new:time-completion`).
 - Bypass Pin Prompt (partial): its own Pin Now and Unpin Now rows beside Discord's, which pin at once. Discord's own Pin row still asks, since plugins cannot change its prompt. Ships switched off because it pins on the server.
+- Bypass Status (partial): banners for pings in chosen servers and channels and DMs from chosen people, your status read from the session list. Clicking the banner cannot jump to the message (fork E), the sound needs a sound call (fork change `new:play-sound`), and the open channel is skipped even when Discord is in the background (fork change `new:window-focus`).
 
 ## Cannot port (and why)
 

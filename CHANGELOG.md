@@ -36,3 +36,4 @@
 - Poll Details: ported from Equicord's BetterPollDetails.
 - Time Mention: ported from Equicord's BetterTimeMention.
 - Pin Without Asking: ported from Equicord's BypassPinPrompt.
+- Status Bypass: ported from Equicord's BypassStatus.
