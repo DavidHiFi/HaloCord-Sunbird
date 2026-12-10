@@ -68,7 +68,7 @@ fn link_from(kind: Kind, json: &Json, state: &mut u64) -> Option<String> {
    if kind == Kind::Link {
       return json.get("link").and_then(|link| link.text()).and_then(|link| logic::web_link(&link));
    }
-   let posts = json.items()?;
+   let posts = json.items();
    let post = posts.get(logic::below(state, posts.len()))?;
    if kind == Kind::Tbib {
       let directory = post.get("directory").and_then(|value| text_of(&value))?;
