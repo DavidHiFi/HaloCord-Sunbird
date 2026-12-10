@@ -15,6 +15,7 @@ members  = [
    "hc-dead-members",
    "hc-embed-builder",
    "hc-forward-meta",
+   "hc-freaky",
    "hc-last-online",
    "hc-message-fetch-timer",
    "hc-mocha-look",

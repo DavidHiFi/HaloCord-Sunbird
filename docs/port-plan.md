@@ -70,3 +70,4 @@ The old HaloCord voice panel had: echo cancellation, noise suppression, auto gai
 
 Ported from TestCord's own plugins by porter-5. Every row ships switched off when it sends as you.
 - Embed Builder (`plugins/hc-embed-builder`): slash commands that reply with embed JSON and copy it; the site link is a setting.
+- Freaky (`plugins/hc-freaky`): slash command that sends as you, so it ships off; ending emojis and chance are settings.

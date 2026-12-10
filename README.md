@@ -57,6 +57,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **Embed Builder:** `/embedbuild` and `/embedfield` build a rich embed as JSON for a webhook site such as Discohook, and copy it for you. Only you see the reply.
+- **Freaky:** `/freakytransform` sends your text in curly script letters, with a chance of a tongue or a heart on the end. Off until you switch it on.
 
 ### Voice
 
