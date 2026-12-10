@@ -21,7 +21,6 @@ use sunbird::plugin::{
       send,
    },
    gateway::{
-      Event,
       Filter,
       Payload,
       Subscription,
@@ -40,6 +39,7 @@ use sunbird::plugin::{
    types::Place,
    ui::toast,
 };
+use sunbird_sdk::Event;
 
 #[derive(sunbird_sdk::Settings)]
 struct Options {
