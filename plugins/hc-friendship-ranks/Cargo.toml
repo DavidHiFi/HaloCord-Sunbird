@@ -1,0 +1,16 @@
+[package]
+name              = "hc-friendship-ranks"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Friendship Ranks:** shows how long you have been friends with someone as a rank, from Sprout to Besties, beside names and on a friend's right-click menu.'''

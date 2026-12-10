@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Mocha Look 0.2.0: sets Discord's button, list row, tick box, switch, text box, danger and scrollbar state colours, so hover, press and selected no longer show white or grey blocks. Main buttons use the button fill with a blue edge unless Solid main buttons is on. New colour boxes, a free-text box for any other Discord colour, and a Use MochaCord's colours switch as the reset.
+- Mocha Look: corner roundness now defaults to 1, which leaves Sunbird's corner reshaper off. At 1.25 it drew white boxes behind buttons, see-through menu halves and offset menu layers.
+- **Owner Crown:** new plugin, ported from Vencord's ForceOwnerCrown.
+- **Fast Delete Channels:** new plugin, ported from Equicord's FastDeleteChannels, ships switched off.
+- **Friend Invites:** new plugin, ported from Vencord's FriendInvites, ships switched off.
+- **Custom Commands:** new plugin, ported from Vencord's CustomCommands, ships switched off.
+- **Content Warning:** new plugin, ported from Equicord's ContentWarning.
+- **Duplicate Category:** new plugin, ported from Equicord's DuplicateCategory, ships switched off.
+- **Friendship Ranks:** new plugin, ported from Equicord's FriendshipRanks.
+- **Custom Folder Icons:** new plugin, ported from Equicord's CustomFolderIcons.
+- **GitHub Repos:** new plugin, ported from Equicord's GitHubRepos, ships switched off.
+- **Ghosted:** new plugin, ported from Equicord's Ghosted.
+- **GIF Collections:** new plugin, ported from Equicord's GifCollections, ships switched off.
 - **For contributors:** new plugins need no line in the plugin list, README or CHANGELOG. Each plugin carries its README line in `[package.metadata.hcs]`, each pull request adds a note in `changes/`, and a job writes both lists after the merge.
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.
