@@ -19,3 +19,7 @@
 - Voice Count: ported from HaloCord's VoiceCount.
 - Reaction Logger: ported from HaloCord's ReactionLogger.
 - Toast Notifications: ported from HaloCord's ToastNotifications.
+- Notify User Changes: ported from HaloCord's NotifyUserChanges.
+- Last Online: ported from HaloCord's LastOnline.
+- Boost Counts: ported from HaloCord's BoostCounts.
+- Blocked List: ported from HaloCord's BetterBlockedUsers.

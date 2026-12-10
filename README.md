@@ -65,6 +65,13 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **Reaction Logger:** tells you when someone reacts to one of your messages, in DMs, servers or both, with a bot filter and a quiet time so one message does not ping you over and over.
 - **Toast Notifications:** shows a banner for new messages and friend requests, with filters for DMs, group DMs, friends and chosen channels.
+- **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
+- **Last Online:** shows how long ago someone went offline, after their name in your DM list.
+
+### People and servers
+
+- **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
+- **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 
 ### Look
 
@@ -157,7 +164,7 @@ Built on [Sunbird](https://github.com/sunbird-tools/sunbird) and [Rust](https://
 
 Most of this project's code was developed with AI coding agents, including Claude Code. No single AI agent made the project.
 
-The plugins send nothing anywhere. They only read the messages and people you right-click, and they write to your clipboard or your message box when you pick their menu row.
+The plugins never change your account and never send messages for you. Most only read what Discord already shows you, and write to your clipboard or your message box when you pick their menu row. Some read more from Discord itself: Boost Counts asks Discord for a server's boost list, Copy File Contents downloads the attached file, and the notification plugins watch Discord's live events. Song Link is the one plugin that talks to anyone else: it sends the song link you picked to song.link to find it in other music services.
 
 <div align="center">
 <br>
