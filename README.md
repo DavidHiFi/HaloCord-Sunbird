@@ -67,6 +67,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Vaporwave Text:** /vaporwave writes your message in wide letters. Off at first.
 - **Vibe Check:** /vibe picks a random mood from the built-in list, your own list, or both. Off at first.
 - **Ship Calc:** /ship gives two names a love score that is always the same for the same pair. Off at first.
+- **Sent From My Uname:** signs messages you send with Sent from my and Sunbird's version and your system, or your own text, with a skip word and a channel list. It changes what you send, so it is off at first.
 
 ### Voice
 

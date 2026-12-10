@@ -30,3 +30,4 @@
 - Ship Calc: ported from TestCord's ShipCalc.
 - Wiki Lookup: ported from TestCord's WikiLookup.
 - Restart Button: ported from HaloCord's RestartButton.
+- Sent From My Uname: ported from TestCord's SentFromMyUname. Sunbird cannot read uname or a user agent, so the automatic signature names Sunbird and the system instead.
