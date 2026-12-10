@@ -39,7 +39,7 @@ impl Rules {
          }
       }
       // Longest first, so "fucking" wins over "fuck" and leaves no "ing" behind.
-      self.words.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+      self.words.sort_by_key(|word| std::cmp::Reverse(word.0.len()));
    }
 
    pub const fn slur_pattern(&mut self) {

@@ -92,7 +92,9 @@ struct State {
    nouns:  Vec<String>,
    verbs:  Vec<String>,
    dice:   Dice,
+   #[expect(dead_code, reason = "held so the send hook stays registered")]
    send:   Option<SendHook>,
+   #[expect(dead_code, reason = "held so the feeds stay open")]
    seen:   Vec<Subscription>,
 }
 

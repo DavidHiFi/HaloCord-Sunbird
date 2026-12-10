@@ -31,6 +31,7 @@ impl Swaps {
          .collect()
    }
 
+   #[cfg(test)]
    #[must_use]
    pub fn len(&self) -> usize {
       self.0.len()

@@ -116,8 +116,7 @@ pub fn report(entries: &[Entry], tag: Option<&str>, search: Option<&str>, previe
    }
    shown.sort_by(|a, b| b.time.cmp(&a.time).then(b.id.cmp(&a.id)));
    let mut out = format!("**Tagged messages** ({} of {})", shown.len(), entries.len());
-   let mut listed = 0;
-   for entry in &shown {
+   for (listed, entry) in shown.iter().enumerate() {
       let text = if entry.content.trim().is_empty() { "(no text)".to_owned() } else { snippet(&entry.content, preview) };
       let line = format!("\n[{}] **{}**: {} {}", entry.tags.join(", "), entry.author, text.replace('`', "'"), entry.link());
       let tail = format!("\n...and {} more", shown.len() - listed);
@@ -126,7 +125,6 @@ pub fn report(entries: &[Entry], tag: Option<&str>, search: Option<&str>, previe
          return out;
       }
       out.push_str(&line);
-      listed += 1;
    }
    out
 }
@@ -139,7 +137,7 @@ pub fn color(text: &str) -> Option<u32> {
    match hex.len() {
       3 => {
          let (r, g, b) = ((value >> 8) & 0xF, (value >> 4) & 0xF, value & 0xF);
-         Some(0xFF00_0000 | (r * 0x11) << 16 | (g * 0x11) << 8 | b * 0x11)
+         Some(0xFF00_0000 | ((r * 0x11) << 16) | ((g * 0x11) << 8) | (b * 0x11))
       },
       6 => Some(0xFF00_0000 | value),
       _ => None,

@@ -127,6 +127,7 @@ const PERSON: u32 = 1000;
 #[derive(Default)]
 struct State {
    row:     Option<Action>,
+   #[expect(dead_code, reason = "held so the window stays open")]
    dialog:  Option<Mounted>,
    first:   u64,
    picked:  bool,

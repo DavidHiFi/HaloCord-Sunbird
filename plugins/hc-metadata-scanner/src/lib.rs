@@ -188,11 +188,9 @@ async fn scan(name: &str, kind: &str, links: &[String], options: &Options) {
             toast(&format!("Copied the metadata of {name}"));
          }
       },
-      (Some(1), Some(link)) => {
-         if open_url(&link).is_err() {
-            copy(&link);
-            toast("Could not open the map, so its link was copied");
-         }
+      (Some(1), Some(link)) if open_url(&link).is_err() => {
+         copy(&link);
+         toast("Could not open the map, so its link was copied");
       },
       _ => {},
    }

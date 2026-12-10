@@ -11,7 +11,6 @@ fn script(letter: char) -> char {
    } else {
       return letter;
    };
-   #[expect(clippy::cast_possible_truncation, reason = "an ASCII letter")]
    let index = usize::from(letter as u8 - base);
    set.chars().nth(index).unwrap_or(letter)
 }

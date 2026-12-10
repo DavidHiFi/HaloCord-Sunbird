@@ -164,8 +164,8 @@ fn protected(rest: &str) -> Option<usize> {
       let end = body.find(|c: char| c == '<' || c == '>' || c.is_whitespace())?;
       return (body.as_bytes()[end] == b'>').then_some(end + 3);
    }
-   if rest.starts_with("<t:") {
-      let digits = rest[3..].bytes().take_while(u8::is_ascii_digit).count();
+   if let Some(stamp) = rest.strip_prefix("<t:") {
+      let digits = stamp.bytes().take_while(u8::is_ascii_digit).count();
       if digits == 0 {
          return None;
       }

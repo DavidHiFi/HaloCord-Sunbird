@@ -9,6 +9,7 @@ pub enum Source {
 }
 
 impl Source {
+   #[cfg(test)]
    pub const ALL: [Self; 4] = [Self::Danbooru, Self::Safebooru, Self::Konachan, Self::Yandere];
 
    #[must_use]

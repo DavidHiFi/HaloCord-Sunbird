@@ -19,14 +19,6 @@ impl Kind {
          Self::Rps => "rps",
       }
    }
-
-   #[must_use]
-   pub const fn label(self) -> &'static str {
-      match self {
-         Self::Ttt => "Tic-tac-toe",
-         Self::Rps => "Rock, paper, scissors",
-      }
-   }
 }
 
 /// One game message. `n` is the step: 0 starts, then moves count up.

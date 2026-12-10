@@ -304,10 +304,10 @@ fn jpeg(data: &[u8], report: &mut Report) {
          }
          return;
       }
-      if marker == 0xC0 || marker == 0xC2 {
-         if let (Some(height), Some(width)) = (view.u16(at + 3), view.u16(at + 5)) {
-            report.dimensions = Some((u32::from(width), u32::from(height)));
-         }
+      if (marker == 0xC0 || marker == 0xC2)
+         && let (Some(height), Some(width)) = (view.u16(at + 3), view.u16(at + 5))
+      {
+         report.dimensions = Some((u32::from(width), u32::from(height)));
       }
       at += length;
    }

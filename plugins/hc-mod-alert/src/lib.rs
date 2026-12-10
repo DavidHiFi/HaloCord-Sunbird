@@ -5,10 +5,7 @@ use std::{
    collections::HashMap,
 };
 
-use logic::{
-   Rank,
-   Server,
-};
+use logic::Server;
 use sunbird::plugin::{
    gateway::{
       Filter,
