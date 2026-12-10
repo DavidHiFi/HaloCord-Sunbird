@@ -143,11 +143,10 @@ impl State {
          let made = Node::create(Hook::Button.into(), &look(self.on)).and_then(|node| {
             mount(Slot::ComposerActions.name(), &node)
                .map(|mounted| (node, mounted))
-               .map_err(|err| err.name().to_owned())
          });
          match made {
             Ok(button) => self.button = Some(button),
-            Err(err) => write(Level::Info, &format!("no composer button: {err}")),
+            Err(err) => write(Level::Info, &format!("no composer button: {}", err.name())),
          }
       }
    }
