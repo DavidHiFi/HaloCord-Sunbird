@@ -68,6 +68,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Mutual Group DMs:** a Mutual Groups tab on profiles (on desktop, a row on a message's menu) listing the group DMs you share with that person, with links to open or copy each one.
 - **Polish Wording** (off until you turn it on): tidies messages as you send them. It adds missing apostrophes, and can also write contractions in full, add capital letters and add full stops. Code is left alone.
 - **Pin Icon** marks pinned messages with a small pin and the word Pinned under their text. It learns which messages are pinned from what the client loads and from live pin changes, and can remember them across restarts.
+- **Message Colors** finds color codes in messages, like #FF0042, rgb(255, 0, 66) or hsl(340, 100%, 50%), and shows each as a colored swatch with its code under the message.
 
 ### Voice
 

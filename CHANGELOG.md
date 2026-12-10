@@ -35,3 +35,4 @@
 - Polish Wording: ported from Equicord's PolishWording.
 - I Remember You: ported from Equicord's IRememberYou.
 - Pin Icon: a pin under pinned messages (port of Equicord's PinIcon).
+- Message Colors: colored swatches for color codes in messages (port of Equicord's MessageColors).

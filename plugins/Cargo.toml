@@ -21,6 +21,7 @@ members  = [
    "hc-in-role",
    "hc-ingtoninator",
    "hc-last-online",
+   "hc-message-colors",
    "hc-message-fetch-timer",
    "hc-mocha-look",
    "hc-mutual-group-dms",
