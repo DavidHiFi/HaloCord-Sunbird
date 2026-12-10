@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Copy things"
+blurb   = '''**Download All Attachments:** a message menu row that hands every picture, video and sound in a message to your browser, or copies all their links. Other file types only when you turn that on.'''

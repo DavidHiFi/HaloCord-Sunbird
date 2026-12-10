@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Auto Vaporwave:** every message you send goes out in full-width letters. Ships switched off.'''

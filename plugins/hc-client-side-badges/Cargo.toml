@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Client Side Badges:** shows the badges you pick on your own profile. Only you see them and nothing is sent to Discord. Ships switched off.'''

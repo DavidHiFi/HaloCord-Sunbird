@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Better Formatting:** write `^^small^^`, `%%caps%%`, `##wide##`, `&&flip&&` and more, and the text between the marks goes out in that style.'''

@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Fake URL:** a `/fakeurl` command that sends a link showing one text and opening another address. Discord still shows the real address before it opens. Ships switched off.'''

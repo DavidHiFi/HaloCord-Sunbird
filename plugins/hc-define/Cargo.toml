@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Define:** a `/define` command that looks a word up in the free dictionary at dictionaryapi.dev and shows what it means.'''

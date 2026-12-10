@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Notifications"
+blurb   = '''**Calendar:** a month calendar from a header button or `/calendar`, with notes per day, reminders and a copy button for a Discord timestamp.'''

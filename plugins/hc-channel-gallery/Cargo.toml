@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Copy things"
+blurb   = '''**Channel Gallery:** a header button and `/gallery` that show every picture in the open channel or DM as a grid, with open, jump and copy buttons and a Load more button.'''

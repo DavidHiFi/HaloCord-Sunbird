@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Bring Them Along:** when you join a voice channel, moves the people you list into it from other channels of that server, once each. Ships switched off.'''

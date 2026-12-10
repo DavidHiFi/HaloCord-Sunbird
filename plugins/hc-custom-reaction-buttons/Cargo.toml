@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Quick React:** a message menu row with your own list of emoji, server emoji too, and an All of them row. Ships switched off.'''
