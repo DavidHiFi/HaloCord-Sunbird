@@ -31,3 +31,4 @@
 - Reply Ping Control: ported from Equicord's ReplyPingControl.
 - Ping Notifications: ported from Equicord's PingNotifications.
 - In Role: ported from Equicord's InRole.
+- Mutual Group DMs: ported from Vencord's MutualGroupDMs.
