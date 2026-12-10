@@ -58,6 +58,10 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **Zero Width Sanitizer:** takes zero-width spaces, direction marks and other hidden characters out of messages you send or edit, and leaves the joiners inside emoji alone. Off at first.
 
+### Fun commands
+
+- **Small Caps:** /smallcaps writes your message in small capitals. Off at first, since it sends for you.
+
 ### Voice
 
 - **Voice Count:** shows how many people sit in each voice channel at the end of its row, and marks full channels.

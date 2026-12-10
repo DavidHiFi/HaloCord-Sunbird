@@ -22,3 +22,4 @@
 - Boost Counts: ported from HaloCord's BoostCounts.
 - Blocked List: ported from HaloCord's BetterBlockedUsers.
 - Zero Width Sanitizer: ported from TestCord's ZeroWidthSanitizer.
+- Small Caps: ported from TestCord's SmallCaps.
