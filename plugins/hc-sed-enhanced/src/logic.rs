@@ -14,10 +14,6 @@ pub struct Sed {
 }
 
 impl Sed {
-   pub fn global(&self) -> bool {
-      self.flags.contains('g')
-   }
-
    /// Regex mode unless `r` is given, or the other way round when `regex_by_default` is on.
    pub fn regex(&self, regex_by_default: bool) -> bool {
       self.flags.contains('r') != regex_by_default
