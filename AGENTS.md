@@ -15,7 +15,7 @@ HaloCord-Sunbird is HaloCord's plugins and MochaCord look, rebuilt for [Sunbird]
 | Path | What it holds |
 |---|---|
 | `plugins/hc-<name>/` | One plugin each. Rust plugins have `Cargo.toml`, `src/lib.rs` and usually `src/logic.rs`. |
-| `plugins/Cargo.toml` | The plugin workspace: the `members` list, the Sunbird pin and the size-tuned release profile. |
+| `plugins/Cargo.toml` | The plugin workspace: `members = ["hc-*"]`, the Sunbird pin and the size-tuned release profile. |
 | `plugins/.cargo/config.toml` | Builds for `wasm32-unknown-unknown` with `build-std`, as Sunbird's own plugins do. |
 | `plugins/rust-toolchain.toml` | The nightly the plugins build with. It matches `plugins/rust-toolchain.toml` in Sunbird at the pinned commit. |
 | `plugins/hc-deck/` | The JavaScript half of the Stream Deck keys (runs inside Discord). |
@@ -23,8 +23,10 @@ HaloCord-Sunbird is HaloCord's plugins and MochaCord look, rebuilt for [Sunbird]
 | `crates/hcs/` | The `cargo hcs` build tool. |
 | `streamdeck/` | The Stream Deck plugin (Node.js) that talks to `hc-deck`. |
 | `docs/port-plan.md` | Which HaloCord plugins port, which need work, which cannot come across, and why. |
-| `CHANGELOG.md` | An `Unreleased` section that every user-facing change adds a line to. |
-| `.github/workflows/checks.yml` | Runs `cargo test`, `cargo clippy --all-targets -- -D warnings` and `cargo hcs build` on every pull request and every push to `main`; the built plugins are kept as a run artifact for 7 days. |
+| `CHANGELOG.md` | Written by `cargo hcs changelog` from `changes/*.md` after each merge. Never edited in a pull request. |
+| `changes/` | One note per pull request (`changes/<branch-or-plugin>.md`), holding its CHANGELOG lines. |
+| `.github/workflows/checks.yml` | Runs `cargo test`, `cargo clippy --all-targets -- -D warnings` `cargo hcs readme --check` and `cargo hcs build` on every pull request and every push to `main`; the built plugins are kept as a run artifact for 7 days. |
+| `.github/workflows/lists.yml` | After each push to `main`, runs `cargo hcs readme` and `cargo hcs changelog` and commits any change. |
 | `.github/workflows/release-scan.yml` | Checksums and VirusTotal results for each published release. |
 
 The repo root is a host workspace (`crates/*` only). `plugins/` is a separate workspace that only builds for wasm, so never add a plugin to the root `Cargo.toml`.
@@ -41,6 +43,8 @@ Every command below exists and runs without opening a window. Run them from the 
 | `cargo hcs install [hc-<name> ...]` | Loads the built plugins into a running Sunbird through its debug shell when that is on; otherwise copies them into Sunbird's plugin folder for its next start. |
 | `cargo hcs status` | Asks Sunbird's debug shell whether it is up. |
 | `cargo hcs list` | Names the Rust plugins that `build` would pack. |
+| `cargo hcs readme [--check]` | Rebuilds the README's plugin list from each plugin's `[package.metadata.hcs]`. `--check` only fails on a plugin that has none. |
+| `cargo hcs changelog` | Moves the lines in `changes/*.md` under `Unreleased` in `CHANGELOG.md` and deletes the notes. |
 | `cargo test` | Tests `crates/hcs` and `crates/hcs-logic`. |
 | `cargo clippy --all-targets` | Lints the host crates. |
 | `rustc --edition 2024 --test plugins/hc-<name>/src/logic.rs --crate-name hc_<name> --out-dir target/logic` | Builds one plugin's `logic.rs` tests for the host (use underscores in `--crate-name`); then run `target/logic/hc_<name>`. `cargo test` at the root does not reach these. |
@@ -71,7 +75,8 @@ GitHub runs the same three checks on every pull request (the `Checks` workflow).
 - `cargo hcs build` runs Sunbird's `plugin-pack`, which builds the crate for wasm, runs `wasm-opt`, wraps it as a component and writes `<name>.wasm`.
 - Settings are a struct with `#[derive(sunbird_sdk::Settings)]`. Sunbird draws them on the plugin's own page under **User Settings > Sunbird Settings > Plugins**, with a reset.
 - The `#[sunbird_sdk::plugin(...)]` attribute names the platform, the settings struct, the grants, a one-line description, the version and the author. Ask only for the grants the plugin uses (`http`, `native` and so on).
-- Only crates named in the `members` list of `plugins/Cargo.toml` are built. The list is written out by name, not as a glob, so a half-written folder or the script plugin never breaks the build.
+- Every `hc-*` folder is a member of the plugin workspace, except `hc-deck` (a script). A folder there must be a whole crate with a `Cargo.toml`, or the build fails.
+- Each crate ends its `Cargo.toml` with `[package.metadata.hcs]`: a `section` and a one-line `blurb`. `cargo hcs readme` builds the README's plugin list from them, and the checks fail when one is missing. `hc-deck` keeps its pair in `hcs.toml`.
 
 ### JavaScript plugins
 
@@ -85,14 +90,20 @@ GitHub runs the same three checks on every pull request (the `Checks` workflow).
 1. Make a branch: `feat/hc-<name>`.
 2. Copy the existing plugin closest to what you need, for example `plugins/hc-copy-file-contents/` for a message menu row that fetches something.
 3. Rename it `plugins/hc-<name>/`. Every plugin name starts with `hc-` and is lower case with dashes. Set `name` in its `Cargo.toml` to the same name and its `version` to `0.1.0`.
-4. Add the name to the `members` list in `plugins/Cargo.toml`, in alphabetical order.
+4. Give it `[package.metadata.hcs]` at the end of its `Cargo.toml`:
+
+   ```toml
+   [package.metadata.hcs]
+   section = "Chat"   # Copy things, Chat, Voice, Notifications, People and servers, Account tools, Look or Stream Deck
+   blurb   = '''**Plain Name:** what it does, in one plain sentence.'''
+   ```
 5. Write the settings first. Every label, colour, size, time, limit and on/off choice is a setting with a plain `title`, a one-line `description` that says what it does, and a sensible `default`. Hard-code nothing a user might want to change. Setting `key`s are camelCase and never change once released, since users' saved values hang off them.
 6. Anything that changes the user's account, a server or other people (bulk mutes, invites, messages) ships switched off and asks before it acts.
 7. Put every piece of logic that needs no Discord in `src/logic.rs`: only `std`, no Sunbird calls, `#[must_use]` on pure functions, and a `#[cfg(test)] mod tests` that covers it. Logic two plugins share goes in `crates/hcs-logic` with its tests.
 8. Keep the version in `Cargo.toml` and the `version` in the plugin attribute the same.
 9. Run the checks, the `rustc --test` line for your `logic.rs`, then `cargo hcs build hc-<name>`.
 10. Load it on a real install (see "Checking on a real install") and use every row, command and setting once.
-11. Add the plugin to the README's Features list, a line to `CHANGELOG.md` under `Unreleased`, and move it in `docs/port-plan.md`.
+11. Add `changes/hc-<name>.md` with its CHANGELOG line, and move it in `docs/port-plan.md`. Never edit `README.md`'s plugin list, `CHANGELOG.md` or the `members` line: the Lists job writes the first two after the merge.
 12. Commit, push the branch and open a pull request.
 
 Plugins send nothing off the machine unless that is their whole point and a setting says so.
@@ -206,4 +217,4 @@ Rules while checking:
 
 ## README
 
-Keep the Discord join button in the README header and the Credits block in step with `CONTRIBUTORS.md`. A new plugin gets a line under Features in the section it belongs to.
+Keep the Discord join button in the README header and the Credits block in step with `CONTRIBUTORS.md`. The plugin list between the `plugins:start` and `plugins:end` markers is made by `cargo hcs readme` from each plugin's `[package.metadata.hcs]`; change a blurb there, never in the README.

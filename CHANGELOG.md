@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **For contributors:** new plugins need no line in the plugin list, README or CHANGELOG. Each plugin carries its README line in `[package.metadata.hcs]`, each pull request adds a note in `changes/`, and a job writes both lists after the merge.
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.
 - Shared logic in `crates/hcs-logic`, with tests.
@@ -28,28 +29,31 @@
 - AntiLog Premium: ported from HaloCord's AntilogPremium. Switched off by default.
 - Lyrics Status: ported from HaloCord's LyricsStatus. Switched off by default.
 - Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
-- Better Formatting: ported from HaloCord's BetterFormatting.
-- No Bullet Points: ported from HaloCord's NoBulletPoints.
-- Close All DMs: ported from HaloCord's CloseAllDms, switched off by default.
-- Profile Copy: ported from HaloCord's ProfileCopyButton, switched off by default, with a saved copy and Undo.
-- Fake URL: ported from HaloCord's FakeUrl, switched off by default.
-- Bulk Friend Remove: ported from TestCord's BulkFriendRemove, switched off by default.
-- Download All Attachments: ported from Equicord's DownloadAllAttachments (browser or copied links; saving to disk needs change AH).
-- Clone Emoji: ported from ExpressionManager and HaloCord's ExpressionCloner (emojis only; stickers need change AI), switched off by default.
-- Text Commands: ported from TestCord's Annoiler, ClapText and BoldText, switched off by default.
-- Auto Vaporwave: ported from TestCord's AutoVaporwave, switched off by default.
-- Avatar Grabber: ported from TestCord's AvatarGrabber.
-- Define: ported from TestCord's Define.
-- Abbreviation: ported from TestCord's Abbreviation, switched off by default.
-- Break Reminder: ported from HaloCord's Break reminder.
-- Copy Server: ported from HaloCord's Copy server info, layout and emoji.
-- Clear My Server Mute: ported from HaloCord's Clear my server mute and the unmute half of TestCord's AskMeToMute, switched off by default.
-- Bring Them Along: ported from HaloCord's Bring them along, switched off by default.
-- Auto Theme Switcher: ported from TestCord's AutoThemeSwitcher.
-- Bookmarks: ported from TestCord's Bookmarks.
-- ChatGPT: ported from TestCord's ChatGPT, bring your own key.
-- Chinese Whispers: ported from TestCord's ChineseWhispers.
-- Quick React: ported from TestCord's CustomReactionButtons, switched off by default.
-- Client Side Badges: ported from TestCord's ClientSideBadges, switched off by default.
-- Channel Gallery: ported from TestCord's ChannelGallery.
-- Calendar: ported from TestCord's Calendar (notes, reminders and timestamps; no Google sync or repeating events).
+- Signature: ported from Equicord's Signature. Switched off by default.
+- Talk In Reverse: ported from Equicord's TalkInReverse. Switched off by default.
+- Write Upper Case: ported from Equicord's WriteUpperCase. Switched off by default.
+- Silence Users: ported from Equicord's SilenceUsers. Switched off by default.
+- Reply Ping Control: ported from Equicord's ReplyPingControl. Switched off by default.
+- Split Large Messages: ported from Equicord's SplitLargeMessages. Switched off by default.
+- Tone Indicators: ported from Equicord's ToneIndicators. Switched off by default.
+- Unit Converter: ported from Equicord's UnitConverter. Switched off by default.
+- Repeat Messages: ported from Equicord's RepeatMessages. Switched off by default.
+- Sed Enhanced: ported from Equicord's SedEnhanced. Switched off by default.
+- Pronouns: ported from Vencord's UserMessagesPronouns. Switched off by default.
+- Save Favorite GIFs: ported from Equicord's SaveFavoriteGIFs. Switched off by default.
+- Quick Theme Switcher: ported from Equicord's QuickThemeSwitcher. Switched off by default.
+- Scheduled Messages: ported from Equicord's ScheduledMessages. Switched off by default.
+- Show Connections: ported from Vencord's ShowConnections.
+- At Someone: ported from Equicord's AtSomeone.
+- Better Invites: ported from Equicord's BetterInvites.
+- Mutual Servers: ported from Equicord's BetterMutualServers.
+- Plus Reacts: ported from Equicord's BetterPlusReacts.
+- Poll Details: ported from Equicord's BetterPollDetails.
+- Time Mention: ported from Equicord's BetterTimeMention.
+- Pin Without Asking: ported from Equicord's BypassPinPrompt.
+- Status Bypass: ported from Equicord's BypassStatus.
+- Cancel Friend Request: ported from Equicord's CancelFriendRequest.
+- Channel Badges: ported from Equicord's ChannelBadges.
+- Decode Base64: ported from Equicord's DecodeBase64 (baseDecoder).
+- Google That: ported from Equicord's GoogleThat.
+- Hop On: ported from Equicord's HopOn.

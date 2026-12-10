@@ -109,7 +109,11 @@ fn apply(options: Options) -> Result<(), String> {
          write(Level::Warn, &why);
          Err(why)
       },
-      Err(LookError::NotOnThisPlatform) => Err("themes need Sunbird on desktop".to_owned()),
+      // Desktop Sunbird refuses this too when it cannot find the colour table
+      // in the running Discord build.
+      Err(LookError::NotOnThisPlatform) => {
+         Err("Sunbird cannot recolour this Discord build yet".to_owned())
+      },
    }
 }
 

@@ -59,6 +59,23 @@ Left out for now:
 - Not ported on purpose, because they track people, run the account like a bot, send automated or mass messages, or handle tokens: AntiDeleteMessage, AntiNameChange, AntiNickname, AutoNickname, ApiSniper, AutoBanMenu, AutoChannelReact, AutoReact, AutoDeleteDMs, AutoMessageSender, AutoRedeem, AutoReplyContent, DMAway, BetterGodMode, ClanSwitcher, ContextLarp, DsaWarnings and DXTokenImporter.
 - Clone Emoji parts: sticker cloning needs a multipart upload (change AI); editing or removing from the emoji picker needs a picker menu target (change AJ); removing from frequently used needs a settings write (change AK).
 
+## Vencord and Equicord ports (porter-1)
+
+- Show Connections (partial): a person menu row opens a page of their connected accounts. Phoenix has no profile slot for plugins, so the list cannot sit inside the profile popout itself (fork K).
+- At Someone: the send hook swaps @someone for a random member's mention, with `:` autocomplete for the word. Ships switched off because it changes what you send.
+- Better Invites: inviter and expiry under each invite, and a preview row that joins the server as a guest. Ships switched off because the preview joins on your account.
+- Better Mutual Servers (partial): the list opens as a page from the person menu, with join dates and top roles. The profile tab needs a profile slot on Desktop (fork K).
+- Better Plus Reacts: the send hook turns `+:emoji:` into a reaction on the newest message, one more plus per message further back. Ships switched off because it reacts on your account.
+- Better Poll Details (partial): counts, shares and bars under each poll from the message data. Discord's own "show results" button cannot be hidden from a plugin.
+- Better Time Mention (partial): `/time` with a list of every timestamp style as you type, which it types into your message box or replies with. Discord's own `@time` list cannot take plugin rows (fork change `new:time-completion`).
+- Bypass Pin Prompt (partial): its own Pin Now and Unpin Now rows beside Discord's, which pin at once. Discord's own Pin row still asks, since plugins cannot change its prompt. Ships switched off because it pins on the server.
+- Bypass Status (partial): banners for pings in chosen servers and channels and DMs from chosen people, your status read from the session list. Clicking the banner cannot jump to the message (fork E), the sound needs a sound call (fork change `new:play-sound`), and the open channel is skipped even when Discord is in the background (fork change `new:window-focus`).
+- Cancel Friend Request (partial): a right-click row on people with a pending outgoing request cancels it. The button on their profile needs a profile hook (fork K). Ships switched off because it changes your friends list.
+- Channel Badges (partial): every badge, label, color and the one-badge setting. The badges are colored text with no pill background or hover tooltip, since channel-row decorations draw text and icons only (fork change `new:decoration-pill`).
+- Decode Base64: a message row shows each decoded piece with copy buttons, and a second row copies it straight away. Which row comes first follows the click setting.
+- Google That: `/googlethat` sends a search link, with the engine, custom engine, hyperlink and embed settings. Ships switched off because it sends a message as you.
+- Hop On: the pattern and the link to open are settings, blocked people are skipped, with a cooldown and a skip-my-own switch added. Ships switched off because it opens another program.
+
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).

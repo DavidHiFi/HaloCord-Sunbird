@@ -1,0 +1,16 @@
+[package]
+name              = "hc-better-mutual-servers"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.'''
