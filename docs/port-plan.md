@@ -66,6 +66,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Friendship Ranks (partial): the seven ranks and their times match the original, shown beside friends' names, on their right-click menu and as a section on phone profiles. Desktop profiles have no badge spot for plugins (fork change `new:profile-badge`).
 - Custom Folder Icons (partial): pick a picture link for a folder from a server's right-click menu, kept per folder and reset per folder. The solid backdrop behind a folder's picture waits on Sunbird drawing one (fork change `new:folder-icon-style`).
 - GitHub Repos: ported. Repositories come from api.github.com (free, no key) for the GitHub account a person has connected. Desktop has no profile tabs, so a message menu row opens them as a page. Ships switched off because it calls an outside service.
+- Ghosted (partial): the counter, the ghost list with Clear and Clear All, the orange ghost for questions, exempt channels, bots, group DMs and the inactive limit all match. Ghosts beside group DMs need a group DM decoration (fork change `new:group-dm-decoration`), and the counter's hover list shows as the list's subtitle.
 
 ## Cannot port (and why)
 
