@@ -28,3 +28,17 @@
 - AntiLog Premium: ported from HaloCord's AntilogPremium. Switched off by default.
 - Lyrics Status: ported from HaloCord's LyricsStatus. Switched off by default.
 - Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
+- Show Connections: ported from Vencord's ShowConnections.
+- At Someone: ported from Equicord's AtSomeone.
+- Better Invites: ported from Equicord's BetterInvites.
+- Mutual Servers: ported from Equicord's BetterMutualServers.
+- Plus Reacts: ported from Equicord's BetterPlusReacts.
+- Poll Details: ported from Equicord's BetterPollDetails.
+- Time Mention: ported from Equicord's BetterTimeMention.
+- Pin Without Asking: ported from Equicord's BypassPinPrompt.
+- Status Bypass: ported from Equicord's BypassStatus.
+- Cancel Friend Request: ported from Equicord's CancelFriendRequest.
+- Channel Badges: ported from Equicord's ChannelBadges.
+- Decode Base64: ported from Equicord's DecodeBase64 (baseDecoder).
+- Google That: ported from Equicord's GoogleThat.
+- Hop On: ported from Equicord's HopOn.
