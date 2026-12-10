@@ -50,6 +50,7 @@ There is no release yet. Until there is, build the plugins yourself:
 ### Chat
 
 - **Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.
+- **New User Indicator:** marks accounts made in the last few days beside their name in chat and in member lists, with the days, label and colour your choice.
 
 ### Look
 

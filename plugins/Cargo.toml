@@ -11,6 +11,7 @@ members  = [
    "hc-copy-user-mention",
    "hc-copy-user-url",
    "hc-mocha-look",
+   "hc-new-user-indicator",
    "hc-quick-mention",
    "hc-voice-download",
 ]
