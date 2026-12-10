@@ -21,6 +21,7 @@ members  = [
    "hc-reaction-logger",
    "hc-song-link",
    "hc-toast-notifications",
+   "hc-universal-mention",
    "hc-voice-count",
    "hc-voice-download",
 ]

@@ -50,6 +50,7 @@ There is no release yet. Until there is, build the plugins yourself:
 ### Chat
 
 - **Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.
+- **Universal Mention:** a `/mention` command that finds anyone in the server, everyone Discord has seen, or only people you have DMs with, and types their mention into your message box, even when they cannot see the channel.
 - **New User Indicator:** marks accounts made in the last few days beside their name in chat and in member lists, with the days, label and colour your choice.
 - **Normalize Links:** turns Canary, PTB and old discordapp.com message links you send into plain discord.com links, so they open for everyone.
 - **Forward Details:** shows under a forwarded message which channel and server it came from and when it was first sent, with a jump link.

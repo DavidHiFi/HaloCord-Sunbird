@@ -18,3 +18,4 @@
 - Reaction Logger: ported from HaloCord's ReactionLogger.
 - Toast Notifications: ported from HaloCord's ToastNotifications.
 - Plain Folder Icon: ported from Vencord's PlainFolderIcon.
+- Universal Mention: ported from Equicord's UniversalMention.
