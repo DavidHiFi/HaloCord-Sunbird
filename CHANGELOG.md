@@ -41,3 +41,4 @@
 - Channel Badges: ported from Equicord's ChannelBadges.
 - Decode Base64: ported from Equicord's DecodeBase64 (baseDecoder).
 - Google That: ported from Equicord's GoogleThat.
+- Hop On: ported from Equicord's HopOn.

@@ -56,6 +56,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Channel Badges (partial): every badge, label, color and the one-badge setting. The badges are colored text with no pill background or hover tooltip, since channel-row decorations draw text and icons only (fork change `new:decoration-pill`).
 - Decode Base64: a message row shows each decoded piece with copy buttons, and a second row copies it straight away. Which row comes first follows the click setting.
 - Google That: `/googlethat` sends a search link, with the engine, custom engine, hyperlink and embed settings. Ships switched off because it sends a message as you.
+- Hop On: the pattern and the link to open are settings, blocked people are skipped, with a cooldown and a skip-my-own switch added. Ships switched off because it opens another program.
 
 ## Cannot port (and why)
 
