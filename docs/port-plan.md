@@ -62,6 +62,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Friend Invites: the three commands, worded like the original, with the command names as settings. Discord command names cannot hold spaces, so they use dashes. Ships switched off because create and revoke change your account.
 - Custom Commands (partial): commands are written one per line in the settings box, with blanks, defaults, `\\n` line breaks and the ephemeral option; `/tags` lists them. `/tags create` and `/tags delete` are left out because plugins cannot save their own settings (fork change `new:settings-write`); edit the settings box instead. Ships switched off because it sends messages as you.
 - Content Warning (partial): flagged messages are covered with a spoiler, live and in loaded history, with ignore-capitals, attachments and skip-own settings added. Reveal on hover needs plugin CSS (fork change `new:plugin-css`); a click reveals, which is the original's click setting.
+- Duplicate Category: ported. The box asks for the name and whether to copy permissions, then creates the category on the server. Ships switched off because it writes to the server.
 
 ## Cannot port (and why)
 
