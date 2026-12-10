@@ -23,6 +23,7 @@ members  = [
    "hc-last-online",
    "hc-leet-text",
    "hc-message-fetch-timer",
+   "hc-message-statistics",
    "hc-mocha-look",
    "hc-new-user-indicator",
    "hc-normalize-links",
