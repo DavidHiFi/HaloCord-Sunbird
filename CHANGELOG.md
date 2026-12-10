@@ -23,3 +23,4 @@
 - Blocked List: ported from HaloCord's BetterBlockedUsers.
 - Embed Builder: ported from TestCord's EmbedBuilder.
 - Freaky: ported from TestCord's Freaky.
+- Grammar: ported from TestCord's Grammar.
