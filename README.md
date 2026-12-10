@@ -51,6 +51,7 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.
 - **Husk:** a message menu row that reacts with the husk emoji, or any emoji you set. Ships switched off, since it adds reactions as you.
+- **I Love Spam:** shows messages Discord would fold away as from a "likely spammer", new ones and older ones alike.
 - **Ignore Activities:** hides chosen games, streams, music and other activities from your status, by name or app id or by kind. Only what others see changes. A script plugin, set up in [plugins/hc-ignore-activities](plugins/hc-ignore-activities/README.md).
 - **Universal Mention:** a `/mention` command that finds anyone in the server, everyone Discord has seen, or only people you have DMs with, and types their mention into your message box, even when they cannot see the channel.
 - **New User Indicator:** marks accounts made in the last few days beside their name in chat and in member lists, with the days, label and colour your choice.
