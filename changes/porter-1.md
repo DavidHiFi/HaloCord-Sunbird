@@ -8,3 +8,4 @@
 - **Custom Folder Icons:** new plugin, ported from Equicord's CustomFolderIcons.
 - **GitHub Repos:** new plugin, ported from Equicord's GitHubRepos, ships switched off.
 - **Ghosted:** new plugin, ported from Equicord's Ghosted.
+- **GIF Collections:** new plugin, ported from Equicord's GifCollections, ships switched off.

@@ -67,6 +67,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Custom Folder Icons (partial): pick a picture link for a folder from a server's right-click menu, kept per folder and reset per folder. The solid backdrop behind a folder's picture waits on Sunbird drawing one (fork change `new:folder-icon-style`).
 - GitHub Repos: ported. Repositories come from api.github.com (free, no key) for the GitHub account a person has connected. Desktop has no profile tabs, so a message menu row opens them as a page. Ships switched off because it calls an outside service.
 - Ghosted (partial): the counter, the ghost list with Clear and Clear All, the orange ghost for questions, exempt channels, bots, group DMs and the inactive limit all match. Ghosts beside group DMs need a group DM decoration (fork change `new:group-dm-decoration`), and the counter's hover list shows as the list's subtitle.
+- GIF Collections (partial): collections, sorting, duplicates, rename, move, remove, information, import and export in the original's file format. Collections live in their own window from a button in the GIF picker, not as picker categories (fork change `new:gif-picker-categories`), and Add To Collection on images in messages needs a message image menu (fork change `new:message-image-menu`). Picking a GIF types its link into the message box. Ships switched off because it loads pictures from where the GIFs live.
 
 ## Cannot port (and why)
 
