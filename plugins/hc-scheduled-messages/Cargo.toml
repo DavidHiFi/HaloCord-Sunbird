@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Scheduled Messages:** write a message now and have it sent later. Turn on schedule mode with the clock by the message box, then pick a time like 5m, tonight 8pm or tomorrow 9am. `/schedule`, `/scheduled`, `/reschedule`, `/schedule-now` and `/unschedule` manage the queue. A message that fails three times is held and you are told.'''

@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Implicit Relationships:** `/implicit` opens a page of people you talk to who are not your friends, closest first, with buttons to mention them or copy their ID.'''

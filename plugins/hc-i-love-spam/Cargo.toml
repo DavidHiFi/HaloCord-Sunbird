@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**I Love Spam:** shows messages Discord would fold away as from a "likely spammer", new ones and older ones alike.'''

@@ -28,6 +28,8 @@ jobs:
         run: cargo test --locked
       - name: cargo clippy
         run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Every plugin has a README line
+        run: cargo hcs readme --check
 
   plugins:
     name: Build plugins

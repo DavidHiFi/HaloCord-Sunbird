@@ -1,53 +1,11 @@
 # HaloCord-Sunbird plugins, each built for wasm and packed by Sunbird's plugin-pack.
 # Build them with `cargo hcs build` from the repo root.
 [workspace]
-# Each Rust plugin is listed by name, so a half-written or script-only folder
-# (like hc-deck, a single .js file) never breaks the build. Add new crates here.
-members  = [
-   "hc-better-blocked-users",
-   "hc-boost-counts",
-   "hc-copy-file-contents",
-   "hc-copy-media-link",
-   "hc-copy-profile-colors",
-   "hc-copy-sticker-link",
-   "hc-copy-user-mention",
-   "hc-copy-user-url",
-   "hc-dead-members",
-   "hc-forward-meta",
-   "hc-husk",
-   "hc-i-love-spam",
-   "hc-i-remember-you",
-   "hc-implicit-relationships",
-   "hc-in-role",
-   "hc-ingtoninator",
-   "hc-last-online",
-   "hc-message-colors",
-   "hc-message-fetch-timer",
-   "hc-message-link-embeds",
-   "hc-mocha-look",
-   "hc-more-commands",
-   "hc-mutual-group-dms",
-   "hc-new-user-indicator",
-   "hc-normalize-links",
-   "hc-notify-user-changes",
-   "hc-pin-icon",
-   "hc-ping-notifications",
-   "hc-plain-folder-icon",
-   "hc-polish-wording",
-   "hc-profile-sets",
-   "hc-quick-mention",
-   "hc-quick-theme-switcher",
-   "hc-reaction-logger",
-   "hc-repeat-messages",
-   "hc-reply-ping-control",
-   "hc-save-favorite-gifs",
-   "hc-scheduled-messages",
-   "hc-song-link",
-   "hc-toast-notifications",
-   "hc-universal-mention",
-   "hc-voice-count",
-   "hc-voice-download",
-]
+# Every hc-* folder is a plugin, so a new plugin needs no line here and pull
+# requests never clash on this list. hc-deck and hc-ignore-activities are
+# single .js files, not crates.
+members  = ["hc-*"]
+exclude  = ["hc-deck", "hc-ignore-activities"]
 resolver = "3"
 
 [workspace.package]

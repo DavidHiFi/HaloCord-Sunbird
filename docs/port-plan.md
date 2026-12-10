@@ -32,12 +32,31 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 8. (dropped) Relationship Notifier: Sunbird's own catalog already has a relationship-notifier plugin.
 9. Watch User: banner when a chosen person comes online or joins voice. Needs presence events, which Sunbird passes untyped.
 10. More User Tags and Staff tag: member and author decorations. Needs each user's flags, which plugins only get from raw JSON.
-11. Mute All Servers: one press mutes every server. Changes your settings in bulk, so it ships switched off with a confirm dialog.
-12. Pause Invites Forever: server menu row on servers you manage. Changes a real server, so proof only on a test server.
+11. Mute All Servers: done (`plugins/hc-mute-all-servers`). Ships switched off with a confirm box.
+12. Pause Invites Forever: done (`plugins/hc-pause-invites-forever`). Ships switched off. Changes a real server, so proof only on a test server.
 13. Sort Friends, Dead Members, Last Active, Message Fetch Timer, Better Blocked Users: pages built from Discord API reads.
 14. Copy File Contents, Fix File Extensions, Download All, Embedded URLs: need the http grant to Discord's file host.
 15. Auto Camera Off: needs to change the outgoing voice state (gateway send hook, desktop only). Fake Voice is done inside the Stream Deck plugin (`plugins/hc-deck`): fake mute, deafen and camera rewrite the outgoing voice state, cut mic mutes for real while others still see you unmuted, and fake game adds a game to your presence. Fake stream cannot work: Phoenix gives plugins no way to announce a stream without really sharing a screen, so the key shows N/A.
-16. Lyrics Status: needs the http grant and Discord's custom status call. Large; its own pass.
+16. Lyrics Status: done (`plugins/hc-lyrics-status`), switched off. It reads the playing song from SESSIONS_REPLACE. Putting the cover on Dopamine's own activity needs a local activity hook Sunbird lacks, so the cover shows in the song panel only.
+17. Quick Msg, Message Burst and AntiLog Premium: done (`plugins/hc-quick-msg`, `plugins/hc-message-burst`, `plugins/hc-antilog-premium`), all switched off. Message Burst holds back the merged message with a request hook, which may leave a failed copy on screen; a silent cancel needs a Sunbird change.
+18. Purge DMs: done (`plugins/hc-purge-dms`), switched off, asks before it starts. Deletes only your own plain messages and replies, paced, and waits out every rate limit.
+
+## Vencord and Equicord ports (porter-1)
+
+- Show Connections (partial): a person menu row opens a page of their connected accounts. Phoenix has no profile slot for plugins, so the list cannot sit inside the profile popout itself (fork K).
+- At Someone: the send hook swaps @someone for a random member's mention, with `:` autocomplete for the word. Ships switched off because it changes what you send.
+- Better Invites: inviter and expiry under each invite, and a preview row that joins the server as a guest. Ships switched off because the preview joins on your account.
+- Better Mutual Servers (partial): the list opens as a page from the person menu, with join dates and top roles. The profile tab needs a profile slot on Desktop (fork K).
+- Better Plus Reacts: the send hook turns `+:emoji:` into a reaction on the newest message, one more plus per message further back. Ships switched off because it reacts on your account.
+- Better Poll Details (partial): counts, shares and bars under each poll from the message data. Discord's own "show results" button cannot be hidden from a plugin.
+- Better Time Mention (partial): `/time` with a list of every timestamp style as you type, which it types into your message box or replies with. Discord's own `@time` list cannot take plugin rows (fork change `new:time-completion`).
+- Bypass Pin Prompt (partial): its own Pin Now and Unpin Now rows beside Discord's, which pin at once. Discord's own Pin row still asks, since plugins cannot change its prompt. Ships switched off because it pins on the server.
+- Bypass Status (partial): banners for pings in chosen servers and channels and DMs from chosen people, your status read from the session list. Clicking the banner cannot jump to the message (fork E), the sound needs a sound call (fork change `new:play-sound`), and the open channel is skipped even when Discord is in the background (fork change `new:window-focus`).
+- Cancel Friend Request (partial): a right-click row on people with a pending outgoing request cancels it. The button on their profile needs a profile hook (fork K). Ships switched off because it changes your friends list.
+- Channel Badges (partial): every badge, label, color and the one-badge setting. The badges are colored text with no pill background or hover tooltip, since channel-row decorations draw text and icons only (fork change `new:decoration-pill`).
+- Decode Base64: a message row shows each decoded piece with copy buttons, and a second row copies it straight away. Which row comes first follows the click setting.
+- Google That: `/googlethat` sends a search link, with the engine, custom engine, hyperlink and embed settings. Ships switched off because it sends a message as you.
+- Hop On: the pattern and the link to open are settings, blocked people are skipped, with a cooldown and a skip-my-own switch added. Ships switched off because it opens another program.
 
 ## Vencord and Equicord ports (porter-2)
 
@@ -57,11 +76,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 | PinIcon | hc-pin-icon | Ported. Phoenix has no pinned flag in its cache, so the plugin reads `pinned` from loaded messages, the pins list and live message updates. The pin sits under the content, not in the top corner, since plugins can only draw there. |
 | MessageColors | hc-message-colors | Ported. Plugins cannot restyle text inside a message, so the colors show as swatches on a line under it instead of coloring the code in place. Reads hex (short and long), rgb(), rgba() and hsl(); skips links and code. |
 | MessageLinkEmbeds | hc-message-link-embeds | Ported. The preview is a quote drawn under the message (author, channel, text, attachment count) instead of a rich embed card, since plugins cannot draw embeds. Keeps the allow and block list. |
-| SaveFavoriteGIFs | hc-save-favorite-gifs | Ported. Copies the list to the clipboard instead of saving a text file, since plugins cannot write files. Adds a broken-links copy and GIF picker menu rows. |
 | MoreCommands | hc-more-commands | Ported, ships off. 42 of 49 commands. Left out: systeminfo and getuptime (no browser details), countdown (one message per command), friendcloud and imgtogif (need canvas and file upload), anime-boys (unreviewed Reddit posts), transform's normalize (no Unicode tables). |
-| QuickThemeSwitcher | hc-quick-theme-switcher | Ported, ships off. Host shortcuts instead of a page key listener; themes folder plus a CSS link list instead of Vencord's theme settings. The list is read on each press instead of every 2 seconds. The Recent sort is replaced by as-listed, since the host gives no file dates. Adds a pick list, a command and settable keys. |
-| RepeatMessages | hc-repeat-messages | Ported, ships off. Two child rows (Repeat, Repeat and reply) replace holding Shift. Files are listed as links, as the original does; forwarded files are included. Adds settings for the row name, the file list, stickers, pinging mentions and pinging on reply. |
-| ScheduledMessages | hc-scheduled-messages | Partial, ships off. A `/schedule` command and a start word replace the chat bar button and time picker; a deferred sleep loop replaces setInterval. Keeps the per-minute limit, check interval and notes, adds late-message and retry settings. Missing: files (no upload API) and the grey phantom messages (no fake-message API). |
 | ProfileSets | hc-profile-sets | Partial, ships off. A `/profileset` command with a pick list replaces the settings tab; loading changes the profile through discord_write after asking, since Phoenix has no profile editor to fill. Covers display name, avatar, banner, about me, pronouns, colours and custom status. Missing: server profiles, decorations, effects, nameplates and name styles. |
 
 ## Cannot port (and why)

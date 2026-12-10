@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **For contributors:** new plugins need no line in the plugin list, README or CHANGELOG. Each plugin carries its README line in `[package.metadata.hcs]`, each pull request adds a note in `changes/`, and a job writes both lists after the merge.
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.
 - Shared logic in `crates/hcs-logic`, with tests.
@@ -21,25 +22,38 @@
 - Last Online: ported from HaloCord's LastOnline.
 - Boost Counts: ported from HaloCord's BoostCounts.
 - Blocked List: ported from HaloCord's BetterBlockedUsers.
-- Plain Folder Icon: ported from Vencord's PlainFolderIcon.
-- Universal Mention: ported from Equicord's UniversalMention.
-- Husk: ported from Equicord's Husk.
-- Ignore Activities: ported from Vencord's IgnoreActivities.
-- I Love Spam: ported from Vencord's iLoveSpam.
-- Implicit Relationships: ported from Vencord's ImplicitRelationships.
-- Ingtoninator: ported from Equicord's Ingtoninator.
-- Reply Ping Control: ported from Equicord's ReplyPingControl.
-- Ping Notifications: ported from Equicord's PingNotifications.
-- In Role: ported from Equicord's InRole.
-- Mutual Group DMs: ported from Vencord's MutualGroupDMs.
-- Polish Wording: ported from Equicord's PolishWording.
-- I Remember You: ported from Equicord's IRememberYou.
-- Pin Icon: a pin under pinned messages (port of Equicord's PinIcon).
-- Message Colors: colored swatches for color codes in messages (port of Equicord's MessageColors).
-- Message Link Embeds: previews of linked messages (port of Vencord's MessageLinkEmbeds).
-- Save Favorite GIFs: copy every favourite GIF link, or only the working ones (port of Equicord's SaveFavoriteGIFs).
-- More Commands: 42 slash commands for dice, text changes, faces and pictures (port of Equicord's MoreCommands), switched off by default.
-- Quick Theme Switcher: switch themes with keyboard shortcuts or a pick list (port of Equicord's QuickThemeSwitcher), switched off by default.
-- Repeat Messages: send a message again, or again as a reply, from the message menu (port of Equicord's RepeatMessages), switched off by default.
-- Scheduled Messages: write a message now and have it sent later (port of Equicord's ScheduledMessages), switched off by default.
-- Profile Sets: save and switch between whole profiles (port of Equicord's ProfileSets), switched off by default.
+- Mute All Servers: ported from HaloCord's MuteAllServers. Switched off by default.
+- Pause Invites Forever: ported from HaloCord's PauseInvitesForever. Switched off by default.
+- Quick Msg: ported from HaloCord's QuickMsg. Switched off by default.
+- Message Burst: ported from HaloCord's MessageBurst. Switched off by default.
+- AntiLog Premium: ported from HaloCord's AntilogPremium. Switched off by default.
+- Lyrics Status: ported from HaloCord's LyricsStatus. Switched off by default.
+- Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
+- Signature: ported from Equicord's Signature. Switched off by default.
+- Talk In Reverse: ported from Equicord's TalkInReverse. Switched off by default.
+- Write Upper Case: ported from Equicord's WriteUpperCase. Switched off by default.
+- Silence Users: ported from Equicord's SilenceUsers. Switched off by default.
+- Reply Ping Control: ported from Equicord's ReplyPingControl. Switched off by default.
+- Split Large Messages: ported from Equicord's SplitLargeMessages. Switched off by default.
+- Tone Indicators: ported from Equicord's ToneIndicators. Switched off by default.
+- Unit Converter: ported from Equicord's UnitConverter. Switched off by default.
+- Repeat Messages: ported from Equicord's RepeatMessages. Switched off by default.
+- Sed Enhanced: ported from Equicord's SedEnhanced. Switched off by default.
+- Pronouns: ported from Vencord's UserMessagesPronouns. Switched off by default.
+- Save Favorite GIFs: ported from Equicord's SaveFavoriteGIFs. Switched off by default.
+- Quick Theme Switcher: ported from Equicord's QuickThemeSwitcher. Switched off by default.
+- Scheduled Messages: ported from Equicord's ScheduledMessages. Switched off by default.
+- Show Connections: ported from Vencord's ShowConnections.
+- At Someone: ported from Equicord's AtSomeone.
+- Better Invites: ported from Equicord's BetterInvites.
+- Mutual Servers: ported from Equicord's BetterMutualServers.
+- Plus Reacts: ported from Equicord's BetterPlusReacts.
+- Poll Details: ported from Equicord's BetterPollDetails.
+- Time Mention: ported from Equicord's BetterTimeMention.
+- Pin Without Asking: ported from Equicord's BypassPinPrompt.
+- Status Bypass: ported from Equicord's BypassStatus.
+- Cancel Friend Request: ported from Equicord's CancelFriendRequest.
+- Channel Badges: ported from Equicord's ChannelBadges.
+- Decode Base64: ported from Equicord's DecodeBase64 (baseDecoder).
+- Google That: ported from Equicord's GoogleThat.
+- Hop On: ported from Equicord's HopOn.

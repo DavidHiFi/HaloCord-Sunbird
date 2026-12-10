@@ -1,14 +1,9 @@
-//! Reply Ping Control: decides yourself whether replies to your messages ping you.
-//!
-//! Equicord changed the mentions on each incoming message before Discord stored it. This does
-//! the same to MESSAGE_CREATE as it arrives: a reply to you from someone else gets you added to
-//! or taken out of its mentions, by the always setting and the two ID lists.
-
 mod logic;
 
 use std::cell::RefCell;
 
 use exports::sunbird::plugin::rewrite_handler;
+use logic::Action;
 use sunbird::plugin::{
    gateway::{
       Filter,
@@ -16,18 +11,7 @@ use sunbird::plugin::{
       Subscription,
    },
    host::current_user,
-   json::{
-      Kind,
-      Value,
-   },
-   log::{
-      Level,
-      write,
-   },
-   rewrite::{
-      intercept,
-      set_raw_json,
-   },
+   rewrite::intercept,
 };
 use sunbird_sdk::Event;
 
@@ -36,79 +20,32 @@ struct Options {
    #[setting(
       key = "alwaysPingOnReply",
       title = "Always ping me on replies",
-      description = "Every reply to your messages pings you, even when the person turned the ping \
-                     off",
+      description = "Get pinged whenever someone replies to you, even if they turned the ping off",
       default = false
    )]
-   always:    bool,
+   always_ping_on_reply: bool,
    #[setting(
       key = "replyPingWhitelist",
       title = "Always ping from",
-      description = "User IDs, split by commas, whose replies always ping you",
+      description = "User ids, separated by commas, whose replies always ping you",
       default = ""
    )]
-   whitelist: String,
+   reply_ping_whitelist: String,
    #[setting(
       key = "replyPingBlacklist",
       title = "Never ping from",
-      description = "User IDs, split by commas, whose replies never ping you. Wins over the rest",
+      description = "User ids, separated by commas, whose replies never ping you. Wins over everything else",
       default = ""
    )]
-   blacklist: String,
+   reply_ping_blacklist: String,
 }
 
 thread_local! {
-   static HOOK: RefCell<Option<Subscription>> = const { RefCell::new(None) };
+   static SUB: RefCell<Option<Subscription>> = const { RefCell::new(None) };
 }
 
-fn id_of(value: Option<Value>) -> Option<String> {
-   let value = value?;
-   match value.kind() {
-      Kind::Text => value.text(),
-      Kind::Number => value.unsigned().map(|id| id.to_string()),
-      _ => None,
-   }
-}
-
-/// Puts you in or out of `message`'s mentions as the settings say. True when it changed.
-fn adjust(message: &Value, me: &str) -> bool {
-   let Some(author) = id_of(message.get("author").and_then(|a| a.get("id"))) else {
-      return false;
-   };
-   let Some(replied) = message.get("referenced_message").filter(|v| v.kind() == Kind::Object)
-   else {
-      return false;
-   };
-   let Some(replied_author) = replied.get("author") else {
-      return false;
-   };
-   let Some(replied_id) = id_of(replied_author.get("id")) else {
-      return false;
-   };
-   let options = Options::load();
-   let rules = logic::Rules {
-      always:    options.always,
-      whitelist: logic::ids(&options.whitelist),
-      blacklist: logic::ids(&options.blacklist),
-   };
-   let Some(want) = logic::wanted(me, &author, &replied_id, &rules) else {
-      return false;
-   };
-   let mentions = message.get("mentions").map(|m| m.items()).unwrap_or_default();
-   let has = mentions.iter().any(|m| id_of(m.get("id")).as_deref() == Some(me));
-   if want == has {
-      return false;
-   }
-   let mut kept: Vec<String> = mentions
-      .iter()
-      .filter(|m| id_of(m.get("id")).as_deref() != Some(me))
-      .map(Value::to_text)
-      .collect();
-   if want {
-      // The replied-to message's author is you, so it is a full user object Discord accepts.
-      kept.push(replied_author.to_text());
-   }
-   message.set("mentions", &format!("[{}]", kept.join(",")))
+fn snowflake(value: Option<sunbird::plugin::json::Value>) -> Option<u64> {
+   value.and_then(|value| value.unsigned())
 }
 
 struct ReplyPingControl;
@@ -118,7 +55,8 @@ struct ReplyPingControl;
    grants: [rewrite],
    description: "Choose whether replies to your messages ping you, with always and never lists",
    version: "0.1.0",
-   author: "DavidHiFi",
+   author: "HaloCord (from Equicord's ReplyPingControl by ant0n, MrDiamond and keircn)",
+   enabled: false,
 )]
 impl Plugin for ReplyPingControl {
    async fn init() -> Result<(), String> {
@@ -127,20 +65,49 @@ impl Plugin for ReplyPingControl {
          guild:   None,
          author:  None,
       };
-      HOOK.set(Some(intercept(0, Event::MessageCreate.name(), all)?));
+      let sub = intercept(0, Event::MessageCreate.name(), all).map_err(|err| err.name().to_owned())?;
+      SUB.set(Some(sub));
       Ok(())
    }
 
    fn rewrite(_tag: u32, payload: &Payload) -> rewrite_handler::Verdict {
-      let Some(me) = current_user() else {
+      let (Some(me), Some(author)) = (current_user(), payload.author()) else {
          return rewrite_handler::Verdict::Keep;
       };
       let json = payload.json();
-      if adjust(&json, &me.to_string())
-         && let Err(err) = set_raw_json(payload, &json.to_text())
-      {
-         write(Level::Warn, &format!("changing a reply's mentions: {err:?}"));
+      let replied = json.get("referenced_message");
+      let replied_author = replied.as_ref().and_then(|message| message.get("author"));
+      let replied_to = snowflake(replied_author.as_ref().and_then(|user| user.get("id")));
+      let options = Options::load();
+      let action = logic::decide(
+         me,
+         author,
+         replied_to,
+         options.always_ping_on_reply,
+         &options.reply_ping_whitelist,
+         &options.reply_ping_blacklist,
+      );
+      if action == Action::Leave {
+         return rewrite_handler::Verdict::Keep;
       }
+      let mentions = json.get("mentions").map(|list| list.items()).unwrap_or_default();
+      let mut kept: Vec<String> = mentions
+         .iter()
+         .filter(|user| snowflake(user.get("id")) != Some(me))
+         .map(|user| user.to_text())
+         .collect();
+      let had_me = kept.len() != mentions.len();
+      match action {
+         Action::Remove if had_me => {},
+         Action::Add if !had_me => {
+            let Some(user) = replied_author else {
+               return rewrite_handler::Verdict::Keep;
+            };
+            kept.push(user.to_text());
+         },
+         _ => return rewrite_handler::Verdict::Keep,
+      }
+      json.set("mentions", &format!("[{}]", kept.join(",")));
       rewrite_handler::Verdict::Keep
    }
 }

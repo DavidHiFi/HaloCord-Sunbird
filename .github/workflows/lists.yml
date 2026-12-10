@@ -1,0 +1,38 @@
+# After each merge to main, rebuilds the README plugin list from every plugin's
+# [package.metadata.hcs] and moves changes/*.md into CHANGELOG.md. Pull requests
+# never edit those two lists, so they never clash on them.
+name: Lists
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "changes/**", "README.md", "CHANGELOG.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lists
+  cancel-in-progress: false
+
+jobs:
+  lists:
+    name: README and CHANGELOG
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust stable
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Rebuild the lists
+        run: cargo hcs readme && cargo hcs changelog
+      - name: Commit if anything changed
+        run: |
+          git add -A README.md CHANGELOG.md changes
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Lists: rebuild the README plugin list and CHANGELOG"
+          git pull --rebase origin main
+          git push origin HEAD:main

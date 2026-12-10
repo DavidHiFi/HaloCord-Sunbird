@@ -1,215 +1,191 @@
-//! The list side of Quick Theme Switcher: shortcut text, the theme order and stepping through it.
-//! Std only, so it tests on the host.
-
-/// A key with its held modifiers, read from text like `ctrl+shift+right`.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Keys {
-   pub key:   String,
-   pub ctrl:  bool,
-   pub shift: bool,
-   pub alt:   bool,
-}
-
-/// `text` read as a shortcut, or `None` when it is empty, has no key, two keys, or neither Ctrl
-/// nor Alt (the host refuses those because they would take typed text).
-#[must_use]
-pub fn keys(text: &str) -> Option<Keys> {
-   let mut out = Keys {
-      key:   String::new(),
-      ctrl:  false,
-      shift: false,
-      alt:   false,
-   };
-   for part in text.split('+').map(str::trim).filter(|part| !part.is_empty()) {
-      match part.to_ascii_lowercase().as_str() {
-         "ctrl" | "control" | "cmd" => out.ctrl = true,
-         "shift" => out.shift = true,
-         "alt" | "option" => out.alt = true,
-         key => {
-            if !out.key.is_empty() {
-               return None;
-            }
-            out.key = match key {
-               "arrowleft" => "left",
-               "arrowright" => "right",
-               "arrowup" => "up",
-               "arrowdown" => "down",
-               other => other,
-            }
-            .to_owned();
-         },
-      }
-   }
-   (!out.key.is_empty() && (out.ctrl || out.alt)).then_some(out)
-}
-
-/// `keys` written back as people type it, like `Ctrl+Shift+Right`.
-#[must_use]
-pub fn show(keys: &Keys) -> String {
-   let mut parts = Vec::new();
-   if keys.ctrl {
-      parts.push("Ctrl".to_owned());
-   }
-   if keys.shift {
-      parts.push("Shift".to_owned());
-   }
-   if keys.alt {
-      parts.push("Alt".to_owned());
-   }
-   let mut key = keys.key.chars();
-   parts.push(match key.next() {
-      Some(first) => first.to_uppercase().chain(key).collect(),
-      None => String::new(),
-   });
-   parts.join("+")
-}
+//! The theme list, its order, and stepping through it.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Source {
+pub enum Kind {
    /// A file in the themes folder.
    Local,
-   /// A link to a CSS file.
+   /// A link to a CSS file on the web.
    Online,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Theme {
-   /// The file name, or the link.
-   pub id:     String,
-   pub name:   String,
-   pub source: Source,
+pub struct Item {
+   pub name: String,
+   /// The file name for a local theme, the link as written for an online one.
+   pub id:   String,
+   pub kind: Kind,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Order {
    AToZ,
    ZToA,
+   /// As the themes folder and the link list give them.
    AsListed,
 }
 
-/// Sorts `themes` by name, ignoring case, or leaves them as listed.
-pub fn sort(themes: &mut [Theme], order: Order) {
-   let key = |theme: &Theme| theme.name.to_lowercase();
+/// The link without a leading `@light` or `@dark`.
+pub fn clean_link(link: &str) -> &str {
+   let trimmed = link.trim();
+   for mode in ["@light", "@dark"] {
+      if let Some(rest) = trimmed.strip_prefix(mode)
+         && rest.starts_with(char::is_whitespace)
+      {
+         return rest.trim_start();
+      }
+   }
+   trimmed
+}
+
+/// The last part of the link, without `.css`.
+pub fn link_name(link: &str) -> String {
+   let clean = clean_link(link);
+   let last = clean
+      .split(['?', '#'])
+      .next()
+      .unwrap_or(clean)
+      .trim_end_matches('/')
+      .rsplit('/')
+      .next()
+      .unwrap_or(clean);
+   let name = last.strip_suffix(".css").unwrap_or(last);
+   if name.is_empty() { clean.to_owned() } else { name.to_owned() }
+}
+
+/// One link per line; blank lines and `#` notes are skipped.
+pub fn links(text: &str) -> Vec<String> {
+   text
+      .lines()
+      .map(str::trim)
+      .filter(|line| !line.is_empty() && !line.starts_with('#'))
+      .map(str::to_owned)
+      .collect()
+}
+
+pub fn online(text: &str) -> Vec<Item> {
+   links(text)
+      .into_iter()
+      .map(|link| {
+         Item {
+            name: link_name(&link),
+            id:   link,
+            kind: Kind::Online,
+         }
+      })
+      .collect()
+}
+
+pub fn sort(items: &mut [Item], order: Order) {
+   let key = |item: &Item| item.name.to_lowercase();
    match order {
-      Order::AToZ => themes.sort_by_key(key),
-      Order::ZToA => {
-         themes.sort_by_key(key);
-         themes.reverse();
-      },
+      Order::AToZ => items.sort_by_key(key),
+      Order::ZToA => items.sort_by(|a, b| key(b).cmp(&key(a))),
       Order::AsListed => {},
    }
 }
 
-/// The links in `text`, one per line or split by commas, with Vencord's `@light` and `@dark`
-/// marks dropped. Only http and https links count.
-#[must_use]
-pub fn links(text: &str) -> Vec<String> {
-   let mut out: Vec<String> = Vec::new();
-   for link in text.split(['\n', ',']).map(str::trim) {
-      let link = link
-         .strip_prefix("@light ")
-         .or_else(|| link.strip_prefix("@dark "))
-         .unwrap_or(link)
-         .trim();
-      let web = link.starts_with("https://") || link.starts_with("http://");
-      if web && !out.iter().any(|seen| seen == link) {
-         out.push(link.to_owned());
-      }
-   }
-   out
-}
-
-/// A name for a theme link: its last path part without `.css`.
-#[must_use]
-pub fn link_name(link: &str) -> String {
-   let path = link.split(['?', '#']).next().unwrap_or(link).trim_end_matches('/');
-   let last = path.rsplit('/').next().unwrap_or(path);
-   let name = last.strip_suffix(".theme.css").or_else(|| last.strip_suffix(".css")).unwrap_or(last);
-   if name.is_empty() { link.to_owned() } else { name.to_owned() }
-}
-
-/// The index after `at`, wrapping round, or before it when `back`.
-#[must_use]
-pub fn step(at: Option<usize>, len: usize, back: bool) -> Option<usize> {
+/// The index after a step forward or back, wrapping at both ends.
+pub fn step(index: usize, len: usize, forward: bool) -> usize {
    if len == 0 {
+      return 0;
+   }
+   let index = index.min(len - 1);
+   if forward { (index + 1) % len } else { (index + len - 1) % len }
+}
+
+/// Where `old` sits in the new list, so a refresh keeps the place.
+pub fn find(items: &[Item], kind: Kind, id: &str) -> Option<usize> {
+   items.iter().position(|item| item.kind == kind && item.id == id)
+}
+
+/// "Added 2 themes", or None when the count did not change.
+pub fn change_note(before: usize, after: usize, what: &str) -> Option<String> {
+   if before == after {
       return None;
    }
-   Some(match (at, back) {
-      (None, false) => 0,
-      (None, true) => len - 1,
-      (Some(at), false) => (at.min(len - 1) + 1) % len,
-      (Some(at), true) => (at.min(len - 1) + len - 1) % len,
-   })
+   let (verb, count) = if after > before { ("Added", after - before) } else { ("Removed", before - after) };
+   let plural = if count == 1 { "" } else { "s" };
+   Some(format!("{verb} {count} {what}{plural}"))
 }
 
-/// Where the theme `id` sits in `themes`.
-#[must_use]
-pub fn find(themes: &[Theme], id: &str) -> Option<usize> {
-   themes.iter().position(|theme| theme.id == id)
-}
-
-/// The toast after a list change, or `None` when the count stayed the same.
-#[must_use]
-pub fn change(before: usize, after: usize) -> Option<String> {
-   let (word, count) = match after.cmp(&before) {
-      std::cmp::Ordering::Equal => return None,
-      std::cmp::Ordering::Greater => ("Added", after - before),
-      std::cmp::Ordering::Less => ("Removed", before - after),
-   };
-   Some(format!("{word} {count} theme{}", if count == 1 { "" } else { "s" }))
+/// Text as a JSON string.
+pub fn quote(text: &str) -> String {
+   let mut out = String::with_capacity(text.len() + 2);
+   out.push('"');
+   for ch in text.chars() {
+      match ch {
+         '"' => out.push_str("\\\""),
+         '\\' => out.push_str("\\\\"),
+         ch if (ch as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", ch as u32)),
+         ch => out.push(ch),
+      }
+   }
+   out.push('"');
+   out
 }
 
 #[cfg(test)]
 mod tests {
    use super::*;
 
-   fn theme(id: &str, name: &str) -> Theme {
-      Theme {
-         id:     id.to_owned(),
-         name:   name.to_owned(),
-         source: Source::Local,
+   fn item(name: &str) -> Item {
+      Item {
+         name: name.into(),
+         id:   name.into(),
+         kind: Kind::Local,
       }
    }
 
    #[test]
-   fn reads_shortcuts() {
-      let next = keys(" Ctrl + Shift + ArrowRight ").unwrap();
-      let parts = (next.key.as_str(), next.ctrl, next.shift, next.alt);
-      assert_eq!(parts, ("right", true, true, false));
-      assert_eq!(show(&next), "Ctrl+Shift+Right");
-      assert_eq!(keys("alt+t").unwrap().key, "t");
-      assert_eq!(keys("shift+t"), None);
-      assert_eq!(keys("ctrl+shift"), None);
-      assert_eq!(keys("ctrl+a+b"), None);
-      assert_eq!(keys(""), None);
+   fn names_links() {
+      assert_eq!(link_name("https://x.dev/themes/Midnight.css"), "Midnight");
+      assert_eq!(link_name("@dark https://x.dev/a/Nord.theme.css?v=2"), "Nord.theme");
+      assert_eq!(link_name("@light   https://x.dev/b/"), "b");
+      assert_eq!(clean_link("@darkish https://x"), "@darkish https://x");
    }
 
    #[test]
-   fn sorts_and_steps() {
-      let mut themes = vec![theme("b.css", "beta"), theme("a.css", "Alpha"), theme("c.css", "Cat")];
-      sort(&mut themes, Order::AToZ);
-      assert_eq!(find(&themes, "a.css"), Some(0));
-      sort(&mut themes, Order::ZToA);
-      assert_eq!(themes[0].name, "Cat");
-      assert_eq!(step(Some(2), 3, false), Some(0));
-      assert_eq!(step(Some(0), 3, true), Some(2));
-      assert_eq!(step(None, 3, false), Some(0));
-      assert_eq!(step(None, 3, true), Some(2));
-      assert_eq!(step(Some(9), 3, false), Some(0));
-      assert_eq!(step(Some(1), 0, false), None);
+   fn reads_link_lists() {
+      let items = online("https://a/One.css\n\n# off for now\n  https://b/Two.css  ");
+      assert_eq!(items.len(), 2);
+      assert_eq!(items[1].name, "Two");
+      assert_eq!(items[1].kind, Kind::Online);
    }
 
    #[test]
-   fn reads_links() {
-      let text = "@dark https://ex.ample/themes/Midnight.theme.css\nnot a link, \
-                  https://ex.ample/a/b.css?v=2 , https://ex.ample/a/b.css?v=2";
-      let found = links(text);
-      let want = ["https://ex.ample/themes/Midnight.theme.css", "https://ex.ample/a/b.css?v=2"];
-      assert_eq!(found, want);
-      assert_eq!(link_name(&found[0]), "Midnight");
-      assert_eq!(link_name(&found[1]), "b");
-      assert_eq!(change(2, 5).as_deref(), Some("Added 3 themes"));
-      assert_eq!(change(2, 1).as_deref(), Some("Removed 1 theme"));
-      assert_eq!(change(2, 2), None);
+   fn sorts_without_case() {
+      let mut items = vec![item("beta"), item("Alpha"), item("gamma")];
+      sort(&mut items, Order::AToZ);
+      assert_eq!(items[0].name, "Alpha");
+      sort(&mut items, Order::ZToA);
+      assert_eq!(items[0].name, "gamma");
+      let before = items.clone();
+      sort(&mut items, Order::AsListed);
+      assert_eq!(items, before);
+   }
+
+   #[test]
+   fn steps_and_wraps() {
+      assert_eq!(step(0, 3, true), 1);
+      assert_eq!(step(2, 3, true), 0);
+      assert_eq!(step(0, 3, false), 2);
+      assert_eq!(step(9, 3, true), 0);
+      assert_eq!(step(0, 0, true), 0);
+   }
+
+   #[test]
+   fn finds_and_notes() {
+      let items = vec![item("a"), item("b")];
+      assert_eq!(find(&items, Kind::Local, "b"), Some(1));
+      assert_eq!(find(&items, Kind::Online, "b"), None);
+      assert_eq!(change_note(2, 3, "theme"), Some("Added 1 theme".into()));
+      assert_eq!(change_note(5, 2, "local theme"), Some("Removed 3 local themes".into()));
+      assert_eq!(change_note(2, 2, "theme"), None);
+   }
+
+   #[test]
+   fn quotes() {
+      assert_eq!(quote(r#"a"b\c"#), r#""a\"b\\c""#);
+      assert_eq!(quote("x\ny"), r#""x\u000ay""#);
    }
 }

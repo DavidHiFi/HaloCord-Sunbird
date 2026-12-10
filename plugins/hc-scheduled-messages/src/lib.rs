@@ -1,34 +1,33 @@
-//! Scheduled Messages: write a message now and have it sent later.
-//!
-//! Equicord's version adds a chat bar button and a time picker, keeps files to upload later, and
-//! shows a grey copy of each waiting message in the chat. Here `/schedule send` or a word at the
-//! start of the message ("!later 10m hello") sets one up, `/schedule list` shows what is waiting,
-//! and a check every few seconds sends what is due. Files and the grey copies are left out, since
-//! a plugin cannot upload files or draw fake messages. Ships switched off because it sends
-//! messages as you.
-
 mod logic;
 
 use std::{
-   cell::RefCell,
-   collections::VecDeque,
+   cell::{
+      Cell,
+      RefCell,
+   },
+   collections::BTreeMap,
 };
 
-use exports::sunbird::plugin::messages_handler::Verdict;
-use logic::Item;
+use exports::sunbird::plugin::{
+   messages_handler,
+   ui_handler,
+};
+use logic::{
+   Clock,
+   Entry,
+   Rules,
+};
 use sunbird::plugin::{
    commands::{
-      Branch,
+      Argument,
       Command,
-      CommandOption,
-      CommandShape,
-      Invocation,
-      OptionKind,
-      OptionValue,
       Outcome,
-      Subcommand,
-      declare_command,
+      Parameter,
+      ParameterKind,
+      Value,
+      declare,
    },
+   discord::get,
    discord_write::{
       Write,
       WriteMethod,
@@ -38,374 +37,877 @@ use sunbird::plugin::{
       defer,
       local_offset,
       now,
+      running_on,
       sleep,
    },
-   json::Value,
+   json::Value as Json,
+   log::{
+      Level,
+      write,
+   },
    messages::{
       SendHook,
       hook_send,
    },
    storage,
-   types::Place,
-   ui::toast,
+   types::{
+      Icon,
+      Place,
+      Platform,
+   },
+   ui::{
+      Button,
+      ButtonStyle,
+      Choice as Row,
+      Component,
+      Mounted,
+      Node,
+      Shortcut,
+      add_shortcut,
+      choose,
+      copy,
+      current_place,
+      insert_composer,
+      mount,
+      notify,
+      toast,
+   },
 };
+use sunbird_sdk::Slot;
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
+enum Missed {
+   #[choice(value = "send", label = "Send them late")]
+   Send,
+   #[choice(value = "hold", label = "Hold them for me")]
+   Hold,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
+enum DateOrder {
+   #[choice(value = "day", label = "Day first (25/12)")]
+   DayFirst,
+   #[choice(value = "month", label = "Month first (12/25)")]
+   MonthFirst,
+}
 
 #[derive(sunbird_sdk::Settings)]
 struct Options {
-   #[setting(key = "commandName", title = "Command name", description = "The slash command's name. It has send, list, cancel and clear under it", default = "schedule")]
-   command:     String,
-   #[setting(key = "prefix", title = "Message start word", description = "Start a message with this word, a time and the text, such as \"!later 10m hello\", to schedule it instead of sending it. Leave empty to turn this off", default = "!later")]
-   prefix:      String,
-   #[setting(key = "maxMessagesPerMinute", title = "Most messages a minute", description = "How many waiting messages can go out in one minute, to stay clear of Discord's limits", default = 3.0)]
-   per_minute:  f64,
-   #[setting(key = "checkIntervalSeconds", title = "Check every (seconds)", description = "How often to look for messages that are due", default = 10.0)]
-   interval:    f64,
-   #[setting(key = "sendLate", title = "Send late messages", description = "Send messages that came due while Discord was closed. Off, they are dropped with a note", default = true)]
-   send_late:   bool,
-   #[setting(key = "lateMinutes", title = "Late by more than (minutes)", description = "A message this late counts as missed for the setting above", default = 5.0)]
-   late:        f64,
-   #[setting(key = "retries", title = "Tries before giving up", description = "How many times to try a message Discord refuses before dropping it", default = 3.0)]
-   retries:     f64,
-   #[setting(key = "showNotifications", title = "Show notes", description = "Show a note when a message is scheduled, sent or dropped", default = true)]
-   notes:       bool,
+   #[setting(
+      key = "showButton",
+      title = "Show the button",
+      description = "A clock next to the message box that turns schedule mode on and off",
+      default = true
+   )]
+   show_button:     bool,
+   #[setting(
+      key = "presets",
+      title = "Times to pick from",
+      description = "What schedule mode offers, split by commas. Like 5m, 1h30m, 9pm, tomorrow 9am or fri 8am",
+      default = "5m, 15m, 30m, 1h, 3h, tonight 8pm, tomorrow 9am"
+   )]
+   presets:         String,
+   #[setting(
+      key = "stayOn",
+      title = "Stay in schedule mode",
+      description = "Keep schedule mode on after a message is scheduled, rather than going back to sending straight away",
+      default = false
+   )]
+   stay_on:         bool,
+   #[setting(
+      key = "defaultTime",
+      title = "Time for a day alone",
+      description = "The time used when you name a day without one, like tomorrow or friday",
+      default = "9am"
+   )]
+   default_time:    String,
+   #[setting(
+      key = "dateOrder",
+      title = "Date order",
+      description = "How to read a date written with slashes",
+      default = DateOrder::DayFirst
+   )]
+   date_order:      DateOrder,
+   #[setting(
+      key = "maxMessagesPerMinute",
+      title = "Messages per minute in one channel",
+      description = "How many messages may be set for the same minute in one channel, 1 to 5",
+      default = 3.0
+   )]
+   per_minute:      f64,
+   #[setting(
+      key = "maxQueued",
+      title = "Most messages waiting",
+      description = "How many messages may wait at once, 1 to 500",
+      default = 100.0
+   )]
+   max_queued:      f64,
+   #[setting(
+      key = "checkIntervalSeconds",
+      title = "Check every (seconds)",
+      description = "How often to look for messages that are due, 5 to 60. A message due sooner is still sent on time",
+      default = 10.0
+   )]
+   check_seconds:   f64,
+   #[setting(
+      key = "missed",
+      title = "Messages missed while Discord was closed",
+      description = "Send them as soon as Discord opens, or hold them until you send or drop them with /scheduled",
+      default = Missed::Send
+   )]
+   missed:          Missed,
+   #[setting(
+      key = "silent",
+      title = "Send without a ping sound",
+      description = "Send scheduled messages like @silent, so nobody's phone buzzes",
+      default = false
+   )]
+   silent:          bool,
+   #[setting(
+      key = "showNotifications",
+      title = "Show notifications",
+      description = "Say when a scheduled message is sent",
+      default = true
+   )]
+   show_notifications: bool,
+   #[setting(
+      key = "commands",
+      title = "Add the commands",
+      description = "/schedule, /scheduled, /unschedule, /reschedule and /schedule-now",
+      default = true
+   )]
+   commands:        bool,
+   #[setting(
+      key = "shortcutKey",
+      title = "Schedule mode key",
+      description = "Held with Ctrl+Shift to turn schedule mode on and off. Empty for none",
+      default = ""
+   )]
+   shortcut_key:    String,
 }
 
-const QUEUE: &str = "queue";
+impl Options {
+   fn rules(&self) -> Rules {
+      Rules {
+         default_clock: logic::clock(&self.default_time).unwrap_or(Clock { hour: 9, minute: 0 }),
+         day_first:     self.date_order == DateOrder::DayFirst,
+      }
+   }
 
-/// Tags.
-const COMMAND: u32 = 1;
-const PREFIX: u32 = 2;
-const TICK: u32 = 3;
+   fn per_minute(&self) -> usize {
+      self.per_minute.clamp(1.0, 5.0) as usize
+   }
 
-/// Discord's first second, in Unix milliseconds.
-const EPOCH: u64 = 1_420_070_400_000;
+   fn max_queued(&self) -> usize {
+      self.max_queued.clamp(1.0, 500.0) as usize
+   }
+
+   fn check_ms(&self) -> u64 {
+      (self.check_seconds.clamp(5.0, 60.0) * 1000.0) as u64
+   }
+}
+
+#[derive(Clone, Copy, sunbird_sdk::Tag)]
+enum Hook {
+   Button,
+   Send,
+   Pick,
+   Tick,
+   Schedule,
+   List,
+   Remove,
+   Reschedule,
+   SendNow,
+   Shortcut,
+}
+
+const SAVED: &str = "queue";
+const RETRIES: u32 = 3;
+const RETRY_MS: u64 = 30 * logic::SECOND;
+/// A message this late when Discord opens was missed while it was closed.
+const GRACE_MS: u64 = logic::MINUTE;
+const LABELS_KEPT: usize = 200;
+
+const CLOCK_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#000" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm1-13h-2v6l5.2 3.1 1-1.6-4.2-2.5V7Z"/></svg>"##;
+
+#[derive(sunbird_sdk::FromJson, sunbird_sdk::ToJson)]
+struct Stored {
+   id:      u64,
+   /// Text, so the host never rounds a snowflake.
+   channel: String,
+   content: String,
+   at:      u64,
+   #[json(default)]
+   held:    bool,
+   #[json(default)]
+   tries:   u32,
+}
+
+#[derive(sunbird_sdk::FromJson, sunbird_sdk::ToJson)]
+struct Queue {
+   items: Vec<Stored>,
+}
+
+struct Pending {
+   channel: u64,
+   text:    String,
+}
 
 #[derive(Default)]
 struct State {
-   command: Option<Command>,
-   hook:    Option<SendHook>,
-   /// When recent messages went out, for the per-minute limit.
-   sent:    VecDeque<u64>,
-   /// Whether this run has looked for messages missed while closed.
-   started: bool,
+   entries:  Vec<Entry>,
+   mode:     bool,
+   button:   Option<(Node, Mounted)>,
+   shortcut: Option<Mounted>,
+   commands: Vec<Command>,
+   send:     Option<SendHook>,
+   pending:  BTreeMap<u64, Pending>,
+   labels:   BTreeMap<u64, String>,
 }
 
 thread_local! {
    static STATE: RefCell<State> = RefCell::new(State::default());
+   /// Bumped to stop an older check loop.
+   static TICK: Cell<u64> = const { Cell::new(0) };
+   static TICKING: Cell<bool> = const { Cell::new(false) };
+   static NEXT_PENDING: Cell<u64> = const { Cell::new(0) };
 }
 
-fn load() -> Vec<Item> {
-   let Some(json) = storage::get(QUEUE).and_then(|text| Value::parse(&text)) else {
+fn offset(at: u64) -> i32 {
+   local_offset(at).unwrap_or(0)
+}
+
+fn save() {
+   let items = STATE.with_borrow(|state| {
+      state
+         .entries
+         .iter()
+         .map(|entry| {
+            Stored {
+               id:      entry.id,
+               channel: entry.channel.to_string(),
+               content: entry.content.clone(),
+               at:      entry.at,
+               held:    entry.held,
+               tries:   entry.tries,
+            }
+         })
+         .collect()
+   });
+   if let Err(err) = storage::set(SAVED, &Queue { items }.to_json()) {
+      write(Level::Warn, &format!("saving the queue: {}", err.name()));
+   }
+}
+
+fn load() -> Vec<Entry> {
+   let Some(queue) = storage::get(SAVED).and_then(|json| Queue::parse(&json)) else {
       return Vec::new();
    };
-   json
-      .items()
-      .iter()
-      .filter_map(|row| {
-         Some(Item {
-            id:      u32::try_from(row.get("id")?.unsigned()?).ok()?,
-            channel: row.get("channel")?.text()?.parse().ok()?,
-            at:      row.get("at")?.unsigned()?,
-            text:    row.get("text")?.text()?,
-            tries:   row
-               .get("tries")
-               .and_then(|tries| tries.unsigned())
-               .and_then(|tries| u8::try_from(tries).ok())
-               .unwrap_or(0),
+   let mut entries: Vec<Entry> = queue
+      .items
+      .into_iter()
+      .filter_map(|stored| {
+         Some(Entry {
+            id:      stored.id,
+            channel: stored.channel.parse().ok()?,
+            content: stored.content,
+            at:      stored.at,
+            held:    stored.held,
+            tries:   stored.tries,
          })
       })
-      .collect()
+      .collect();
+   entries.sort_by_key(|entry| entry.at);
+   entries
 }
 
-fn save(items: &[Item]) {
-   if items.is_empty() {
-      storage::delete(QUEUE);
-   } else if let Err(err) = storage::set(QUEUE, &logic::encode(items)) {
-      toast(&format!("Scheduled Messages: could not save the list ({err:?})"));
+fn when_text(at: u64) -> String {
+   let now = now();
+   let span = if at > now { format!(" (in {})", logic::span(at - now)) } else { String::new() };
+   format!("{}{span}", logic::describe(at, now, offset))
+}
+
+/// Who a channel reaches, like `#general` or `Sam`, from a small cache.
+async fn label(channel: u64) -> String {
+   if let Some(known) = STATE.with_borrow(|state| state.labels.get(&channel).cloned()) {
+      return known;
    }
-}
-
-/// A number setting as a whole number kept within `low..=high`.
-fn whole(value: f64, low: u64, high: u64) -> u64 {
-   if !value.is_finite() {
-      return low;
-   }
-   #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-   let value = value.round().max(0.0) as u64;
-   value.clamp(low, high)
-}
-
-fn note(text: &str) {
-   if Options::load().notes {
-      toast(text);
-   }
-}
-
-fn offset() -> i64 {
-   i64::from(local_offset(now()).unwrap_or(0))
-}
-
-fn text_option(name: &str, description: &str) -> CommandOption {
-   CommandOption {
-      name: name.to_owned(),
-      description: description.to_owned(),
-      kind: OptionKind::Text,
-      required: true,
-      ..Default::default()
-   }
-}
-
-fn declare() -> Result<(), String> {
-   let name = Options::load().command.trim().to_lowercase();
-   STATE.with_borrow_mut(|state| state.command = None);
-   if name.is_empty() {
-      return Ok(());
-   }
-   let branch = |name: &str, description: &str, options: Vec<CommandOption>| {
-      Branch::Subcommand(Subcommand {
-         name: name.to_owned(),
-         description: description.to_owned(),
-         options,
-      })
+   let found = match get(format!("/channels/{channel}")).await {
+      Ok(response) if response.status == 200 => Json::parse(&response.body).and_then(|json| name(&json)),
+      _ => None,
    };
-   let number = CommandOption {
-      name: "number".to_owned(),
-      description: "The number from the list".to_owned(),
-      kind: OptionKind::Integer,
-      required: true,
-      min_value: Some(1.0),
-      ..Default::default()
+   let Some(found) = found else {
+      return format!("<#{channel}>");
    };
-   let shape = CommandShape::Subcommands(vec![
-      branch("send", "Send a message here later", vec![
-         text_option("message", "What to send"),
-         text_option("when", "When: 10m, 1h 30m, 5:30pm or tomorrow 9:00"),
-      ]),
-      branch("list", "Show the messages waiting to be sent", vec![]),
-      branch("cancel", "Stop a waiting message from being sent", vec![number]),
-      branch("clear", "Stop every waiting message", vec![]),
-   ]);
-   let command = declare_command(COMMAND, &name, "Send messages later", None, &shape)
-      .map_err(|err| format!("could not add /{name} ({err:?})"))?;
-   STATE.with_borrow_mut(|state| state.command = Some(command));
-   Ok(())
-}
-
-fn hook() {
-   let want = !Options::load().prefix.trim().is_empty();
    STATE.with_borrow_mut(|state| {
-      if want && state.hook.is_none() {
-         state.hook = Some(hook_send(PREFIX));
-      } else if !want {
-         state.hook = None;
+      if state.labels.len() >= LABELS_KEPT {
+         state.labels.pop_first();
       }
+      state.labels.insert(channel, found.clone());
    });
+   found
 }
 
-fn argument<'a>(invocation: &'a Invocation, name: &str) -> Option<&'a OptionValue> {
-   invocation.arguments.iter().find(|arg| arg.name == name).map(|arg| &arg.value)
-}
-
-/// Adds a message and gives back its number.
-fn add(channel: u64, at: u64, text: String) -> u32 {
-   let mut items = load();
-   let id = logic::next_id(&items);
-   items.push(Item { id, channel, at, text, tries: 0 });
-   save(&items);
-   id
-}
-
-fn command(invocation: &Invocation, place: &Place) -> String {
-   let what = invocation.path.last().map(String::as_str).unwrap_or_default();
-   match what {
-      "send" => {
-         let Some(channel) = place.channel else {
-            return "Open a channel first".to_owned();
-         };
-         let text = match argument(invocation, "message") {
-            Some(OptionValue::Text(text)) if !text.trim().is_empty() => text.clone(),
-            _ => return "Give a message to send".to_owned(),
-         };
-         if text.chars().count() > 2000 {
-            return "That message is over 2000 characters".to_owned();
-         }
-         let when = match argument(invocation, "when") {
-            Some(OptionValue::Text(text)) => text.clone(),
-            _ => String::new(),
-         };
-         match logic::when(&when, now(), offset()) {
-            Ok(at) => {
-               let id = add(channel, at, text);
-               let secs = at / 1000;
-               format!("Message `#{id}` will be sent <t:{secs}:R>, at <t:{secs}:f>")
-            },
-            Err(err) => format!("Not scheduled: {err}"),
-         }
+fn name(json: &Json) -> Option<String> {
+   let kind = json.get("type").and_then(|kind| kind.integer()).unwrap_or(0);
+   let own = json.get("name").and_then(|name| name.text()).filter(|name| !name.is_empty());
+   match kind {
+      1 | 3 => {
+         let people: Vec<String> = json
+            .get("recipients")
+            .map(|list| list.items())
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|user| {
+               user.get("global_name")
+                  .and_then(|name| name.text())
+                  .or_else(|| user.get("username").and_then(|name| name.text()))
+            })
+            .collect();
+         own.or_else(|| (!people.is_empty()).then(|| people.join(", ")))
       },
-      "list" => logic::list(&load()),
-      "cancel" => {
-         let number = match argument(invocation, "number") {
-            Some(OptionValue::Integer(number)) => *number,
-            #[allow(clippy::cast_possible_truncation)]
-            Some(OptionValue::Number(number)) if number.is_finite() => *number as i64,
-            _ => 0,
-         };
-         let mut items = load();
-         let before = items.len();
-         items.retain(|item| i64::from(item.id) != number);
-         if items.len() == before {
-            return format!("No waiting message is numbered {number}");
-         }
-         save(&items);
-         format!("Message `#{number}` will not be sent")
-      },
-      "clear" => {
-         let count = load().len();
-         save(&[]);
-         match count {
-            0 => "No messages were waiting".to_owned(),
-            1 => "Stopped 1 waiting message".to_owned(),
-            n => format!("Stopped {n} waiting messages"),
-         }
-      },
-      _ => String::new(),
+      _ => own.map(|name| format!("#{name}")),
    }
 }
 
-/// Sends what is due, keeping within the per-minute limit.
-async fn check() {
+/// Puts a message in the queue and returns what to tell the user.
+fn schedule(channel: u64, content: String, at: u64) -> Result<String, String> {
    let options = Options::load();
-   let time = now();
-   let mut items = load();
-   if items.is_empty() {
+   let content = content.trim().to_owned();
+   if content.is_empty() {
+      return Err("There's no message to schedule".to_owned());
+   }
+   if logic::length(&content) > logic::LIMIT {
+      return Err(format!("That message is over Discord's {} character limit", logic::LIMIT));
+   }
+   STATE.with_borrow_mut(|state| {
+      if state.entries.len() >= options.max_queued() {
+         return Err(format!(
+            "{} messages are already waiting. Send or remove some with /scheduled first",
+            state.entries.len()
+         ));
+      }
+      if logic::crowded(&state.entries, channel, at, options.per_minute(), None) {
+         return Err(format!(
+            "That channel already has {} messages set for that minute. Pick another time",
+            options.per_minute()
+         ));
+      }
+      let id = logic::next_id(&state.entries, now());
+      logic::add(&mut state.entries, Entry { id, channel, content, at, held: false, tries: 0 });
+      Ok(())
+   })?;
+   save();
+   start_ticking();
+   Ok(format!("Scheduled for {}", when_text(at)))
+}
+
+fn start_ticking() {
+   if TICKING.get() {
       return;
    }
-   let first = STATE.with_borrow_mut(|state| !std::mem::replace(&mut state.started, true));
-   if first && !options.send_late {
-      let late = whole(options.late, 1, 1440) * 60_000;
-      let before = items.len();
-      items.retain(|item| item.at + late > time);
-      let dropped = before - items.len();
-      if dropped > 0 {
-         save(&items);
-         note(&format!("Scheduled Messages: dropped {dropped} message(s) missed while closed"));
-      }
-   }
-   let room = STATE.with_borrow_mut(|state| {
-      while state.sent.front().is_some_and(|at| at + 60_000 <= time) {
-         state.sent.pop_front();
-      }
-      usize::try_from(whole(options.per_minute, 1, 10)).unwrap_or(3).saturating_sub(state.sent.len())
+   TICKING.set(true);
+   let generation = TICK.get() + 1;
+   TICK.set(generation);
+   defer(Hook::Tick.into(), generation);
+}
+
+fn stop_ticking() {
+   TICKING.set(false);
+   TICK.set(TICK.get() + 1);
+}
+
+/// Waits until the next message is due or the check interval passes, sends what is due, then
+/// schedules the next round while anything still waits.
+async fn tick(generation: u64) {
+   let options = Options::load();
+   let next = STATE.with_borrow(|state| {
+      state.entries.iter().filter(|entry| !entry.held).map(|entry| entry.at).min()
    });
-   let retries = u8::try_from(whole(options.retries, 1, 10)).unwrap_or(3);
-   for id in logic::due(&items, time, room) {
-      let Some(item) = items.iter().find(|item| item.id == id).cloned() else { continue };
-      let request = Write {
-         method: WriteMethod::Post,
-         path:   format!("/channels/{}/messages", item.channel),
-         body:   Some(logic::body(&item.text, now().saturating_sub(EPOCH) << 22)),
-      };
-      let failure = match send(request).await {
-         Ok(response) if (200..300).contains(&response.status) => None,
-         Ok(response) => Some(format!("HTTP {}", response.status)),
-         Err(err) => Some(format!("{err:?}")),
-      };
-      STATE.with_borrow_mut(|state| state.sent.push_back(now()));
-      // Read again: a command may have changed the list while the send was out.
-      items = load();
-      match failure {
-         None => {
-            items.retain(|item| item.id != id);
-            note(&format!("Scheduled Messages: sent `#{id}`"));
-         },
-         Some(err) => {
-            if let Some(entry) = items.iter_mut().find(|item| item.id == id) {
-               entry.tries = entry.tries.saturating_add(1);
-               if entry.tries >= retries {
-                  items.retain(|item| item.id != id);
-                  note(&format!("Scheduled Messages: gave up on `#{id}` ({err})"));
-               }
-            }
-         },
+   let Some(next) = next else {
+      if TICK.get() == generation {
+         TICKING.set(false);
       }
-      save(&items);
+      return;
+   };
+   let wait = next.saturating_sub(now()).clamp(logic::SECOND, options.check_ms());
+   sleep(wait as u32).await;
+   if TICK.get() != generation {
+      return;
+   }
+   let due = STATE.with_borrow(|state| logic::due(&state.entries, now()));
+   for (index, id) in due.into_iter().enumerate() {
+      if index > 0 {
+         sleep(logic::SECOND as u32).await;
+      }
+      // A failure is already kept and reported by `deliver`.
+      let _ = deliver(id, &options).await;
+   }
+   if TICK.get() == generation {
+      defer(Hook::Tick.into(), generation);
+   }
+}
+
+/// Sends one queued message. A failure retries a few times, then holds the message so its text
+/// is never lost.
+async fn deliver(id: u64, options: &Options) -> Result<(), String> {
+   let Some(entry) = STATE.with_borrow(|state| state.entries.iter().find(|entry| entry.id == id).cloned())
+   else {
+      return Err("That message is no longer waiting".to_owned());
+   };
+   let request = Write {
+      method: WriteMethod::Post,
+      path:   format!("/channels/{}/messages", entry.channel),
+      body:   Some(logic::body(&entry.content, now(), options.silent)),
+   };
+   let failure = match send(request).await {
+      Ok(response) if (200..300).contains(&response.status) => None,
+      Ok(response) => Some(format!("Discord refused it ({})", response.status)),
+      Err(err) => Some(err.name().to_owned()),
+   };
+   let Some(why) = failure else {
+      STATE.with_borrow_mut(|state| state.entries.retain(|entry| entry.id != id));
+      save();
+      if options.show_notifications {
+         toast(&format!("Scheduled message sent to {}", label(entry.channel).await));
+      }
+      return Ok(());
+   };
+   write(Level::Warn, &format!("scheduled message {id}: {why}"));
+   let held = STATE.with_borrow_mut(|state| {
+      let found = state.entries.iter_mut().find(|entry| entry.id == id)?;
+      found.tries += 1;
+      if found.tries >= RETRIES {
+         found.held = true;
+      } else {
+         found.at = now() + RETRY_MS;
+      }
+      Some(found.held)
+   });
+   state_sorted();
+   save();
+   if held == Some(true) {
+      let body = format!(
+         "To {}: {}. It's kept in /scheduled to send or remove",
+         label(entry.channel).await,
+         logic::preview(&entry.content, 60)
+      );
+      notify("A scheduled message couldn't be sent", Some(body.as_str()), true);
+   }
+   Err(why)
+}
+
+fn state_sorted() {
+   STATE.with_borrow_mut(|state| state.entries.sort_by_key(|entry| entry.at));
+}
+
+fn look(on: bool) -> Component {
+   let desktop = matches!(running_on(), Platform::Windows | Platform::Linux | Platform::Macos);
+   Component::Button(Button {
+      label:    if on { "Schedule mode (on)" } else { "Schedule mode (off)" }.to_owned(),
+      icon:     Some(if desktop { Icon::Svg(CLOCK_SVG.to_owned()) } else { Icon::Mana("Clock".to_owned()) }),
+      style:    ButtonStyle::Icon,
+      active:   on,
+      disabled: false,
+   })
+}
+
+fn set_mode(on: bool, announce: bool) {
+   STATE.with_borrow_mut(|state| {
+      state.mode = on;
+      if let Some((node, _)) = &state.button {
+         let _ = node.update(&look(on));
+      }
+   });
+   if announce {
+      toast(if on {
+         "Schedule mode on. Your next message waits for a time you pick"
+      } else {
+         "Schedule mode off"
+      });
+   }
+}
+
+fn sync_button(wanted: bool) {
+   STATE.with_borrow_mut(|state| {
+      if !wanted {
+         state.button = None;
+         return;
+      }
+      if state.button.is_some() {
+         return;
+      }
+      let made = Node::create(Hook::Button.into(), &look(state.mode)).and_then(|node| {
+         mount(Slot::ComposerActions.name(), &node)
+            .map(|mounted| (node, mounted))
+      });
+      match made {
+         Ok(button) => state.button = Some(button),
+         Err(err) => write(Level::Info, &format!("no composer button: {}", err.name())),
+      }
+   });
+}
+
+fn sync_shortcut(key: &str) {
+   STATE.with_borrow_mut(|state| {
+      state.shortcut = None;
+      let key = key.trim();
+      if key.is_empty() {
+         return;
+      }
+      let shortcut = Shortcut { key: key.to_owned(), ctrl: true, shift: true, alt: false };
+      match add_shortcut(Hook::Shortcut.into(), &shortcut) {
+         Ok(mounted) => state.shortcut = Some(mounted),
+         Err(err) => write(Level::Info, &format!("no shortcut for {key}: {}", err.name())),
+      }
+   });
+}
+
+fn text_parameter(name: &str, description: &str) -> Parameter {
+   Parameter {
+      name:        name.to_owned(),
+      description: description.to_owned(),
+      kind:        ParameterKind::Text,
+      required:    true,
+   }
+}
+
+fn sync_commands(wanted: bool) {
+   STATE.with_borrow_mut(|state| {
+      state.commands.clear();
+      if !wanted {
+         return;
+      }
+      let when = || text_parameter("when", "Like 10m, 1h30m, 9:30pm, tomorrow@9am or 2026-12-25@8am");
+      let which = || text_parameter("which", "The number /scheduled shows");
+      let rows = [
+         (Hook::Schedule, "schedule", "Send a message here later", vec![
+            when(),
+            text_parameter("message", "What to send"),
+         ]),
+         (Hook::List, "scheduled", "List the messages waiting to be sent", vec![]),
+         (Hook::Remove, "unschedule", "Stop a scheduled message from being sent", vec![text_parameter(
+            "which",
+            "The number /scheduled shows, or all",
+         )]),
+         (Hook::Reschedule, "reschedule", "Change when a scheduled message is sent", vec![
+            which(),
+            when(),
+         ]),
+         (Hook::SendNow, "schedule-now", "Send a scheduled message straight away", vec![which()]),
+      ];
+      for (hook, name, description, parameters) in rows {
+         match declare(hook.into(), name, description, None, &parameters) {
+            Ok(command) => state.commands.push(command),
+            Err(err) => write(Level::Info, &format!("no /{name}: {err:?}")),
+         }
+      }
+   });
+}
+
+fn argument(arguments: &[Argument], name: &str) -> String {
+   arguments
+      .iter()
+      .find(|argument| argument.name == name)
+      .and_then(|argument| match &argument.value {
+         Value::Text(text) => Some(text.trim().to_owned()),
+         Value::Integer(number) => Some(number.to_string()),
+         _ => None,
+      })
+      .unwrap_or_default()
+}
+
+/// The queued message `which` names, as its id.
+fn pick(which: &str) -> Result<u64, String> {
+   STATE.with_borrow(|state| {
+      let index = logic::number(which, state.entries.len()).ok_or_else(|| {
+         if state.entries.is_empty() {
+            "No messages are waiting".to_owned()
+         } else {
+            format!("Pick a number from 1 to {}, as /scheduled shows", state.entries.len())
+         }
+      })?;
+      Ok(state.entries[index].id)
+   })
+}
+
+async fn listing() -> String {
+   let entries = STATE.with_borrow(|state| state.entries.clone());
+   if entries.is_empty() {
+      return "No messages are waiting. Use /schedule or the clock button to add one".to_owned();
+   }
+   let mut out = format!("{} waiting:", entries.len());
+   for (at, entry) in entries.iter().enumerate() {
+      let held = if entry.held { " (held, send it with /schedule-now)" } else { "" };
+      out.push_str(&format!(
+         "\n{}. {} to {}{held}: {}",
+         at + 1,
+         when_text(entry.at),
+         label(entry.channel).await,
+         logic::preview(&entry.content, 80)
+      ));
+   }
+   out
+}
+
+async fn remove(which: &str) -> String {
+   if which.eq_ignore_ascii_case("all") {
+      let count = STATE.with_borrow(|state| state.entries.len());
+      if count == 0 {
+         return "No messages are waiting".to_owned();
+      }
+      let rows = vec![
+         Row { label: format!("Remove all {count}"), icon: None, danger: true },
+         Row { label: "Keep them".to_owned(), icon: None, danger: false },
+      ];
+      let asked = format!("{count} scheduled messages will never be sent. This can't be undone.");
+      if choose(Some("Remove every scheduled message?".to_owned()), Some(asked), rows).await != Some(0) {
+         return "Kept them all".to_owned();
+      }
+      STATE.with_borrow_mut(|state| state.entries.clear());
+      save();
+      return format!("Removed all {count}");
+   }
+   let id = match pick(which) {
+      Ok(id) => id,
+      Err(why) => return why,
+   };
+   let gone = STATE.with_borrow_mut(|state| {
+      let at = state.entries.iter().position(|entry| entry.id == id)?;
+      Some(state.entries.remove(at))
+   });
+   save();
+   match gone {
+      Some(entry) => format!("Removed. It said: {}", logic::preview(&entry.content, 200)),
+      None => "That message is no longer waiting".to_owned(),
+   }
+}
+
+fn reschedule(which: &str, when: &str) -> String {
+   let options = Options::load();
+   let id = match pick(which) {
+      Ok(id) => id,
+      Err(why) => return why,
+   };
+   let at = match logic::when(when, now(), &options.rules(), offset) {
+      Ok(at) => at,
+      Err(why) => return why,
+   };
+   let moved = STATE.with_borrow_mut(|state| {
+      let channel = state.entries.iter().find(|entry| entry.id == id)?.channel;
+      if logic::crowded(&state.entries, channel, at, options.per_minute(), Some(id)) {
+         return Some(Err(format!(
+            "That channel already has {} messages set for that minute",
+            options.per_minute()
+         )));
+      }
+      let entry = state.entries.iter_mut().find(|entry| entry.id == id)?;
+      entry.at = at;
+      entry.held = false;
+      entry.tries = 0;
+      Some(Ok(()))
+   });
+   match moved {
+      Some(Ok(())) => {
+         state_sorted();
+         save();
+         start_ticking();
+         format!("Moved to {}", when_text(at))
+      },
+      Some(Err(why)) => why,
+      None => "That message is no longer waiting".to_owned(),
+   }
+}
+
+async fn send_now(which: &str) -> String {
+   let id = match pick(which) {
+      Ok(id) => id,
+      Err(why) => return why,
+   };
+   match deliver(id, &Options::load()).await {
+      Ok(()) => "Sent".to_owned(),
+      Err(why) => format!("Not sent: {why}. It stays in the list"),
+   }
+}
+
+/// Offers the preset times for a message held back by schedule mode.
+async fn offer(pending_id: u64) {
+   let Some(pending) = STATE.with_borrow_mut(|state| state.pending.remove(&pending_id)) else {
+      return;
+   };
+   let options = Options::load();
+   let now = now();
+   let times: Vec<(String, u64)> = logic::presets(&options.presets)
+      .into_iter()
+      .filter_map(|preset| {
+         let at = logic::when(&preset, now, &options.rules(), offset).ok()?;
+         Some((preset, at))
+      })
+      .collect();
+   let mut rows: Vec<Row> = times
+      .iter()
+      .map(|(preset, at)| {
+         Row {
+            label:  format!("{preset} ({})", logic::describe(*at, now, offset)),
+            icon:   None,
+            danger: false,
+         }
+      })
+      .collect();
+   rows.push(Row { label: "Don't schedule it".to_owned(), icon: None, danger: false });
+   let picked = choose(Some("Send this message when?".to_owned()), None, rows).await;
+   let chosen = picked.and_then(|index| times.get(index as usize));
+   let Some((_, at)) = chosen else {
+      put_back(&pending);
+      return;
+   };
+   match schedule(pending.channel, pending.text.clone(), *at) {
+      Ok(note) => {
+         toast(&note);
+         if !options.stay_on {
+            set_mode(false, false);
+         }
+      },
+      Err(why) => {
+         toast(&why);
+         put_back(&pending);
+      },
+   }
+}
+
+/// Hands back a message that was not scheduled, so its text is never lost.
+fn put_back(pending: &Pending) {
+   let here = current_place().channel == Some(pending.channel);
+   if here && insert_composer(&pending.text).is_ok() {
+      return;
+   }
+   copy(&pending.text);
+   toast("Not scheduled. The message is on your clipboard");
+}
+
+/// Messages that came due while Discord was closed.
+fn catch_up(options: &Options) {
+   let now = now();
+   let missed = STATE.with_borrow_mut(|state| {
+      let mut missed = 0;
+      for entry in state.entries.iter_mut().filter(|entry| !entry.held && entry.at + GRACE_MS < now) {
+         missed += 1;
+         if options.missed == Missed::Hold {
+            entry.held = true;
+         }
+      }
+      missed
+   });
+   if missed == 0 {
+      return;
+   }
+   let plural = if missed == 1 { "message was" } else { "messages were" };
+   match options.missed {
+      Missed::Hold => {
+         save();
+         notify(
+            &format!("{missed} scheduled {plural} missed while Discord was closed"),
+            Some("They're held. Use /scheduled to see them, /schedule-now to send or /unschedule to drop"),
+            true,
+         );
+      },
+      Missed::Send => {
+         if options.show_notifications {
+            toast(&format!("Sending {missed} scheduled {plural} missed while Discord was closed"));
+         }
+      },
    }
 }
 
 struct ScheduledMessages;
 
 #[sunbird_sdk::plugin(
+   tags: Hook,
    settings: Options,
-   grants: [discord_write, messages],
-   description: "Write a message now and have it sent later, with /schedule or a start word",
+   grants: [messages, discord_read, discord_write],
+   description: "Write a message now and have it sent later, from the clock button or /schedule",
    version: "0.1.0",
-   author: "DavidHiFi",
+   author: "HaloCord (from Equicord's ScheduledMessages by mmeta and prism)",
    enabled: false,
 )]
 impl Plugin for ScheduledMessages {
    async fn init() -> Result<(), String> {
-      hook();
-      defer(TICK, 0);
-      declare()
+      let options = Options::load();
+      STATE.with_borrow_mut(|state| {
+         state.entries = load();
+         state.send = Some(hook_send(Hook::Send.into()));
+      });
+      catch_up(&options);
+      sync_button(options.show_button);
+      sync_shortcut(&options.shortcut_key);
+      sync_commands(options.commands);
+      start_ticking();
+      Ok(())
    }
 
-   async fn deferred(tag: u32, _id: u64) {
-      if tag != TICK {
-         return;
+   fn send(_tag: Hook, text: String, place: Place) -> messages_handler::Verdict {
+      let Some(channel) = place.channel else {
+         return messages_handler::Verdict::Keep;
+      };
+      if text.trim().is_empty() || !STATE.with_borrow(|state| state.mode) {
+         return messages_handler::Verdict::Keep;
       }
-      let seconds = u32::try_from(whole(Options::load().interval, 5, 300)).unwrap_or(10);
-      sleep(seconds * 1000).await;
-      check().await;
-      defer(TICK, 0);
+      let id = NEXT_PENDING.get() + 1;
+      NEXT_PENDING.set(id);
+      STATE.with_borrow_mut(|state| state.pending.insert(id, Pending { channel, text }));
+      defer(Hook::Pick.into(), id);
+      messages_handler::Verdict::Drop
    }
 
-   async fn setting_changed(key: OptionsKey, _settings: Options) {
-      match key {
-         OptionsKey::Command => {
-            if let Err(err) = declare() {
-               toast(&format!("Scheduled Messages: {err}"));
-            }
-         },
-         OptionsKey::Prefix => hook(),
+   async fn deferred(tag: Hook, id: u64) {
+      match tag {
+         Hook::Pick => offer(id).await,
+         Hook::Tick => tick(id).await,
          _ => {},
       }
    }
 
-   async fn invoked(tag: u32, invocation: Invocation, place: Place) -> Outcome {
-      if tag != COMMAND {
-         return Outcome::None;
-      }
-      let answer = command(&invocation, &place);
-      if answer.is_empty() { Outcome::None } else { Outcome::Reply(answer) }
+   async fn command_with(tag: Hook, arguments: Vec<Argument>, place: Place) -> Outcome {
+      let reply = match tag {
+         Hook::Schedule => {
+            let Some(channel) = place.channel else {
+               return Outcome::Reply("Open a channel first".to_owned());
+            };
+            let options = Options::load();
+            match logic::when(&argument(&arguments, "when"), now(), &options.rules(), offset) {
+               Ok(at) => schedule(channel, argument(&arguments, "message"), at).unwrap_or_else(|why| why),
+               Err(why) => why,
+            }
+         },
+         Hook::List => listing().await,
+         Hook::Remove => remove(&argument(&arguments, "which")).await,
+         Hook::Reschedule => reschedule(&argument(&arguments, "which"), &argument(&arguments, "when")),
+         Hook::SendNow => send_now(&argument(&arguments, "which")).await,
+         _ => return Outcome::None,
+      };
+      Outcome::Reply(reply)
    }
 
-   fn send(tag: u32, text: String, place: Place) -> Verdict {
-      if tag != PREFIX {
-         return Verdict::Keep;
+   async fn ui_event(tag: Hook, event: ui_handler::Event, _place: Place) {
+      if !matches!(event, ui_handler::Event::Press) {
+         return;
       }
-      let prefix = Options::load().prefix.trim().to_owned();
-      let Some(rest) = text.trim_start().strip_prefix(prefix.as_str()) else {
-         return Verdict::Keep;
-      };
-      if prefix.is_empty() || !rest.starts_with(char::is_whitespace) {
-         return Verdict::Keep;
+      if matches!(tag, Hook::Button | Hook::Shortcut) {
+         let on = !STATE.with_borrow(|state| state.mode);
+         set_mode(on, true);
       }
-      let Some(channel) = place.channel else { return Verdict::Keep };
-      match logic::split(rest, now(), offset()) {
-         Some((at, message)) => {
-            let time = now();
-            let id = add(channel, at, message);
-            let wait = logic::from_now(at, time);
-            note(&format!("Scheduled Messages: #{id} will be sent {wait}"));
-            Verdict::Drop
+   }
+
+   async fn setting_changed(key: OptionsKey, options: Options) {
+      match key {
+         OptionsKey::ShowButton => sync_button(options.show_button),
+         OptionsKey::ShortcutKey => sync_shortcut(&options.shortcut_key),
+         OptionsKey::Commands => sync_commands(options.commands),
+         OptionsKey::CheckSeconds => {
+            stop_ticking();
+            start_ticking();
          },
-         None => {
-            toast(&format!(
-               "Scheduled Messages: not sent. Write {prefix}, a time such as 10m or 5:30pm, then \
-                the message"
-            ));
-            Verdict::Drop
-         },
+         _ => {},
       }
    }
 }

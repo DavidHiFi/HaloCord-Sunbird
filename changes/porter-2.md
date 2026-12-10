@@ -1,0 +1,17 @@
+- **Plain Folder Icon:** new plugin that shows one plain folder picture on each server folder in place of the four small server icons (port of Vencord's PlainFolderIcon).
+- **Universal Mention:** new plugin that adds a `/mention` command that types anyone's mention into your message box, even when they cannot see the channel (port of Equicord's UniversalMention).
+- **Husk:** new plugin that adds a Husk row to the message menu to react with the husk emoji (port of Equicord's Husk), switched off by default.
+- **Ignore Activities:** new plugin that hides chosen games, streams, music and other activities from your status (port of Vencord's IgnoreActivities).
+- **I Love Spam:** new plugin that shows messages Discord would fold away as from a likely spammer (port of Vencord's iLoveSpam).
+- **Implicit Relationships:** new plugin that lists people you talk to who are not your friends (port of Vencord's ImplicitRelationships).
+- **Ingtoninator:** new plugin that adds "ington" to a word of each message you send (port of Equicord's Ingtoninator), switched off by default.
+- **Ping Notifications:** new plugin that shows a desktop banner for pings, DMs and friends talking (port of Equicord's PingNotifications), switched off by default.
+- **In Role:** new plugin that lists who has a role (port of Equicord's InRole).
+- **Mutual Group DMs:** new plugin that lists the group DMs you share with someone (port of Vencord's MutualGroupDMs).
+- **Polish Wording:** new plugin that tidies apostrophes, capitals and full stops as you send (port of Equicord's PolishWording), switched off by default.
+- **I Remember You:** new plugin that keeps a list of the people you talk with, per server (port of Equicord's IRememberYou).
+- **Pin Icon:** new plugin that marks pinned messages with a pin (port of Equicord's PinIcon).
+- **Message Colors:** new plugin that shows color codes in messages as colored swatches (port of Equicord's MessageColors).
+- **Message Link Embeds:** new plugin that previews the message a Discord message link points to (port of Vencord's MessageLinkEmbeds).
+- **More Commands:** new plugin with 42 slash commands for dice, text changes, faces and pictures (port of Equicord's MoreCommands), switched off by default.
+- **Profile Sets:** new plugin that saves and switches between whole profiles (port of Equicord's ProfileSets), switched off by default.

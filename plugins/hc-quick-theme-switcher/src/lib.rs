@@ -1,452 +1,607 @@
-//! Quick Theme Switcher: steps through your themes with keyboard shortcuts.
-//!
-//! Equicord's version listened for Ctrl+Shift+Arrows on the page and flipped Vencord's enabled
-//! theme lists. Here each shortcut is a host shortcut, so Discord never sees the keys, and themes
-//! are the `.theme.css` and `.theme.json` files in Sunbird's themes folder, plus any CSS links you
-//! list. The list is read again on every press, so new files show up without a timer.
-
 mod logic;
 
-use std::cell::RefCell;
+use std::cell::{
+   Cell,
+   RefCell,
+};
 
 use exports::sunbird::plugin::ui_handler::Event;
 use logic::{
+   Item,
+   Kind,
    Order,
-   Source,
-   Theme,
 };
 use sunbird::plugin::{
    appearance::{
       Look,
       LookError,
       apply_theme,
-      open_themes_folder,
       theme_css,
       themes,
    },
    commands::{
       Command,
-      CommandShape,
-      Invocation,
       Outcome,
-      declare_command,
+      register,
+   },
+   host::{
+      defer,
+      sleep,
    },
    http::{
       Method,
       Request,
       fetch,
    },
+   log::{
+      Level,
+      write,
+   },
    storage,
    types::Place,
    ui::{
-      Choice,
       Mounted,
       Shortcut,
       add_shortcut,
-      choose,
       toast,
    },
 };
 
-#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
+#[derive(Clone, Copy, sunbird_sdk::Choice)]
 enum Sort {
-   #[choice(value = "alphabetical", label = "A to Z")]
+   #[choice(value = "alphabetical", label = "A-Z")]
    AToZ,
-   #[choice(value = "reverse", label = "Z to A")]
+   #[choice(value = "reverse", label = "Z-A")]
    ZToA,
-   #[choice(value = "listed", label = "Files first, then links, as listed")]
-   Listed,
+   #[choice(value = "recent", label = "As listed")]
+   AsListed,
 }
 
 #[derive(sunbird_sdk::Settings)]
 struct Options {
    #[setting(
       key = "includeLocal",
-      title = "Themes folder",
-      description = "Step through the themes in Sunbird's themes folder",
+      title = "Include local themes",
+      description = "Themes in Sunbird's themes folder",
       default = true
    )]
-   local:   bool,
+   include_local:  bool,
    #[setting(
       key = "includeOnline",
-      title = "Theme links",
-      description = "Step through the CSS links below as well",
+      title = "Include online themes",
+      description = "The links in the list below",
       default = true
    )]
-   online:  bool,
+   include_online: bool,
    #[setting(
       key = "themeLinks",
-      title = "Theme links",
-      description = "Links to CSS themes, one per line or split by commas. Each is downloaded \
-                     when you switch to it",
-      default = ""
+      title = "Online theme links",
+      description = "One CSS link per line. Start a line with @light or @dark to note its mode, or # to skip it",
+      default = "",
+      multiline
    )]
-   links:   String,
+   theme_links:    String,
    #[setting(
       key = "sortOrder",
-      title = "Order",
-      description = "The order the shortcuts step through",
+      title = "Sort method",
+      description = "As listed keeps the folder's order, then the links in the order you wrote them",
       default = Sort::AToZ
    )]
-   sort:    Sort,
+   sort_order:     Sort,
    #[setting(
-      key = "showNotifications",
-      title = "Toasts",
-      description = "Say which theme is on, and when themes were added or removed",
+      key = "autoRefresh",
+      title = "Auto-refresh theme list",
+      description = "Notice themes added to or removed from the folder",
       default = true
    )]
-   toasts:  bool,
+   auto_refresh:   bool,
    #[setting(
-      key = "nextKeys",
-      title = "Next theme",
-      description = "Shortcut, like ctrl+shift+right. Needs Ctrl or Alt; empty turns it off",
-      default = "ctrl+shift+right"
+      key = "refreshSeconds",
+      title = "Check the folder every (seconds)",
+      description = "1 to 60",
+      default = 2.0
    )]
-   next:    String,
+   refresh_seconds: f64,
    #[setting(
-      key = "previousKeys",
-      title = "Previous theme",
-      description = "Shortcut for the theme before",
-      default = "ctrl+shift+left"
+      key = "showNotifications",
+      title = "Show notifications",
+      description = "Say when themes are added or removed",
+      default = true
    )]
-   prev:    String,
+   show_notifications: bool,
    #[setting(
-      key = "enableKeys",
-      title = "Theme on",
-      description = "Shortcut that turns the current theme back on",
-      default = "ctrl+shift+up"
+      key = "announceSwitch",
+      title = "Name the theme when switching",
+      description = "A short note with the new theme's name",
+      default = true
    )]
-   on:      String,
+   announce_switch: bool,
    #[setting(
-      key = "disableKeys",
-      title = "Theme off",
-      description = "Shortcut that turns the theme off and brings Discord's look back",
-      default = "ctrl+shift+down"
+      key = "remember",
+      title = "Keep the theme after a restart",
+      description = "Put the last theme you switched to back on when Discord starts",
+      default = true
    )]
-   off:     String,
+   remember:       bool,
    #[setting(
-      key = "pickKeys",
-      title = "Theme list",
-      description = "Shortcut that opens a list of every theme to pick from",
-      default = "ctrl+alt+t"
+      key = "shortcuts",
+      title = "Keyboard shortcuts",
+      description = "Ctrl+Shift with the keys below while Discord is focused",
+      default = true
    )]
-   pick:    String,
+   shortcuts:      bool,
    #[setting(
-      key = "reloadKeys",
-      title = "Read the list again",
-      description = "Shortcut that reads the themes folder and links again",
-      default = "ctrl+shift+alt+r"
+      key = "nextKey",
+      title = "Next theme key",
+      description = "Held with Ctrl+Shift. A letter, a digit, or a key name like right",
+      default = "right"
    )]
-   reload:  String,
+   next_key:       String,
    #[setting(
-      key = "commandName",
-      title = "Command name",
-      description = "What you type after the slash to open the theme list; empty for none",
-      default = "theme"
+      key = "previousKey",
+      title = "Previous theme key",
+      description = "Held with Ctrl+Shift",
+      default = "left"
    )]
-   command: String,
+   previous_key:   String,
+   #[setting(
+      key = "enableKey",
+      title = "Turn the theme on key",
+      description = "Held with Ctrl+Shift",
+      default = "up"
+   )]
+   enable_key:     String,
+   #[setting(
+      key = "disableKey",
+      title = "Turn the theme off key",
+      description = "Held with Ctrl+Shift",
+      default = "down"
+   )]
+   disable_key:    String,
+   #[setting(
+      key = "reloadKey",
+      title = "Reload the list key",
+      description = "Held with Ctrl+Shift+Alt",
+      default = "R"
+   )]
+   reload_key:     String,
+   #[setting(
+      key = "commands",
+      title = "Add /theme commands",
+      description = "/theme-next, /theme-previous, /theme-on, /theme-off, /theme-reload and /themes",
+      default = true
+   )]
+   commands:       bool,
 }
 
-const NEXT: u32 = 1;
-const PREV: u32 = 2;
-const ON: u32 = 3;
-const OFF: u32 = 4;
-const PICK: u32 = 5;
-const RELOAD: u32 = 6;
-const COMMAND: u32 = 7;
+impl Options {
+   fn order(&self) -> Order {
+      match self.sort_order {
+         Sort::AToZ => Order::AToZ,
+         Sort::ZToA => Order::ZToA,
+         Sort::AsListed => Order::AsListed,
+      }
+   }
+}
 
-/// The theme id last switched to, kept so the plugin starts where it left off.
-const CURRENT: &str = "current";
+#[derive(Clone, Copy, sunbird_sdk::Tag)]
+enum Hook {
+   Next,
+   Previous,
+   On,
+   Off,
+   Reload,
+   List,
+   Watch,
+}
+
+
+const SAVED: &str = "current";
+
+#[derive(sunbird_sdk::FromJson)]
+struct Saved {
+   online: bool,
+   id:     String,
+}
 
 #[derive(Default)]
 struct State {
-   themes:    Vec<Theme>,
-   at:        Option<usize>,
-   look:      Option<Look>,
-   shortcuts: Vec<Mounted>,
-   command:   Option<Command>,
+   items:       Vec<Item>,
+   index:       usize,
+   /// The theme on screen, if this plugin put one there.
+   shown:       Option<(Kind, String)>,
+   local_count: Option<usize>,
 }
 
 thread_local! {
    static STATE: RefCell<State> = RefCell::new(State::default());
+   static LOOK: RefCell<Option<Look>> = const { RefCell::new(None) };
+   static SHORTCUTS: RefCell<Vec<Mounted>> = const { RefCell::new(Vec::new()) };
+   static COMMANDS: RefCell<Vec<Command>> = const { RefCell::new(Vec::new()) };
+   /// Bumped to stop an older folder watch.
+   static WATCH: Cell<u64> = const { Cell::new(0) };
 }
 
-fn look_error(err: &LookError) -> String {
-   match err {
-      LookError::NotOnThisPlatform => "themes need Sunbird on desktop".to_owned(),
-      LookError::Failed(why) => why.clone(),
+fn local_themes() -> Vec<Item> {
+   match themes() {
+      Ok(found) => {
+         found
+            .into_iter()
+            .map(|theme| {
+               Item {
+                  name: theme.name,
+                  id:   theme.file,
+                  kind: Kind::Local,
+               }
+            })
+            .collect()
+      },
+      Err(LookError::NotOnThisPlatform) => Vec::new(),
+      Err(LookError::Failed(why)) => {
+         write(Level::Warn, &format!("reading themes: {why}"));
+         Vec::new()
+      },
    }
 }
 
-/// The themes to step through, in the order set.
-fn list(options: &Options) -> Vec<Theme> {
-   let mut found = Vec::new();
-   if options.local {
-      match themes() {
-         Ok(files) => found.extend(files.into_iter().map(|theme| Theme {
-            id:     theme.file,
-            name:   theme.name,
-            source: Source::Local,
-         })),
-         Err(err) => log(&format!("no themes folder list: {}", look_error(&err))),
-      }
+fn build(options: &Options) -> (Vec<Item>, usize) {
+   let local = if options.include_local { local_themes() } else { Vec::new() };
+   let local_count = local.len();
+   let mut items = local;
+   if options.include_online {
+      items.extend(logic::online(&options.theme_links));
    }
-   if options.online {
-      found.extend(logic::links(&options.links).into_iter().map(|link| Theme {
-         name:   logic::link_name(&link),
-         id:     link,
-         source: Source::Online,
-      }));
-   }
-   let order = match options.sort {
-      Sort::AToZ => Order::AToZ,
-      Sort::ZToA => Order::ZToA,
-      Sort::Listed => Order::AsListed,
-   };
-   logic::sort(&mut found, order);
-   found
+   logic::sort(&mut items, options.order());
+   (items, local_count)
 }
 
-fn log(text: &str) {
-   sunbird::plugin::log::write(sunbird::plugin::log::Level::Info, text);
-}
-
-fn saved() -> Option<String> {
-   storage::get(CURRENT).and_then(|json| {
-      sunbird::plugin::json::Value::parse(&json).and_then(|value| value.text())
-   })
-}
-
-/// Reads the list again and keeps the place of the theme last switched to.
-fn refresh(quiet: bool) {
-   let options = Options::load();
-   let themes = list(&options);
-   let before = STATE.with_borrow(|state| state.themes.len());
-   let at = saved().and_then(|id| logic::find(&themes, &id));
-   let had = STATE.with_borrow_mut(|state| {
-      let had = !state.themes.is_empty();
-      state.at = at.or(state.at.filter(|at| *at < themes.len()));
-      state.themes = themes;
-      had
+/// Rebuilds the list and keeps the place on the theme that was current.
+fn refresh(options: &Options, announce: bool) {
+   let (items, local_count) = build(options);
+   let note = STATE.with_borrow_mut(|state| {
+      let before = state.items.len();
+      let current = state.items.get(state.index).map(|item| (item.kind, item.id.clone()));
+      let shown = state.shown.clone();
+      state.index = shown
+         .or(current)
+         .and_then(|(kind, id)| logic::find(&items, kind, &id))
+         .unwrap_or(0);
+      state.local_count = Some(local_count);
+      let after = items.len();
+      state.items = items;
+      logic::change_note(before, after, "theme")
    });
-   let after = STATE.with_borrow(|state| state.themes.len());
-   if !quiet
-      && had
-      && options.toasts
-      && let Some(text) = logic::change(before, after)
+   if announce
+      && options.show_notifications
+      && let Some(note) = note
    {
-      toast(&text);
+      toast(&note);
    }
 }
 
-/// The CSS at `link`.
-async fn download(link: &str) -> Result<String, String> {
-   let response = fetch(Request {
+async fn online_css(link: &str) -> Result<String, String> {
+   let request = Request {
       method:  Method::Get,
-      url:     link.to_owned(),
-      headers: Vec::new(),
+      url:     logic::clean_link(link).to_owned(),
+      headers: vec![],
       body:    None,
-   })
-   .await
-   .map_err(|err| format!("{err:?}"))?;
+   };
+   let response = fetch(request).await.map_err(|err| format!("{err:?}"))?;
    if !(200..300).contains(&response.status) {
       return Err(format!("the link answered {}", response.status));
    }
-   String::from_utf8(response.body).map_err(|_| "the link did not give text".to_owned())
+   String::from_utf8(response.body).map_err(|_| "the link did not send text".to_owned())
 }
 
-/// Switches to the theme at `at` and says so.
-async fn switch(at: usize) {
-   let Some(theme) = STATE.with_borrow(|state| state.themes.get(at).cloned()) else {
-      toast("No themes to switch to. Put .theme.css files in the themes folder");
-      return;
-   };
-   let look = match theme.source {
-      Source::Local => apply_theme(&theme.id).map_err(|err| look_error(&err)),
-      Source::Online => match download(&theme.id).await {
-         Ok(css) => theme_css(&css).map_err(|err| look_error(&err)),
-         Err(err) => Err(err),
-      },
-   };
-   match look {
-      Ok(look) => {
-         STATE.with_borrow_mut(|state| {
-            state.look = Some(look);
-            state.at = Some(at);
-         });
-         let json = format!("\"{}\"", theme.id.replace('\\', "\\\\").replace('"', "\\\""));
-         if let Err(err) = storage::set(CURRENT, &json) {
-            log(&format!("could not keep the current theme: {err:?}"));
-         }
-         if Options::load().toasts {
-            toast(&format!("Theme: {}", theme.name));
+fn save(shown: Option<&Item>) {
+   match shown {
+      Some(item) => {
+         let json = format!(
+            "{{\"online\":{},\"id\":{}}}",
+            item.kind == Kind::Online,
+            logic::quote(&item.id)
+         );
+         if let Err(err) = storage::set(SAVED, &json) {
+            write(Level::Warn, &format!("saving the theme: {}", err.name()));
          }
       },
-      Err(err) => toast(&format!("Could not switch to {}: {err}", theme.name)),
+      None => storage::delete(SAVED),
    }
 }
 
-async fn step(back: bool) {
-   refresh(false);
-   let (at, len) = STATE.with_borrow(|state| (state.at, state.themes.len()));
-   match logic::step(at, len, back) {
-      Some(next) => switch(next).await,
-      None => toast("No themes to switch to. Put .theme.css files in the themes folder"),
+/// Puts `item` on screen in place of whatever this plugin showed before.
+async fn show(item: Item, announce: bool) -> Result<(), String> {
+   let look = match item.kind {
+      Kind::Local => apply_theme(&item.id),
+      Kind::Online => theme_css(&online_css(&item.id).await?),
+   };
+   let look = match look {
+      Ok(look) => look,
+      Err(LookError::Failed(why)) => return Err(why),
+      Err(LookError::NotOnThisPlatform) => return Err("themes need Sunbird on desktop".to_owned()),
+   };
+   // The old look goes first, so dropping it cannot take back the new one.
+   LOOK.set(None);
+   LOOK.set(Some(look));
+   STATE.with_borrow_mut(|state| state.shown = Some((item.kind, item.id.clone())));
+   save(Some(&item));
+   if announce {
+      toast(&format!("Theme: {}", item.name));
    }
-}
-
-fn off() {
-   let had = STATE.with_borrow_mut(|state| state.look.take().is_some());
-   if Options::load().toasts {
-      toast(if had { "Theme off" } else { "No theme from Quick Theme Switcher is on" });
-   }
-}
-
-/// A list of every theme to pick from.
-async fn pick() {
-   refresh(true);
-   let rows: Vec<Choice> = STATE.with_borrow(|state| {
-      state
-         .themes
-         .iter()
-         .enumerate()
-         .map(|(index, theme)| Choice {
-            label:  if state.at == Some(index) {
-               format!("{} (on now)", theme.name)
-            } else {
-               theme.name.clone()
-            },
-            icon:   None,
-            danger: false,
-         })
-         .collect()
-   });
-   if rows.is_empty() {
-      toast("No themes yet. Put .theme.css files in the themes folder");
-      if let Err(err) = open_themes_folder() {
-         log(&format!("could not open the themes folder: {}", look_error(&err)));
-      }
-      return;
-   }
-   if let Some(index) = choose(Some("Themes"), None, &rows).await {
-      switch(usize::try_from(index).unwrap_or(usize::MAX)).await;
-   }
-}
-
-/// Adds every shortcut set, and says which could not be added.
-fn shortcuts() {
-   let options = Options::load();
-   STATE.with_borrow_mut(|state| state.shortcuts.clear());
-   let wanted = [
-      (NEXT, &options.next),
-      (PREV, &options.prev),
-      (ON, &options.on),
-      (OFF, &options.off),
-      (PICK, &options.pick),
-      (RELOAD, &options.reload),
-   ];
-   let mut added = Vec::new();
-   let mut failed = Vec::new();
-   for (tag, text) in wanted {
-      if text.trim().is_empty() {
-         continue;
-      }
-      let Some(keys) = logic::keys(text) else {
-         failed.push(format!("{text} (needs Ctrl or Alt and one key)"));
-         continue;
-      };
-      let shortcut = Shortcut {
-         key:   keys.key.clone(),
-         ctrl:  keys.ctrl,
-         shift: keys.shift,
-         alt:   keys.alt,
-      };
-      match add_shortcut(tag, &shortcut) {
-         Ok(mounted) => added.push(mounted),
-         Err(err) => failed.push(format!("{} ({err:?})", logic::show(&keys))),
-      }
-   }
-   STATE.with_borrow_mut(|state| state.shortcuts = added);
-   if !failed.is_empty() {
-      toast(&format!("Quick Theme Switcher could not add {}", failed.join(", ")));
-   }
-}
-
-fn declare() -> Result<(), String> {
-   STATE.with_borrow_mut(|state| state.command = None);
-   let name = Options::load().command.trim().trim_start_matches('/').to_lowercase();
-   if name.is_empty() {
-      return Ok(());
-   }
-   let command = declare_command(
-      COMMAND,
-      &name,
-      "Lists your themes to switch to",
-      None,
-      &CommandShape::Options(Vec::new()),
-   )
-   .map_err(|err| format!("/{name}: {err:?}"))?;
-   STATE.with_borrow_mut(|state| state.command = Some(command));
    Ok(())
+}
+
+fn hide() {
+   LOOK.set(None);
+   STATE.with_borrow_mut(|state| state.shown = None);
+   save(None);
+}
+
+fn current() -> Option<Item> {
+   STATE.with_borrow(|state| state.items.get(state.index).cloned())
+}
+
+async fn switch(forward: bool) -> String {
+   let item = STATE.with_borrow_mut(|state| {
+      if state.items.is_empty() {
+         return None;
+      }
+      state.index = logic::step(state.index, state.items.len(), forward);
+      state.items.get(state.index).cloned()
+   });
+   let Some(item) = item else {
+      return "No themes to switch between".to_owned();
+   };
+   let name = item.name.clone();
+   match show(item, Options::load().announce_switch).await {
+      Ok(()) => format!("Theme: {name}"),
+      Err(why) => {
+         write(Level::Warn, &format!("{name}: {why}"));
+         toast(&format!("Could not load {name}"));
+         format!("Could not load {name}: {why}")
+      },
+   }
+}
+
+/// Turns the current theme on or off, like the original's up and down arrows.
+async fn toggle(on: bool) -> String {
+   let Some(item) = current() else {
+      return "No themes in the list".to_owned();
+   };
+   let showing = STATE.with_borrow(|state| state.shown.is_some());
+   if on == showing {
+      return if on { "A theme is already on" } else { "No theme is on" }.to_owned();
+   }
+   if !on {
+      hide();
+      return "Theme off".to_owned();
+   }
+   let name = item.name.clone();
+   match show(item, false).await {
+      Ok(()) => format!("Theme on: {name}"),
+      Err(why) => format!("Could not load {name}: {why}"),
+   }
+}
+
+fn reload() -> String {
+   refresh(&Options::load(), false);
+   let count = STATE.with_borrow(|state| state.items.len());
+   let note = format!("Reloaded {count} themes");
+   toast(&note);
+   note
+}
+
+fn listing() -> String {
+   STATE.with_borrow(|state| {
+      if state.items.is_empty() {
+         return "No themes. Add .theme.css files to the themes folder or links in the settings"
+            .to_owned();
+      }
+      let mut out = String::from("Themes:");
+      for (at, item) in state.items.iter().enumerate() {
+         let on = state.shown.as_ref() == Some(&(item.kind, item.id.clone()));
+         let mark = if on { " (on)" } else if at == state.index { " (current)" } else { "" };
+         let place = if item.kind == Kind::Online { " [link]" } else { "" };
+         out.push_str(&format!("\n{}. {}{place}{mark}", at + 1, item.name));
+      }
+      out
+   })
+}
+
+fn sync_shortcuts(options: &Options) {
+   SHORTCUTS.with_borrow_mut(|held| {
+      held.clear();
+      if !options.shortcuts {
+         return;
+      }
+      let keys = [
+         (Hook::Next, &options.next_key, false),
+         (Hook::Previous, &options.previous_key, false),
+         (Hook::On, &options.enable_key, false),
+         (Hook::Off, &options.disable_key, false),
+         (Hook::Reload, &options.reload_key, true),
+      ];
+      for (tag, key, alt) in keys {
+         let key = key.trim();
+         if key.is_empty() {
+            continue;
+         }
+         let shortcut = Shortcut {
+            key: key.to_owned(),
+            ctrl: true,
+            shift: true,
+            alt,
+         };
+         match add_shortcut(tag.into(), &shortcut) {
+            Ok(mounted) => held.push(mounted),
+            Err(err) => write(Level::Info, &format!("no shortcut for {key}: {}", err.name())),
+         }
+      }
+   });
+}
+
+fn sync_commands(wanted: bool) {
+   COMMANDS.with_borrow_mut(|commands| {
+      commands.clear();
+      if !wanted {
+         return;
+      }
+      let rows = [
+         (Hook::Next, "theme-next", "Switch to the next theme"),
+         (Hook::Previous, "theme-previous", "Switch to the previous theme"),
+         (Hook::On, "theme-on", "Turn the current theme on"),
+         (Hook::Off, "theme-off", "Turn the theme off and go back to Discord's look"),
+         (Hook::Reload, "theme-reload", "Read the theme list again"),
+         (Hook::List, "themes", "List the themes you can switch between"),
+      ];
+      for (hook, name, description) in rows {
+         match register(hook.into(), name, description, None) {
+            Ok(command) => commands.push(command),
+            Err(err) => write(Level::Info, &format!("no /{name}: {err:?}")),
+         }
+      }
+   });
+}
+
+fn start_watch(options: &Options) {
+   let generation = WATCH.get() + 1;
+   WATCH.set(generation);
+   if options.auto_refresh && options.include_local {
+      defer(Hook::Watch.into(), generation);
+   }
+}
+
+/// One look at the folder; schedules the next while this watch is still the newest.
+async fn watch(generation: u64) {
+   let options = Options::load();
+   let wait = (options.refresh_seconds.clamp(1.0, 60.0) * 1000.0) as u32;
+   sleep(wait).await;
+   if WATCH.get() != generation {
+      return;
+   }
+   let count = local_themes().len();
+   let before = STATE.with_borrow(|state| state.local_count);
+   if let Some(before) = before
+      && before != count
+   {
+      refresh(&options, false);
+      if options.show_notifications
+         && let Some(note) = logic::change_note(before, count, "local theme")
+      {
+         toast(&note);
+      }
+   }
+   STATE.with_borrow_mut(|state| state.local_count = Some(count));
+   defer(Hook::Watch.into(), generation);
+}
+
+/// Puts back the theme saved last time, when it is still in the list.
+async fn restore() {
+   let Some(saved) = storage::get(SAVED).and_then(|json| Saved::parse(&json)) else {
+      return;
+   };
+   let kind = if saved.online { Kind::Online } else { Kind::Local };
+   let item = STATE.with_borrow_mut(|state| {
+      let at = logic::find(&state.items, kind, &saved.id)?;
+      state.index = at;
+      state.items.get(at).cloned()
+   });
+   if let Some(item) = item
+      && let Err(why) = show(item, false).await
+   {
+      write(Level::Info, &format!("restoring the theme: {why}"));
+   }
 }
 
 struct QuickThemeSwitcher;
 
 #[sunbird_sdk::plugin(
    platform: "desktop",
+   tags: Hook,
    settings: Options,
    grants: [http],
-   description: "Steps through your themes with keyboard shortcuts",
+   description: "Step through your themes with Ctrl+Shift+arrow keys or /theme commands",
    version: "0.1.0",
-   author: "DavidHiFi",
-   // Its default keys are the composer's word-select keys, so it waits to be turned on.
+   author: "HaloCord (from Equicord's QuickThemeSwitcher by prism)",
    enabled: false,
 )]
 impl Plugin for QuickThemeSwitcher {
    async fn init() -> Result<(), String> {
-      refresh(true);
-      shortcuts();
-      declare()
-   }
-
-   async fn setting_changed(key: OptionsKey, _settings: Options) {
-      match key {
-         OptionsKey::Local | OptionsKey::Online | OptionsKey::Links | OptionsKey::Sort => {
-            refresh(true);
-         },
-         OptionsKey::Command => {
-            if let Err(err) = declare() {
-               toast(&format!("Quick Theme Switcher: {err}"));
-            }
-         },
-         OptionsKey::Toasts => {},
-         _ => shortcuts(),
+      let options = Options::load();
+      refresh(&options, false);
+      if options.remember {
+         restore().await;
       }
+      sync_shortcuts(&options);
+      sync_commands(options.commands);
+      start_watch(&options);
+      Ok(())
    }
 
-   async fn invoked(_tag: u32, _invocation: Invocation, _place: Place) -> Outcome {
-      pick().await;
-      Outcome::None
+   async fn command(tag: Hook, _args: String, _place: Place) -> Outcome {
+      let reply = match tag {
+         Hook::Next => switch(true).await,
+         Hook::Previous => switch(false).await,
+         Hook::On => toggle(true).await,
+         Hook::Off => toggle(false).await,
+         Hook::Reload => reload(),
+         Hook::List => listing(),
+         Hook::Watch => return Outcome::None,
+      };
+      Outcome::Reply(reply)
    }
 
-   async fn ui_event(tag: u32, event: Event, _place: Place) {
+   async fn ui_event(tag: Hook, event: Event, _place: Place) {
       if !matches!(event, Event::Press) {
          return;
       }
       match tag {
-         NEXT => step(false).await,
-         PREV => step(true).await,
-         ON => {
-            refresh(true);
-            let at = STATE.with_borrow(|state| state.at);
-            switch(at.unwrap_or(0)).await;
+         Hook::Next => {
+            switch(true).await;
          },
-         OFF => off(),
-         PICK => pick().await,
-         RELOAD => {
-            refresh(true);
-            let count = STATE.with_borrow(|state| state.themes.len());
-            toast(&format!("Read {count} theme{}", if count == 1 { "" } else { "s" }));
+         Hook::Previous => {
+            switch(false).await;
+         },
+         Hook::On => {
+            toggle(true).await;
+         },
+         Hook::Off => {
+            toggle(false).await;
+         },
+         Hook::Reload => {
+            reload();
+         },
+         _ => {},
+      }
+   }
+
+   async fn deferred(tag: Hook, id: u64) {
+      if let Hook::Watch = tag {
+         watch(id).await;
+      }
+   }
+
+   async fn setting_changed(key: OptionsKey, options: Options) {
+      match key {
+         OptionsKey::IncludeLocal
+         | OptionsKey::IncludeOnline
+         | OptionsKey::ThemeLinks
+         | OptionsKey::SortOrder => {
+            refresh(&options, true);
+            start_watch(&options);
+         },
+         OptionsKey::AutoRefresh | OptionsKey::RefreshSeconds => start_watch(&options),
+         OptionsKey::Shortcuts
+         | OptionsKey::NextKey
+         | OptionsKey::PreviousKey
+         | OptionsKey::EnableKey
+         | OptionsKey::DisableKey
+         | OptionsKey::ReloadKey => sync_shortcuts(&options),
+         OptionsKey::Commands => sync_commands(options.commands),
+         OptionsKey::Remember => {
+            if !options.remember {
+               storage::delete(SAVED);
+            }
          },
          _ => {},
       }

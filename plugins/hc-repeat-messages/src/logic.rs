@@ -1,69 +1,25 @@
-//! Builds the request body that sends a message again.
+//! Builds the request that sends a message again.
 
-/// One file on the message being repeated.
-pub struct File {
-   pub name: String,
-   pub url:  String,
-}
-
-/// What to send again.
-pub struct Copy<'a> {
-   pub content:  &'a str,
-   pub stickers: &'a [u64],
-   /// The message to reply to, as channel and message id.
-   pub reply:    Option<(u64, u64)>,
-   /// Whether the reply pings the person replied to.
-   pub ping:     bool,
-   /// Whether mentions in the text ping people again.
-   pub mentions: bool,
-   pub nonce:    u64,
-}
-
-/// The text to send: the content, then a list of the files, since a plugin cannot upload them.
-#[must_use]
-pub fn text(content: &str, files: &[File], list_files: bool) -> String {
-   let mut out = content.trim_end().to_owned();
-   if list_files && !files.is_empty() {
-      if !out.is_empty() {
-         out.push('\n');
-      }
-      out.push_str("Attachments:");
-      for file in files {
-         out.push_str(&format!("\n - {} ({})", file.name, file.url));
-      }
-   }
-   out
-}
-
-/// Discord's limit on message length, in characters.
+/// Discord's limit for a message without Nitro, counted in UTF-16 units.
 pub const LIMIT: usize = 2000;
 
-/// The JSON body for `POST /channels/{id}/messages`.
-#[must_use]
-pub fn body(copy: &Copy) -> String {
-   let mut out = format!("{{\"content\":{},\"nonce\":\"{}\"", quote(copy.content), copy.nonce);
-   let parse = if copy.mentions { r#""users","roles","everyone""# } else { "" };
-   out.push_str(&format!(
-      ",\"allowed_mentions\":{{\"parse\":[{parse}],\"replied_user\":{}}}",
-      copy.ping
-   ));
-   if let Some((channel, message)) = copy.reply {
-      out.push_str(&format!(
-         ",\"message_reference\":{{\"channel_id\":\"{channel}\",\"message_id\":\"{message}\",\
-          \"fail_if_not_exists\":false}}"
-      ));
+pub fn length(text: &str) -> usize {
+   text.encode_utf16().count()
+}
+
+/// The text to send: the message, then a list of its files when there are any.
+pub fn content(text: &str, files: &[(String, String)]) -> String {
+   let mut out = text.to_owned();
+   if !files.is_empty() {
+      out.push_str("\nAttachments:");
+      for (name, url) in files {
+         out.push_str(&format!("\n - {name} ({url})"));
+      }
    }
-   if !copy.stickers.is_empty() {
-      let ids: Vec<String> = copy.stickers.iter().map(|id| format!("\"{id}\"")).collect();
-      out.push_str(&format!(",\"sticker_ids\":[{}]", ids.join(",")));
-   }
-   out.push('}');
    out
 }
 
-/// `text` as a JSON string.
-#[must_use]
-pub fn quote(text: &str) -> String {
+fn quote(text: &str) -> String {
    let mut out = String::with_capacity(text.len() + 2);
    out.push('"');
    for ch in text.chars() {
@@ -81,64 +37,64 @@ pub fn quote(text: &str) -> String {
    out
 }
 
+/// Where a repeat replies, and whether the reply pings.
+pub struct Reply {
+   pub channel: u64,
+   pub message: u64,
+   pub ping:    bool,
+}
+
+/// The JSON body for `POST /channels/{id}/messages`. Mentions in the copy never ping.
+pub fn body(text: &str, stickers: &[u64], reply: Option<&Reply>) -> String {
+   let mut out = format!("{{\"content\":{}", quote(text));
+   let ping = reply.is_some_and(|reply| reply.ping);
+   out.push_str(&format!(
+      ",\"allowed_mentions\":{{\"parse\":[],\"replied_user\":{ping}}}"
+   ));
+   if let Some(reply) = reply {
+      out.push_str(&format!(
+         ",\"message_reference\":{{\"channel_id\":\"{}\",\"message_id\":\"{}\",\"fail_if_not_exists\":false}}",
+         reply.channel, reply.message
+      ));
+   }
+   if !stickers.is_empty() {
+      let ids = stickers.iter().map(|id| format!("\"{id}\"")).collect::<Vec<_>>().join(",");
+      out.push_str(&format!(",\"sticker_ids\":[{ids}]"));
+   }
+   out.push('}');
+   out
+}
+
 #[cfg(test)]
 mod tests {
    use super::*;
 
-   fn file(name: &str) -> File {
-      File { name: name.to_owned(), url: format!("https://cdn.example/{name}") }
+   #[test]
+   fn lists_files() {
+      let files = vec![("a.png".to_owned(), "https://x/a.png".to_owned())];
+      assert_eq!(content("hi", &files), "hi\nAttachments:\n - a.png (https://x/a.png)");
+      assert_eq!(content("hi", &[]), "hi");
    }
 
    #[test]
-   fn lists_files_after_the_text() {
-      let files = [file("a.png"), file("b.txt")];
+   fn plain_body_never_pings() {
       assert_eq!(
-         text("hi ", &files, true),
-         "hi\nAttachments:\n - a.png (https://cdn.example/a.png)\n - \
-          b.txt (https://cdn.example/b.txt)"
-      );
-      let one = text("", &files[..1], true);
-      assert_eq!(one, "Attachments:\n - a.png (https://cdn.example/a.png)");
-      assert_eq!(text("hi", &files, false), "hi");
-   }
-
-   #[test]
-   fn builds_a_plain_body() {
-      let copy = Copy {
-         content:  "say \"hi\"\n\\o/",
-         stickers: &[],
-         reply:    None,
-         ping:     false,
-         mentions: false,
-         nonce:    7,
-      };
-      assert_eq!(
-         body(&copy),
-         concat!(
-            r#"{"content":"say \"hi\"\n\\o/","nonce":"7","#,
-            r#""allowed_mentions":{"parse":[],"replied_user":false}}"#
-         )
+         body("say \"hi\"\n", &[], None),
+         r#"{"content":"say \"hi\"\n","allowed_mentions":{"parse":[],"replied_user":false}}"#
       );
    }
 
    #[test]
-   fn builds_a_reply_with_stickers() {
-      let copy = Copy {
-         content:  "x",
-         stickers: &[11, 12],
-         reply:    Some((100, 200)),
-         ping:     true,
-         mentions: true,
-         nonce:    1,
-      };
-      let out = body(&copy);
-      assert!(out.contains(r#""parse":["users","roles","everyone"],"replied_user":true"#));
-      assert!(out.contains(r#""message_reference":{"channel_id":"100","message_id":"200""#));
-      assert!(out.ends_with(r#""sticker_ids":["11","12"]}"#));
+   fn reply_and_stickers() {
+      let reply = Reply { channel: 1, message: 2, ping: true };
+      assert_eq!(
+         body("", &[9], Some(&reply)),
+         r#"{"content":"","allowed_mentions":{"parse":[],"replied_user":true},"message_reference":{"channel_id":"1","message_id":"2","fail_if_not_exists":false},"sticker_ids":["9"]}"#
+      );
    }
 
    #[test]
-   fn escapes_control_characters() {
-      assert_eq!(quote("a\u{1}b"), "\"a\\u0001b\"");
+   fn counts_utf16() {
+      assert_eq!(length("😀a"), 3);
    }
 }
