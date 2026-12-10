@@ -123,6 +123,8 @@ enum Hook {
 }
 
 const WATCHED: &str = "watched";
+/// The most people whose name, status or voice seat is kept at once; busy servers send thousands.
+const MAX_REMEMBERED: usize = 10_000;
 
 #[derive(Default)]
 struct State {
@@ -168,14 +170,14 @@ fn learn(user: &Value) {
       .or_else(|| user.get("username")?.text());
    if let Some(name) = name {
       let avatar = user.get("avatar").and_then(|hash| hash.text());
-      STATE.with_borrow_mut(|state| state.names.insert(user_id, (name, avatar)));
+      STATE.with_borrow_mut(|state| logic::insert_capped(&mut state.names, user_id, (name, avatar), MAX_REMEMBERED));
    }
 }
 
 fn seat(state: &Value) {
    if let Some(user) = id(state, "user_id") {
       match id(state, "channel_id") {
-         Some(channel) => STATE.with_borrow_mut(|s| s.seats.insert(user, channel)),
+         Some(channel) => STATE.with_borrow_mut(|s| logic::insert_capped(&mut s.seats, user, channel, MAX_REMEMBERED)),
          None => STATE.with_borrow_mut(|s| s.seats.remove(&user)),
       };
    }
@@ -191,7 +193,7 @@ fn presence_seed(list: Option<Value>) {
    for presence in list.map(|list| list.items()).unwrap_or_default() {
       let user = id(&presence, "user_id").or_else(|| presence.get("user").and_then(|user| id(&user, "id")));
       if let (Some(user), Some(status)) = (user, presence.get("status").and_then(|status| status.text())) {
-         STATE.with_borrow_mut(|state| state.statuses.insert(user, status));
+         STATE.with_borrow_mut(|state| logic::insert_capped(&mut state.statuses, user, status, MAX_REMEMBERED));
       }
    }
 }
@@ -382,7 +384,7 @@ impl Plugin for NotifyUserChanges {
                return;
             };
             // Every server sends its own copy, and activity changes come through here too.
-            let before = STATE.with_borrow_mut(|state| state.statuses.insert(user, status.clone()));
+            let before = STATE.with_borrow_mut(|state| logic::insert_capped(&mut state.statuses, user, status.clone(), MAX_REMEMBERED));
             if options.status && before.is_some_and(|before| before != status) && watching(user) {
                alert(user, format!("is now {}", logic::status_word(&status))).await;
             }

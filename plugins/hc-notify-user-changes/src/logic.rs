@@ -76,6 +76,14 @@ pub fn preview(content: &str, limit: usize) -> String {
    format!("{}…", cut.trim_end())
 }
 
+/// Puts a value in a map that never grows past `max`: a full map starts over before a new key goes in.
+pub fn insert_capped<K: std::hash::Hash + Eq, V>(map: &mut std::collections::HashMap<K, V>, key: K, value: V, max: usize) -> Option<V> {
+   if map.len() >= max && !map.contains_key(&key) {
+      map.clear();
+   }
+   map.insert(key, value)
+}
+
 #[cfg(test)]
 mod tests {
    use super::*;
@@ -112,5 +120,15 @@ mod tests {
       assert_eq!(preview("hi\n  there", 200), "hi there");
       assert_eq!(preview("abcdef", 3), "abc…");
       assert_eq!(status_word("dnd"), "on Do Not Disturb");
+   }
+
+   #[test]
+   fn remembered_people_stay_under_the_cap() {
+      let mut map = std::collections::HashMap::new();
+      for user in 0..10_000u64 {
+         insert_capped(&mut map, user, "online".to_owned(), 300);
+         assert!(map.len() <= 300);
+      }
+      assert_eq!(insert_capped(&mut map, 9_999, "idle".to_owned(), 300).as_deref(), Some("online"));
    }
 }
