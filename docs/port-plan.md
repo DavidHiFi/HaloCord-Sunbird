@@ -88,3 +88,4 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 - Mod alert (`plugins/hc-mod-alert`): gateway READY, GUILD_CREATE, VOICE_STATE_UPDATE and the role events keep owner, role permissions and seats; member roles come from the event or the local store. Read-only.
 - Message Cleaner (`plugins/hc-message-cleaner`): channel menu action and declared /purge and /stoppurge commands; pages the channel with discord get and deletes with discord_write, waiting out 429s. PurgeMessages is folded in as /purge.
 - Leave All Groups (`plugins/hc-leave-all-groups`): lists group DMs with discord get and leaves each with a discord_write DELETE, silent by default. The original had no keep list and left groups you own.
+- Fast PFP (`plugins/hc-fast-pfp`): message action with two children; downloads with http fetch, base64-encodes in the plugin and sends PATCH /users/@me through discord_write.

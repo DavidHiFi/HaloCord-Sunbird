@@ -40,3 +40,4 @@
 - Mod alert: ported from TestCord's Mod alert (HaloCord).
 - Message Cleaner: ported from TestCord's MessageCleaner and PurgeMessages.
 - Leave All Groups: ported from TestCord's LeaveAllGroups.
+- Fast PFP: ported from TestCord's FastPFP.

@@ -14,6 +14,7 @@ members  = [
    "hc-copy-user-url",
    "hc-dead-members",
    "hc-embed-builder",
+   "hc-fast-pfp",
    "hc-first-message-guard",
    "hc-forward-meta",
    "hc-freaky",
