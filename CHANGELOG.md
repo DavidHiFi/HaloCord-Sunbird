@@ -36,3 +36,4 @@
 - OpSec: ported from TestCord's OpSec.
 - Mute Unmute Servers: ported from TestCord's MuteUnmuteServers.
 - Metadata Scanner: ported from TestCord's MetadataViewer.
+- Friend joins note: ported from TestCord's Friend joins note (HaloCord).

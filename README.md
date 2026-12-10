@@ -81,6 +81,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
 - **Mute Unmute Servers:** mutes or unmutes every server you're in, or your open DMs and group DMs, from a server's right-click menu or /muteall, /unmuteall, /muteprivate and /unmuteprivate. Asks first, waits between servers and retries once when Discord says slow down. Ships off.
+- **Friend joins note:** shows a notice with their picture when a friend joins a voice channel, naming the channel and server. Can also tell you when they move, skip channels you are already in, ignore people by ID, and wait a set time between notices per friend.
 
 ### People and servers
 

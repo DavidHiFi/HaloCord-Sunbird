@@ -17,6 +17,7 @@ members  = [
    "hc-first-message-guard",
    "hc-forward-meta",
    "hc-freaky",
+   "hc-friend-joins-note",
    "hc-grammar",
    "hc-grammar-fix",
    "hc-icon-export",
