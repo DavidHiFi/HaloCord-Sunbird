@@ -54,6 +54,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Mutual Group DMs: done as a profile tab; desktop shows it from a message's menu. Missing fork hook: jumping straight into a channel, so rows open the group's link instead.
 - Polish Wording: done. The send hook runs the same four fixes. Equicord's sentence splitter never split on a full stop, so capitals only came after ? and !; this one splits on full stops too, skipping "...", "e.g." and "Mr.". Ships off because it changes what you send.
 - I Remember You: done. Saves from the client's cache (owners, members of servers you own, and the people in your DMs, which Equicord's skipped) and from your own sent messages (replies and mentions). The list lives in the plugin's storage and opens as a page from `/remembered`, since there is no settings-page slot.
+| PinIcon | hc-pin-icon | Ported. Phoenix has no pinned flag in its cache, so the plugin reads `pinned` from loaded messages, the pins list and live message updates. The pin sits under the content, not in the top corner, since plugins can only draw there. |
 
 ## Cannot port (and why)
 

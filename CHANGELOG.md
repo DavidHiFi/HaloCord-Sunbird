@@ -34,3 +34,4 @@
 - Mutual Group DMs: ported from Vencord's MutualGroupDMs.
 - Polish Wording: ported from Equicord's PolishWording.
 - I Remember You: ported from Equicord's IRememberYou.
+- Pin Icon: a pin under pinned messages (port of Equicord's PinIcon).
