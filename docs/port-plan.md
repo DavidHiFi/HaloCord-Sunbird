@@ -65,6 +65,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Duplicate Category: ported. The box asks for the name and whether to copy permissions, then creates the category on the server. Ships switched off because it writes to the server.
 - Friendship Ranks (partial): the seven ranks and their times match the original, shown beside friends' names, on their right-click menu and as a section on phone profiles. Desktop profiles have no badge spot for plugins (fork change `new:profile-badge`).
 - Custom Folder Icons (partial): pick a picture link for a folder from a server's right-click menu, kept per folder and reset per folder. The solid backdrop behind a folder's picture waits on Sunbird drawing one (fork change `new:folder-icon-style`).
+- GitHub Repos: ported. Repositories come from api.github.com (free, no key) for the GitHub account a person has connected. Desktop has no profile tabs, so a message menu row opens them as a page. Ships switched off because it calls an outside service.
 
 ## Cannot port (and why)
 

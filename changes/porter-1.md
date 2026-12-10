@@ -6,3 +6,4 @@
 - **Duplicate Category:** new plugin, ported from Equicord's DuplicateCategory, ships switched off.
 - **Friendship Ranks:** new plugin, ported from Equicord's FriendshipRanks.
 - **Custom Folder Icons:** new plugin, ported from Equicord's CustomFolderIcons.
+- **GitHub Repos:** new plugin, ported from Equicord's GitHubRepos, ships switched off.
