@@ -112,7 +112,7 @@ async fn bring(guild: u64, channel: u64) {
       return;
    }
    let people = logic::ids(&options.people);
-   let chosen = STATE.with_borrow_mut(|state| state.seats.to_bring(guild, channel, &people));
+   let chosen = STATE.with_borrow_mut(|state| state.seats.take_to_bring(guild, channel, &people));
    if chosen.is_empty() {
       return;
    }

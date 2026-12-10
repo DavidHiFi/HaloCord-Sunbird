@@ -180,7 +180,7 @@ fn remove_button(ticked: usize) -> Component {
 }
 
 async fn load() -> Result<Vec<Friend>, String> {
-   let reply = get("/users/@me/relationships").await.map_err(|err| err.name().to_owned())?;
+   let reply = get("/users/@me/relationships".to_owned()).await.map_err(|err| err.name().to_owned())?;
    if reply.status != 200 {
       return Err(format!("HTTP {}", reply.status));
    }
@@ -421,7 +421,7 @@ async fn ask(count: usize) -> bool {
       "{} will be removed. To be friends again you would have to send new friend requests.",
       plural(count, "friend")
    );
-   choose(Some("Remove friends?"), Some(&text), &rows).await == Some(0)
+   choose(Some("Remove friends?".to_owned()), Some(text), Vec::from(rows)).await == Some(0)
 }
 
 async fn remove_ticked() {

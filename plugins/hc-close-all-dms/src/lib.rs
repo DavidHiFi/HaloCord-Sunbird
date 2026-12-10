@@ -120,7 +120,7 @@ fn sync_rows(options: &Options) {
 }
 
 async fn list(path: &str) -> Result<Vec<Value>, String> {
-   let reply = get(path).await.map_err(|err| format!("{path}: {err:?}"))?;
+   let reply = get(path.to_owned()).await.map_err(|err| format!("{path}: {err:?}"))?;
    if reply.status != 200 {
       return Err(format!("{path}: status {}", reply.status));
    }
@@ -192,7 +192,7 @@ async fn ask(count: usize) -> bool {
       },
    ];
    let text = format!("{} will close. Group DMs stay. You can open them again later.", plural(count, "DM"));
-   choose(Some("Close all DMs?"), Some(&text), &rows).await == Some(0)
+   choose(Some("Close all DMs?".to_owned()), Some(text), Vec::from(rows)).await == Some(0)
 }
 
 async fn close_all() -> Result<(), String> {

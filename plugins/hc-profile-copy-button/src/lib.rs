@@ -186,7 +186,7 @@ fn text(value: &Value, key: &str) -> Option<String> {
 
 async fn profile(user: u64) -> Result<Profile, String> {
    let path = format!("/users/{user}/profile?with_mutual_guilds=false&with_mutual_friends=false");
-   let reply = get(&path).await.map_err(|err| format!("read profile: {err:?}"))?;
+   let reply = get(path).await.map_err(|err| format!("read profile: {err:?}"))?;
    if reply.status != 200 {
       return Err(format!("read profile: status {}", reply.status));
    }
@@ -273,7 +273,7 @@ async fn ask(title: &str, text: &str, yes: &str) -> bool {
          danger: false,
       },
    ];
-   choose(Some(title), Some(text), &rows).await == Some(0)
+   choose(Some(title.to_owned()), Some(text.to_owned()), Vec::from(rows)).await == Some(0)
 }
 
 async fn copy_from(user: u64) -> Result<(), String> {

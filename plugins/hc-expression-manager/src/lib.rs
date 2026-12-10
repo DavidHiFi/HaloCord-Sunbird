@@ -130,13 +130,13 @@ async fn pick_emoji(found: &[Emoji], title: &str, all: bool) -> Option<Vec<Emoji
          danger: false,
       });
    }
-   let at = choose(Some(title), None, &rows).await? as usize;
+   let at = choose(Some(title.to_owned()), None, rows).await? as usize;
    if at < found.len() { Some(vec![found[at].clone()]) } else { Some(found.to_vec()) }
 }
 
 /// Servers where you may add emojis, as (id, name).
 async fn servers() -> Result<Vec<(String, String)>, String> {
-   let reply = get("/users/@me/guilds").await.map_err(|err| format!("servers: {}", err.name()))?;
+   let reply = get("/users/@me/guilds".to_owned()).await.map_err(|err| format!("servers: {}", err.name()))?;
    if reply.status != 200 {
       return Err(format!("servers: status {}", reply.status));
    }
@@ -218,7 +218,7 @@ async fn clone(message: &Message) {
          danger: false,
       })
       .collect();
-   let Some(at) = choose(Some("Clone to which server?"), None, &rows).await else { return };
+   let Some(at) = choose(Some("Clone to which server?".to_owned()), None, rows).await else { return };
    let Some((guild, guild_name)) = list.get(at as usize) else { return };
    let mut added = 0;
    let mut last_error = None;

@@ -207,7 +207,7 @@ async fn page(channel: u64, before: Option<u64>, options: &Options) -> Result<(V
    if let Some(before) = before {
       path.push_str(&format!("&before={before}"));
    }
-   let response = get(&path).await.map_err(|err| format!("{err:?}"))?;
+   let response = get(path).await.map_err(|err| format!("{err:?}"))?;
    if response.status == 403 {
       return Err("you can't read this channel's history".to_owned());
    }

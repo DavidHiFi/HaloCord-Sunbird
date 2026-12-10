@@ -369,7 +369,7 @@ impl Plugin for Bookmarks {
                   icon: None,
                   danger: true,
                };
-               let picked = choose(Some("Clear every bookmark?"), Some("This can't be undone."), &[yes]).await;
+               let picked = choose(Some("Clear every bookmark?".to_owned()), Some("This can't be undone.".to_owned()), vec![yes]).await;
                if picked != Some(0) {
                   return;
                }

@@ -48,7 +48,7 @@ thread_local! {
 }
 
 async fn avatar_hash(user: u64) -> Result<Option<String>, String> {
-   let reply = get(&format!("/users/{user}")).await.map_err(|err| err.name().to_string())?;
+   let reply = get(format!("/users/{user}")).await.map_err(|err| err.name().to_string())?;
    if reply.status != 200 {
       return Err(format!("status {}", reply.status));
    }

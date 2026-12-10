@@ -48,7 +48,7 @@ impl Seats {
 
    /// The listed people in `guild` who sit in another channel than `channel` and have not been
    /// tried from where they sit. Marks each returned person as tried.
-   pub fn to_bring(&mut self, guild: u64, channel: u64, people: &[u64]) -> Vec<u64> {
+   pub fn take_to_bring(&mut self, guild: u64, channel: u64, people: &[u64]) -> Vec<u64> {
       let mut out = Vec::new();
       for &person in people {
          let Some(&from) = self.seats.get(&(guild, person)) else {
@@ -82,10 +82,10 @@ mod tests {
       seats.set(9, 1, Some(100));
       seats.set(9, 2, Some(200));
       seats.set(8, 3, Some(300));
-      assert_eq!(seats.to_bring(9, 200, &[1, 2, 3, 4]), vec![1]);
-      assert!(seats.to_bring(9, 200, &[1]).is_empty());
+      assert_eq!(seats.take_to_bring(9, 200, &[1, 2, 3, 4]), vec![1]);
+      assert!(seats.take_to_bring(9, 200, &[1]).is_empty());
       seats.moved(1);
-      assert_eq!(seats.to_bring(9, 200, &[1]), vec![1]);
+      assert_eq!(seats.take_to_bring(9, 200, &[1]), vec![1]);
    }
 
    #[test]
@@ -95,6 +95,6 @@ mod tests {
       assert_eq!(seats.set(9, 1, None), Some(100));
       seats.set(9, 2, Some(100));
       seats.clear_guild(9);
-      assert!(seats.to_bring(9, 200, &[2]).is_empty());
+      assert!(seats.take_to_bring(9, 200, &[2]).is_empty());
    }
 }

@@ -218,7 +218,7 @@ async fn pick_style() {
          danger: false,
       })
       .collect();
-   let Some(picked) = choose(Some("Better formatting"), None, &rows).await else {
+   let Some(picked) = choose(Some("Better formatting".to_owned()), None, rows).await else {
       return;
    };
    let Some((_, pair)) = usize::try_from(picked).ok().and_then(|at| offered.get(at)) else {
