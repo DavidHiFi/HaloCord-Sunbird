@@ -22,6 +22,7 @@ members  = [
    "hc-notify-user-changes",
    "hc-quick-mention",
    "hc-reaction-logger",
+   "hc-ship-calc",
    "hc-small-caps",
    "hc-song-link",
    "hc-space-out",

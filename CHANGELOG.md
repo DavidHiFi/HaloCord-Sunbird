@@ -27,3 +27,4 @@
 - Starify: ported from TestCord's Starify.
 - Vaporwave Text: ported from TestCord's VaporwaveText.
 - Vibe Check: ported from TestCord's VibeCheck.
+- Ship Calc: ported from TestCord's ShipCalc.

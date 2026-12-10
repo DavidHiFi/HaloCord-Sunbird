@@ -65,6 +65,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Starify:** /starify wraps your message in sparkles, with both ends your choice. Off at first.
 - **Vaporwave Text:** /vaporwave writes your message in wide letters. Off at first.
 - **Vibe Check:** /vibe picks a random mood from the built-in list, your own list, or both. Off at first.
+- **Ship Calc:** /ship gives two names a love score that is always the same for the same pair. Off at first.
 
 ### Voice
 
