@@ -48,6 +48,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - I Love Spam: clears the likely-spammer user flag from message authors on new messages and loaded history, so Discord has nothing to fold away. Not yet seen against a real flagged account.
 - Implicit Relationships (partial): `/implicit` opens a page in place of the Implicit tab on the Friends page, which plugins cannot add to (`new:friends-tab`). It reads Discord's affinity list (a read, nothing is sent) and adds non-friends from your DMs.
 - Ingtoninator: done. The send hook changes the text; the composer button needs the composer-actions slot, which this build may lack, so `/ingtoninator` flips it too. Ships off because it changes what you send.
+- Reply Ping Control: done. Changes the mentions on incoming replies to you as they arrive (gateway rewrite), so nothing is sent.
 
 ## Cannot port (and why)
 
