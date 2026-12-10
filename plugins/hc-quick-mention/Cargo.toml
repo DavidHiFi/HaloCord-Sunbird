@@ -11,3 +11,7 @@ crate-type = [ "cdylib" ]
 [dependencies]
 hcs-logic   = { workspace = true }
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.'''

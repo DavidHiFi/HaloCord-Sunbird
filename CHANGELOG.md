@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **For contributors:** new plugins need no line in the plugin list, README or CHANGELOG. Each plugin carries its README line in `[package.metadata.hcs]`, each pull request adds a note in `changes/`, and a job writes both lists after the merge.
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.
 - Shared logic in `crates/hcs-logic`, with tests.
@@ -17,5 +18,42 @@
 - Voice Count: ported from HaloCord's VoiceCount.
 - Reaction Logger: ported from HaloCord's ReactionLogger.
 - Toast Notifications: ported from HaloCord's ToastNotifications.
-- Mocha Look 0.2.0: sets Discord's button, list row, tick box, switch, text box, danger and scrollbar state colours, so hover, press and selected no longer show white or grey blocks. Main buttons use the button fill with a blue edge unless Solid main buttons is on. New colour boxes, a free-text box for any other Discord colour, and a Use MochaCord's colours switch as the reset.
-- Mocha Look: corner roundness now defaults to 1, which leaves Sunbird's corner reshaper off. At 1.25 it drew white boxes behind buttons, see-through menu halves and offset menu layers.
+- Notify User Changes: ported from HaloCord's NotifyUserChanges.
+- Last Online: ported from HaloCord's LastOnline.
+- Boost Counts: ported from HaloCord's BoostCounts.
+- Blocked List: ported from HaloCord's BetterBlockedUsers.
+- Mute All Servers: ported from HaloCord's MuteAllServers. Switched off by default.
+- Pause Invites Forever: ported from HaloCord's PauseInvitesForever. Switched off by default.
+- Quick Msg: ported from HaloCord's QuickMsg. Switched off by default.
+- Message Burst: ported from HaloCord's MessageBurst. Switched off by default.
+- AntiLog Premium: ported from HaloCord's AntilogPremium. Switched off by default.
+- Lyrics Status: ported from HaloCord's LyricsStatus. Switched off by default.
+- Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
+- Signature: ported from Equicord's Signature. Switched off by default.
+- Talk In Reverse: ported from Equicord's TalkInReverse. Switched off by default.
+- Write Upper Case: ported from Equicord's WriteUpperCase. Switched off by default.
+- Silence Users: ported from Equicord's SilenceUsers. Switched off by default.
+- Reply Ping Control: ported from Equicord's ReplyPingControl. Switched off by default.
+- Split Large Messages: ported from Equicord's SplitLargeMessages. Switched off by default.
+- Tone Indicators: ported from Equicord's ToneIndicators. Switched off by default.
+- Unit Converter: ported from Equicord's UnitConverter. Switched off by default.
+- Repeat Messages: ported from Equicord's RepeatMessages. Switched off by default.
+- Sed Enhanced: ported from Equicord's SedEnhanced. Switched off by default.
+- Pronouns: ported from Vencord's UserMessagesPronouns. Switched off by default.
+- Save Favorite GIFs: ported from Equicord's SaveFavoriteGIFs. Switched off by default.
+- Quick Theme Switcher: ported from Equicord's QuickThemeSwitcher. Switched off by default.
+- Scheduled Messages: ported from Equicord's ScheduledMessages. Switched off by default.
+- Show Connections: ported from Vencord's ShowConnections.
+- At Someone: ported from Equicord's AtSomeone.
+- Better Invites: ported from Equicord's BetterInvites.
+- Mutual Servers: ported from Equicord's BetterMutualServers.
+- Plus Reacts: ported from Equicord's BetterPlusReacts.
+- Poll Details: ported from Equicord's BetterPollDetails.
+- Time Mention: ported from Equicord's BetterTimeMention.
+- Pin Without Asking: ported from Equicord's BypassPinPrompt.
+- Status Bypass: ported from Equicord's BypassStatus.
+- Cancel Friend Request: ported from Equicord's CancelFriendRequest.
+- Channel Badges: ported from Equicord's ChannelBadges.
+- Decode Base64: ported from Equicord's DecodeBase64 (baseDecoder).
+- Google That: ported from Equicord's GoogleThat.
+- Hop On: ported from Equicord's HopOn.

@@ -5,6 +5,10 @@
 //!   or copies them into Sunbird's plugin folder for its next start.
 //! - `status` asks the debug shell whether Sunbird is up.
 //! - `list` names the plugins.
+//! - `readme [--check]` rebuilds the README's plugin list from each plugin's
+//!   `[package.metadata.hcs]` (or `hcs.toml` for a script plugin); `--check` only
+//!   reports plugins that have none.
+//! - `changelog` moves the notes in `changes/*.md` into CHANGELOG.md under Unreleased.
 //!
 //! Every program it starts runs without a window.
 
@@ -44,13 +48,15 @@ fn main() -> ExitCode {
       Some("build") => build(&root, &args[1..]),
       Some("install") => install(&root, &args[1..]),
       Some("status") => status(),
+      Some("readme") => readme(&root, args.get(1).is_some_and(|flag| flag == "--check")),
+      Some("changelog") => changelog(&root),
       Some("list") => plugins(&root, &[]).map(|found| {
          for plugin in found {
             println!("{}", name(&plugin));
          }
       }),
       _ => {
-         eprintln!("usage: cargo hcs build [--dev] [plugin...] | install [plugin...] | status | list");
+         eprintln!("usage: cargo hcs build [--dev] [plugin...] | install [plugin...] | status | list | readme [--check] | changelog");
          return ExitCode::from(2);
       },
    };
@@ -76,9 +82,15 @@ fn name(dir: &Path) -> String {
       .unwrap_or_default()
 }
 
-/// Names in the `members = [ ... ]` list of the plugin workspace manifest.
-fn members(manifest: &str) -> Vec<String> {
-   let Some(start) = manifest.find("members") else { return Vec::new() };
+/// Names in the `key = [ ... ]` list (`members` or `exclude`) of a workspace manifest.
+fn list(manifest: &str, key: &str) -> Vec<String> {
+   let Some(start) = manifest
+      .match_indices(key)
+      .map(|(at, _)| at)
+      .find(|&at| (at == 0 || manifest[..at].ends_with('\n')) && manifest[at + key.len()..].trim_start().starts_with('='))
+   else {
+      return Vec::new();
+   };
    let rest = &manifest[start..];
    let (Some(open), Some(close)) = (rest.find('['), rest.find(']')) else { return Vec::new() };
    rest[open + 1..close]
@@ -90,14 +102,30 @@ fn members(manifest: &str) -> Vec<String> {
       .collect()
 }
 
+/// The folders a member entry names: itself, or every folder its trailing `*` matches.
+fn expand(dir: &Path, member: &str) -> Vec<PathBuf> {
+   let Some(prefix) = member.strip_suffix('*') else { return vec![dir.join(member)] };
+   fs::read_dir(dir)
+      .map(|entries| {
+         entries
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| path.is_dir() && name(path).starts_with(prefix))
+            .collect()
+      })
+      .unwrap_or_default()
+}
+
 /// The Rust plugins listed in `plugins/Cargo.toml`, filtered to `wanted` when given.
 fn plugins(root: &Path, wanted: &[String]) -> Result<Vec<PathBuf>> {
    let dir = root.join("plugins");
    let manifest = dir.join("Cargo.toml");
    let text = fs::read_to_string(&manifest).map_err(|err| format!("{}: {err}", manifest.display()))?;
-   let mut found: Vec<PathBuf> = members(&text)
-      .into_iter()
-      .map(|member| dir.join(member))
+   let excluded = list(&text, "exclude");
+   let mut found: Vec<PathBuf> = list(&text, "members")
+      .iter()
+      .flat_map(|member| expand(&dir, member))
+      .filter(|path| !excluded.contains(&name(path)))
       .filter(|path| path.join("Cargo.toml").is_file())
       .filter(|path| wanted.is_empty() || wanted.contains(&name(path)))
       .collect();
@@ -297,15 +325,172 @@ fn status() -> Result {
    Ok(())
 }
 
+/// The README sections, in order. A plugin may name a new one; it goes after these.
+const SECTIONS: &[&str] = &["Copy things", "Chat", "Voice", "Notifications", "People and servers", "Account tools", "Look", "Stream Deck"];
+const ACCOUNT_NOTE: &str = "These act as you on Discord, so each one comes switched off. Turn one on in Sunbird Settings when you want it.";
+const START: &str = "<!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->";
+const END: &str = "<!-- plugins:end -->";
+
+/// The quoted value of `key = "..."` or `key = '''...'''` in a manifest.
+fn value(manifest: &str, key: &str) -> Option<String> {
+   let mut from = 0;
+   for line in manifest.split_inclusive('\n') {
+      if line.trim_start().strip_prefix(key).is_some_and(|rest| rest.trim_start().starts_with('=')) {
+         break;
+      }
+      from += line.len();
+   }
+   let rest = manifest.get(from..)?.split_once('=')?.1.trim_start();
+   for quote in ["'''", "\"", "'"] {
+      if let Some(body) = rest.strip_prefix(quote) {
+         return body.find(quote).map(|end| body[..end].trim().to_owned());
+      }
+   }
+   None
+}
+
+/// Each plugin folder's (section, line) for the README, and the folders that have none.
+fn blurbs(root: &Path) -> Result<(Vec<(String, String)>, Vec<String>)> {
+   let dir = root.join("plugins");
+   let entries = fs::read_dir(&dir).map_err(|err| format!("{}: {err}", dir.display()))?;
+   let (mut found, mut missing) = (Vec::new(), Vec::new());
+   for path in entries.flatten().map(|entry| entry.path()).filter(|path| name(path).starts_with("hc-")) {
+      let text = ["Cargo.toml", "hcs.toml"]
+         .iter()
+         .filter_map(|file| fs::read_to_string(path.join(file)).ok())
+         .collect::<Vec<_>>()
+         .join("\n");
+      match (value(&text, "section"), value(&text, "blurb")) {
+         (Some(section), Some(blurb)) => found.push((section, blurb)),
+         _ if text.is_empty() => {},
+         _ => missing.push(name(&path)),
+      }
+   }
+   missing.sort();
+   Ok((found, missing))
+}
+
+/// The README's plugin list, grouped by section and sorted inside each one.
+fn feature_list(mut found: Vec<(String, String)>) -> String {
+   let rank = |section: &str| SECTIONS.iter().position(|known| *known == section).unwrap_or(SECTIONS.len());
+   found.sort_by(|a, b| (rank(&a.0), &a.0, a.1.to_lowercase()).cmp(&(rank(&b.0), &b.0, b.1.to_lowercase())));
+   let mut out = format!("{START}\n");
+   let mut current = None;
+   for (section, blurb) in &found {
+      if current != Some(section) {
+         out.push_str(&format!("\n### {section}\n\n"));
+         if section == "Account tools" {
+            out.push_str(&format!("{ACCOUNT_NOTE}\n\n"));
+         }
+         current = Some(section);
+      }
+      out.push_str(&format!("- {blurb}\n"));
+   }
+   out.push_str(&format!("\n{END}"));
+   out
+}
+
+fn readme(root: &Path, check: bool) -> Result {
+   let (found, missing) = blurbs(root)?;
+   if !missing.is_empty() {
+      return Err(format!(
+         "no [package.metadata.hcs] section and blurb in: {} (see CONTRIBUTING.md)",
+         missing.join(", ")
+      ));
+   }
+   if check {
+      println!("hcs: {} plugins have a README line", found.len());
+      return Ok(());
+   }
+   let path = root.join("README.md");
+   let text = fs::read_to_string(&path).map_err(|err| format!("{}: {err}", path.display()))?;
+   let (Some(start), Some(end)) = (text.find("<!-- plugins:start"), text.find(END)) else {
+      return Err("README.md has no plugins:start and plugins:end markers".to_owned());
+   };
+   let updated = format!("{}{}{}", &text[..start], feature_list(found), &text[end + END.len()..]);
+   if updated != text {
+      fs::write(&path, updated).map_err(|err| format!("{}: {err}", path.display()))?;
+      println!("hcs: README.md plugin list rebuilt");
+   }
+   Ok(())
+}
+
+fn changelog(root: &Path) -> Result {
+   let dir = root.join("changes");
+   let mut notes: Vec<PathBuf> = fs::read_dir(&dir)
+      .map(|entries| entries.flatten().map(|entry| entry.path()).collect())
+      .unwrap_or_default();
+   notes.retain(|path| path.extension().is_some_and(|ext| ext == "md") && name(path) != "README.md");
+   if notes.is_empty() {
+      return Ok(());
+   }
+   notes.sort();
+   let lines: String = notes
+      .iter()
+      .filter_map(|path| fs::read_to_string(path).ok())
+      .flat_map(|text| text.lines().map(str::trim_end).filter(|line| !line.is_empty()).map(str::to_owned).collect::<Vec<_>>())
+      .map(|line| format!("{line}\n"))
+      .collect();
+   let path = root.join("CHANGELOG.md");
+   let text = fs::read_to_string(&path).map_err(|err| format!("{}: {err}", path.display()))?;
+   let heading = text.find("## Unreleased").ok_or("CHANGELOG.md has no Unreleased heading")?;
+   let after = text[heading..].find('\n').map_or(text.len(), |end| heading + end + 1);
+   let at = after + (text[after..].len() - text[after..].trim_start().len());
+   fs::write(&path, format!("{}{lines}{}", &text[..at], &text[at..])).map_err(|err| format!("{}: {err}", path.display()))?;
+   for note in &notes {
+      fs::remove_file(note).map_err(|err| format!("{}: {err}", note.display()))?;
+   }
+   println!("hcs: {} change notes moved into CHANGELOG.md", notes.len());
+   Ok(())
+}
+
 #[cfg(test)]
 mod tests {
-   use super::members;
+   use super::{
+      feature_list,
+      list,
+      value,
+   };
 
    #[test]
    fn reads_the_member_list() {
       let manifest = "[workspace]\n# note\nmembers  = [\n   \"hc-a\",\n   \"hc-b\", # comment\n]\nresolver = \"3\"\n";
-      assert_eq!(members(manifest), ["hc-a", "hc-b"]);
-      assert_eq!(members("members = [\"hc-a\", \"hc-b\"]"), ["hc-a", "hc-b"]);
-      assert!(members("[workspace]").is_empty());
+      assert_eq!(list(manifest, "members"), ["hc-a", "hc-b"]);
+      assert_eq!(list("members = [\"hc-a\", \"hc-b\"]", "members"), ["hc-a", "hc-b"]);
+      assert!(list("[workspace]", "members").is_empty());
+   }
+
+   #[test]
+   fn reads_exclude_and_skips_comments() {
+      let manifest = "# members and exclude are lists\nmembers = [ \"hc-*\" ]\nexclude = [ \"hc-deck\" ]\n";
+      assert_eq!(list(manifest, "members"), ["hc-*"]);
+      assert_eq!(list(manifest, "exclude"), ["hc-deck"]);
+   }
+
+   #[test]
+   fn reads_quoted_values() {
+      let manifest = "[package.metadata.hcs]\nsection = \"Chat\"\nblurb   = \'\'\'**A:** it\'s \"quoted\".\'\'\'\n";
+      assert_eq!(value(manifest, "section").as_deref(), Some("Chat"));
+      assert_eq!(value(manifest, "blurb").as_deref(), Some("**A:** it\'s \"quoted\"."));
+      assert_eq!(value(manifest, "missing"), None);
+   }
+
+   #[test]
+   fn reads_values_with_windows_line_ends() {
+      let manifest = "[package]\r\nname = \"hc-a\"\r\n[package.metadata.hcs]\r\nsection = \"Voice\"\r\n";
+      assert_eq!(value(manifest, "section").as_deref(), Some("Voice"));
+   }
+
+   #[test]
+   fn groups_in_section_order() {
+      let list = feature_list(vec![
+         ("Look".into(), "**Z:** z".into()),
+         ("Chat".into(), "**B:** b".into()),
+         ("Chat".into(), "**a:** a".into()),
+      ]);
+      let chat = list.find("### Chat").unwrap();
+      let look = list.find("### Look").unwrap();
+      assert!(chat < look);
+      assert!(list.find("**a:**").unwrap() < list.find("**B:**").unwrap());
    }
 }

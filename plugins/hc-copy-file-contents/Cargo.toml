@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Copy things"
+blurb   = '''**Copy File Contents:** a message menu row that copies the text inside an attached text or code file, so you can paste it anywhere.'''

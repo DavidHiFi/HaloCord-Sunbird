@@ -1,0 +1,16 @@
+[package]
+name              = "hc-better-blocked-users"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.'''
