@@ -41,3 +41,4 @@
 - Message Cleaner: ported from TestCord's MessageCleaner and PurgeMessages.
 - Leave All Groups: ported from TestCord's LeaveAllGroups.
 - Fast PFP: ported from TestCord's FastPFP.
+- Personify: ported from TestCord's Personify.

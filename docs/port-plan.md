@@ -89,3 +89,4 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 - Message Cleaner (`plugins/hc-message-cleaner`): channel menu action and declared /purge and /stoppurge commands; pages the channel with discord get and deletes with discord_write, waiting out 429s. PurgeMessages is folded in as /purge.
 - Leave All Groups (`plugins/hc-leave-all-groups`): lists group DMs with discord get and leaves each with a discord_write DELETE, silent by default. The original had no keep list and left groups you own.
 - Fast PFP (`plugins/hc-fast-pfp`): message action with two children; downloads with http fetch, base64-encodes in the plugin and sends PATCH /users/@me through discord_write.
+- Personify (`plugins/hc-personify`): slash command (Sunbird's send hook is synchronous, so the rewrite can't run on every message); http fetch to an OpenAI-style chat endpoint, reply read with json Value.

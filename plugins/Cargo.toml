@@ -37,6 +37,7 @@ members  = [
    "hc-notify-user-changes",
    "hc-nyaaa",
    "hc-op-sec",
+   "hc-personify",
    "hc-poll-maker",
    "hc-profanity-filter",
    "hc-profile-media",
