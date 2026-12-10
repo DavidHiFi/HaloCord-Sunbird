@@ -15,6 +15,7 @@ members  = [
    "hc-boost-counts",
    "hc-bypass-pin-prompt",
    "hc-bypass-status",
+   "hc-cancel-friend-request",
    "hc-copy-file-contents",
    "hc-copy-media-link",
    "hc-copy-profile-colors",

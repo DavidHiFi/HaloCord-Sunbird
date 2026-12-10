@@ -81,6 +81,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 - **Show Connections:** a person menu row that lists their connected accounts, each opening its page or copying its name, with GitHub organizations on request.
 - **Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.
+- **Cancel Friend Request:** right-click someone you sent a friend request to and cancel it. Ships switched off.
 
 ### Account tools
 
