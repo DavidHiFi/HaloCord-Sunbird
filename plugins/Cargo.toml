@@ -23,6 +23,7 @@ members  = [
    "hc-last-online",
    "hc-message-colors",
    "hc-message-fetch-timer",
+   "hc-message-link-embeds",
    "hc-mocha-look",
    "hc-mutual-group-dms",
    "hc-new-user-indicator",

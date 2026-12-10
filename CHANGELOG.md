@@ -36,3 +36,4 @@
 - I Remember You: ported from Equicord's IRememberYou.
 - Pin Icon: a pin under pinned messages (port of Equicord's PinIcon).
 - Message Colors: colored swatches for color codes in messages (port of Equicord's MessageColors).
+- Message Link Embeds: previews of linked messages (port of Vencord's MessageLinkEmbeds).
