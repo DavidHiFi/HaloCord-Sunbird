@@ -1,43 +1,208 @@
-# Agent rules for this repo
+# AGENTS.md
 
-Read this before changing anything here. The owner's global rules still apply on top.
+Rules for coding agents working in this repo. Read all of it before you change anything. People should read [CONTRIBUTING.md](CONTRIBUTING.md); this file is the same workflow with the details an agent needs to copy it exactly.
 
-## This repo
+## What this project is
 
-- What it is: HaloCord's plugins and MochaCord look, rebuilt as Rust/wasm plugins for Sunbird (sunbird-tools/sunbird) on Discord's native Phoenix client. License EUPL-1.2, same as Sunbird.
-- Layout: `plugins/hc-<name>/` one plugin crate each (own workspace, wasm, nightly from `plugins/rust-toolchain.toml`); `crates/hcs-logic/` shared pure logic with tests; `crates/hcs/` the `cargo hcs` tool. New plugin crates go in the `members` list of `plugins/Cargo.toml` (named, not a glob, so half-written folders and the script plugin `hc-deck` never break the build).
-- Build: `cargo hcs build` (packs every plugin into `dist/`; fetches plugin-pack and wasm-opt into `.tools/` once).
-- Check before every push: `cargo test`, `cargo clippy --all-targets`, `cargo hcs build`.
-- Load into a running Sunbird: `cargo hcs install` (debug shell PUT when its token exists, else a copy into Sunbird's plugin folder for the next start).
-- Release asset: the `dist/hc-*.wasm` files, attached one per plugin.
-- Sunbird pin: the `rev` in `plugins/Cargo.toml` and `SUNBIRD_REV` in `crates/hcs/src/main.rs` move together, to a commit on Sunbird's main.
-- Never commit Discord or Phoenix binaries, Sunbird's `debug-shell-token`, or anything from Discord's local storage.
-- Every plugin setting has a plain title, a one-line description and a default. Plugin logic that needs no Discord goes in `hcs-logic` or a `logic.rs` with tests.
-- The port plan is `docs/port-plan.md`: keep it in step when a plugin lands or a plan changes.
+HaloCord-Sunbird is HaloCord's plugins and MochaCord look, rebuilt for [Sunbird](https://github.com/sunbird-tools/sunbird). Sunbird is a mod for Discord Phoenix, Discord's own native desktop client written in Rust with the GPUI toolkit. Phoenix is not Electron: there is no web page, no React and no CSS, so nothing from the old HaloCord copies over as it was. Every plugin is rewritten against Sunbird's plugin interface.
 
-## How changes land
+- Most plugins are small Rust crates built for WebAssembly with Sunbird's `sunbird-sdk`.
+- A plugin that needs something the Rust interface cannot do yet is a single JavaScript file run by Sunbird's script plugin host (today only `hc-deck`).
+- License: EUPL-1.2, the same as Sunbird. The whole source is public; nothing is held back.
 
-- Every job gets its own branch: `<type>/<short-name>` (`fix/`, `feat/`, `docs/`, `chore/`).
-- Small commits with plain messages. Author `DavidHiFi <106938608+DavidHiFi@users.noreply.github.com>`. Agents go only in `Co-authored-by` lines.
-- When the check passes, merge the branch into `main`, push, and delete the branch. No asking.
-  If this repo says it takes pull requests, open one and merge it yourself once checks are green.
-- Never force-push `main`. Never commit secrets, tokens, `.env` files or personal paths.
-- At the end of a job, ask the owner once: "Cut a release?" If yes, bump the version, tag
-  `vX.Y.Z`, build the asset, and publish the release with plain notes of what changed since
-  the last one.
-- Every release gets SHA-256 checksums and VirusTotal results by itself:
-  `.github/workflows/release-scan.yml` runs when it is published and needs the `VT_API_KEY`
-  repo secret (see the `github-repo-standard` skill). Check the run went green and the release
-  notes show the "Checksums and VirusTotal" table. Run it by hand with
-  `gh workflow run release-scan.yml -f tag=vX.Y.Z`.
-- Keep the Discord join button in the README header. It is the owner's community server.
-- This repo is fully open source: the whole source and a LICENSE, nothing held back.
+## Repo map
 
-## Going public
+| Path | What it holds |
+|---|---|
+| `plugins/hc-<name>/` | One plugin each. Rust plugins have `Cargo.toml`, `src/lib.rs` and usually `src/logic.rs`. |
+| `plugins/Cargo.toml` | The plugin workspace: the `members` list, the Sunbird pin and the size-tuned release profile. |
+| `plugins/.cargo/config.toml` | Builds for `wasm32-unknown-unknown` with `build-std`, as Sunbird's own plugins do. |
+| `plugins/rust-toolchain.toml` | The nightly the plugins build with. It matches `plugins/rust-toolchain.toml` in Sunbird at the pinned commit. |
+| `plugins/hc-deck/` | The JavaScript half of the Stream Deck keys (runs inside Discord). |
+| `crates/hcs-logic/` | Plain logic shared by several plugins (mentions, links, sticker sizes, theme colours), tested on the host. |
+| `crates/hcs/` | The `cargo hcs` build tool. |
+| `streamdeck/` | The Stream Deck plugin (Node.js) that talks to `hc-deck`. |
+| `docs/port-plan.md` | Which HaloCord plugins port, which need work, which cannot come across, and why. |
+| `CHANGELOG.md` | An `Unreleased` section that every user-facing change adds a line to. |
+| `.github/workflows/release-scan.yml` | Checksums and VirusTotal results for each published release. |
 
-Only after the owner says yes. Then, in the same turn:
+The repo root is a host workspace (`crates/*` only). `plugins/` is a separate workspace that only builds for wasm, so never add a plugin to the root `Cargo.toml`.
 
-1. Set the `VT_API_KEY` secret if it is missing, then add the `Protect default branch` ruleset (no delete, no force push). The command is in the
-   `github-repo-standard` skill.
-2. Fill the contributors block in the README Credits with the real people and agents.
-3. Run the skill's `check.py` on the repo and fix every FAIL before flipping it public.
+## Commands
+
+Every command below exists and runs without opening a window. Run them from the repo root.
+
+| Command | What it does |
+|---|---|
+| `cargo hcs build` | Builds and packs every plugin listed in `plugins/Cargo.toml` into `dist/<name>.wasm` and prints each size. |
+| `cargo hcs build --dev` | The same, keeping panic messages for debugging. |
+| `cargo hcs build hc-<name> ...` | Builds only the named plugins. |
+| `cargo hcs install [hc-<name> ...]` | Loads the built plugins into a running Sunbird through its debug shell when that is on; otherwise copies them into Sunbird's plugin folder for its next start. |
+| `cargo hcs status` | Asks Sunbird's debug shell whether it is up. |
+| `cargo hcs list` | Names the Rust plugins that `build` would pack. |
+| `cargo test` | Tests `crates/hcs` and `crates/hcs-logic`. |
+| `cargo clippy --all-targets` | Lints the host crates. |
+| `rustc --edition 2024 --test plugins/hc-<name>/src/logic.rs --crate-name hc_<name> --out-dir target/logic` | Builds one plugin's `logic.rs` tests for the host (use underscores in `--crate-name`); then run `target/logic/hc_<name>`. `cargo test` at the root does not reach these. |
+| `node streamdeck/build.js` | Writes the Stream Deck manifest and default key pictures. |
+| `node --test streamdeck/test/` | Runs the Stream Deck and `hc-deck` tests against stand-in hosts. |
+
+`cargo hcs` with anything else prints its usage. There is no `cargo hcs test`.
+
+The first `cargo hcs build` installs Sunbird's `plugin-pack` from the pinned commit into `.tools/` and downloads Binaryen's `wasm-opt` (it needs `curl` and `tar` on the PATH). Set `WASM_OPT` to use a `wasm-opt` you already have. `.tools/`, `dist/` and `target/` are ignored by git.
+
+## Checks before every push
+
+All three must pass, with no new clippy warnings in code you touched:
+
+1. `cargo test`
+2. `cargo clippy --all-targets`
+3. `cargo hcs build`
+
+When you changed a plugin's `logic.rs`, also build and run its tests with the `rustc --test` line above. When you changed `streamdeck/` or `plugins/hc-deck/`, also run `node --test streamdeck/test/`.
+
+There is no CI that builds pull requests yet, so these local checks are the gate. Say in the PR which ones you ran.
+
+## How plugins are built
+
+### Rust plugins
+
+- Each crate is `crate-type = [ "cdylib" ]`, takes `sunbird-sdk = { workspace = true }`, and inherits `edition`, `license` and `publish` from the workspace. Add `hcs-logic = { workspace = true }` only when it uses the shared logic.
+- `cargo hcs build` runs Sunbird's `plugin-pack`, which builds the crate for wasm, runs `wasm-opt`, wraps it as a component and writes `<name>.wasm`.
+- Settings are a struct with `#[derive(sunbird_sdk::Settings)]`. Sunbird draws them on the plugin's own page under **User Settings > Sunbird Settings > Plugins**, with a reset.
+- The `#[sunbird_sdk::plugin(...)]` attribute names the platform, the settings struct, the grants, a one-line description, the version and the author. Ask only for the grants the plugin uses (`http`, `native` and so on).
+- Only crates named in the `members` list of `plugins/Cargo.toml` are built. The list is written out by name, not as a glob, so a half-written folder or the script plugin never breaks the build.
+
+### JavaScript plugins
+
+- One file, `plugins/hc-<name>/hc-<name>.js`, with a header Sunbird reads: `// @description`, `// @version`, `// @author`, `// @platform` and `// @permissions`.
+- `"use strict"`, everything inside one function, settings through `phoenix.settings.define({...})` with a `type`, `title`, `description` and `default` for each, and cleanup in `phoenix.onUnload`.
+- `cargo hcs` neither builds nor installs script plugins. Copy the file into Sunbird's plugin folder (`%LOCALAPPDATA%\DiscordPhoenix\sunbird\plugins` on Windows).
+- Use JavaScript only when the Rust interface cannot do the job, and say why in the plugin's README.
+
+## Adding a new plugin
+
+1. Make a branch: `feat/hc-<name>`.
+2. Copy the existing plugin closest to what you need, for example `plugins/hc-copy-file-contents/` for a message menu row that fetches something.
+3. Rename it `plugins/hc-<name>/`. Every plugin name starts with `hc-` and is lower case with dashes. Set `name` in its `Cargo.toml` to the same name and its `version` to `0.1.0`.
+4. Add the name to the `members` list in `plugins/Cargo.toml`, in alphabetical order.
+5. Write the settings first. Every label, colour, size, time, limit and on/off choice is a setting with a plain `title`, a one-line `description` that says what it does, and a sensible `default`. Hard-code nothing a user might want to change. Setting `key`s are camelCase and never change once released, since users' saved values hang off them.
+6. Anything that changes the user's account, a server or other people (bulk mutes, invites, messages) ships switched off and asks before it acts.
+7. Put every piece of logic that needs no Discord in `src/logic.rs`: only `std`, no Sunbird calls, `#[must_use]` on pure functions, and a `#[cfg(test)] mod tests` that covers it. Logic two plugins share goes in `crates/hcs-logic` with its tests.
+8. Keep the version in `Cargo.toml` and the `version` in the plugin attribute the same.
+9. Run the checks, the `rustc --test` line for your `logic.rs`, then `cargo hcs build hc-<name>`.
+10. Load it on a real install (see "Checking on a real install") and use every row, command and setting once.
+11. Add the plugin to the README's Features list, a line to `CHANGELOG.md` under `Unreleased`, and move it in `docs/port-plan.md`.
+12. Commit, push the branch and open a pull request.
+
+Plugins send nothing off the machine unless that is their whole point and a setting says so.
+
+## Code style
+
+- Rust is edition 2024, 3-space indent, lines up to 100 characters, following Sunbird's `.rustfmt.toml` (struct fields and `#[setting]` blocks aligned, one import per line in a vertical, crate-grouped `use` block). This repo has no `rustfmt.toml` of its own yet, so match the surrounding code by hand and keep unrelated files free of formatting churn. Never run stable `cargo fmt` over the whole repo.
+- Clippy clean. When a lint must be silenced, use `#[expect(lint, reason = "...")]` on the one item that needs it, never a crate-wide `allow`.
+- Comments say why, and only when the code cannot: a Discord or Phoenix quirk, a measured number, a limit. No comments that restate the code or narrate history. Doc comments (`///`) say what a function gives back.
+- No em dashes in comments, docs or commit messages; use commas, colons or parentheses.
+- Every program `cargo hcs` starts goes through its `quiet()` helper, so nothing opens a console window. Keep it that way for any new step.
+- JavaScript (`hc-deck`, `streamdeck/`) uses 2-space indent, `"use strict"` and plain Node built-ins; no new npm dependencies.
+- User-facing text (setting titles, toasts, README lines) is plain English a non-developer understands.
+
+## The Sunbird pin
+
+The plugins build against one Sunbird commit. It appears in two places, and they always move together:
+
+- the `rev` of `sunbird-sdk` in `plugins/Cargo.toml`
+- `SUNBIRD_REV` in `crates/hcs/src/main.rs` (it picks the `plugin-pack` that packs the plugins)
+
+To move the pin:
+
+1. Pick a commit on `main` of `sunbird-tools/sunbird`, never a fork or a branch.
+2. Change both values to its full 40-character hash.
+3. Compare `plugins/rust-toolchain.toml` with the same file in Sunbird at that commit, and copy the nightly date over if it changed.
+4. Delete `.tools/bin/plugin-pack` (`plugin-pack.exe` on Windows). `cargo hcs build` reuses the installed copy, so without this the old one keeps packing.
+5. Run every check and `cargo hcs build`, then load the plugins on a real install.
+6. Commit on a `chore/sunbird-pin-<short hash>` branch and merge only when every check passes. If any check fails, leave the pin where it was and report what broke.
+
+## Branches, commits and merges
+
+- Every job gets its own branch named `<type>/<short-name>`: `feat/`, `fix/`, `docs/`, `chore/`.
+- Small commits with plain messages: a short subject that says what changed (for example `Voice Count: port HaloCord's VoiceCount to Sunbird`), then a body if the why is not obvious.
+- Agents working for the maintainer commit as `DavidHiFi <106938608+DavidHiFi@users.noreply.github.com>` and credit themselves only in a `Co-Authored-By:` trailer. Outside contributors commit as themselves.
+- Stage only the files of your change (`git add <path>`), never `git add -A` in a shared checkout.
+- Open a pull request into `main`. It merges only when every check passes, as a real merge commit (`gh pr merge --merge`), never squash or rebase, and the branch is deleted afterwards.
+- Never force-push `main`. A ruleset on `main` blocks force pushes and deletion.
+- Keep your branch rebased on `main` while it is open. The upkeep job below pushes pin bumps to `main` on its own.
+
+## Automation: the upkeep job
+
+A scheduled upkeep job runs twice a day for the maintainer. It checks:
+
+- new Sunbird releases, and the Discord Phoenix build Sunbird is tested with (listed at <https://assets.sunbird.tools/discord.json>)
+- the maintainer's Sunbird fork against upstream, and the Sunbird pin in this repo against Sunbird's `main` (and that the two pin values agree)
+- open pull requests, issues, branches, the latest `main` workflow run and Dependabot alerts on this repo and on the fork
+- the maintainer's own pull requests to upstream Sunbird
+- new plugins in the Sunbird catalog (<https://assets.sunbird.tools/plugins/index.json>), so nothing gets ported that Sunbird already has
+- the health of the installed app: Sunbird and Phoenix versions, crash files, unclean starts, and whether the Stream Deck bridge answers
+
+It then rebases the fork on upstream, bumps the pin when every check passes, merges green Dependabot pull requests and the maintainer's own branches, and reports everything else to the maintainer.
+
+What this means for you:
+
+- Expect commits on `main` titled as Sunbird pin bumps, made by the job. Rebase your branch on them.
+- An open pull request that conflicts with `main` waits for you to rebase it; the job does not merge it.
+- Your PR is read by a person; the job only flags it.
+
+## Stereo and voice: the Sunbird fork
+
+Stereo voice cannot be a wasm plugin: it hooks Phoenix's Opus voice encoder, which needs Sunbird's own runtime. It lives in the maintainer's Sunbird fork, [DavidHiFi/sunbird](https://github.com/DavidHiFi/sunbird), on the branch `halocord-voice`, kept as a few commits on top of upstream `main`.
+
+- The encoder is found by pattern at start (`crates/sigs/src/locate/opus.rs`), never by fixed address. If a step fails the feature logs "not found" and stays off.
+- The controls (on or off, stereo, bitrate 8 to 510 kbps, encoder effort, sample depth, gain, music mode and more, each with its own reset) sit in Discord's own Voice & Video page (`crates/runtime-desktop/src/stereo.rs`).
+- `scripts/halocord-update.ps1` in the fork fetches upstream, rebases `halocord-voice` onto `upstream/main`, builds `phoenix-loader` with `stable-x86_64-pc-windows-msvc` (statically linked, `clang-cl` from LLVM for ShadowHook) and installs the new `phoenix.dll`, keeping the last three as backups. `-NoRebase` skips the rebase, `-NoInstall` only builds, `-Rollback` puts the newest backup back. A rebase conflict is undone and reported; it is never forced.
+- Work in the fork follows upstream Sunbird's own [AGENTS.md](https://github.com/sunbird-tools/sunbird/blob/main/AGENTS.md): its rustfmt and clippy rules, its `// SAFETY:` comments on `unsafe`, and its rule never to log or save anything that carries the Discord token.
+- Anything useful to every Sunbird user (for example a mount slot inside the Voice & Video page) is offered upstream as a pull request to `sunbird-tools/sunbird`. Upstream reviews on Gerrit, squashes each PR into one change and rejects merge commits, so send one clean commit per change.
+
+## Stream Deck keys and the hc-deck bridge
+
+Two halves work together:
+
+1. `streamdeck/com.davidhifi.halocord.sdPlugin/` is a Stream Deck plugin (Node.js 24 inside Stream Deck 6.5 or newer). It serves a small bridge on `127.0.0.1:47830`.
+2. `plugins/hc-deck/hc-deck.js` runs inside Discord. It asks the bridge for key presses one long request at a time, runs them with Discord's own commands, and sends back the voice state the keys draw.
+
+The bridge answers only loopback, only requests with the `X-HaloCord-Deck: 1` header, never a request carrying a web page's `Origin` or `Sec-Fetch` headers, and never a body over 1 MB. The port and header are settings on both sides and must match. Keep every one of those guards when you change the bridge.
+
+To add or change a key: describe it in `code/actions.js`, draw it in `code/icons.js`, handle its command in `hc-deck.js`, run `node streamdeck/build.js`, then `node --test streamdeck/test/`. The tests press every key against stand-in hosts and save each key picture to `streamdeck/test/out/`. `streamdeck/install.ps1` installs both halves on Windows (`-WaitForCallEnd` waits until no voice call is running, `-Undo <stamp>` puts everything back); `node streamdeck/repoint.js check` lists the keys it would repoint without changing anything.
+
+## Checking on a real install
+
+Tests prove the logic; only a real install proves the plugin.
+
+1. `cargo hcs build hc-<name>`.
+2. `cargo hcs status`. If the debug shell answers, `cargo hcs install hc-<name>` loads the plugin into the running Sunbird at once. If not, `cargo hcs install` copies it into the plugin folder and it loads the next time Sunbird starts.
+3. Turn the plugin on under **User Settings > Sunbird Settings > Plugins**, change each setting once, and use every menu row, command and decoration it adds.
+4. Read the plugin's output in Sunbird's Runtime Console, and Phoenix's own log in `%LOCALAPPDATA%\DiscordPhoenix\logs`.
+
+Rules while checking:
+
+- Never open DevTools or the Runtime Console by automation. A person turns the debug shell on; when it is off, use the copy route and a restart.
+- The debug shell answers anything on loopback and can run code with the signed-in session. Leave it off outside development.
+- Never send account-changing requests just to test something. Test anything that changes a server on a test server.
+
+## What never goes in the repo
+
+- Discord or Phoenix binaries, installers, or anything copied out of them.
+- Sunbird's `debug-shell-token`, Discord tokens, request headers, cookies, or anything from Discord's local storage or `store/` folder.
+- Logs or captures that might hold any of the above. Filter them before they leave your machine.
+- `.env` files, API keys, personal paths, or names and IDs of real people and servers in tests (use made-up IDs).
+- Build output: `dist/`, `target/`, `.tools/`.
+
+## Releases
+
+1. When a set of changes is ready, the maintainer decides to cut a release.
+2. Bump the versions that changed, move `CHANGELOG.md`'s `Unreleased` lines under the new version, and merge that.
+3. Tag `vX.Y.Z` on `main` and run `cargo hcs build`.
+4. Publish a GitHub release with plain notes of what changed and attach each `dist/hc-*.wasm` as its own asset.
+5. Publishing starts `.github/workflows/release-scan.yml`, which adds SHA-256 checksums and VirusTotal results to the release notes. It needs the `VT_API_KEY` repository secret. Check that the run went green and the notes show the "Checksums and VirusTotal" table. Run it by hand for an older tag with `gh workflow run release-scan.yml -f tag=vX.Y.Z`.
+
+## README
+
+Keep the Discord join button in the README header and the Credits block in step with `CONTRIBUTORS.md`. A new plugin gets a line under Features in the section it belongs to.
