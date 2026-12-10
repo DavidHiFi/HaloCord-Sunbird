@@ -37,9 +37,33 @@ pub fn color(text: &str) -> Option<u32> {
    }
 }
 
+/// Inserts into a cache that empties itself once it holds `max` entries, so a long session stays flat.
+/// Dropped entries are read again from Discord's cache when they are next shown.
+pub fn insert_capped<K: std::hash::Hash + Eq, V>(map: &mut std::collections::HashMap<K, V>, key: K, value: V, max: usize) {
+   if map.len() >= max && !map.contains_key(&key) {
+      map.clear();
+   }
+   map.insert(key, value);
+}
+
 #[cfg(test)]
 mod tests {
    use super::*;
+
+   #[test]
+   fn capped_cache_stays_under_its_limit() {
+      let mut map = std::collections::HashMap::new();
+      for n in 0..10_000u64 {
+         insert_capped(&mut map, (n, n), true, 100);
+         assert!(map.len() <= 100);
+      }
+      // Updating a key already held never empties the cache.
+      let before = map.len();
+      let held = *map.keys().next().unwrap();
+      insert_capped(&mut map, held, false, before);
+      assert_eq!(map.len(), before);
+      assert_eq!(map.get(&held), Some(&false));
+   }
 
    #[test]
    fn marks() {

@@ -204,7 +204,7 @@ async fn read_cache(id: u64) {
    let member = first_text("SELECT k FROM members WHERE k = ? LIMIT 1", format!("{guild:020}:{user:020}"))
       .await
       .is_some();
-   STATE.with_borrow_mut(|state| state.members.insert((guild, user), member));
+   STATE.with_borrow_mut(|state| logic::insert_capped(&mut state.members, (guild, user), member, MAX_REMEMBERED));
 }
 
 fn standing(state: &State, author: Author, skip_bots: bool) -> Standing {
@@ -272,7 +272,7 @@ impl Plugin for DeadMembers {
                remember(id, author);
                // Someone sending in a server is in it.
                if let Some(guild) = author.guild {
-                  STATE.with_borrow_mut(|state| state.members.insert((guild, author.user), true));
+                  STATE.with_borrow_mut(|state| logic::insert_capped(&mut state.members, (guild, author.user), true, MAX_REMEMBERED));
                }
             }
          },
@@ -284,7 +284,7 @@ impl Plugin for DeadMembers {
                return;
             };
             let stays = matches!(tag, Hook::MemberAdd);
-            STATE.with_borrow_mut(|state| state.members.insert((guild, user), stays));
+            STATE.with_borrow_mut(|state| logic::insert_capped(&mut state.members, (guild, user), stays, MAX_REMEMBERED));
             redraw(None);
          },
          Hook::Header => {},
