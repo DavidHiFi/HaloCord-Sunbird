@@ -318,6 +318,7 @@ fn stopped() {
    if !STATE.with_borrow_mut(|state| std::mem::take(&mut state.wrote)) {
       return;
    }
+   storage::delete("wrote");
    let options = Options::load();
    if options.last_status_on_stop
       && let Some(original) = storage::get("original")
@@ -391,8 +392,9 @@ fn follow(found: Option<Activity>) {
          if let Some(track) = state.track.take() {
             state.paused = Some((track.key, now.saturating_sub(track.started), now));
             state.generation += 1;
-            stop = true;
          }
+         // A lyric left from before a switch-off or restart goes too.
+         stop = state.wrote;
          return;
       };
       let key = found.key();
@@ -602,6 +604,8 @@ async fn run(generation: u64) {
             STATE.with_borrow_mut(|state| {
                if !state.wrote {
                   state.capture = true;
+                  // Remembered, so a lyric left by a switch-off is cleared on the next start.
+                  let _ = storage::set("wrote", "true");
                }
                state.wrote = true;
             });
@@ -802,6 +806,7 @@ impl Plugin for LyricsStatus {
          state.hooks = hooks;
          state.panel = Some(panel);
          state.delays = load_delays();
+         state.wrote = storage::get("wrote").is_some();
       });
       Ok(())
    }
@@ -860,5 +865,6 @@ impl Plugin for LyricsStatus {
       });
       // The old status belongs to the other account.
       storage::delete("original");
+      storage::delete("wrote");
    }
 }
