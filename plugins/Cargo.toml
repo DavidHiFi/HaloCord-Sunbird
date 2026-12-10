@@ -1,64 +1,10 @@
 # HaloCord-Sunbird plugins, each built for wasm and packed by Sunbird's plugin-pack.
 # Build them with `cargo hcs build` from the repo root.
 [workspace]
-# Each Rust plugin is listed by name, so a half-written or script-only folder
-# (like hc-deck, a single .js file) never breaks the build. Add new crates here.
-members  = [
-   "hc-better-blocked-users",
-   "hc-boost-counts",
-   "hc-copy-file-contents",
-   "hc-copy-media-link",
-   "hc-copy-profile-colors",
-   "hc-copy-sticker-link",
-   "hc-copy-user-mention",
-   "hc-copy-user-url",
-   "hc-dead-members",
-   "hc-forward-meta",
-   "hc-last-online",
-   "hc-message-fetch-timer",
-   "hc-mocha-look",
-   "hc-new-user-indicator",
-   "hc-normalize-links",
-   "hc-notify-user-changes",
-   "hc-quick-mention",
-   "hc-reaction-logger",
-   "hc-reaction-tracker",
-   "hc-relationship-indicators",
-   "hc-restart-button",
-   "hc-roblox-filter",
-   "hc-role-duplication",
-   "hc-roles-nahuy",
-   "hc-sent-from-my-uname",
-   "hc-server-backup",
-   "hc-ship-calc",
-   "hc-silent-edit",
-   "hc-slowmode-queue",
-   "hc-small-caps",
-   "hc-song-link",
-   "hc-space-out",
-   "hc-spotify-activity-toggle",
-   "hc-starify",
-   "hc-summarize-ai",
-   "hc-testfetch",
-   "hc-time-alog",
-   "hc-toast-notifications",
-   "hc-translate-premium",
-   "hc-tsundere-talk",
-   "hc-user-flags",
-   "hc-user-notes",
-   "hc-vaporwave-text",
-   "hc-vibe-check",
-   "hc-view-raw-variant",
-   "hc-voice-count",
-   "hc-voice-server-info",
-   "hc-voice-download",
-   "hc-wakatime", "hc-wellbeing",
-   "hc-wiki-lookup",
-   "hc-word-bomb",
-   "hc-yaoi",
-   "hc-yuri",
-   "hc-zero-width-sanitizer",
-]
+# Every hc-* folder is a plugin, so a new plugin needs no line here and pull
+# requests never clash on this list. hc-deck is a single .js file, not a crate.
+members  = ["hc-*"]
+exclude  = ["hc-deck"]
 resolver = "3"
 
 [workspace.package]

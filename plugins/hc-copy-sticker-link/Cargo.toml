@@ -11,3 +11,7 @@ crate-type = [ "cdylib" ]
 [dependencies]
 hcs-logic   = { workspace = true }
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Copy things"
+blurb   = '''**Copy Sticker Link:** copies a sticker's picture link at the size you pick, or its animation file.'''
