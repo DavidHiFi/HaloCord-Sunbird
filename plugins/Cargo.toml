@@ -25,6 +25,7 @@ members  = [
    "hc-new-user-indicator",
    "hc-normalize-links",
    "hc-notify-user-changes",
+   "hc-poll-maker",
    "hc-quick-mention",
    "hc-reaction-logger",
    "hc-song-link",

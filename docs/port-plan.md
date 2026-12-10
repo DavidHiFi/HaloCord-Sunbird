@@ -74,3 +74,4 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 - Grammar (`plugins/hc-grammar`): send hook; fixes the original blocking every capital when its block list was empty.
 - Grammar Fix (`plugins/hc-grammar-fix`): send hook; the original's dictionary link is gone, so the list is a setting plus an optional link you choose; links are never capitalised.
 - Leet Text (`plugins/hc-leet-text`): slash command that sends as you, so it ships off.
+- Poll Maker (`plugins/hc-poll-maker`): slash command that sends as you, so it ships off; icon, option cap and error text are settings.

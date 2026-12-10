@@ -26,3 +26,4 @@
 - Grammar: ported from TestCord's Grammar.
 - Grammar Fix: ported from TestCord's GrammarFix.
 - Leet Text: ported from TestCord's LeetText.
+- Poll Maker: ported from TestCord's PollMaker.
