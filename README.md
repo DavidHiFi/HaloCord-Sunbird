@@ -46,6 +46,9 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Copy File Contents:** a message menu row that copies the text inside an attached text or code file, so you can paste it anywhere.
 - **Copy Profile Colors:** a person menu row that copies the two colours of their profile theme, as plain hex, labelled hex or RGB.
 - **Voice Download:** a message menu row that opens or copies the audio file of a voice message.
+- **Download All Attachments:** a message menu row that hands every picture, video and sound in a message to your browser, or copies all their links. Other file types only when you turn that on.
+- **Avatar Grabber:** an `/avatar` command that gives the full-size picture link of anyone's avatar, yours when you name nobody.
+- **Channel Gallery:** a header button and `/gallery` that show every picture in the open channel or DM as a grid, with open, jump and copy buttons and a Load more button.
 
 ### Chat
 
@@ -56,12 +59,27 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Dead Members:** marks messages from people who have since left the server.
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
+- **Better Formatting:** write `^^small^^`, `%%caps%%`, `##wide##`, `&&flip&&` and more, and the text between the marks goes out in that style.
+- **No Bullet Points:** lines you start with `-`, `*` or `+` go out as you typed them instead of turning into a bulleted list.
+- **Fake URL:** a `/fakeurl` command that sends a link showing one text and opening another address. Discord still shows the real address before it opens. Ships switched off.
+- **Text Commands:** `/annoil`, `/clap` and `/bold`, which change your text before it goes out. Ships switched off.
+- **Auto Vaporwave:** every message you send goes out in full-width letters. Ships switched off.
+- **Abbreviation:** writes out short forms like brb and idk in full when you send, with your own list. Ships switched off.
+- **Define:** a `/define` command that looks a word up in the free dictionary at dictionaryapi.dev and shows what it means.
+- **Chinese Whispers:** a `/whisper` command that runs text through several languages with Google's free translator and back, for a garbled result.
+- **ChatGPT:** a `/chatgpt` command that asks an OpenAI-style chat service with your own key. The key starts empty.
+- **Quick React:** a message menu row with your own list of emoji, server emoji too, and an All of them row. Ships switched off.
+- **Bookmarks:** privately bookmark messages past Discord's 50-pin limit, then open them from `/bookmarks` or a header button.
 
 ### Voice
+- **Clear My Server Mute:** lifts a server mute or deafen on your own account as soon as it lands, when your rights in that server allow it. Ships switched off.
+- **Bring Them Along:** when you join a voice channel, moves the people you list into it from other channels of that server, once each. Ships switched off.
 
 - **Voice Count:** shows how many people sit in each voice channel at the end of its row, and marks full channels.
 
 ### Notifications
+- **Break Reminder:** reminds you to take a break after each stretch on Discord.
+- **Calendar:** a month calendar from a header button or `/calendar`, with notes per day, reminders and a copy button for a Discord timestamp.
 
 - **Reaction Logger:** tells you when someone reacts to one of your messages, in DMs, servers or both, with a bot filter and a quiet time so one message does not ping you over and over.
 - **Toast Notifications:** shows a banner for new messages and friend requests, with filters for DMs, group DMs, friends and chosen channels.
@@ -69,9 +87,15 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
 
 ### People and servers
+- **Copy Server:** server menu rows that copy its info, its roles and channels, or its emoji.
+- **Client Side Badges:** shows the badges you pick on your own profile. Only you see them and nothing is sent to Discord. Ships switched off.
 
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
+- **Bulk Friend Remove:** a button that lists your friends with tick boxes and a search, and removes the ticked ones after you confirm, with a stop button. Ships switched off.
+- **Close All DMs:** closes every one-to-one DM at once from a person or server menu, after you confirm. Group DMs stay. Messages are not deleted. Ships switched off.
+- **Profile Copy:** a person menu row that copies their avatar, name, bio, pronouns, banner and colours onto your profile. Your own profile is saved first and Undo puts it back. Ships switched off.
+- **Clone Emoji:** a message menu row that copies a custom emoji from a message into a server where you may add emojis, or copies its picture link. Ships switched off.
 
 ### Account tools
 
@@ -86,6 +110,7 @@ These act as you on Discord, so each one comes switched off. Turn one on in Sunb
 - **Purge DMs:** a row on a person's right-click menu that deletes every message you sent in your DM with them, newest first, after a yes or no box. A dialog shows the count, each deleted line and a Stop button. Pace, a count cap and the feed length are settings.
 
 ### Look
+- **Auto Theme Switcher:** switches between a light and a dark theme by the time of day, from your themes folder or online links.
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
 
