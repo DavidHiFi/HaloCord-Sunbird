@@ -57,6 +57,10 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 
+### Voice
+
+- **Voice Count:** shows how many people sit in each voice channel at the end of its row, and marks full channels.
+
 ### Look
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.

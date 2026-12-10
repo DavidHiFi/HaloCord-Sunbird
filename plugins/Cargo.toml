@@ -18,6 +18,7 @@ members  = [
    "hc-normalize-links",
    "hc-quick-mention",
    "hc-song-link",
+   "hc-voice-count",
    "hc-voice-download",
 ]
 resolver = "3"
