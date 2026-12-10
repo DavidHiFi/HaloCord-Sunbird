@@ -34,6 +34,7 @@ members  = [
    "hc-ping-notifications",
    "hc-plain-folder-icon",
    "hc-polish-wording",
+   "hc-profile-sets",
    "hc-quick-mention",
    "hc-quick-theme-switcher",
    "hc-reaction-logger",

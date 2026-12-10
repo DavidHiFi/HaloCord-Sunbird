@@ -42,3 +42,4 @@
 - Quick Theme Switcher: switch themes with keyboard shortcuts or a pick list (port of Equicord's QuickThemeSwitcher), switched off by default.
 - Repeat Messages: send a message again, or again as a reply, from the message menu (port of Equicord's RepeatMessages), switched off by default.
 - Scheduled Messages: write a message now and have it sent later (port of Equicord's ScheduledMessages), switched off by default.
+- Profile Sets: save and switch between whole profiles (port of Equicord's ProfileSets), switched off by default.

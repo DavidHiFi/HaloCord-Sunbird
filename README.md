@@ -91,6 +91,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 - **I Remember You**: keeps a list of the people you talk with, per server, so you still have their names and IDs if you lose a server. It saves server owners, members of servers you own, the people in your DMs, and anyone you reply to or mention. `/remembered` shows the list, with Copy all for a text copy.
+- **Profile Sets** saves your profile as a named set and puts it back later: display name, avatar, banner, about me, pronouns, profile colours and custom status. Use `/profileset save`, `load`, `list` and `delete`; with no name, load and delete show a list to pick from. It asks before changing your profile, skips an avatar that has not changed, and each part can be left out of loading. Server profiles, avatar decorations, profile effects, nameplates and name styles are left out. Ships switched off because it changes your account.
 
 ### Look
 

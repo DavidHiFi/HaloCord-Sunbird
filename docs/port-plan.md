@@ -62,6 +62,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 | QuickThemeSwitcher | hc-quick-theme-switcher | Ported, ships off. Host shortcuts instead of a page key listener; themes folder plus a CSS link list instead of Vencord's theme settings. The list is read on each press instead of every 2 seconds. The Recent sort is replaced by as-listed, since the host gives no file dates. Adds a pick list, a command and settable keys. |
 | RepeatMessages | hc-repeat-messages | Ported, ships off. Two child rows (Repeat, Repeat and reply) replace holding Shift. Files are listed as links, as the original does; forwarded files are included. Adds settings for the row name, the file list, stickers, pinging mentions and pinging on reply. |
 | ScheduledMessages | hc-scheduled-messages | Partial, ships off. A `/schedule` command and a start word replace the chat bar button and time picker; a deferred sleep loop replaces setInterval. Keeps the per-minute limit, check interval and notes, adds late-message and retry settings. Missing: files (no upload API) and the grey phantom messages (no fake-message API). |
+| ProfileSets | hc-profile-sets | Partial, ships off. A `/profileset` command with a pick list replaces the settings tab; loading changes the profile through discord_write after asking, since Phoenix has no profile editor to fill. Covers display name, avatar, banner, about me, pronouns, colours and custom status. Missing: server profiles, decorations, effects, nameplates and name styles. |
 
 ## Cannot port (and why)
 
