@@ -217,7 +217,7 @@ impl Plugin for PinIcon {
             if settings.remember {
                save();
             } else {
-               let _ = storage::delete(SAVED);
+               storage::delete(SAVED);
             }
          },
          OptionsKey::Limit => {

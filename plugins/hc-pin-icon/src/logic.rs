@@ -37,11 +37,13 @@ impl Pinned {
       self.ids.contains(&id)
    }
 
+   #[cfg(test)]
    #[must_use]
    pub fn len(&self) -> usize {
       self.order.len()
    }
 
+   #[cfg(test)]
    #[must_use]
    pub fn is_empty(&self) -> bool {
       self.order.is_empty()
@@ -74,10 +76,6 @@ impl Pinned {
       }
    }
 
-   pub fn clear(&mut self) {
-      self.order.clear();
-      self.ids.clear();
-   }
 }
 
 /// A hex color like `#B5BAC1`, `fff` or `#80B5BAC1` as ARGB.
@@ -88,7 +86,7 @@ pub fn color(text: &str) -> Option<u32> {
    match hex.len() {
       3 => {
          let (r, g, b) = ((value >> 8) & 0xF, (value >> 4) & 0xF, value & 0xF);
-         Some(0xFF00_0000 | (r * 0x11) << 16 | (g * 0x11) << 8 | b * 0x11)
+         Some(0xFF00_0000 | ((r * 0x11) << 16) | ((g * 0x11) << 8) | (b * 0x11))
       },
       6 => Some(0xFF00_0000 | value),
       8 => Some(value),

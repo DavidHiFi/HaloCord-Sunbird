@@ -80,7 +80,7 @@ fn hex(text: &str, short: bool) -> Option<(usize, u32)> {
    let color = match digits {
       3 if short => {
          let (r, g, b) = ((value >> 8) & 0xF, (value >> 4) & 0xF, value & 0xF);
-         0xFF00_0000 | (r * 0x11) << 16 | (g * 0x11) << 8 | b * 0x11
+         0xFF00_0000 | ((r * 0x11) << 16) | ((g * 0x11) << 8) | (b * 0x11)
       },
       6 => 0xFF00_0000 | value,
       8 => (value & 0xFF) << 24 | value >> 8,

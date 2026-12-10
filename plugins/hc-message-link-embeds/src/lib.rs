@@ -194,7 +194,7 @@ async fn load(link: Link) -> Loaded {
       return None;
    }
    let path = format!("/channels/{}/messages?around={}&limit=1", link.channel, link.message);
-   let response = match get(&path).await {
+   let response = match get(path).await {
       Ok(response) => response,
       Err(err) => {
          write(Level::Debug, &format!("could not load a linked message: {err:?}"));

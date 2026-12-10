@@ -279,7 +279,7 @@ async fn pick(title: &str) -> Option<Set> {
    }
    let row = |set: &Set| Choice { label: set.label.clone(), icon: None, danger: false };
    let rows: Vec<Choice> = sets.iter().map(row).collect();
-   let at = choose(Some(title), None, &rows).await?;
+   let at = choose(Some(title.to_owned()), None, rows).await?;
    sets.into_iter().nth(usize::try_from(at).ok()?)
 }
 
@@ -315,11 +315,11 @@ async fn command(invocation: &Invocation) -> String {
          };
          if options.confirm {
             let message = format!("Change your profile to the set \"{}\"?", set.label);
-            let rows = [
+            let rows = vec![
                Choice { label: "Load it".to_owned(), icon: None, danger: true },
                Choice { label: "Cancel".to_owned(), icon: None, danger: false },
             ];
-            if choose(Some("Load profile set"), Some(&message), &rows).await != Some(0) {
+            if choose(Some("Load profile set".to_owned()), Some(message), rows).await != Some(0) {
                return "Nothing changed".to_owned();
             }
          }
