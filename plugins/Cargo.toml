@@ -10,6 +10,7 @@ members  = [
    "hc-copy-sticker-link",
    "hc-copy-user-mention",
    "hc-copy-user-url",
+   "hc-forward-meta",
    "hc-mocha-look",
    "hc-new-user-indicator",
    "hc-normalize-links",
