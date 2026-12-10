@@ -35,3 +35,4 @@
 - Plus Reacts: ported from Equicord's BetterPlusReacts.
 - Poll Details: ported from Equicord's BetterPollDetails.
 - Time Mention: ported from Equicord's BetterTimeMention.
+- Pin Without Asking: ported from Equicord's BypassPinPrompt.
