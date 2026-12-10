@@ -1,0 +1,66 @@
+mod logic;
+
+use std::cell::RefCell;
+
+use exports::sunbird::plugin::messages_handler::Verdict;
+use sunbird::plugin::{
+   messages::{
+      SendHook,
+      hook_send,
+   },
+   types::Place,
+};
+
+#[derive(sunbird_sdk::Settings)]
+struct Options {
+   #[setting(
+      key = "onlyMessages",
+      title = "Only message links",
+      description = "Change only links to messages and channels. Off changes every Canary and PTB link",
+      default = true
+   )]
+   only_messages: bool,
+   #[setting(
+      key = "oldDomain",
+      title = "Fix discordapp.com",
+      description = "Also turn old discordapp.com links into discord.com",
+      default = true
+   )]
+   old_domain:    bool,
+}
+
+thread_local! {
+   static HOOK: RefCell<Option<SendHook>> = const { RefCell::new(None) };
+}
+
+struct NormalizeLinks;
+
+#[sunbird_sdk::plugin(
+   settings: Options,
+   grants: [messages],
+   description: "Points Canary and PTB message links you send at discord.com, so they open for everyone",
+   version: "0.1.0",
+   author: "DavidHiFi",
+)]
+impl Plugin for NormalizeLinks {
+   async fn init() -> Result<(), String> {
+      HOOK.set(Some(hook_send(0)));
+      Ok(())
+   }
+
+   fn send(_tag: u32, text: String, _place: Place) -> Verdict {
+      if !text.contains("discord") {
+         return Verdict::Keep;
+      }
+      let options = Options::load();
+      let fixed = logic::normalize(&text, logic::Rules {
+         only_messages: options.only_messages,
+         old_domain:    options.old_domain,
+      });
+      if fixed == text {
+         Verdict::Keep
+      } else {
+         Verdict::Replace(fixed)
+      }
+   }
+}

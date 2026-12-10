@@ -9,3 +9,4 @@
 - Copy Profile Colors: ported from HaloCord's CopyProfileColors.
 - Voice Download: ported from HaloCord's VoiceDownload.
 - New User Indicator: ported from HaloCord's NewUserIndicator.
+- Normalize Links: ported from HaloCord's NormalizeMessageLinks.
