@@ -19,3 +19,4 @@
 - Toast Notifications: ported from HaloCord's ToastNotifications.
 - Notify User Changes: ported from HaloCord's NotifyUserChanges.
 - Last Online: ported from HaloCord's LastOnline.
+- Boost Counts: ported from HaloCord's BoostCounts.

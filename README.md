@@ -68,6 +68,10 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
 
+### People and servers
+
+- **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
+
 ### Look
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.

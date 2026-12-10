@@ -4,6 +4,7 @@
 # Each Rust plugin is listed by name, so a half-written or script-only folder
 # (like hc-deck, a single .js file) never breaks the build. Add new crates here.
 members  = [
+   "hc-boost-counts",
    "hc-copy-file-contents",
    "hc-copy-media-link",
    "hc-copy-profile-colors",
