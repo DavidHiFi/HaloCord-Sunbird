@@ -1,0 +1,11 @@
+- **Owner Crown:** new plugin, ported from Vencord's ForceOwnerCrown.
+- **Fast Delete Channels:** new plugin, ported from Equicord's FastDeleteChannels, ships switched off.
+- **Friend Invites:** new plugin, ported from Vencord's FriendInvites, ships switched off.
+- **Custom Commands:** new plugin, ported from Vencord's CustomCommands, ships switched off.
+- **Content Warning:** new plugin, ported from Equicord's ContentWarning.
+- **Duplicate Category:** new plugin, ported from Equicord's DuplicateCategory, ships switched off.
+- **Friendship Ranks:** new plugin, ported from Equicord's FriendshipRanks.
+- **Custom Folder Icons:** new plugin, ported from Equicord's CustomFolderIcons.
+- **GitHub Repos:** new plugin, ported from Equicord's GitHubRepos, ships switched off.
+- **Ghosted:** new plugin, ported from Equicord's Ghosted.
+- **GIF Collections:** new plugin, ported from Equicord's GifCollections, ships switched off.
