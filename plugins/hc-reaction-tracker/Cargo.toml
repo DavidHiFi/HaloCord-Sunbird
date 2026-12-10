@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Notifications"
+blurb   = '''**Reaction Tracker:** counts who reacts to your messages (with one emoji, or any), and where; `/reactionstats` shows the top people and channels. Off at first.'''

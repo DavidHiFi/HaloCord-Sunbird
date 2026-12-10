@@ -1,0 +1,33 @@
+- **Zero Width Sanitizer:** ported from TestCord's ZeroWidthSanitizer.
+- **Wiki Lookup:** ported from TestCord's WikiLookup.
+- **Roblox Filter:** ported from TestCord's RobloxFilter. Holding Shift to override is now an override word, and the AutoMod word check holds the message back with a note in place of a confirm box.
+- **Small Caps:** ported from TestCord's SmallCaps.
+- **Space Out:** ported from TestCord's SpaceOut.
+- **Starify:** ported from TestCord's Starify.
+- **Vaporwave Text:** ported from TestCord's VaporwaveText.
+- **Vibe Check:** ported from TestCord's VibeCheck.
+- **Ship Calc:** ported from TestCord's ShipCalc.
+- **Sent From My Uname:** ported from TestCord's SentFromMyUname. Sunbird cannot read uname or a user agent, so the automatic signature names Sunbird and the system instead.
+- **Restart Button:** ported from HaloCord's RestartButton.
+- **Role Duplication:** copy a role in this server or into another with `/duplicaterole`. Off by default, because it changes the server.
+- **View Raw Variant:** view or copy the raw data of a person, channel or server from its right-click menu.
+- **Roles Nahuy:** see where a role has its own channel rules with `/roleoverwrites`.
+- **User Flags:** label people with /flag; the label shows under their messages.
+- **Relationship Indicators:** friend and blocked icons after names.
+- **User Notes:** unlimited notes on people, with search and import from Discord's notes.
+- **Reaction Tracker:** see who reacts to your messages most with /reactionstats.
+- **Server Backup:** ported from TestCord's ServerBackup. Restore only adds roles and channels and never wipes the target server first.
+- **Silent Edit:** ported from TestCord's SilentEdit.
+- **Slowmode Queue:** ported from TestCord's SlowmodeQueue. Replies and attachments in held messages are not kept, and the message box is not unlocked.
+- **Spotify Activity Toggle:** ported from TestCord's SpotifyActivityToggle.
+- **Summarize AI:** ported from TestCord's SummarizeAI. Bring your own AI key.
+- **Testfetch:** ported from TestCord's Testfetch.
+- **Time Alog:** ported from TestCord's TimeAlog.
+- **Translate Premium:** ported from TestCord's TranslatePremium.
+- **Tsundere Talk:** ported from TestCord's TsundereTalk. Bring your own AI key.
+- **Voice Server Info:** ported from TestCord's VoiceServerInfo.
+- **Wakatime:** ported from TestCord's Wakatime. Bring your own WakaTime key.
+- **Wellbeing:** ported from TestCord's Wellbeing.
+- **Word Bomb:** ported from TestCord's WordBomb, without auto-typing or AI definitions.
+- **Yaoi:** ported from TestCord's Yaoi.
+- **Yuri:** ported from TestCord's Yuri.

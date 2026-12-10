@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**User Flags:** `/flag` puts a coloured label (danger, warning, info or positive) under someone's messages. Off at first.'''

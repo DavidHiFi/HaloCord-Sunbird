@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Role Duplication:** `/duplicaterole` copies a role, with its colour, permissions and icon, in this server or into another one you manage. Off at first.'''

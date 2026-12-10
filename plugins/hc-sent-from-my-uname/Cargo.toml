@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Sent From My Uname:** signs messages you send with Sent from my and Sunbird's version and your system, or your own text, with a skip word and a channel list. It changes what you send, so it is off at first.'''

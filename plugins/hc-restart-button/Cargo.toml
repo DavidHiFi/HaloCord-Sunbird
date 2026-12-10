@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Look"
+blurb   = '''**Restart Button:** a button at the top right of the channel header that restarts Discord, with an optional confirm box and an optional Ctrl+Shift shortcut. On at first.'''

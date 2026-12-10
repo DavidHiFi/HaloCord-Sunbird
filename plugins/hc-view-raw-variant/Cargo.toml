@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Copy things"
+blurb   = '''**View Raw Variant:** View raw in the right-click menu of people, channels and servers, to read or copy their raw data.'''
