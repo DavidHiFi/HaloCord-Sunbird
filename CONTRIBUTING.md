@@ -68,7 +68,7 @@ After `cargo hcs install`, turn the plugin on in **User Settings > Sunbird Setti
 
 - The maintainer reviews every pull request. Expect questions or small change requests.
 - A pull request merges only when every check passes, as a real merge commit, and its branch is deleted afterwards. `main` is never force-pushed.
-- There is no CI that builds pull requests yet, so the checklist above is the gate. Paste what you ran.
+- GitHub runs the same checks on every pull request (the `Checks` workflow). Run them locally first, paste what you ran, and wait for `Checks` to go green before asking for a merge. Clippy warnings fail the run.
 
 ## Automation you will see
 

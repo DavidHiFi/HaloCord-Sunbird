@@ -24,6 +24,7 @@ HaloCord-Sunbird is HaloCord's plugins and MochaCord look, rebuilt for [Sunbird]
 | `streamdeck/` | The Stream Deck plugin (Node.js) that talks to `hc-deck`. |
 | `docs/port-plan.md` | Which HaloCord plugins port, which need work, which cannot come across, and why. |
 | `CHANGELOG.md` | An `Unreleased` section that every user-facing change adds a line to. |
+| `.github/workflows/checks.yml` | Runs `cargo test`, `cargo clippy --all-targets -- -D warnings` and `cargo hcs build` on every pull request and every push to `main`; the built plugins are kept as a run artifact for 7 days. |
 | `.github/workflows/release-scan.yml` | Checksums and VirusTotal results for each published release. |
 
 The repo root is a host workspace (`crates/*` only). `plugins/` is a separate workspace that only builds for wasm, so never add a plugin to the root `Cargo.toml`.
@@ -60,7 +61,7 @@ All three must pass, with no new clippy warnings in code you touched:
 
 When you changed a plugin's `logic.rs`, also build and run its tests with the `rustc --test` line above. When you changed `streamdeck/` or `plugins/hc-deck/`, also run `node --test streamdeck/test/`.
 
-There is no CI that builds pull requests yet, so these local checks are the gate. Say in the PR which ones you ran.
+GitHub runs the same three checks on every pull request (the `Checks` workflow). Run them locally first anyway, say in the PR which ones you ran, and never merge while `Checks` is red. Clippy warnings fail the run.
 
 ## How plugins are built
 
