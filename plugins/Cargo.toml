@@ -17,6 +17,7 @@ members  = [
    "hc-forward-meta",
    "hc-freaky",
    "hc-grammar",
+   "hc-grammar-fix",
    "hc-last-online",
    "hc-message-fetch-timer",
    "hc-mocha-look",

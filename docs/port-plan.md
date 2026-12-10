@@ -72,3 +72,4 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 - Embed Builder (`plugins/hc-embed-builder`): slash commands that reply with embed JSON and copy it; the site link is a setting.
 - Freaky (`plugins/hc-freaky`): slash command that sends as you, so it ships off; ending emojis and chance are settings.
 - Grammar (`plugins/hc-grammar`): send hook; fixes the original blocking every capital when its block list was empty.
+- Grammar Fix (`plugins/hc-grammar-fix`): send hook; the original's dictionary link is gone, so the list is a setting plus an optional link you choose; links are never capitalised.

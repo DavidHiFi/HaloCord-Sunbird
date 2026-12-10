@@ -24,3 +24,4 @@
 - Embed Builder: ported from TestCord's EmbedBuilder.
 - Freaky: ported from TestCord's Freaky.
 - Grammar: ported from TestCord's Grammar.
+- Grammar Fix: ported from TestCord's GrammarFix.
