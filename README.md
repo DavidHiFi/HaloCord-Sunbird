@@ -90,6 +90,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 - **Profile Media:** right-click a person to open or copy their avatar or banner at full size, PNG, WebP or JPG, with an optional server profile.
+- **Leave All Groups:** leaves all your group DMs at once from /leavegroups or a server's right-click menu. Asks first with the groups named, leaves quietly where Discord allows, keeps groups you own and any you list, waits between groups and retries when Discord says slow down. Ships switched off.
 
 ### Look
 

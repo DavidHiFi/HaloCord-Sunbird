@@ -22,6 +22,7 @@ members  = [
    "hc-grammar-fix",
    "hc-icon-export",
    "hc-last-online",
+   "hc-leave-all-groups",
    "hc-leet-text",
    "hc-message-cleaner",
    "hc-message-fetch-timer",
