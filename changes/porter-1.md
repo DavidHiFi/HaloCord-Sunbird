@@ -1,1 +1,2 @@
 - **Owner Crown:** new plugin, ported from Vencord's ForceOwnerCrown.
+- **Fast Delete Channels:** new plugin, ported from Equicord's FastDeleteChannels, ships switched off.
