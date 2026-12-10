@@ -4,6 +4,7 @@
 # Each Rust plugin is listed by name, so a half-written or script-only folder
 # (like hc-deck, a single .js file) never breaks the build. Add new crates here.
 members  = [
+   "hc-antilog-premium",
    "hc-better-blocked-users",
    "hc-boost-counts",
    "hc-copy-file-contents",
@@ -15,12 +16,18 @@ members  = [
    "hc-dead-members",
    "hc-forward-meta",
    "hc-last-online",
+   "hc-lyrics-status",
+   "hc-message-burst",
    "hc-message-fetch-timer",
    "hc-mocha-look",
+   "hc-mute-all-servers",
    "hc-new-user-indicator",
    "hc-normalize-links",
    "hc-notify-user-changes",
+   "hc-pause-invites-forever",
+   "hc-purge-dms",
    "hc-quick-mention",
+   "hc-quick-msg",
    "hc-reaction-logger",
    "hc-song-link",
    "hc-toast-notifications",

@@ -21,3 +21,10 @@
 - Last Online: ported from HaloCord's LastOnline.
 - Boost Counts: ported from HaloCord's BoostCounts.
 - Blocked List: ported from HaloCord's BetterBlockedUsers.
+- Mute All Servers: ported from HaloCord's MuteAllServers. Switched off by default.
+- Pause Invites Forever: ported from HaloCord's PauseInvitesForever. Switched off by default.
+- Quick Msg: ported from HaloCord's QuickMsg. Switched off by default.
+- Message Burst: ported from HaloCord's MessageBurst. Switched off by default.
+- AntiLog Premium: ported from HaloCord's AntilogPremium. Switched off by default.
+- Lyrics Status: ported from HaloCord's LyricsStatus. Switched off by default.
+- Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
