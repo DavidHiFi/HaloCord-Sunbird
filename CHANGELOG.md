@@ -33,3 +33,4 @@
 - In Role: ported from Equicord's InRole.
 - Mutual Group DMs: ported from Vencord's MutualGroupDMs.
 - Polish Wording: ported from Equicord's PolishWording.
+- I Remember You: ported from Equicord's IRememberYou.
