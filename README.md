@@ -67,6 +67,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **First Message Guard:** holds back your first message after you move to another channel, puts it back in the box, and sends it when you press Enter again. Off until you switch it on.
 - **Nyaaa:** turns what you send into cute nya speak with faces and tildes, `!Atlas` on its own becomes Atlas-chan~, and `/nyaaa` sends one line of it. Ctrl+Alt+N pauses it. Off until you switch it on.
 - **Message Statistics:** counts the messages you send each day, and `/mystats` shows today, the week, month and year, your best day, average and streak against a daily goal. Counts stay on this computer.
+- **OpSec:** autocorrects the messages you send in English, and Italian if you switch it on: contractions, about 500 common misspellings and joined words, punctuation, spaces, capitals and a closing full stop. Code, links, mentions and emoji are left alone. Ships off.
 
 ### Voice
 

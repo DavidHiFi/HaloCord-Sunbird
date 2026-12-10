@@ -33,3 +33,4 @@
 - First Message Guard: ported from TestCord's FirstMessageGuard.
 - Nyaaa: ported from TestCord's Nyaaa.
 - Message Statistics: ported from TestCord's messageStatistics.
+- OpSec: ported from TestCord's OpSec.
