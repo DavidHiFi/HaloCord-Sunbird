@@ -68,6 +68,7 @@ There is no release yet. Until there is, build the plugins yourself:
 
 ### Look
 
+- **Plain Folder Icon:** shows one plain folder picture on each server folder in place of the four small server icons, tinted by the folder's colour when the picture link asks for it.
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
 
 ### Stream Deck

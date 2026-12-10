@@ -39,6 +39,10 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 15. Auto Camera Off: needs to change the outgoing voice state (gateway send hook, desktop only). Fake Voice is done inside the Stream Deck plugin (`plugins/hc-deck`): fake mute, deafen and camera rewrite the outgoing voice state, cut mic mutes for real while others still see you unmuted, and fake game adds a game to your presence. Fake stream cannot work: Phoenix gives plugins no way to announce a stream without really sharing a screen, so the key shows N/A.
 16. Lyrics Status: needs the http grant and Discord's custom status call. Large; its own pass.
 
+## Vencord and Equicord ports (porter-2)
+
+- Plain Folder Icon (partial): draws one picture on each server folder. Phoenix gives plugins no way to draw its own folder glyph in the folder colour, so the picture comes from a web link (Twemoji's folder by default). Fork change `new:plain-folder-glyph` would close the gap.
+
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).
