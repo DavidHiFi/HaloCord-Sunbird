@@ -310,7 +310,7 @@ struct MuteAllServers;
 #[sunbird_sdk::plugin(
    platform: "desktop",
    settings: Options,
-   grants: [discord_write],
+   grants: [gateway, discord_write],
    enabled: false,
    warning: "Changes the notification settings of every server you are in when you use it",
    description: "Adds Mute All Servers & Mark As Read to a server's menu: mutes every server with no end date and clears their unread marks",
