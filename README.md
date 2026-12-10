@@ -54,8 +54,12 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **At Someone:** turns @someone in a message you send into a mention of a random person in the channel. Ships switched off.
 - **Better Invites:** shows who sent an invite and when it expires under the message, and can preview a server before joining. Ships switched off.
+- **Content Warning:** hides messages holding words you pick under a spoiler until you click them, attachments included.
+- **Custom Commands:** your own slash commands that send a saved message, with `{{blanks}}` to fill in and an option to show it only to you.
 - **Dead Members:** marks messages from people who have since left the server.
 - **Forward Details:** shows under a forwarded message which channel and server it came from and when it was first sent, with a jump link.
+- **Ghosted:** a ghost counter at the top of the server list and a ghost beside the names of people whose DMs you have not answered, with a list to open or clear them.
+- **GIF Collections:** right-click a GIF in the GIF picker to add it to a collection, then pick from your collections in their own window, with rename, move, import, export and reset.
 - **Google That:** a `/googlethat` command that sends a search link for what you type, on Google or nine other engines or your own. Ships switched off.
 - **Hop On:** opens Fortnite (or any link you set) when someone in the channel you have open says "hop on fortnite" or matches your own pattern. Ships switched off.
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
@@ -90,7 +94,14 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Cancel Friend Request:** right-click someone you sent a friend request to and cancel it. Ships switched off.
+- **Custom Folder Icons:** sets a custom picture on any server folder from the right-click menu of a server inside it.
+- **Duplicate Category:** a Duplicate Category row on a category's right-click menu makes a new category with the same name and, if you like, the same permissions.
+- **Fast Delete Channels:** a Delete Channel Now row on a channel's right-click menu that deletes it without the confirm box.
+- **Friend Invites:** `/create-friend-invite`, `/view-friend-invites` and `/revoke-friend-invites`, answered only to you.
+- **Friendship Ranks:** shows how long you have been friends with someone as a rank, from Sprout to Besties, beside names and on a friend's right-click menu.
+- **GitHub Repos:** shows a person's public GitHub repositories, with stars, languages and their organizations, from their connected GitHub account.
 - **Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.
+- **Owner Crown:** shows the crown next to the server owner in the member list, even in large servers where Discord leaves it out.
 - **Show Connections:** a person menu row that lists their connected accounts, each opening its page or copying its name, with GitHub organizations on request.
 
 ### Account tools

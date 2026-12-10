@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Owner Crown:** new plugin, ported from Vencord's ForceOwnerCrown.
+- **Fast Delete Channels:** new plugin, ported from Equicord's FastDeleteChannels, ships switched off.
+- **Friend Invites:** new plugin, ported from Vencord's FriendInvites, ships switched off.
+- **Custom Commands:** new plugin, ported from Vencord's CustomCommands, ships switched off.
+- **Content Warning:** new plugin, ported from Equicord's ContentWarning.
+- **Duplicate Category:** new plugin, ported from Equicord's DuplicateCategory, ships switched off.
+- **Friendship Ranks:** new plugin, ported from Equicord's FriendshipRanks.
+- **Custom Folder Icons:** new plugin, ported from Equicord's CustomFolderIcons.
+- **GitHub Repos:** new plugin, ported from Equicord's GitHubRepos, ships switched off.
+- **Ghosted:** new plugin, ported from Equicord's Ghosted.
+- **GIF Collections:** new plugin, ported from Equicord's GifCollections, ships switched off.
 - **For contributors:** new plugins need no line in the plugin list, README or CHANGELOG. Each plugin carries its README line in `[package.metadata.hcs]`, each pull request adds a note in `changes/`, and a job writes both lists after the merge.
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.
