@@ -29,3 +29,4 @@
 - Lyrics Status: ported from HaloCord's LyricsStatus. Switched off by default.
 - Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
 - Show Connections: ported from Vencord's ShowConnections.
+- At Someone: ported from Equicord's AtSomeone.

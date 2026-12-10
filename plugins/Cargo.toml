@@ -5,6 +5,7 @@
 # (like hc-deck, a single .js file) never breaks the build. Add new crates here.
 members  = [
    "hc-antilog-premium",
+   "hc-at-someone",
    "hc-better-blocked-users",
    "hc-boost-counts",
    "hc-copy-file-contents",

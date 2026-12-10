@@ -44,6 +44,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 ## Vencord and Equicord ports (porter-1)
 
 - Show Connections (partial): a person menu row opens a page of their connected accounts. Phoenix has no profile slot for plugins, so the list cannot sit inside the profile popout itself (fork K).
+- At Someone: the send hook swaps @someone for a random member's mention, with `:` autocomplete for the word. Ships switched off because it changes what you send.
 
 ## Cannot port (and why)
 
