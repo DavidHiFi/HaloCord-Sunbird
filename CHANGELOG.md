@@ -46,3 +46,4 @@
 - Message Tags: ported from TestCord's MessageTags.
 - Femboy Command: ported from TestCord's FemboyCommand.
 - Mutual Server Members: ported from TestCord's MutualServerMembers.
+- Mini Games: ported from TestCord's MiniGames.

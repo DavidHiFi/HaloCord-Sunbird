@@ -32,6 +32,7 @@ members  = [
    "hc-message-statistics",
    "hc-message-tags",
    "hc-metadata-scanner",
+   "hc-mini-games",
    "hc-mocha-look",
    "hc-mod-alert",
    "hc-mute-unmute-servers",
