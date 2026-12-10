@@ -30,3 +30,4 @@
 - Ingtoninator: ported from Equicord's Ingtoninator.
 - Reply Ping Control: ported from Equicord's ReplyPingControl.
 - Ping Notifications: ported from Equicord's PingNotifications.
+- In Role: ported from Equicord's InRole.

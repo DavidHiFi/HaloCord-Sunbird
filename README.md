@@ -64,6 +64,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **Reply Ping Control:** choose whether replies to your messages ping you: always, never from people you list, or always from people you list.
 - **Ping Notifications:** a desktop banner when you are pinged, get a DM, or a friend talks in a server, with the channel name and @names filled in. Skips muted servers, muted channels, blocked people and the channel you are reading. Ships off so it does not double up with Toast Notifications.
+- **In Role:** `/inrole` or the menu on a message that mentions a role opens a page of who has that role, with Mention and Copy ID on each row. Lists the members this client has loaded.
 
 ### Voice
 

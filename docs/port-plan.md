@@ -50,6 +50,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Ingtoninator: done. The send hook changes the text; the composer button needs the composer-actions slot, which this build may lack, so `/ingtoninator` flips it too. Ships off because it changes what you send.
 - Reply Ping Control: done. Changes the mentions on incoming replies to you as they arrive (gateway rewrite), so nothing is sent.
 - Ping Notifications: done. Mutes come from the cache (server mute, channel and category overrides). Not ported: the Do Not Disturb check, since plugins cannot read your status yet.
+- In Role: done. `/inrole` plus a message menu row for role mentions. Not ported: the row on a role's own right-click menu, since plugins cannot add to role menus yet.
 
 ## Cannot port (and why)
 
