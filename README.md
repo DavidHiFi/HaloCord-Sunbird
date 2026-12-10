@@ -110,7 +110,7 @@ Thanks for every star.
 - **Author:** Myself, [DavidHiFi](https://github.com/DavidHiFi)
 
 <!-- contributors:start -->
-- **Team:** [SickoHours](https://github.com/SickoHours), [Zak](https://github.com/ZakJavaScript) and [Kurtzon](https://github.com/kurtzonaudio). Who does what is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+- **Contributors:** [SickoHours](https://github.com/SickoHours), [Zak](https://github.com/ZakJavaScript) and [Kurtzon](https://github.com/kurtzonaudio). Who does what is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 - **AI coding agents:** [Claude Code](https://github.com/anthropics/claude-code)
 
 <p>
