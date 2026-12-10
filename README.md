@@ -58,6 +58,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **At Someone:** turns @someone in a message you send into a mention of a random person in the channel. Ships switched off.
 - **Better Invites:** shows who sent an invite and when it expires under the message, and can preview a server before joining. Ships switched off.
+- **Plus Reacts:** the number of plus signs before an emoji picks the message to react to, so `+++:emoji:` reacts to the third newest. Ships switched off.
 
 ### Voice
 

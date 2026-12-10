@@ -47,6 +47,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - At Someone: the send hook swaps @someone for a random member's mention, with `:` autocomplete for the word. Ships switched off because it changes what you send.
 - Better Invites: inviter and expiry under each invite, and a preview row that joins the server as a guest. Ships switched off because the preview joins on your account.
 - Better Mutual Servers (partial): the list opens as a page from the person menu, with join dates and top roles. The profile tab needs a profile slot on Desktop (fork K).
+- Better Plus Reacts: the send hook turns `+:emoji:` into a reaction on the newest message, one more plus per message further back. Ships switched off because it reacts on your account.
 
 ## Cannot port (and why)
 

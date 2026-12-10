@@ -9,6 +9,7 @@ members  = [
    "hc-better-blocked-users",
    "hc-better-invites",
    "hc-better-mutual-servers",
+   "hc-better-plus-reacts",
    "hc-boost-counts",
    "hc-copy-file-contents",
    "hc-copy-media-link",

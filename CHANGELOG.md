@@ -32,3 +32,4 @@
 - At Someone: ported from Equicord's AtSomeone.
 - Better Invites: ported from Equicord's BetterInvites.
 - Mutual Servers: ported from Equicord's BetterMutualServers.
+- Plus Reacts: ported from Equicord's BetterPlusReacts.
