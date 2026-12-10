@@ -1,0 +1,31 @@
+# HaloCord-Sunbird plugins, each built for wasm and packed by Sunbird's plugin-pack.
+# Build them with `cargo hcs build` from the repo root.
+[workspace]
+# Each Rust plugin is listed by name, so a half-written or script-only folder
+# (like hc-deck, a single .js file) never breaks the build. Add new crates here.
+members  = [
+   "hc-copy-media-link",
+   "hc-copy-sticker-link",
+   "hc-copy-user-mention",
+   "hc-copy-user-url",
+   "hc-mocha-look",
+   "hc-quick-mention",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "EUPL-1.2"
+publish = false
+
+[workspace.dependencies]
+hcs-logic   = { path = "../crates/hcs-logic" }
+# Pinned to a Sunbird commit; `cargo hcs build` uses plugin-pack from the same one.
+sunbird-sdk = { git = "https://github.com/sunbird-tools/sunbird", rev = "19fe2220b6dcb145f8759cbd8ea95a6a32f3d43f" }
+
+[profile.release]
+codegen-units = 1
+lto           = true
+opt-level     = "z"
+panic         = "abort"
+strip         = true

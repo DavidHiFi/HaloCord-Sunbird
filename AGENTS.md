@@ -2,19 +2,18 @@
 
 Read this before changing anything here. The owner's global rules still apply on top.
 
-## First run after "Use this template"
-
-1. Replace every `<...>` and `REPO` in `README.md` and `CONTRIBUTING.md`, then delete their
-   template comments.
-2. Pick the license (see the `github-repo-standard` skill). MIT is in place by default.
-3. Fill in the "This repo" section below and delete this list.
-
 ## This repo
 
-- What it is: <one line>
-- Build: <command>
-- Check before every push: <command>
-- Release asset: <file name and how it is built>
+- What it is: HaloCord's plugins and MochaCord look, rebuilt as Rust/wasm plugins for Sunbird (sunbird-tools/sunbird) on Discord's native Phoenix client. License EUPL-1.2, same as Sunbird.
+- Layout: `plugins/hc-<name>/` one plugin crate each (own workspace, wasm, nightly from `plugins/rust-toolchain.toml`); `crates/hcs-logic/` shared pure logic with tests; `crates/hcs/` the `cargo hcs` tool. New plugin crates go in the `members` list of `plugins/Cargo.toml` (named, not a glob, so half-written folders and the script plugin `hc-deck` never break the build).
+- Build: `cargo hcs build` (packs every plugin into `dist/`; fetches plugin-pack and wasm-opt into `.tools/` once).
+- Check before every push: `cargo test`, `cargo clippy --all-targets`, `cargo hcs build`.
+- Load into a running Sunbird: `cargo hcs install` (debug shell PUT when its token exists, else a copy into Sunbird's plugin folder for the next start).
+- Release asset: the `dist/hc-*.wasm` files, attached one per plugin.
+- Sunbird pin: the `rev` in `plugins/Cargo.toml` and `SUNBIRD_REV` in `crates/hcs/src/main.rs` move together, to a commit on Sunbird's main.
+- Never commit Discord or Phoenix binaries, Sunbird's `debug-shell-token`, or anything from Discord's local storage.
+- Every plugin setting has a plain title, a one-line description and a default. Plugin logic that needs no Discord goes in `hcs-logic` or a `logic.rs` with tests.
+- The port plan is `docs/port-plan.md`: keep it in step when a plugin lands or a plan changes.
 
 ## How changes land
 

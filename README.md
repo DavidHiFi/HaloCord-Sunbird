@@ -1,21 +1,15 @@
-<!--
-Template for every public DavidHiFi README. Replace each <...>. Delete sections that do not apply
-(Notes, reference blocks, the affiliation footer), never the required ones. Remove this comment.
-REPO = the repo name exactly as on GitHub, for example T6-QoL.
-The Ko-fi link never appears in the README: it is the sidebar Sponsor button from .github/FUNDING.yml.
--->
 <div align="center">
 
-<img src="<docs/images/preview.png or a release image>" alt="<what the image shows>" width="100%">
+<img src="docs/images/preview.png" alt="HaloCord-Sunbird: plugins for Sunbird, the mod for Discord's native desktop client" width="100%">
 
-# <Project name>
+# HaloCord-Sunbird
 
-**<What it is, in one plain line, naming the thing it works with.>**
+**HaloCord's plugins and MochaCord look, rebuilt for [Sunbird](https://github.com/sunbird-tools/sunbird) on Discord's native desktop client.**
 
-<At most one more line: the two or three things people come for.>
+Small, fast Rust plugins. Every label, colour and choice is a setting.
 
-<a href="https://github.com/DavidHiFi/REPO/releases/latest">
-<img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20DOWNLOAD%20LATEST%20RELEASE-2EA043?style=for-the-badge&labelColor=161B22" alt="Download the latest release" height="42">
+<a href="#installation">
+<img src="https://img.shields.io/badge/%F0%9F%9A%A7%20IN%20DEVELOPMENT-2EA043?style=for-the-badge&labelColor=161B22" alt="In development: read the install guide" height="42">
 </a>
 <a href="https://discord.gg/PETWgTfS9x">
 <img src="https://img.shields.io/badge/JOIN%20THE%20DISCORD-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=161B22" alt="Join the Discord server" height="42">
@@ -23,18 +17,9 @@ The Ko-fi link never appears in the README: it is the sidebar Sponsor button fro
 
 <br><br>
 
-<img src="https://img.shields.io/github/v/release/DavidHiFi/REPO?style=flat-square&label=version&color=8957E5&labelColor=161B22" alt="Latest version">
-<img src="https://img.shields.io/github/downloads/DavidHiFi/REPO/total?style=flat-square&label=downloads&color=1F6FEB&labelColor=161B22" alt="Total downloads">
+<img src="https://img.shields.io/github/license/DavidHiFi/HaloCord-Sunbird?style=flat-square&label=license&color=8957E5&labelColor=161B22" alt="License: EUPL-1.2">
 <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-DB6D28?style=flat-square&labelColor=161B22" alt="Platforms: Windows and Linux">
-<a href="https://github.com/DavidHiFi/REPO/releases/latest"><img src="https://img.shields.io/badge/scanned-VirusTotal%20%2B%20SHA--256-394EFF?style=flat-square&logo=virustotal&logoColor=white&labelColor=161B22" alt="Every release file is scanned on VirusTotal and listed with its SHA-256 checksum"></a>
-
-<!-- No release yet? Use these instead of the button and the first two badges:
-<a href="#installation">
-<img src="https://img.shields.io/badge/%F0%9F%93%96%20INSTALL%20GUIDE-2EA043?style=for-the-badge&labelColor=161B22" alt="Read the install guide" height="42">
-</a>
-<img src="https://img.shields.io/github/license/DavidHiFi/REPO?style=flat-square&label=license&color=8957E5&labelColor=161B22" alt="License">
-Keep the Discord button. Drop the VirusTotal badge until the first release.
--->
+<img src="https://img.shields.io/badge/needs-Sunbird-1F6FEB?style=flat-square&labelColor=161B22" alt="Needs Sunbird">
 
 </div>
 
@@ -42,32 +27,67 @@ Keep the Discord button. Drop the VirusTotal badge until the first release.
 
 ## Installation
 
-1. <step>
-2. <step>
+There is no release yet. Until there is, build the plugins yourself:
+
+1. Install [Sunbird](https://sunbird.tools) and sign in to Discord through it.
+2. Install [Rust](https://rustup.rs). The right nightly toolchain installs itself on the first build.
+3. Clone this repo and run `cargo hcs build` in it. The plugins land in `dist/`.
+4. Run `cargo hcs install`. With Sunbird's developer shell on, each plugin loads straight away. Otherwise they are copied into Sunbird's plugin folder and load the next time Sunbird starts.
+5. Turn each plugin on and change its settings in **User Settings > Sunbird Settings > Plugins**.
 
 ## Features
 
-### <Category>
+### Copy things
 
-- **<Label>:** <what the user gets, one line>.
+- **Copy User Mention:** a row on a person's right-click menu that copies their `<@id>` mention.
+- **Copy User URL:** copies a link to a person's profile, as a web link or a `discord://` app link, with no preview card when pasted.
+- **Copy Media Link:** copies the links of every picture, video and file in a message, with the choice of original or proxy links.
+- **Copy Sticker Link:** copies a sticker's picture link at the size you pick, or its animation file.
+
+### Chat
+
+- **Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.
+
+### Look
+
+- **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
 
 ## Notes
 
 > [!NOTE]
-> **<Short bold lead.>** <One or two sentences.>
+> **Early days.** These are the first plugins of a bigger port. The plan, with what ports cleanly, what needs work and what cannot come across, is in [docs/port-plan.md](docs/port-plan.md).
+
+> [!IMPORTANT]
+> **Stereo and voice.** HaloCord's stereo patcher (stereo, more channels, higher bitrate, untouched audio) is coming as its own plugin. Its settings will sit with Discord's Voice & Video settings.
+
+> [!WARNING]
+> **Client mods break Discord's terms.** Sunbird and these plugins change how the Discord client behaves. Use them at your own risk.
 
 <details>
 <summary><b>Building from source</b></summary>
 
 <br>
 
-<Requirements and the commands, exactly as the repo runs them.>
+You need Rust with `rustup`. The plugins build for `wasm32-unknown-unknown` on the nightly toolchain pinned in `plugins/rust-toolchain.toml`, the same one Sunbird uses.
+
+```sh
+cargo hcs build            # every plugin, packed into dist/
+cargo hcs build --dev      # keeps panic messages, for debugging
+cargo hcs build hc-mocha-look
+cargo hcs install          # load or copy into Sunbird
+cargo hcs status           # is Sunbird's developer shell up?
+cargo test                 # the shared plugin logic
+```
+
+The first build installs Sunbird's `plugin-pack` and downloads Binaryen's `wasm-opt` into `.tools/`. Set `WASM_OPT` to use a `wasm-opt` you already have. No build step opens a window.
+
+The plain logic each plugin uses (mentions, links, sticker sizes, the theme colours) lives in `crates/hcs-logic`. It is tested on your own machine, so `cargo test` needs no Discord.
 
 </details>
 
 ## Contributing
 
-<One line naming what helps on this repo: bug reports with logs, screenshots, pull requests.>
+Bug reports with Sunbird's log, ideas for HaloCord plugins to bring across, and pull requests all help.
 
 <a href="CONTRIBUTING.md">
 <img src="https://img.shields.io/badge/%F0%9F%A4%9D%20HOW%20TO%20CONTRIBUTE-8957E5?style=for-the-badge&labelColor=161B22" alt="How to contribute" height="36">
@@ -75,13 +95,13 @@ Keep the Discord button. Drop the VirusTotal badge until the first release.
 
 ## Star history
 
-<One short thank-you line.>
+Thanks for every star.
 
-<a href="https://www.star-history.com/?repos=DavidHiFi%2FREPO&amp;type=date">
+<a href="https://www.star-history.com/?repos=DavidHiFi%2FHaloCord-Sunbird&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/REPO&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/REPO&amp;type=date" />
-    <img alt="DavidHiFi/REPO GitHub star history" src="https://api.star-history.com/chart?repos=DavidHiFi/REPO&amp;type=date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/HaloCord-Sunbird&amp;type=date&amp;theme=dark&amp;legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/HaloCord-Sunbird&amp;type=date" />
+    <img alt="DavidHiFi/HaloCord-Sunbird GitHub star history" src="https://api.star-history.com/chart?repos=DavidHiFi/HaloCord-Sunbird&amp;type=date" />
   </picture>
 </a>
 
@@ -90,33 +110,34 @@ Keep the Discord button. Drop the VirusTotal badge until the first release.
 - **Author:** Myself, [DavidHiFi](https://github.com/DavidHiFi)
 
 <!-- contributors:start -->
-<!-- People who sent code, art or fixes, linked to their GitHub. Delete this line when there are none. -->
-- **Contributors:** [<Person>](https://github.com/<Person>)
-<!-- Only the agents whose names are in this repo's Co-authored-by lines or thread history. -->
-- **AI coding agents:** [Claude Code](https://github.com/anthropics/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/anomalyco/opencode) and Halo Sparks
+- **Team:** [SickoHours](https://github.com/SickoHours), [Zak](https://github.com/ZakJavaScript) and [Kurtzon](https://github.com/kurtzonaudio). Who does what is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+- **AI coding agents:** [Claude Code](https://github.com/anthropics/claude-code)
 
 <p>
   <a href="https://github.com/DavidHiFi"><img src="https://github.com/DavidHiFi.png?size=96" width="48" height="48" alt="DavidHiFi" title="DavidHiFi"></a>
-  <a href="https://github.com/<Person>"><img src="https://github.com/<Person>.png?size=96" width="48" height="48" alt="<Person>" title="<Person>"></a>
+  <a href="https://github.com/SickoHours"><img src="https://github.com/SickoHours.png?size=96" width="48" height="48" alt="SickoHours" title="SickoHours"></a>
+  <a href="https://github.com/ZakJavaScript"><img src="https://github.com/ZakJavaScript.png?size=96" width="48" height="48" alt="Zak" title="Zak"></a>
+  <a href="https://github.com/kurtzonaudio"><img src="https://github.com/kurtzonaudio.png?size=96" width="48" height="48" alt="Kurtzon" title="Kurtzon"></a>
   <a href="https://github.com/anthropics/claude-code"><img src="https://github.com/claude.png?size=96" width="48" height="48" alt="Claude Code" title="Claude Code"></a>
 </p>
 <!-- contributors:end -->
 
 | Who | What |
 |---|---|
-| **<Name>** ([<project>](<link>)) | <Exactly what this repo uses from them.> |
+| **Sunbird** ([sunbird-tools/sunbird](https://github.com/sunbird-tools/sunbird), [sunbird.tools](https://sunbird.tools)) | The mod these plugins run in: its plugin SDK, `plugin-pack` and the plugin interface. The build settings in `plugins/` follow Sunbird's own. |
+| **Catppuccin** ([catppuccin/catppuccin](https://github.com/catppuccin/catppuccin)) | The Mocha palette behind Mocha Look's default colours. |
 
-Built on [<runtime or app>](<link>), with [<tool>](<link>) and [<tool>](<link>).
+Built on [Sunbird](https://github.com/sunbird-tools/sunbird) and [Rust](https://www.rust-lang.org), with [Binaryen](https://github.com/WebAssembly/binaryen) and [wit-bindgen](https://github.com/bytecodealliance/wit-bindgen).
 
-> Missing or wrong credit? [Open an issue](https://github.com/DavidHiFi/REPO/issues/new) and I'll fix it.
+> Missing or wrong credit? [Open an issue](https://github.com/DavidHiFi/HaloCord-Sunbird/issues/new) and I'll fix it.
 
 ## Disclaimers
 
-<AI disclosure in the owner's own wording, adjusted to the project: "Most of this project's code was developed with AI coding agents, including <agents: from git log, else Claude Code, Codex and OpenCode>. No single AI agent made the project." Add what humans made (artwork, design) only if known.>
+Most of this project's code was developed with AI coding agents, including Claude Code. No single AI agent made the project.
 
-<Anything else a user should know.>
+The plugins send nothing anywhere. They only read the messages and people you right-click, and they write to your clipboard or your message box when you pick their menu row.
 
 <div align="center">
 <br>
-<sub>Not affiliated with <company>. Requires <what the user must own>.</sub>
+<sub>Not affiliated with Discord Inc. or the Sunbird project. Requires Sunbird and a Discord account.</sub>
 </div>

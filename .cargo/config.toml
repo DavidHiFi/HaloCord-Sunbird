@@ -1,0 +1,3 @@
+[alias]
+# cargo hcs build | cargo hcs test | cargo hcs install | cargo hcs status
+hcs = "run --quiet --release -p hcs --"
