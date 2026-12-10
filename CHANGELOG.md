@@ -22,3 +22,4 @@
 - Husk: ported from Equicord's Husk.
 - Ignore Activities: ported from Vencord's IgnoreActivities.
 - I Love Spam: ported from Vencord's iLoveSpam.
+- Implicit Relationships: ported from Vencord's ImplicitRelationships.
