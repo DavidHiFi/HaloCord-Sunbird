@@ -57,6 +57,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **At Someone:** turns @someone in a message you send into a mention of a random person in the channel. Ships switched off.
+- **Better Invites:** shows who sent an invite and when it expires under the message, and can preview a server before joining. Ships switched off.
 
 ### Voice
 

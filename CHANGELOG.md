@@ -30,3 +30,4 @@
 - Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
 - Show Connections: ported from Vencord's ShowConnections.
 - At Someone: ported from Equicord's AtSomeone.
+- Better Invites: ported from Equicord's BetterInvites.
