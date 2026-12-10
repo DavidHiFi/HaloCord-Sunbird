@@ -60,6 +60,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Freaky:** `/freakytransform` sends your text in curly script letters, with a chance of a tongue or a heart on the end. Off until you switch it on.
 - **Grammar:** puts capitals after full stops and adds the apostrophe to words like dont and im as you send them, with your own skip lists. Off until you switch it on.
 - **Grammar Fix:** your own word swaps, a capital at the start and a full stop at the end of messages you send, with an optional dictionary link. Off until you switch it on.
+- **Leet Text:** `/leet` sends your text in 1337 speak, or shows it only to you. Off until you switch it on.
 
 ### Voice
 

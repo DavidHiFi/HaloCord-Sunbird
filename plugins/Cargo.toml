@@ -19,6 +19,7 @@ members  = [
    "hc-grammar",
    "hc-grammar-fix",
    "hc-last-online",
+   "hc-leet-text",
    "hc-message-fetch-timer",
    "hc-mocha-look",
    "hc-new-user-indicator",
