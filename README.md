@@ -90,6 +90,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Roles Nahuy**: `/roleoverwrites` lists every category and channel where a role has its own rules, and which channels follow their category.
 - **User Flags**: `/flag` puts a coloured label (danger, warning, info or positive) under someone's messages. Off by default.
 - **Relationship Indicators**: an icon after the names of friends and blocked people, in messages and the member list. Off by default.
+- **User Notes**: notes on people with no 500-person limit, from their right-click menu or `/note`, `/notes` to search, `/importnotes` to copy Discord's own notes in. Off by default.
 
 ### Look
 

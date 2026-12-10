@@ -35,6 +35,7 @@ members  = [
    "hc-starify",
    "hc-toast-notifications",
    "hc-user-flags",
+   "hc-user-notes",
    "hc-vaporwave-text",
    "hc-vibe-check",
    "hc-view-raw-variant",
