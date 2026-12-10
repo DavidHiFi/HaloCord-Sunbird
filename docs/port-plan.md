@@ -57,6 +57,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 | PinIcon | hc-pin-icon | Ported. Phoenix has no pinned flag in its cache, so the plugin reads `pinned` from loaded messages, the pins list and live message updates. The pin sits under the content, not in the top corner, since plugins can only draw there. |
 | MessageColors | hc-message-colors | Ported. Plugins cannot restyle text inside a message, so the colors show as swatches on a line under it instead of coloring the code in place. Reads hex (short and long), rgb(), rgba() and hsl(); skips links and code. |
 | MessageLinkEmbeds | hc-message-link-embeds | Ported. The preview is a quote drawn under the message (author, channel, text, attachment count) instead of a rich embed card, since plugins cannot draw embeds. Keeps the allow and block list. |
+| SaveFavoriteGIFs | hc-save-favorite-gifs | Ported. Copies the list to the clipboard instead of saving a text file, since plugins cannot write files. Adds a broken-links copy and GIF picker menu rows. |
 
 ## Cannot port (and why)
 

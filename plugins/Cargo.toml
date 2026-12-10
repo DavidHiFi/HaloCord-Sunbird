@@ -36,6 +36,7 @@ members  = [
    "hc-quick-mention",
    "hc-reaction-logger",
    "hc-reply-ping-control",
+   "hc-save-favorite-gifs",
    "hc-song-link",
    "hc-toast-notifications",
    "hc-universal-mention",
