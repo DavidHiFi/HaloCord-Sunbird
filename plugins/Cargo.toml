@@ -17,6 +17,7 @@ members  = [
    "hc-new-user-indicator",
    "hc-normalize-links",
    "hc-quick-mention",
+   "hc-song-link",
    "hc-voice-download",
 ]
 resolver = "3"
