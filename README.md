@@ -46,6 +46,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Copy File Contents:** a message menu row that copies the text inside an attached text or code file, so you can paste it anywhere.
 - **Copy Profile Colors:** a person menu row that copies the two colours of their profile theme, as plain hex, labelled hex or RGB.
 - **Voice Download:** a message menu row that opens or copies the audio file of a voice message.
+- **Decode Base64:** a message menu row that shows and copies the base64 text in a message, decoded.
 
 ### Chat
 
@@ -59,6 +60,14 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Tone Indicators:** explains tone tags like /j or /srs in a line under the messages that use them, with your own tags and colour as settings.
 - **Unit Converter:** a message menu row that converts metric amounts to imperial or back, as the whole message or just the conversions.
 - **Pronouns:** shows pronouns beside names in chat, from their profile or their server profile, with the format, colour and separator your choice.
+- **At Someone:** turns @someone in a message you send into a mention of a random person in the channel. Ships switched off.
+- **Better Invites:** shows who sent an invite and when it expires under the message, and can preview a server before joining. Ships switched off.
+- **Plus Reacts:** the number of plus signs before an emoji picks the message to react to, so `+++:emoji:` reacts to the third newest. Ships switched off.
+- **Poll Details:** shows each poll answer's votes and share under the poll before you vote, with optional bars.
+- **Time Mention:** a `/time` command that makes timestamps from durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00, with every timestamp style to pick from.
+- **Pin Without Asking:** Pin Now and Unpin Now rows on the message menu that skip the confirm prompt. Ships switched off.
+- **Google That:** a `/googlethat` command that sends a search link for what you type, on Google or nine other engines or your own. Ships switched off.
+- **Hop On:** opens Fortnite (or any link you set) when someone in the channel you have open says "hop on fortnite" or matches your own pattern. Ships switched off.
 
 ### Voice
 
@@ -72,11 +81,15 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
 - **Silence Users:** stops chosen people's @mentions from pinging you or adding to server badges. Their messages still show. @everyone and role pings from them can be silenced too.
 - **Reply Ping Control:** decides whether replies to your messages ping you, with lists of people who always or never ping you.
+- **Status Bypass:** still shows a banner from chosen people, channels and servers while you are on Do Not Disturb (or another status you pick). Right-click one to let it through.
 
 ### People and servers
 
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
+- **Show Connections:** a person menu row that lists their connected accounts, each opening its page or copying its name, with GitHub organizations on request.
+- **Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.
+- **Cancel Friend Request:** right-click someone you sent a friend request to and cancel it. Ships switched off.
 
 ### Account tools
 
@@ -102,6 +115,7 @@ These act as you on Discord, so each one comes switched off. Turn one on in Sunb
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
 - **Quick Theme Switcher:** steps through your themes with Ctrl+Shift and the arrow keys or `/theme` commands, from Sunbird's themes folder and theme links you list. Desktop only.
+- **Channel Badges:** colored badges at the end of each channel row: Text, Voice, Forum, Thread and the other types, plus Locked, NSFW and Rules. Every badge can be hidden, renamed and recolored.
 
 ### Stream Deck
 
