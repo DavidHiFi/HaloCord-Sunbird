@@ -91,6 +91,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **User Flags**: `/flag` puts a coloured label (danger, warning, info or positive) under someone's messages. Off by default.
 - **Relationship Indicators**: an icon after the names of friends and blocked people, in messages and the member list. Off by default.
 - **User Notes**: notes on people with no 500-person limit, from their right-click menu or `/note`, `/notes` to search, `/importnotes` to copy Discord's own notes in. Off by default.
+- **Reaction Tracker**: counts who reacts to your messages (with one emoji, or any), and where; `/reactionstats` shows the top people and channels. Off by default.
 
 ### Look
 

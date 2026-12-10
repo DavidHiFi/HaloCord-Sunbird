@@ -38,3 +38,4 @@
 - User Flags: label people with /flag; the label shows under their messages.
 - Relationship Indicators: friend and blocked icons after names.
 - User Notes: unlimited notes on people, with search and import from Discord's notes.
+- Reaction Tracker: see who reacts to your messages most with /reactionstats.
