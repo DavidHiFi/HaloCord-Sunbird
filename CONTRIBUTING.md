@@ -38,7 +38,7 @@ After `cargo hcs install`, turn the plugin on in **User Settings > Sunbird Setti
 ## Making a change
 
 1. Make a branch from `main` named `<type>/<short-name>`, where the type is `feat`, `fix`, `docs` or `chore`. For example `feat/hc-watch-user`.
-2. For a new plugin, copy the existing plugin closest to yours and follow "Adding a new plugin" in [AGENTS.md](AGENTS.md). Its name starts with `hc-`, and it goes in the `members` list in `plugins/Cargo.toml`.
+2. For a new plugin, copy the existing plugin closest to yours and follow "Adding a new plugin" in [AGENTS.md](AGENTS.md). Its name starts with `hc-`. Every `hc-*` folder is built, so there is no list to add it to.
 3. Make every label, colour, size, time and on/off choice a setting with a plain title, a one-line description and a sensible default.
 4. Put logic that needs no Discord in the plugin's `src/logic.rs` (or `crates/hcs-logic` when plugins share it), with tests.
 5. Match the code around you: 3-space indent, lines up to 100 characters, comments only where the reason is not obvious.
@@ -54,7 +54,8 @@ After `cargo hcs install`, turn the plugin on in **User Settings > Sunbird Setti
 - [ ] `node --test streamdeck/test/` passes, if you touched `streamdeck/` or `hc-deck`.
 - [ ] You loaded the plugin in a real Sunbird and used every row, command and setting it adds. Say how in the description.
 - [ ] Every new choice is a setting with a title, description and default.
-- [ ] A new or changed plugin has a line in `CHANGELOG.md` under `Unreleased` and in the README's Features list.
+- [ ] A new plugin has `[package.metadata.hcs]` (section and blurb) in its `Cargo.toml`, and every user-facing change has a note in `changes/<branch-or-plugin>.md`.
+- [ ] The diff leaves `README.md`'s plugin list, `CHANGELOG.md` and the `members` line in `plugins/Cargo.toml` alone. A job writes those after the merge, so pull requests never clash on them.
 - [ ] No tokens, logs with tokens, Discord or Phoenix files, or personal paths in the diff.
 
 ## Commit style

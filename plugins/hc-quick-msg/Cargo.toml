@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Quick Msg:** `/quickmsg <text>` sends a silent message and deletes it after the wait you set.'''

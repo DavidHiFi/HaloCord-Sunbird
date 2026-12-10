@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Look"
+blurb   = '''**Quick Theme Switcher:** steps through your themes with Ctrl+Shift and the arrow keys or `/theme` commands, from Sunbird's themes folder and theme links you list. Desktop only.'''

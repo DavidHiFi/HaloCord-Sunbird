@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Hop On:** opens Fortnite (or any link you set) when someone in the channel you have open says "hop on fortnite" or matches your own pattern. Ships switched off.'''

@@ -1,0 +1,1 @@
+- **For contributors:** new plugins need no line in the plugin list, README or CHANGELOG. Each plugin carries its README line in `[package.metadata.hcs]`, each pull request adds a note in `changes/`, and a job writes both lists after the merge.

@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Notifications"
+blurb   = '''**Status Bypass:** still shows a banner from chosen people, channels and servers while you are on Do Not Disturb (or another status you pick). Right-click one to let it through.'''

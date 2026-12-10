@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Sed Enhanced:** fix your last message by sending `s/find/replace/`, with regex, flags and a note when nothing changed.'''

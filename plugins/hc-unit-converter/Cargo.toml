@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Unit Converter:** a message menu row that converts metric amounts to imperial or back, as the whole message or just the conversions.'''
