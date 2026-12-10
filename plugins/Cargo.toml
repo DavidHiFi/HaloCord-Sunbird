@@ -35,6 +35,7 @@ members  = [
    "hc-mocha-look",
    "hc-mod-alert",
    "hc-mute-unmute-servers",
+   "hc-mutual-server-members",
    "hc-new-user-indicator",
    "hc-normalize-links",
    "hc-notify-user-changes",
