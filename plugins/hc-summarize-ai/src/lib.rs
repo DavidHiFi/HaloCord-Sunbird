@@ -132,7 +132,7 @@ async fn read_log(ask: &Ask) -> Result<(Vec<String>, Option<String>), String> {
       if !(200..300).contains(&response.status) {
          return Err(format!("Discord answered {} when reading the channel", response.status));
       }
-      let page = Json::parse(&response.body).and_then(|json| json.items()).unwrap_or_default();
+      let page = Json::parse(&response.body).map(|json| json.items()).unwrap_or_default();
       for message in &page {
          let Some(id) = message.get("id").and_then(|id| id.text()?.parse::<u64>().ok()) else {
             continue;
@@ -184,7 +184,7 @@ async fn ask_ai(options: &Options, user: &str) -> Result<String, String> {
    }
    Json::parse(&String::from_utf8_lossy(&response.body))
       .and_then(|json| json.get("choices"))
-      .and_then(|choices| choices.items())
+      .map(|choices| choices.items())
       .and_then(|choices| choices.into_iter().next())
       .and_then(|choice| choice.get("message"))
       .and_then(|message| message.get("content"))
