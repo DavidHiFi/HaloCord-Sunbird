@@ -28,6 +28,7 @@
     fakeAutoEnable: { type: "switch", title: "Fake keys switch fake voice on", description: "Pressing a fake key while fake voice is off turns it on.", default: true },
     gameName: { type: "text", title: "Fake game name", description: "What others see you playing while Fake Game is on.", default: "Minecraft" },
     screenOrder: { type: "text", title: "Screen order", description: "auto, or four screen numbers from Discord's list for slots 1 to 4 (left, main, right, top), like 2,1,3,4.", default: "auto" },
+    heartbeat: { type: "number", title: "Heartbeat (ms)", description: "How often the keys get the voice state again when nothing changed, so they know Discord is still here.", default: 5000 },
     verbose: { type: "switch", title: "Log every press", description: "Write each key press and its result to the Sunbird console.", default: false },
     status: { type: "notice", title: "Status", description: "Starts with Discord. The Stream Deck plugin must be running." },
   });
@@ -35,7 +36,13 @@
   const log = phoenix.log;
   const store = phoenix.storage;
   let running = true;
-  phoenix.onUnload(() => { running = false; });
+  let wake = null;
+  /** Marks the voice state changed and wakes the push loop. */
+  function touch() {
+    dirty = true;
+    if (wake) { const resolve = wake; wake = null; resolve(); }
+  }
+  phoenix.onUnload(() => { running = false; touch(); });
 
   const real = {
     known: false, inCall: false, guild: null, channel: null,
@@ -69,7 +76,7 @@
     real.deaf = !!d.self_deaf;
     real.video = !!d.self_video;
     if (!real.inCall) { real.sharing = false; real.streamKey = null; real.screen = 0; }
-    dirty = true;
+    touch();
     if (!fake.enabled || !real.inCall) return d;
     const out = Object.assign({}, d);
     if (fake.cutmic) out.self_mute = false;
@@ -85,7 +92,7 @@
     const name = settings.gameName || "Minecraft";
     const others = Array.isArray(d.activities) ? d.activities.filter((a) => !(a && a.type === 0 && a.name === name)) : [];
     support["fake-game"] = true;
-    dirty = true;
+    touch();
     return Object.assign({}, d, { activities: [{ name, type: 0 }, ...others] });
   }
 
@@ -96,9 +103,9 @@
       real.sharing = true;
       const kind = d.type || "guild";
       real.streamKey = d.guild_id ? `${kind}:${d.guild_id}:${d.channel_id}:${me || ""}` : `call:${d.channel_id}:${me || ""}`;
-      dirty = true;
+      touch();
     });
-    phoenix.gateway.onSend(19, () => { real.sharing = false; real.streamKey = null; real.screen = 0; dirty = true; });
+    phoenix.gateway.onSend(19, () => { real.sharing = false; real.streamKey = null; real.screen = 0; touch(); });
   } else {
     log.warn("hc-deck: no outgoing gateway hook on this client, fake keys are off");
     for (const kind of ["fake-mute", "fake-deafen", "fake-camera", "fake-cutmic", "fake-game"]) {
@@ -181,7 +188,7 @@
       const text = JSON.stringify(mode).toLowerCase();
       real.pttMode = text.includes("push");
     }
-    dirty = true;
+    touch();
   }
 
   // ---- screens ------------------------------------------------------------
@@ -196,6 +203,8 @@
 
   /** Slot 2 is the main screen, 1 the nearest on its left, 3 on its right, 4 above it. */
   function slotsFor(list) {
+    // Before sign-in Discord lists no screens; there is no main screen to place the others around.
+    if (!list.length) return [null, null, null, null];
     const order = String(settings.screenOrder || "auto").trim();
     if (order !== "auto") {
       return order.split(/[\s,]+/).slice(0, 4).map((n) => list[Number(n) - 1] || null);
@@ -215,7 +224,7 @@
     const got = (await quiet("voice_screens")) || (await quiet("voice_go_live_sources"));
     const list = Array.isArray(got) ? got : got && typeof got === "object" ? Object.values(got).find(Array.isArray) || [] : [];
     screens = slotsFor(list);
-    dirty = true;
+    touch();
   }
 
   const screenId = (s) => (s ? s.id ?? s.source_id ?? s.handle ?? s.name : null);
@@ -244,7 +253,7 @@
     fake[kind] = on;
     if (on && kind !== "enabled" && settings.fakeAutoEnable) fake.enabled = true;
     store.set("fake", fake);
-    dirty = true;
+    touch();
     if (kind === "game") {
       // The fake game rides on the next presence update Discord sends by itself.
       support["fake-game"] = op3Sent > 0 ? true : "shows from Discord's next presence update";
@@ -295,13 +304,13 @@
           ["set_voice_input_mode", { mode }], ["set_voice_input_mode", { input_mode: mode }],
           ["set_voice_input_mode", { mode: camel }], ["set_push_to_talk", { enabled: !real.pttMode }],
         ]);
-        if (done.ok) { real.pttMode = !real.pttMode; dirty = true; }
+        if (done.ok) { real.pttMode = !real.pttMode; touch(); }
         return done;
       }
       case "talk-down": case "talk-up": {
         const active = action === "talk-down";
         const done = await attempt("talk", [["set_ptt_active", { active }], ["set_ptt_active", { value: active }]]);
-        if (done.ok) { real.talking = active; dirty = true; }
+        if (done.ok) { real.talking = active; touch(); }
         return done;
       }
       case "mute-hold-down": {
@@ -311,13 +320,13 @@
           ["set_self_mute_deaf", { self_mute: true, self_deaf: real.deaf }],
           ...(real.mute ? [] : [["toggle_self_mute", {}]]),
         ]);
-        if (done.ok) { real.muteHeld = true; dirty = true; }
+        if (done.ok) { real.muteHeld = true; touch(); }
         return done;
       }
       case "mute-hold-up": {
         if (!real.muteHeld) return { ok: true };
         real.muteHeld = false;
-        dirty = true;
+        touch();
         if (heldMuteBefore) return { ok: true };
         return attempt("mutehold", [
           ["set_self_mute_deaf", { self_mute: false, self_deaf: real.deaf }],
@@ -381,7 +390,7 @@
       try {
         const wait = Math.max(1000, Math.min(14000, Number(settings.wait) || 10000));
         const answer = await phoenix.fetch(`${base()}/sunbird/next?wait=${wait}`, { headers: headers() });
-        if (failing) { log.info("hc-deck: connected to the Stream Deck bridge"); failing = false; dirty = true; }
+        if (failing) { log.info("hc-deck: connected to the Stream Deck bridge"); failing = false; touch(); }
         if (answer.status === 200) {
           const job = answer.json();
           let outcome;
@@ -400,21 +409,33 @@
     }
   }
 
+  /** Sends the voice state when it changes, and once a heartbeat when it does not. Sleeps otherwise. */
   async function pushLoop() {
     let last = "";
-    let lastSent = 0;
+    let beat = null;
+    let beatDue = false;
     while (running) {
+      if (!dirty) {
+        if (!beat) {
+          beat = phoenix.sleep(Math.max(1000, Number(settings.heartbeat) || 5000)).then(() => { beat = null; beatDue = true; });
+        }
+        await Promise.race([beat, new Promise((resolve) => { wake = resolve; })]);
+        wake = null;
+        if (!running) break;
+      }
+      // A short gap gathers a burst of changes into one send.
       await phoenix.sleep(Math.max(100, Number(settings.push) || 250));
-      lastSent += 1;
-      if (!dirty && lastSent < 20) continue;
       const body = JSON.stringify(snapshot());
-      if (body === last && lastSent < 20) { dirty = false; continue; }
+      if (body === last && !beatDue) { dirty = false; continue; }
       try {
         await post("/sunbird/state", body);
         last = body;
         dirty = false;
-        lastSent = 0;
-      } catch { /* the ask loop reports the bridge being away */ }
+        beatDue = false;
+      } catch {
+        // The ask loop reports the bridge being away; wait as long as it does before trying again.
+        await phoenix.sleep(Math.max(500, Number(settings.retry) || 3000));
+      }
     }
   }
 

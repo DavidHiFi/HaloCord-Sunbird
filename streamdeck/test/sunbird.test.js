@@ -260,3 +260,30 @@ test('a key Discord has no command for shows as not available', async (t) => {
   assert.ok((await bridge.press('mute')).ok);
   assert.strictEqual(bridge.view().support.mute, true);
 });
+
+test('starts before sign-in, when Discord lists no screens and has no commands yet', async (t) => {
+  const noCommands = async () => { throw new Error('this client has no command layer, or no account has signed in yet'); };
+  const { bridge } = await setup(t, { overrides: { hello: noCommands, voice_state: noCommands, voice_input_mode: noCommands, voice_screens: () => [] } });
+  const view = bridge.view();
+  assert.deepStrictEqual(view.screens.map((s) => s.present), [false, false, false, false]);
+  assert.strictEqual((await bridge.press('screen-2')).ok, false);
+});
+
+test('the state push sleeps while nothing changes and backs off while the bridge is away', async () => {
+  const client = pretendClient({ port: 1 });
+  let posts = 0;
+  client.phoenix.fetch = async (url) => {
+    if (url.includes('/sunbird/state')) posts += 1;
+    throw new Error('connection refused');
+  };
+  const define = client.phoenix.settings.define;
+  client.phoenix.settings.define = (schema) => Object.assign(define(schema), { push: 100, retry: 600, heartbeat: 60000 });
+  vm.runInNewContext(SOURCE, { phoenix: client.phoenix }, { filename: 'hc-deck.js' });
+  await sleep(1300);
+  client.stop();
+  // At most the first send and one retry, not one every 100 ms.
+  assert.ok(posts <= 3, `state sent ${posts} times to a closed bridge in 1.3 s`);
+  const before = posts;
+  await sleep(700);
+  assert.strictEqual(posts, before, 'nothing is sent after unload');
+});

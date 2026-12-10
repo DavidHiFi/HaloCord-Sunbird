@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stream Deck (hc-deck): starts when Discord opens before sign-in and lists no screens; it used to crash there and the keys stayed off. The state push now sleeps until the voice state changes, sends a heartbeat every 5 s (new Heartbeat setting), and waits the retry time while the Stream Deck is closed instead of trying every 250 ms.
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.
 - Shared logic in `crates/hcs-logic`, with tests.
