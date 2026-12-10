@@ -25,6 +25,7 @@ members  = [
    "hc-message-fetch-timer",
    "hc-message-link-embeds",
    "hc-mocha-look",
+   "hc-more-commands",
    "hc-mutual-group-dms",
    "hc-new-user-indicator",
    "hc-normalize-links",

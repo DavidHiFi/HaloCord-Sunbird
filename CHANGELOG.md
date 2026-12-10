@@ -38,3 +38,4 @@
 - Message Colors: colored swatches for color codes in messages (port of Equicord's MessageColors).
 - Message Link Embeds: previews of linked messages (port of Vencord's MessageLinkEmbeds).
 - Save Favorite GIFs: copy every favourite GIF link, or only the working ones (port of Equicord's SaveFavoriteGIFs).
+- More Commands: 42 slash commands for dice, text changes, faces and pictures (port of Equicord's MoreCommands), switched off by default.
