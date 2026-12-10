@@ -91,3 +91,4 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 - Fast PFP (`plugins/hc-fast-pfp`): message action with two children; downloads with http fetch, base64-encodes in the plugin and sends PATCH /users/@me through discord_write.
 - Personify (`plugins/hc-personify`): slash command (Sunbird's send hook is synchronous, so the rewrite can't run on every message); http fetch to an OpenAI-style chat endpoint, reply read with json Value.
 - Good Person (`plugins/hc-good-person`): messages send hook for outgoing text; rewrite intercept on MESSAGE_CREATE and MESSAGE_UPDATE with set_content for incoming text.
+- Message Tags (`plugins/hc-message-tags`): message action with one child per tag plus Clear; message-content decoration for the tag line; plugin storage per message; /tags command in place of TestCord's toolbox dialog.

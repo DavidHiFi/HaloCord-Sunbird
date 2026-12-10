@@ -29,6 +29,7 @@ members  = [
    "hc-message-cleaner",
    "hc-message-fetch-timer",
    "hc-message-statistics",
+   "hc-message-tags",
    "hc-metadata-scanner",
    "hc-mocha-look",
    "hc-mod-alert",

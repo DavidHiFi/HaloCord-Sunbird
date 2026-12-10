@@ -43,3 +43,4 @@
 - Fast PFP: ported from TestCord's FastPFP.
 - Personify: ported from TestCord's Personify.
 - Good Person: ported from TestCord's GoodPerson.
+- Message Tags: ported from TestCord's MessageTags.
