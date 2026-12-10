@@ -29,3 +29,4 @@
 - Implicit Relationships: ported from Vencord's ImplicitRelationships.
 - Ingtoninator: ported from Equicord's Ingtoninator.
 - Reply Ping Control: ported from Equicord's ReplyPingControl.
+- Ping Notifications: ported from Equicord's PingNotifications.

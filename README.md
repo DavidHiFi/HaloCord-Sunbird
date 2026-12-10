@@ -63,6 +63,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **Reply Ping Control:** choose whether replies to your messages ping you: always, never from people you list, or always from people you list.
+- **Ping Notifications:** a desktop banner when you are pinged, get a DM, or a friend talks in a server, with the channel name and @names filled in. Skips muted servers, muted channels, blocked people and the channel you are reading. Ships off so it does not double up with Toast Notifications.
 
 ### Voice
 

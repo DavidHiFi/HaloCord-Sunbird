@@ -24,6 +24,7 @@ members  = [
    "hc-new-user-indicator",
    "hc-normalize-links",
    "hc-notify-user-changes",
+   "hc-ping-notifications",
    "hc-plain-folder-icon",
    "hc-quick-mention",
    "hc-reaction-logger",
