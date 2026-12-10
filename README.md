@@ -60,6 +60,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Better Invites:** shows who sent an invite and when it expires under the message, and can preview a server before joining. Ships switched off.
 - **Plus Reacts:** the number of plus signs before an emoji picks the message to react to, so `+++:emoji:` reacts to the third newest. Ships switched off.
 - **Poll Details:** shows each poll answer's votes and share under the poll before you vote, with optional bars.
+- **Time Mention:** a `/time` command that makes timestamps from durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00, with every timestamp style to pick from.
 
 ### Voice
 

@@ -11,6 +11,7 @@ members  = [
    "hc-better-mutual-servers",
    "hc-better-plus-reacts",
    "hc-better-poll-details",
+   "hc-better-time-mention",
    "hc-boost-counts",
    "hc-copy-file-contents",
    "hc-copy-media-link",
