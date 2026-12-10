@@ -41,6 +41,10 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 17. Quick Msg, Message Burst and AntiLog Premium: done (`plugins/hc-quick-msg`, `plugins/hc-message-burst`, `plugins/hc-antilog-premium`), all switched off. Message Burst holds back the merged message with a request hook, which may leave a failed copy on screen; a silent cancel needs a Sunbird change.
 18. Purge DMs: done (`plugins/hc-purge-dms`), switched off, asks before it starts. Deletes only your own plain messages and replies, paced, and waits out every rate limit.
 
+## Vencord and Equicord ports (porter-1)
+
+- Show Connections (partial): a person menu row opens a page of their connected accounts. Phoenix has no profile slot for plugins, so the list cannot sit inside the profile popout itself (fork K).
+
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).

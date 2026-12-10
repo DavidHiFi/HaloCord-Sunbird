@@ -28,3 +28,4 @@
 - AntiLog Premium: ported from HaloCord's AntilogPremium. Switched off by default.
 - Lyrics Status: ported from HaloCord's LyricsStatus. Switched off by default.
 - Purge DMs: ported from TestCord's PurgeDMs. Switched off by default.
+- Show Connections: ported from Vencord's ShowConnections.
