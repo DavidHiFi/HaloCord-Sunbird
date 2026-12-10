@@ -201,6 +201,7 @@ struct SilentEdit;
 #[sunbird_sdk::plugin(
    platform: "desktop",
    settings: Options,
+   tags: Hook,
    grants: [discord_write],
    description: "Edit your message without the (edited) tag: send it again, delete the old one",
    version: "0.1.0",
