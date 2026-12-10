@@ -85,6 +85,7 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
+- **Role Duplication** (off by default): `/duplicaterole` copies a role, with its colour, permissions and icon, in this server or into another one you manage.
 
 ### Look
 

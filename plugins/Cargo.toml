@@ -24,6 +24,7 @@ members  = [
    "hc-reaction-logger",
    "hc-restart-button",
    "hc-roblox-filter",
+   "hc-role-duplication",
    "hc-sent-from-my-uname",
    "hc-ship-calc",
    "hc-small-caps",
