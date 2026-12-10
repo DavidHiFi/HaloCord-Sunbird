@@ -82,6 +82,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
 - **Mute Unmute Servers:** mutes or unmutes every server you're in, or your open DMs and group DMs, from a server's right-click menu or /muteall, /unmuteall, /muteprivate and /unmuteprivate. Asks first, waits between servers and retries once when Discord says slow down. Ships off.
 - **Friend joins note:** shows a notice with their picture when a friend joins a voice channel, naming the channel and server. Can also tell you when they move, skip channels you are already in, ignore people by ID, and wait a set time between notices per friend.
+- **Mod alert:** shows a notice when the server's owner, an admin or a moderator joins the voice channel you are in. You pick which ranks count and what makes a moderator, and it can also check who is already there when you join. Banner only: Sunbird has no sound for plugins yet.
 
 ### People and servers
 

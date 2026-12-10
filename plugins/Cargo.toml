@@ -27,6 +27,7 @@ members  = [
    "hc-message-statistics",
    "hc-metadata-scanner",
    "hc-mocha-look",
+   "hc-mod-alert",
    "hc-mute-unmute-servers",
    "hc-new-user-indicator",
    "hc-normalize-links",
