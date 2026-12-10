@@ -361,7 +361,7 @@ struct MessageCleaner;
 impl Plugin for MessageCleaner {
    async fn init() -> Result<(), String> {
       let menu = MenuAction {
-         row:         row("Clean my messages", Some("Trash"), false),
+         row:         row("Clean my messages", None, false),
          priority:    0,
          conditional: false,
          children:    ROWS.iter().map(|&(label, count)| row(label, None, count != usize::MAX)).collect(),

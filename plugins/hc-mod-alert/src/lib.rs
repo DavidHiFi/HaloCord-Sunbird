@@ -20,10 +20,7 @@ use sunbird::plugin::{
       current_user,
       now,
    },
-   json::{
-      self,
-      Value,
-   },
+   json::Value,
    stores::{
       Cell,
       sql,
@@ -186,7 +183,7 @@ async fn server_info(guild: u64) -> Option<Server> {
       return Some(known);
    }
    let row = first_text("SELECT CAST(v AS TEXT) FROM guilds WHERE k = ? LIMIT 1", format!("{guild:020}")).await?;
-   let info = server(&json::parse(&row)?);
+   let info = server(&Value::parse(&row)?);
    STATE.with_borrow_mut(|state| state.servers.insert(guild, info.clone()));
    Some(info)
 }
@@ -200,7 +197,7 @@ async fn member_roles(guild: u64, user: u64) -> Vec<u64> {
       format!("{guild:020}:{user:020}"),
    )
    .await;
-   let roles = ids(row.as_deref().and_then(json::parse));
+   let roles = ids(row.as_deref().and_then(Value::parse));
    STATE.with_borrow_mut(|state| state.members.insert((guild, user), roles.clone()));
    roles
 }

@@ -21,10 +21,7 @@ use sunbird::plugin::{
       subscribe,
    },
    host::now,
-   json::{
-      self,
-      Value,
-   },
+   json::Value,
    stores::{
       Cell,
       sql,
@@ -195,7 +192,7 @@ async fn load_friends() {
    if response.status != 200 {
       return;
    }
-   if let Some(list) = json::parse(&response.body) {
+   if let Some(list) = Value::parse(&response.body) {
       for each in list.items() {
          relationship(&each);
       }
