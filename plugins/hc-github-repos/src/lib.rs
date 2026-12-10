@@ -8,6 +8,7 @@ use sunbird::plugin::{
    discord::get,
    host::defer,
    http::{
+      FetchError,
       Method,
       Request,
       fetch,
@@ -178,7 +179,12 @@ async fn github(path: &str) -> Result<Value, String> {
       },
       Ok(response) if response.status == 403 || response.status == 429 => Err("GitHub is limiting requests, try again later".to_owned()),
       Ok(response) => Err(format!("GitHub answered {}", response.status)),
-      Err(err) => Err(format!("could not reach GitHub ({})", err.name())),
+      Err(err) => Err(format!("could not reach GitHub ({})", match err {
+         FetchError::BadUrl => "bad address".to_owned(),
+         FetchError::Timeout => "timed out".to_owned(),
+         FetchError::TooLarge => "answer too large".to_owned(),
+         FetchError::Network(why) => why,
+      })),
    }
 }
 
