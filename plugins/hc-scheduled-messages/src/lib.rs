@@ -661,7 +661,7 @@ async fn remove(which: &str) -> String {
          Row { label: "Keep them".to_owned(), icon: None, danger: false },
       ];
       let asked = format!("{count} scheduled messages will never be sent. This can't be undone.");
-      if choose(Some("Remove every scheduled message?"), Some(asked.as_str()), &rows).await != Some(0) {
+      if choose(Some("Remove every scheduled message?".to_owned()), Some(asked), rows).await != Some(0) {
          return "Kept them all".to_owned();
       }
       STATE.with_borrow_mut(|state| state.entries.clear());
@@ -755,7 +755,7 @@ async fn offer(pending_id: u64) {
       })
       .collect();
    rows.push(Row { label: "Don't schedule it".to_owned(), icon: None, danger: false });
-   let picked = choose(Some("Send this message when?"), None, &rows).await;
+   let picked = choose(Some("Send this message when?".to_owned()), None, rows).await;
    let chosen = picked.and_then(|index| times.get(index as usize));
    let Some((_, at)) = chosen else {
       put_back(&pending);
@@ -903,7 +903,7 @@ impl Plugin for ScheduledMessages {
          OptionsKey::ShowButton => sync_button(options.show_button),
          OptionsKey::ShortcutKey => sync_shortcut(&options.shortcut_key),
          OptionsKey::Commands => sync_commands(options.commands),
-         OptionsKey::CheckIntervalSeconds => {
+         OptionsKey::CheckSeconds => {
             stop_ticking();
             start_ticking();
          },
