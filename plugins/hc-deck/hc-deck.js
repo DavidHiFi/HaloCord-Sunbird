@@ -1,5 +1,5 @@
 // @description Lets the HaloCord Stream Deck keys drive Discord: mute, deafen, camera, screen share, push to talk, leave, and the fake voice switches.
-// @version 1.0.0
+// @version 1.0.1
 // @author DavidHiFi
 // @platform windows
 // @permissions gateway discord http hooks
@@ -14,7 +14,7 @@
 // command runner takes the store lock a hook already holds.
 
 (() => {
-  const VERSION = "1.0.0";
+  const VERSION = "1.0.1";
   const WATCH_TOGETHER = "880218394199220334";
 
   const settings = phoenix.settings.define({
@@ -22,6 +22,7 @@
     header: { type: "text", title: "Bridge header", description: "Header the bridge requires on every request, as Name: value.", default: "X-HaloCord-Deck: 1" },
     wait: { type: "number", title: "Wait per request (ms)", description: "How long one request waits for a key press. Keep it under 14000.", default: 10000 },
     retry: { type: "number", title: "Retry after a failed request (ms)", description: "Pause before asking again when the Stream Deck is closed.", default: 3000 },
+    startTimeout: { type: "number", title: "Startup read timeout (ms)", description: "How long to wait for Discord to answer at startup before trying again.", default: 4000 },
     push: { type: "number", title: "State check (ms)", description: "How often a changed voice state is sent to the keys.", default: 250 },
     resendWait: { type: "number", title: "Resend wait (ms)", description: "How long to wait for Discord to resend the voice state after a fake switch.", default: 600 },
     resendToggle: { type: "switch", title: "Resend by toggling mute", description: "If Discord does not resend on its own, toggle mute twice so it does. Others may see a short blink.", default: true },
@@ -179,7 +180,8 @@
     const mode = await quiet("voice_input_mode");
     if (mode != null) {
       const text = JSON.stringify(mode).toLowerCase();
-      real.pttMode = text.includes("push");
+      const ptt = find(mode, ["push_to_talk", "ptt"]);
+      real.pttMode = typeof ptt === "boolean" ? ptt : /"mode":\s*"push/.test(text);
     }
     dirty = true;
   }
@@ -418,22 +420,47 @@
     }
   }
 
-  async function start() {
-    try { const user = await phoenix.discord.me(); me = user && user.id ? String(user.id) : null; } catch { me = null; }
-    try {
-      const hello = await command("hello");
-      const text = JSON.stringify(hello);
-      const found = new Set((text.match(/"[a-z][a-z0-9_]{2,60}"/g) || []).map((s) => s.slice(1, -1)));
-      if (found.has("toggle_self_mute")) names = found;
-      try { await post("/sunbird/hello", text); } catch { /* bridge not up yet */ }
-    } catch (error) {
-      log.info(`hc-deck: command list not available (${String(error)}), trying every route`);
+  /** Resolves to the promise's value, or to `fallback` once `ms` pass. */
+  function within(promise, ms, fallback) {
+    return Promise.race([promise, phoenix.sleep(ms).then(() => fallback)]);
+  }
+
+  // Discord can start before an account signs in. Its commands then fail or
+  // never answer, so the bridge loops start first and the reads retry until
+  // a signed-in client answers them.
+  async function warmUp() {
+    const limit = Math.max(500, Number(settings.startTimeout) || 4000);
+    for (let round = 0; running; round += 1) {
+      try {
+        const user = await within(phoenix.discord.me(), limit, null);
+        me = user && user.id ? String(user.id) : null;
+      } catch { me = null; }
+      let ready = false;
+      try {
+        const hello = await within(command("hello"), limit, null);
+        if (hello) {
+          const text = JSON.stringify(hello);
+          const found = new Set((text.match(/"[a-z][a-z0-9_]{2,60}"/g) || []).map((s) => s.slice(1, -1)));
+          if (found.has("toggle_self_mute")) names = found;
+          ready = me != null;
+          try { await post("/sunbird/hello", text); } catch { /* bridge not up yet */ }
+        }
+      } catch (error) {
+        if (round === 0) log.info(`hc-deck: command list not available (${String(error)}), trying every route`);
+      }
+      await within(readVoiceState(), limit, null);
+      await within(readScreens(), limit, null);
+      if (ready) return true;
+      await phoenix.sleep(Math.max(500, Number(settings.retry) || 3000));
     }
-    await readVoiceState();
-    await readScreens();
-    log.info(`hc-deck ${VERSION}: started`);
+    return false;
+  }
+
+  async function start() {
     pushLoop();
     askLoop();
+    log.info(`hc-deck ${VERSION}: started`);
+    if (await warmUp()) log.info("hc-deck: signed in, voice state and screens read");
   }
 
   start();
