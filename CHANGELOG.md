@@ -24,3 +24,4 @@
 - Zero Width Sanitizer: ported from TestCord's ZeroWidthSanitizer.
 - Small Caps: ported from TestCord's SmallCaps.
 - Space Out: ported from TestCord's SpaceOut.
+- Starify: ported from TestCord's Starify.

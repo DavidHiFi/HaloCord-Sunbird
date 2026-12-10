@@ -25,6 +25,7 @@ members  = [
    "hc-small-caps",
    "hc-song-link",
    "hc-space-out",
+   "hc-starify",
    "hc-toast-notifications",
    "hc-voice-count",
    "hc-voice-download",

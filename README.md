@@ -62,6 +62,7 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **Small Caps:** /smallcaps writes your message in small capitals. Off at first, since it sends for you.
 - **Space Out:** /spaceout puts a space, or a separator you choose, between every letter. Off at first.
+- **Starify:** /starify wraps your message in sparkles, with both ends your choice. Off at first.
 
 ### Voice
 
