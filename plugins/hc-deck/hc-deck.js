@@ -1,5 +1,5 @@
 // @description Lets the HaloCord Stream Deck keys drive Discord: mute, deafen, camera, screen share, push to talk, leave, and the fake voice switches.
-// @version 1.0.1
+// @version 1.0.2
 // @author DavidHiFi
 // @platform windows
 // @permissions gateway discord http hooks
@@ -14,7 +14,7 @@
 // command runner takes the store lock a hook already holds.
 
 (() => {
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
   const WATCH_TOGETHER = "880218394199220334";
 
   const settings = phoenix.settings.define({

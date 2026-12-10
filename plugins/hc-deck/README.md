@@ -29,6 +29,7 @@ All are on the plugin's page under **User Settings > Sunbird Settings > Plugins*
 | Bridge header | `X-HaloCord-Deck: 1` | Header the bridge needs on every request. |
 | Wait per request | 10000 ms | How long one request waits for a press. |
 | Retry after a failed request | 3000 ms | Pause when the Stream Deck is closed. |
+| Startup read timeout | 4000 ms | How long to wait for Discord to answer at startup before trying again. |
 | State check | 250 ms | Short gap that gathers a burst of voice changes into one send. Nothing runs while the state stays the same. |
 | Heartbeat | 5000 ms | When nothing changed, how often the keys get the voice state again so they know Discord is still here. |
 | Resend wait | 600 ms | Wait for Discord to resend the voice state after a fake switch. |
