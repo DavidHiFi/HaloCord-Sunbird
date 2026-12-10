@@ -15,6 +15,7 @@ members  = [
    "hc-dead-members",
    "hc-embed-builder",
    "hc-fast-pfp",
+   "hc-femboy-command",
    "hc-first-message-guard",
    "hc-forward-meta",
    "hc-freaky",

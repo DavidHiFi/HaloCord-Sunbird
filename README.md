@@ -73,6 +73,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Personify:** adds /persona: rewrites what you type in a voice you describe through an AI address you choose (Groq's free tier by default) with your own key, shows the rewrite with Send, Send my original and Cancel, and refuses empty or runaway rewrites. The key starts empty, so nothing leaves the PC until you add one. Ships switched off.
 - **Good Person:** swaps slurs, sexual words, insults, brainrot and TestCord's annoyances for harmless nouns and verbs, in what you send and in other people's messages before Discord shows them. Code is left alone, each list has its own switch, and you can add your own words and replacement lists. Changed messages get a small mark line you can turn off. The slur pattern now also catches the double-g spellings TestCord's pattern missed, without catching Nigeria or Niger. Ships switched off.
 - **Message Tags:** adds Tags to a message's menu (TODO, Important, Question, Funny, or your own list) to put private labels on it or take them off, draws the tags under the message, and /tags lists tagged messages newest first with links that jump to each, filtered by tag or text. Tags stay on this PC.
+- **Femboy Command:** adds /femboy, which posts a random safe-rated femboy picture from Danbooru, Safebooru, Konachan or Yande.re, trying the next site when one fails. Each site has its own switch and tags, a safe rating is always forced, and the preview option shows it only to you. Ships switched off because it sends messages.
 
 ### Voice
 
