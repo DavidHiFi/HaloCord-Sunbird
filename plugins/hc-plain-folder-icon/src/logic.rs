@@ -122,7 +122,7 @@ pub fn unhex(text: &str) -> Option<Vec<u8>> {
    let digit = |byte: u8| (byte as char).to_digit(16);
    text
       .chunks(2)
-      .map(|pair| Some(u8::try_from(digit(pair[0])? * 16 + digit(pair[1])?).ok()?))
+      .map(|pair| u8::try_from(digit(pair[0])? * 16 + digit(pair[1])?).ok())
       .collect()
 }
 
