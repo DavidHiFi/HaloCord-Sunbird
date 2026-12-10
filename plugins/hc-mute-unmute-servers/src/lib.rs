@@ -364,7 +364,7 @@ impl Plugin for MuteUnmuteServers {
       Ok(())
    }
 
-   fn setting_changed(key: OptionsKey, options: Options) {
+   async fn setting_changed(key: OptionsKey, options: Options) {
       if matches!(key, OptionsKey::Commands) {
          let commands = if options.commands {
             declare_commands()

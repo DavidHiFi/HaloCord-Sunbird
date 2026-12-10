@@ -272,7 +272,7 @@ impl Plugin for LeaveAllGroups {
       Ok(())
    }
 
-   fn setting_changed(key: OptionsKey, options: Options) {
+   async fn setting_changed(key: OptionsKey, options: Options) {
       if matches!(key, OptionsKey::Menu | OptionsKey::Commands) {
          HELD.set(Held::default());
          HELD.set(rebuild(&options));
