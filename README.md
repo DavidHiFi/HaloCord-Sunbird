@@ -89,6 +89,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Role Duplication** (off by default): `/duplicaterole` copies a role, with its colour, permissions and icon, in this server or into another one you manage.
 - **Roles Nahuy**: `/roleoverwrites` lists every category and channel where a role has its own rules, and which channels follow their category.
 - **User Flags**: `/flag` puts a coloured label (danger, warning, info or positive) under someone's messages. Off by default.
+- **Relationship Indicators**: an icon after the names of friends and blocked people, in messages and the member list. Off by default.
 
 ### Look
 

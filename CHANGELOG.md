@@ -36,3 +36,4 @@
 - View Raw Variant: view or copy the raw data of a person, channel or server from its right-click menu.
 - Roles Nahuy: see where a role has its own channel rules with `/roleoverwrites`.
 - User Flags: label people with /flag; the label shows under their messages.
+- Relationship Indicators: friend and blocked icons after names.
