@@ -7,3 +7,4 @@
 - Shared logic in `crates/hcs-logic`, with tests.
 - Copy File Contents: ported from HaloCord's CopyFileContents.
 - Copy Profile Colors: ported from HaloCord's CopyProfileColors.
+- Voice Download: ported from HaloCord's VoiceDownload.

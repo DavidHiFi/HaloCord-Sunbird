@@ -12,6 +12,7 @@ members  = [
    "hc-copy-user-url",
    "hc-mocha-look",
    "hc-quick-mention",
+   "hc-voice-download",
 ]
 resolver = "3"
 
