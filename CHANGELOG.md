@@ -25,3 +25,4 @@
 - Small Caps: ported from TestCord's SmallCaps.
 - Space Out: ported from TestCord's SpaceOut.
 - Starify: ported from TestCord's Starify.
+- Vaporwave Text: ported from TestCord's VaporwaveText.

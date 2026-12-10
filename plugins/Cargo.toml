@@ -27,6 +27,7 @@ members  = [
    "hc-space-out",
    "hc-starify",
    "hc-toast-notifications",
+   "hc-vaporwave-text",
    "hc-voice-count",
    "hc-voice-download",
    "hc-zero-width-sanitizer",
