@@ -5,3 +5,4 @@
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.
 - Shared logic in `crates/hcs-logic`, with tests.
+- Copy File Contents: ported from HaloCord's CopyFileContents.

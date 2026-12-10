@@ -43,6 +43,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Copy User URL:** copies a link to a person's profile, as a web link or a `discord://` app link, with no preview card when pasted.
 - **Copy Media Link:** copies the links of every picture, video and file in a message, with the choice of original or proxy links.
 - **Copy Sticker Link:** copies a sticker's picture link at the size you pick, or its animation file.
+- **Copy File Contents:** a message menu row that copies the text inside an attached text or code file, so you can paste it anywhere.
 
 ### Chat
 
