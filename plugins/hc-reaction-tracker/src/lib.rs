@@ -118,7 +118,7 @@ async fn author_of(id: u64) -> Option<u64> {
       Cell::Blob(bytes) => String::from_utf8(bytes).ok()?,
       _ => return None,
    };
-   id(&Json::parse(&text)?.get("author")?, "id")
+   self::id(&Json::parse(&text)?.get("author")?, "id")
 }
 
 struct ReactionTracker;
