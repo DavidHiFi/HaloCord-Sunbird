@@ -1,0 +1,58 @@
+# Runs the same checks CONTRIBUTING.md asks of every pull request:
+# cargo test, cargo clippy --all-targets and cargo hcs build.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Test and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust stable with clippy
+        run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo test
+        run: cargo test --locked
+      - name: cargo clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+  plugins:
+    name: Build plugins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust stable, and the plugins' pinned nightly
+        run: |
+          rustup toolchain install stable --profile minimal && rustup default stable
+          cd plugins && rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            plugins -> target
+      - name: Cache plugin-pack and wasm-opt
+        uses: actions/cache@v4
+        with:
+          path: .tools
+          key: hcs-tools-${{ runner.os }}-${{ hashFiles('crates/hcs/src/main.rs') }}
+      - name: cargo hcs build
+        run: cargo hcs build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

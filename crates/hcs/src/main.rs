@@ -32,7 +32,7 @@ use std::{
 
 /// The Sunbird commit the plugins build against; plugin-pack comes from the same one.
 const SUNBIRD_REV: &str = "19fe2220b6dcb145f8759cbd8ea95a6a32f3d43f";
-const BINARYEN: &str = "version_134";
+const BINARYEN: &str = "version_134.a";
 const SHELL: &str = "127.0.0.1:4242";
 
 type Result<T = ()> = std::result::Result<T, String>;
@@ -113,6 +113,7 @@ fn plugins(root: &Path, wanted: &[String]) -> Result<Vec<PathBuf>> {
 
 /// A command that opens no console window of its own.
 fn quiet(program: impl AsRef<std::ffi::OsStr>) -> Command {
+   #[cfg_attr(not(windows), allow(unused_mut))]
    let mut command = Command::new(program);
    #[cfg(windows)]
    {
