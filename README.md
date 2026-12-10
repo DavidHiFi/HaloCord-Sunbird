@@ -79,6 +79,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Toast Notifications:** shows a banner for new messages and friend requests, with filters for DMs, group DMs, friends and chosen channels.
 - **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
+- **Mute Unmute Servers:** mutes or unmutes every server you're in, or your open DMs and group DMs, from a server's right-click menu or /muteall, /unmuteall, /muteprivate and /unmuteprivate. Asks first, waits between servers and retries once when Discord says slow down. Ships off.
 
 ### People and servers
 

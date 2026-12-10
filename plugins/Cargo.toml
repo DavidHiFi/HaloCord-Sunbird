@@ -25,6 +25,7 @@ members  = [
    "hc-message-fetch-timer",
    "hc-message-statistics",
    "hc-mocha-look",
+   "hc-mute-unmute-servers",
    "hc-new-user-indicator",
    "hc-normalize-links",
    "hc-notify-user-changes",
