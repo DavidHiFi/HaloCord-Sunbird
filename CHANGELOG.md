@@ -15,3 +15,4 @@
 - Message Load Timer: ported from HaloCord's MessageFetchTimer.
 - Song Link: ported from HaloCord's SongLink.
 - Voice Count: ported from HaloCord's VoiceCount.
+- Reaction Logger: ported from HaloCord's ReactionLogger.

@@ -61,6 +61,10 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **Voice Count:** shows how many people sit in each voice channel at the end of its row, and marks full channels.
 
+### Notifications
+
+- **Reaction Logger:** tells you when someone reacts to one of your messages, in DMs, servers or both, with a bot filter and a quiet time so one message does not ping you over and over.
+
 ### Look
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.

@@ -17,6 +17,7 @@ members  = [
    "hc-new-user-indicator",
    "hc-normalize-links",
    "hc-quick-mention",
+   "hc-reaction-logger",
    "hc-song-link",
    "hc-voice-count",
    "hc-voice-download",
