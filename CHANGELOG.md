@@ -39,3 +39,4 @@
 - Message Link Embeds: previews of linked messages (port of Vencord's MessageLinkEmbeds).
 - Save Favorite GIFs: copy every favourite GIF link, or only the working ones (port of Equicord's SaveFavoriteGIFs).
 - More Commands: 42 slash commands for dice, text changes, faces and pictures (port of Equicord's MoreCommands), switched off by default.
+- Quick Theme Switcher: switch themes with keyboard shortcuts or a pick list (port of Equicord's QuickThemeSwitcher), switched off by default.

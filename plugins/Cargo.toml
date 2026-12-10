@@ -35,6 +35,7 @@ members  = [
    "hc-plain-folder-icon",
    "hc-polish-wording",
    "hc-quick-mention",
+   "hc-quick-theme-switcher",
    "hc-reaction-logger",
    "hc-reply-ping-control",
    "hc-save-favorite-gifs",

@@ -94,6 +94,7 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **Plain Folder Icon:** shows one plain folder picture on each server folder in place of the four small server icons, tinted by the folder's colour when the picture link asks for it.
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
+- **Quick Theme Switcher** steps through your themes with shortcuts: Ctrl+Shift+Right and Left for the next and previous theme, Up to turn it back on, Down to bring Discord's look back, Ctrl+Alt+T or `/theme` for a list to pick from, and Ctrl+Shift+Alt+R to read the list again. Themes are the files in the themes folder plus any CSS links you add. Every shortcut can be changed or turned off. Ships switched off because its default keys are the message box's word-select keys.
 
 ### Stream Deck
 
