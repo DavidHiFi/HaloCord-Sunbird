@@ -10,6 +10,7 @@ members  = [
    "hc-better-invites",
    "hc-better-mutual-servers",
    "hc-better-plus-reacts",
+   "hc-better-poll-details",
    "hc-boost-counts",
    "hc-copy-file-contents",
    "hc-copy-media-link",
