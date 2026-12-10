@@ -24,6 +24,7 @@ members  = [
    "hc-leet-text",
    "hc-message-fetch-timer",
    "hc-message-statistics",
+   "hc-metadata-scanner",
    "hc-mocha-look",
    "hc-mute-unmute-servers",
    "hc-new-user-indicator",

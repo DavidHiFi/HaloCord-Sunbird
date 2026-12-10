@@ -47,6 +47,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Copy Profile Colors:** a person menu row that copies the two colours of their profile theme, as plain hex, labelled hex or RGB.
 - **Voice Download:** a message menu row that opens or copies the audio file of a voice message.
 - **Icon Export:** `/icons` copies every emoji and sticker in the server as a Markdown table, JSON or a plain link list.
+- **Metadata Scanner:** adds Scan Metadata to messages with pictures: camera, lens and date details, the photo's location with an Open map button, PNG text chunks and Stable Diffusion prompts. Copies the full report. Leaves out the upload metadata stripper, since Sunbird has no hook on a file before it is sent.
 
 ### Chat
 

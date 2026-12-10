@@ -35,3 +35,4 @@
 - Message Statistics: ported from TestCord's messageStatistics.
 - OpSec: ported from TestCord's OpSec.
 - Mute Unmute Servers: ported from TestCord's MuteUnmuteServers.
+- Metadata Scanner: ported from TestCord's MetadataViewer.
