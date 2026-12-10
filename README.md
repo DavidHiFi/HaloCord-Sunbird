@@ -63,6 +63,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Poll Details:** shows each poll answer's votes and share under the poll before you vote, with optional bars.
 - **Time Mention:** a `/time` command that makes timestamps from durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00, with every timestamp style to pick from.
 - **Pin Without Asking:** Pin Now and Unpin Now rows on the message menu that skip the confirm prompt. Ships switched off.
+- **Google That:** a `/googlethat` command that sends a search link for what you type, on Google or nine other engines or your own. Ships switched off.
 
 ### Voice
 

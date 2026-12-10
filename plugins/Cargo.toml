@@ -26,6 +26,7 @@ members  = [
    "hc-dead-members",
    "hc-decode-base64",
    "hc-forward-meta",
+   "hc-google-that",
    "hc-last-online",
    "hc-lyrics-status",
    "hc-message-burst",
