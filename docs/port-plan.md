@@ -60,6 +60,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 | SaveFavoriteGIFs | hc-save-favorite-gifs | Ported. Copies the list to the clipboard instead of saving a text file, since plugins cannot write files. Adds a broken-links copy and GIF picker menu rows. |
 | MoreCommands | hc-more-commands | Ported, ships off. 42 of 49 commands. Left out: systeminfo and getuptime (no browser details), countdown (one message per command), friendcloud and imgtogif (need canvas and file upload), anime-boys (unreviewed Reddit posts), transform's normalize (no Unicode tables). |
 | QuickThemeSwitcher | hc-quick-theme-switcher | Ported, ships off. Host shortcuts instead of a page key listener; themes folder plus a CSS link list instead of Vencord's theme settings. The list is read on each press instead of every 2 seconds. The Recent sort is replaced by as-listed, since the host gives no file dates. Adds a pick list, a command and settable keys. |
+| RepeatMessages | hc-repeat-messages | Ported, ships off. Two child rows (Repeat, Repeat and reply) replace holding Shift. Files are listed as links, as the original does; forwarded files are included. Adds settings for the row name, the file list, stickers, pinging mentions and pinging on reply. |
 
 ## Cannot port (and why)
 
