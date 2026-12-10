@@ -64,6 +64,7 @@ There is no release yet. Until there is, build the plugins yourself:
 ### Notifications
 
 - **Reaction Logger:** tells you when someone reacts to one of your messages, in DMs, servers or both, with a bot filter and a quiet time so one message does not ping you over and over.
+- **Toast Notifications:** shows a banner for new messages and friend requests, with filters for DMs, group DMs, friends and chosen channels.
 
 ### Look
 
