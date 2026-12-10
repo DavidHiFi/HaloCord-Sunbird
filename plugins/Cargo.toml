@@ -25,6 +25,7 @@ members  = [
    "hc-normalize-links",
    "hc-notify-user-changes",
    "hc-pause-invites-forever",
+   "hc-purge-dms",
    "hc-quick-mention",
    "hc-quick-msg",
    "hc-reaction-logger",

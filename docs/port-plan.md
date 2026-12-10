@@ -39,6 +39,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 15. Auto Camera Off: needs to change the outgoing voice state (gateway send hook, desktop only). Fake Voice is done inside the Stream Deck plugin (`plugins/hc-deck`): fake mute, deafen and camera rewrite the outgoing voice state, cut mic mutes for real while others still see you unmuted, and fake game adds a game to your presence. Fake stream cannot work: Phoenix gives plugins no way to announce a stream without really sharing a screen, so the key shows N/A.
 16. Lyrics Status: done (`plugins/hc-lyrics-status`), switched off. It reads the playing song from SESSIONS_REPLACE. Putting the cover on Dopamine's own activity needs a local activity hook Sunbird lacks, so the cover shows in the song panel only.
 17. Quick Msg, Message Burst and AntiLog Premium: done (`plugins/hc-quick-msg`, `plugins/hc-message-burst`, `plugins/hc-antilog-premium`), all switched off. Message Burst holds back the merged message with a request hook, which may leave a failed copy on screen; a silent cancel needs a Sunbird change.
+18. Purge DMs: done (`plugins/hc-purge-dms`), switched off, asks before it starts. Deletes only your own plain messages and replies, paced, and waits out every rate limit.
 
 ## Cannot port (and why)
 
