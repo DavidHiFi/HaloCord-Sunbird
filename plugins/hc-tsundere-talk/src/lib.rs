@@ -131,7 +131,7 @@ async fn rewrite(text: &str) -> Result<String, String> {
    let json = Json::parse(&String::from_utf8_lossy(&response.body)).ok_or("no JSON answer")?;
    let answer = json
       .get("choices")
-      .and_then(|choices| choices.items())
+      .map(|choices| choices.items())
       .and_then(|choices| choices.into_iter().next())
       .and_then(|choice| choice.get("message"))
       .and_then(|message| message.get("content"))
