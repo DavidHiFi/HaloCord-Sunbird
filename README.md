@@ -54,6 +54,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Normalize Links:** turns Canary, PTB and old discordapp.com message links you send into plain discord.com links, so they open for everyone.
 - **Forward Details:** shows under a forwarded message which channel and server it came from and when it was first sent, with a jump link.
 - **Dead Members:** marks messages from people who have since left the server.
+- **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 
 ### Look
 

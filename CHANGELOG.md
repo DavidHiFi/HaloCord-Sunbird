@@ -12,3 +12,4 @@
 - Normalize Links: ported from HaloCord's NormalizeMessageLinks.
 - Forward Details: ported from HaloCord's BetterForwardMeta.
 - Dead Members: ported from HaloCord's DeadMembers.
+- Message Load Timer: ported from HaloCord's MessageFetchTimer.
