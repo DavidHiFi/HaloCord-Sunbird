@@ -38,3 +38,4 @@
 - Metadata Scanner: ported from TestCord's MetadataViewer.
 - Friend joins note: ported from TestCord's Friend joins note (HaloCord).
 - Mod alert: ported from TestCord's Mod alert (HaloCord).
+- Message Cleaner: ported from TestCord's MessageCleaner and PurgeMessages.

@@ -23,6 +23,7 @@ members  = [
    "hc-icon-export",
    "hc-last-online",
    "hc-leet-text",
+   "hc-message-cleaner",
    "hc-message-fetch-timer",
    "hc-message-statistics",
    "hc-metadata-scanner",

@@ -69,6 +69,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Nyaaa:** turns what you send into cute nya speak with faces and tildes, `!Atlas` on its own becomes Atlas-chan~, and `/nyaaa` sends one line of it. Ctrl+Alt+N pauses it. Off until you switch it on.
 - **Message Statistics:** counts the messages you send each day, and `/mystats` shows today, the week, month and year, your best day, average and streak against a daily goal. Counts stay on this computer.
 - **OpSec:** autocorrects the messages you send in English, and Italian if you switch it on: contractions, about 500 common misspellings and joined words, punctuation, spaces, capitals and a closing full stop. Code, links, mentions and emoji are left alone. Ships off.
+- **Message Cleaner:** deletes your own messages in a channel, newest first: the last 10, 50 or 200, or all of them, from a channel's right-click menu or /purge with an amount, channel and gap. /stoppurge or Stop cleaning ends a run. Settings for the gap, an age limit, leaving system messages, retries with a check that the message is really gone, progress toasts and how far back to look. Only ever touches your own messages. Ships switched off.
 
 ### Voice
 
