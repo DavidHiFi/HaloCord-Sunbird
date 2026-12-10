@@ -20,3 +20,4 @@
 - Plain Folder Icon: ported from Vencord's PlainFolderIcon.
 - Universal Mention: ported from Equicord's UniversalMention.
 - Husk: ported from Equicord's Husk.
+- Ignore Activities: ported from Vencord's IgnoreActivities.
