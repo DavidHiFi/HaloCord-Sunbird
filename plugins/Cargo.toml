@@ -12,6 +12,7 @@ members  = [
    "hc-copy-user-url",
    "hc-dead-members",
    "hc-forward-meta",
+   "hc-last-online",
    "hc-message-fetch-timer",
    "hc-mocha-look",
    "hc-new-user-indicator",
