@@ -29,3 +29,4 @@
 - Poll Maker: ported from TestCord's PollMaker.
 - Profanity Filter: ported from TestCord's ProfanityFilter.
 - Profile Media: ported from TestCord's ProfileMedia.
+- Icon Export: ported from TestCord's IconExport.

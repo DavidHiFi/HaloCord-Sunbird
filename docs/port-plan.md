@@ -77,3 +77,4 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 - Poll Maker (`plugins/hc-poll-maker`): slash command that sends as you, so it ships off; icon, option cap and error text are settings.
 - Profanity Filter (`plugins/hc-profanity-filter`): send hook; fixes the original sending the unfiltered text; drops or sends a duck when nothing is left.
 - Profile Media (`plugins/hc-profile-media`): person menu with four rows; reads the profile through Discord's own API; size, format and server profile are settings.
+- Icon Export (`plugins/hc-icon-export`): slash command that copies, never sends; type and format are options, the default format is a setting.
