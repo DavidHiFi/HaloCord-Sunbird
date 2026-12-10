@@ -25,6 +25,7 @@ members  = [
    "hc-restart-button",
    "hc-roblox-filter",
    "hc-role-duplication",
+   "hc-roles-nahuy",
    "hc-sent-from-my-uname",
    "hc-ship-calc",
    "hc-small-caps",
