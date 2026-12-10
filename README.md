@@ -56,6 +56,9 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Dead Members:** marks messages from people who have since left the server.
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
+- **Tone Indicators:** explains tone tags like /j or /srs in a line under the messages that use them, with your own tags and colour as settings.
+- **Unit Converter:** a message menu row that converts metric amounts to imperial or back, as the whole message or just the conversions.
+- **Pronouns:** shows pronouns beside names in chat, from their profile or their server profile, with the format, colour and separator your choice.
 
 ### Voice
 
@@ -67,6 +70,8 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Toast Notifications:** shows a banner for new messages and friend requests, with filters for DMs, group DMs, friends and chosen channels.
 - **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
+- **Silence Users:** stops chosen people's @mentions from pinging you or adding to server badges. Their messages still show. @everyone and role pings from them can be silenced too.
+- **Reply Ping Control:** decides whether replies to your messages ping you, with lists of people who always or never ping you.
 
 ### People and servers
 
@@ -84,10 +89,19 @@ These act as you on Discord, so each one comes switched off. Turn one on in Sunb
 - **AntiLog Premium:** AntiLog Delete on your own messages, and `/silentpurgeenhanced <count>`, edit a message to a stand-in before deleting it so message loggers keep only the stand-in.
 - **Lyrics Status:** shows the line of the song playing in Dopamine, Spotify or TIDAL as your custom status, with synced lyrics from LrcLib, a song panel with the cover, a pause button and timing nudges, and paced saves that stay under Discord's limit.
 - **Purge DMs:** a row on a person's right-click menu that deletes every message you sent in your DM with them, newest first, after a yes or no box. A dialog shows the count, each deleted line and a Stop button. Pace, a count cap and the feed length are settings.
+- **Signature:** adds your signature under every message you send, with a button by the message box to turn it on and off, and `/signature`.
+- **Talk In Reverse:** a button by the message box that sends your messages backwards, keeping mentions and links readable.
+- **Write Upper Case:** starts every sentence you send with a capital letter, leaving code and words you list alone.
+- **Split Large Messages:** sends a message over Discord's length limit as several messages, cut at lines or words, with a gap between parts and a slowmode check. `/split` does it on demand.
+- **Repeat Messages:** a message menu row that sends a message again, and a second row that sends it as a reply to the original. Stickers come along, and files are added as links.
+- **Sed Enhanced:** fix your last message by sending `s/find/replace/`, with regex, flags and a note when nothing changed.
+- **Scheduled Messages:** write a message now and have it sent later. Turn on schedule mode with the clock by the message box, then pick a time like 5m, tonight 8pm or tomorrow 9am. `/schedule`, `/scheduled`, `/reschedule`, `/schedule-now` and `/unschedule` manage the queue. A message that fails three times is held and you are told.
+- **Save Favorite GIFs:** copies the links of your favourite GIFs, all of them or only the ones that still load, newest first if you like, with `/savegifs` and `/saveworkinggifs`.
 
 ### Look
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
+- **Quick Theme Switcher:** steps through your themes with Ctrl+Shift and the arrow keys or `/theme` commands, from Sunbird's themes folder and theme links you list. Desktop only.
 
 ### Stream Deck
 
@@ -176,7 +190,7 @@ Built on [Sunbird](https://github.com/sunbird-tools/sunbird) and [Rust](https://
 
 Most of this project's code was developed with AI coding agents, including Claude Code. No single AI agent made the project.
 
-The plugins never change your account and never send messages for you. Most only read what Discord already shows you, and write to your clipboard or your message box when you pick their menu row. Some read more from Discord itself: Boost Counts asks Discord for a server's boost list, Copy File Contents downloads the attached file, and the notification plugins watch Discord's live events. Song Link is the one plugin that talks to anyone else: it sends the song link you picked to song.link to find it in other music services.
+Plugins that act as you on Discord, such as sending, editing or deleting messages, sit under Account tools and come switched off until you turn them on. The plugins never change your account settings. Most only read what Discord already shows you, and write to your clipboard or your message box when you pick their menu row. Some read more from Discord itself: Boost Counts asks Discord for a server's boost list, Copy File Contents downloads the attached file, and the notification plugins watch Discord's live events. Song Link sends the song link you picked to song.link to find it in other music services. Save Favorite GIFs checks whether each GIF link still loads, and Quick Theme Switcher downloads the theme links you list. Lyrics Status asks LrcLib for the song's lyrics.
 
 <div align="center">
 <br>
