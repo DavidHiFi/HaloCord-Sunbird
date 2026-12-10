@@ -53,6 +53,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **New User Indicator:** marks accounts made in the last few days beside their name in chat and in member lists, with the days, label and colour your choice.
 - **Normalize Links:** turns Canary, PTB and old discordapp.com message links you send into plain discord.com links, so they open for everyone.
 - **Forward Details:** shows under a forwarded message which channel and server it came from and when it was first sent, with a jump link.
+- **Dead Members:** marks messages from people who have since left the server.
 
 ### Look
 

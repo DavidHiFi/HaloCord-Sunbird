@@ -11,3 +11,4 @@
 - New User Indicator: ported from HaloCord's NewUserIndicator.
 - Normalize Links: ported from HaloCord's NormalizeMessageLinks.
 - Forward Details: ported from HaloCord's BetterForwardMeta.
+- Dead Members: ported from HaloCord's DeadMembers.
