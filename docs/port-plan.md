@@ -41,6 +41,24 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 17. Quick Msg, Message Burst and AntiLog Premium: done (`plugins/hc-quick-msg`, `plugins/hc-message-burst`, `plugins/hc-antilog-premium`), all switched off. Message Burst holds back the merged message with a request hook, which may leave a failed copy on screen; a silent cancel needs a Sunbird change.
 18. Purge DMs: done (`plugins/hc-purge-dms`), switched off, asks before it starts. Deletes only your own plain messages and replies, paced, and waits out every rate limit.
 
+## Porter-4 pass (HaloCord priority list)
+
+Done, each its own crate with host tests in `src/logic.rs`: Better Formatting, No Bullet Points, Close All DMs, Profile Copy, Fake URL, Bulk Friend Remove, Download All Attachments, Clone Emoji (ExpressionCloner and ExpressionManager together). Everything that writes to the account ships switched off and asks before it acts. Restart Button is in the porter-6 pull request, Purge DMs in batch 3 and Base64 decoding in porter-1's Decode Base64, so they are not repeated here.
+
+TestCord and HaloCord plugins A to D, done the same way: Abbreviation, Text Commands (annoil, clap, bold), Auto Vaporwave, Avatar Grabber, Define, Break Reminder, Copy Server, Clear My Server Mute, Bring Them Along, Auto Theme Switcher, Bookmarks, ChatGPT, Chinese Whispers, Quick React (CustomReactionButtons), Client Side Badges, Channel Gallery and Calendar. Calendar leaves out Google Calendar sync, repeating events and colours; notes can be copied out as text.
+
+Left out for now:
+
+- Plugins Shortcut Button: Sunbird gives plugins no way to open its own plugins page. Needs change AG.
+- BigFileUploadEnhanced: plugins cannot hook Discord's upload flow, and Discord writes only send JSON text, so no file can be uploaded to an outside host and posted in its place. Needs change I.
+- Download All Attachments saving straight to a folder: needs change AH. The port hands files to the browser meanwhile.
+- AntiPing: plugins can read the gateway but not change it, and the request hooks never see incoming pings, so a mention cannot be silenced. Needs change AL.
+- AMRPCStatusDisplayType (G), AnonLi (I and AI), AutoJumpToMention (E), AutoMute (F), BetterDownload (AH), ChannelWallpaper and DisplayServersAsChannels (N to Q), ChatGPTWriting (H): each needs the change named.
+- CustomDNS: needs native networking inside Discord, which plugins cannot reach.
+- CursorMacOS: changes the cursors of the whole PC, not Discord, so it does not belong in a Discord plugin.
+- Not ported on purpose, because they track people, run the account like a bot, send automated or mass messages, or handle tokens: AntiDeleteMessage, AntiNameChange, AntiNickname, AutoNickname, ApiSniper, AutoBanMenu, AutoChannelReact, AutoReact, AutoDeleteDMs, AutoMessageSender, AutoRedeem, AutoReplyContent, DMAway, BetterGodMode, ClanSwitcher, ContextLarp, DsaWarnings and DXTokenImporter.
+- Clone Emoji parts: sticker cloning needs a multipart upload (change AI); editing or removing from the emoji picker needs a picker menu target (change AJ); removing from frequently used needs a settings write (change AK).
+
 ## Vencord and Equicord ports (porter-1)
 
 - Show Connections (partial): a person menu row opens a page of their connected accounts. Phoenix has no profile slot for plugins, so the list cannot sit inside the profile popout itself (fork K).
@@ -95,3 +113,9 @@ The old HaloCord voice panel had: echo cancellation, noise suppression, auto gai
 - A. A `voice-settings` mount slot: let `ui::mount("voice-settings", node)` draw a plugin's nodes inside Discord's Voice & Video settings page. Sunbird already finds GPUI views by type name and already draws native settings pages, so this joins those two. Blocks item 1 of the voice module placement.
 - B. Typed user flags in member and author decorations, so tag plugins need not read raw JSON. Helps items 9 and 10.
 - C. A typed `PRESENCE_UPDATE` payload. Helps item 9.
+- AG. A call that opens Sunbird's own plugins page (and one plugin's settings). Blocks Plugins Shortcut Button.
+- AH. A save-file call (pick a folder once, then write bytes there). Lets Download All Attachments save to disk.
+- AI. Multipart bodies in `discord_write` (a file part plus JSON). Blocks sticker cloning and any upload.
+- AJ. A menu target for emoji and sticker picker items. Blocks rename and delete from the picker.
+- AK. A typed write for Discord's synced user settings (frecency). Blocks removing from frequently used.
+- AL. A hook that can drop or quiet an incoming mention or notification before Discord shows it. Blocks AntiPing.
