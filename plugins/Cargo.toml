@@ -40,6 +40,7 @@ members  = [
    "hc-repeat-messages",
    "hc-reply-ping-control",
    "hc-save-favorite-gifs",
+   "hc-scheduled-messages",
    "hc-song-link",
    "hc-toast-notifications",
    "hc-universal-mention",
