@@ -68,7 +68,7 @@ There is no release yet. Until there is, build the plugins yourself:
 
 ### Look
 
-- **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
+- **Mocha Look:** MochaCord's Catppuccin Mocha colours, including every button, list row, tick box, switch, text box and scrollbar state, so nothing turns white when you point at it or press it. Each colour is its own setting, with a switch to go back to the defaults. Corner roundness stays at Discord's own size by default, because Sunbird's corner reshaper can draw white boxes and see-through menus.
 
 ### Stream Deck
 
