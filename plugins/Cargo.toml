@@ -16,6 +16,7 @@ members  = [
    "hc-bypass-pin-prompt",
    "hc-bypass-status",
    "hc-cancel-friend-request",
+   "hc-channel-badges",
    "hc-copy-file-contents",
    "hc-copy-media-link",
    "hc-copy-profile-colors",

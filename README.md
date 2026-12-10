@@ -98,6 +98,7 @@ These act as you on Discord, so each one comes switched off. Turn one on in Sunb
 ### Look
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
+- **Channel Badges:** colored badges at the end of each channel row: Text, Voice, Forum, Thread and the other types, plus Locked, NSFW and Rules. Every badge can be hidden, renamed and recolored.
 
 ### Stream Deck
 

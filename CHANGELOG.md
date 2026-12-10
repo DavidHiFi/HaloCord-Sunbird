@@ -38,3 +38,4 @@
 - Pin Without Asking: ported from Equicord's BypassPinPrompt.
 - Status Bypass: ported from Equicord's BypassStatus.
 - Cancel Friend Request: ported from Equicord's CancelFriendRequest.
+- Channel Badges: ported from Equicord's ChannelBadges.
