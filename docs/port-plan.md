@@ -65,3 +65,8 @@ The old HaloCord voice panel had: echo cancellation, noise suppression, auto gai
 - A. A `voice-settings` mount slot: let `ui::mount("voice-settings", node)` draw a plugin's nodes inside Discord's Voice & Video settings page. Sunbird already finds GPUI views by type name and already draws native settings pages, so this joins those two. Blocks item 1 of the voice module placement.
 - B. Typed user flags in member and author decorations, so tag plugins need not read raw JSON. Helps items 9 and 10.
 - C. A typed `PRESENCE_UPDATE` payload. Helps item 9.
+
+## TestCord ports (E to P)
+
+Ported from TestCord's own plugins by porter-5. Every row ships switched off when it sends as you.
+- Embed Builder (`plugins/hc-embed-builder`): slash commands that reply with embed JSON and copy it; the site link is a setting.

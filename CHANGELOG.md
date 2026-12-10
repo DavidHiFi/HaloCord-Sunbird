@@ -21,3 +21,4 @@
 - Last Online: ported from HaloCord's LastOnline.
 - Boost Counts: ported from HaloCord's BoostCounts.
 - Blocked List: ported from HaloCord's BetterBlockedUsers.
+- Embed Builder: ported from TestCord's EmbedBuilder.

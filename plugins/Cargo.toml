@@ -13,6 +13,7 @@ members  = [
    "hc-copy-user-mention",
    "hc-copy-user-url",
    "hc-dead-members",
+   "hc-embed-builder",
    "hc-forward-meta",
    "hc-last-online",
    "hc-message-fetch-timer",
