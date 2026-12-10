@@ -65,6 +65,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Poll Maker:** `/poll question | option | option` sends a numbered poll with up to ten options. Off until you switch it on.
 - **Profanity Filter:** takes the words on your own list out of messages you send, with a shortcut (Ctrl+Alt+P) to pause it. Off until you switch it on.
 - **First Message Guard:** holds back your first message after you move to another channel, puts it back in the box, and sends it when you press Enter again. Off until you switch it on.
+- **Nyaaa:** turns what you send into cute nya speak with faces and tildes, `!Atlas` on its own becomes Atlas-chan~, and `/nyaaa` sends one line of it. Ctrl+Alt+N pauses it. Off until you switch it on.
 
 ### Voice
 

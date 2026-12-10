@@ -31,3 +31,4 @@
 - Profile Media: ported from TestCord's ProfileMedia.
 - Icon Export: ported from TestCord's IconExport.
 - First Message Guard: ported from TestCord's FirstMessageGuard.
+- Nyaaa: ported from TestCord's Nyaaa.
