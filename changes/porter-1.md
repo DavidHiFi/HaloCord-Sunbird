@@ -4,3 +4,4 @@
 - **Custom Commands:** new plugin, ported from Vencord's CustomCommands, ships switched off.
 - **Content Warning:** new plugin, ported from Equicord's ContentWarning.
 - **Duplicate Category:** new plugin, ported from Equicord's DuplicateCategory, ships switched off.
+- **Friendship Ranks:** new plugin, ported from Equicord's FriendshipRanks.

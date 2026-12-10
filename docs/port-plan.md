@@ -63,6 +63,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Custom Commands (partial): commands are written one per line in the settings box, with blanks, defaults, `\\n` line breaks and the ephemeral option; `/tags` lists them. `/tags create` and `/tags delete` are left out because plugins cannot save their own settings (fork change `new:settings-write`); edit the settings box instead. Ships switched off because it sends messages as you.
 - Content Warning (partial): flagged messages are covered with a spoiler, live and in loaded history, with ignore-capitals, attachments and skip-own settings added. Reveal on hover needs plugin CSS (fork change `new:plugin-css`); a click reveals, which is the original's click setting.
 - Duplicate Category: ported. The box asks for the name and whether to copy permissions, then creates the category on the server. Ships switched off because it writes to the server.
+- Friendship Ranks (partial): the seven ranks and their times match the original, shown beside friends' names, on their right-click menu and as a section on phone profiles. Desktop profiles have no badge spot for plugins (fork change `new:profile-badge`).
 
 ## Cannot port (and why)
 
