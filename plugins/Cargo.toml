@@ -33,6 +33,7 @@ members  = [
    "hc-space-out",
    "hc-starify",
    "hc-toast-notifications",
+   "hc-user-flags",
    "hc-vaporwave-text",
    "hc-vibe-check",
    "hc-view-raw-variant",

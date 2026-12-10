@@ -88,6 +88,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 - **Role Duplication** (off by default): `/duplicaterole` copies a role, with its colour, permissions and icon, in this server or into another one you manage.
 - **Roles Nahuy**: `/roleoverwrites` lists every category and channel where a role has its own rules, and which channels follow their category.
+- **User Flags**: `/flag` puts a coloured label (danger, warning, info or positive) under someone's messages. Off by default.
 
 ### Look
 

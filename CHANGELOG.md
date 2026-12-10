@@ -35,3 +35,4 @@
 - Role Duplication: copy a role in this server or into another with `/duplicaterole`. Off by default, because it changes the server.
 - View Raw Variant: view or copy the raw data of a person, channel or server from its right-click menu.
 - Roles Nahuy: see where a role has its own channel rules with `/roleoverwrites`.
+- User Flags: label people with /flag; the label shows under their messages.
