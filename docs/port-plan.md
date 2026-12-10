@@ -60,6 +60,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Force Owner Crown: a crown beside the owner's name in the member list, from each server's owner id. By default only in large servers so it never shows twice; the color can be changed.
 - Fast Delete Channels (partial): a red right-click row deletes the channel at once, with an optional question first. The trash icon that appears on the channel row while a key is held needs a channel-row button and key state (fork change `new:channel-row-button`). Ships switched off because it deletes for the whole server.
 - Friend Invites: the three commands, worded like the original, with the command names as settings. Discord command names cannot hold spaces, so they use dashes. Ships switched off because create and revoke change your account.
+- Custom Commands (partial): commands are written one per line in the settings box, with blanks, defaults, `\\n` line breaks and the ephemeral option; `/tags` lists them. `/tags create` and `/tags delete` are left out because plugins cannot save their own settings (fork change `new:settings-write`); edit the settings box instead. Ships switched off because it sends messages as you.
 
 ## Cannot port (and why)
 
