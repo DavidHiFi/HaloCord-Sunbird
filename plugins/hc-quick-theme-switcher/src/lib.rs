@@ -195,12 +195,6 @@ enum Hook {
    Watch,
 }
 
-/// Shortcut tags, in the order of `Options::keys`.
-const KEY_NEXT: u32 = 1;
-const KEY_PREVIOUS: u32 = 2;
-const KEY_ON: u32 = 3;
-const KEY_OFF: u32 = 4;
-const KEY_RELOAD: u32 = 5;
 
 const SAVED: &str = "current";
 
@@ -421,11 +415,11 @@ fn sync_shortcuts(options: &Options) {
          return;
       }
       let keys = [
-         (KEY_NEXT, &options.next_key, false),
-         (KEY_PREVIOUS, &options.previous_key, false),
-         (KEY_ON, &options.enable_key, false),
-         (KEY_OFF, &options.disable_key, false),
-         (KEY_RELOAD, &options.reload_key, true),
+         (Hook::Next, &options.next_key, false),
+         (Hook::Previous, &options.previous_key, false),
+         (Hook::On, &options.enable_key, false),
+         (Hook::Off, &options.disable_key, false),
+         (Hook::Reload, &options.reload_key, true),
       ];
       for (tag, key, alt) in keys {
          let key = key.trim();
@@ -438,7 +432,7 @@ fn sync_shortcuts(options: &Options) {
             shift: true,
             alt,
          };
-         match add_shortcut(tag, &shortcut) {
+         match add_shortcut(tag.into(), &shortcut) {
             Ok(mounted) => held.push(mounted),
             Err(err) => write(Level::Info, &format!("no shortcut for {key}: {}", err.name())),
          }
@@ -557,24 +551,24 @@ impl Plugin for QuickThemeSwitcher {
       Outcome::Reply(reply)
    }
 
-   async fn ui_event(tag: u32, event: Event, _place: Place) {
+   async fn ui_event(tag: Hook, event: Event, _place: Place) {
       if !matches!(event, Event::Press) {
          return;
       }
       match tag {
-         KEY_NEXT => {
+         Hook::Next => {
             switch(true).await;
          },
-         KEY_PREVIOUS => {
+         Hook::Previous => {
             switch(false).await;
          },
-         KEY_ON => {
+         Hook::On => {
             toggle(true).await;
          },
-         KEY_OFF => {
+         Hook::Off => {
             toggle(false).await;
          },
-         KEY_RELOAD => {
+         Hook::Reload => {
             reload();
          },
          _ => {},
