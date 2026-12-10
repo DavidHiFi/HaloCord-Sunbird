@@ -10,3 +10,7 @@ crate-type = [ "cdylib" ]
 
 [dependencies]
 sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**AntiLog Premium:** AntiLog Delete on your own messages, and `/silentpurgeenhanced <count>`, edit a message to a stand-in before deleting it so message loggers keep only the stand-in.'''

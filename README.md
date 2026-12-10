@@ -37,75 +37,8 @@ There is no release yet. Until there is, build the plugins yourself:
 
 ## Features
 
-### Copy things
-
-- **Copy User Mention:** a row on a person's right-click menu that copies their `<@id>` mention.
-- **Copy User URL:** copies a link to a person's profile, as a web link or a `discord://` app link, with no preview card when pasted.
-- **Copy Media Link:** copies the links of every picture, video and file in a message, with the choice of original or proxy links.
-- **Copy Sticker Link:** copies a sticker's picture link at the size you pick, or its animation file.
-- **Copy File Contents:** a message menu row that copies the text inside an attached text or code file, so you can paste it anywhere.
-- **Copy Profile Colors:** a person menu row that copies the two colours of their profile theme, as plain hex, labelled hex or RGB.
-- **Voice Download:** a message menu row that opens or copies the audio file of a voice message.
-- **Decode Base64:** a message menu row that shows and copies the base64 text in a message, decoded.
-
-### Chat
-
-- **Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.
-- **New User Indicator:** marks accounts made in the last few days beside their name in chat and in member lists, with the days, label and colour your choice.
-- **Normalize Links:** turns Canary, PTB and old discordapp.com message links you send into plain discord.com links, so they open for everyone.
-- **Forward Details:** shows under a forwarded message which channel and server it came from and when it was first sent, with a jump link.
-- **Dead Members:** marks messages from people who have since left the server.
-- **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
-- **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
-- **At Someone:** turns @someone in a message you send into a mention of a random person in the channel. Ships switched off.
-- **Better Invites:** shows who sent an invite and when it expires under the message, and can preview a server before joining. Ships switched off.
-- **Plus Reacts:** the number of plus signs before an emoji picks the message to react to, so `+++:emoji:` reacts to the third newest. Ships switched off.
-- **Poll Details:** shows each poll answer's votes and share under the poll before you vote, with optional bars.
-- **Time Mention:** a `/time` command that makes timestamps from durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00, with every timestamp style to pick from.
-- **Pin Without Asking:** Pin Now and Unpin Now rows on the message menu that skip the confirm prompt. Ships switched off.
-- **Google That:** a `/googlethat` command that sends a search link for what you type, on Google or nine other engines or your own. Ships switched off.
-- **Hop On:** opens Fortnite (or any link you set) when someone in the channel you have open says "hop on fortnite" or matches your own pattern. Ships switched off.
-
-### Voice
-
-- **Voice Count:** shows how many people sit in each voice channel at the end of its row, and marks full channels.
-
-### Notifications
-
-- **Reaction Logger:** tells you when someone reacts to one of your messages, in DMs, servers or both, with a bot filter and a quiet time so one message does not ping you over and over.
-- **Toast Notifications:** shows a banner for new messages and friend requests, with filters for DMs, group DMs, friends and chosen channels.
-- **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
-- **Last Online:** shows how long ago someone went offline, after their name in your DM list.
-- **Status Bypass:** still shows a banner from chosen people, channels and servers while you are on Do Not Disturb (or another status you pick). Right-click one to let it through.
-
-### People and servers
-
-- **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
-- **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
-- **Show Connections:** a person menu row that lists their connected accounts, each opening its page or copying its name, with GitHub organizations on request.
-- **Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.
-- **Cancel Friend Request:** right-click someone you sent a friend request to and cancel it. Ships switched off.
-
-### Account tools
-
-These act as you on Discord, so each one comes switched off. Turn one on in Sunbird Settings when you want it.
-
-- **Mute All Servers:** a server menu row that mutes every server you are in with no end date, hides @everyone and role pings, and marks everything read, after a yes or no box. Each part is a setting.
-- **Pause Invites Forever:** a server menu row on servers you own or manage that stops all invites with no end date, and a row to turn them back on.
-- **Quick Msg:** `/quickmsg <text>` sends a silent message and deletes it after the wait you set.
-- **Message Burst:** a message you send within a few seconds of your last one is added to that message instead of sent on its own.
-- **AntiLog Premium:** AntiLog Delete on your own messages, and `/silentpurgeenhanced <count>`, edit a message to a stand-in before deleting it so message loggers keep only the stand-in.
-- **Lyrics Status:** shows the line of the song playing in Dopamine, Spotify or TIDAL as your custom status, with synced lyrics from LrcLib, a song panel with the cover, a pause button and timing nudges, and paced saves that stay under Discord's limit.
-- **Purge DMs:** a row on a person's right-click menu that deletes every message you sent in your DM with them, newest first, after a yes or no box. A dialog shows the count, each deleted line and a Stop button. Pace, a count cap and the feed length are settings.
-
-### Look
-
-- **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
-- **Channel Badges:** colored badges at the end of each channel row: Text, Voice, Forum, Thread and the other types, plus Locked, NSFW and Rules. Every badge can be hidden, renamed and recolored.
-
-### Stream Deck
-
-- **Stream Deck Keys:** HaloCord's Stream Deck keys working on Sunbird: mute, deafen, camera, share a chosen screen, push to talk, push to mute, voice mode and leave call, plus fake mute, fake deafen, fake camera, cut mic and fake game. Each key shows OFFLINE or N/A in place of an error dot when it cannot act. Setup is in [streamdeck/README.md](streamdeck/README.md).
+<!-- plugins:start -->
+<!-- plugins:end -->
 
 ## Notes
 

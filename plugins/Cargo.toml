@@ -1,53 +1,10 @@
 # HaloCord-Sunbird plugins, each built for wasm and packed by Sunbird's plugin-pack.
 # Build them with `cargo hcs build` from the repo root.
 [workspace]
-# Each Rust plugin is listed by name, so a half-written or script-only folder
-# (like hc-deck, a single .js file) never breaks the build. Add new crates here.
-members  = [
-   "hc-antilog-premium",
-   "hc-at-someone",
-   "hc-better-blocked-users",
-   "hc-better-invites",
-   "hc-better-mutual-servers",
-   "hc-better-plus-reacts",
-   "hc-better-poll-details",
-   "hc-better-time-mention",
-   "hc-boost-counts",
-   "hc-bypass-pin-prompt",
-   "hc-bypass-status",
-   "hc-cancel-friend-request",
-   "hc-channel-badges",
-   "hc-copy-file-contents",
-   "hc-copy-media-link",
-   "hc-copy-profile-colors",
-   "hc-copy-sticker-link",
-   "hc-copy-user-mention",
-   "hc-copy-user-url",
-   "hc-dead-members",
-   "hc-decode-base64",
-   "hc-forward-meta",
-   "hc-google-that",
-   "hc-hop-on",
-   "hc-last-online",
-   "hc-lyrics-status",
-   "hc-message-burst",
-   "hc-message-fetch-timer",
-   "hc-mocha-look",
-   "hc-mute-all-servers",
-   "hc-new-user-indicator",
-   "hc-normalize-links",
-   "hc-notify-user-changes",
-   "hc-pause-invites-forever",
-   "hc-purge-dms",
-   "hc-quick-mention",
-   "hc-quick-msg",
-   "hc-reaction-logger",
-   "hc-show-connections",
-   "hc-song-link",
-   "hc-toast-notifications",
-   "hc-voice-count",
-   "hc-voice-download",
-]
+# Every hc-* folder is a plugin, so a new plugin needs no line here and pull
+# requests never clash on this list. hc-deck is a single .js file, not a crate.
+members  = ["hc-*"]
+exclude  = ["hc-deck"]
 resolver = "3"
 
 [workspace.package]
