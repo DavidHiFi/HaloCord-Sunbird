@@ -23,3 +23,4 @@
 - Blocked List: ported from HaloCord's BetterBlockedUsers.
 - Zero Width Sanitizer: ported from TestCord's ZeroWidthSanitizer.
 - Small Caps: ported from TestCord's SmallCaps.
+- Space Out: ported from TestCord's SpaceOut.

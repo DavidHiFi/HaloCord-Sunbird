@@ -24,6 +24,7 @@ members  = [
    "hc-reaction-logger",
    "hc-small-caps",
    "hc-song-link",
+   "hc-space-out",
    "hc-toast-notifications",
    "hc-voice-count",
    "hc-voice-download",
