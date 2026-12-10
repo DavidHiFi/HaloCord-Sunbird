@@ -32,12 +32,13 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 8. (dropped) Relationship Notifier: Sunbird's own catalog already has a relationship-notifier plugin.
 9. Watch User: banner when a chosen person comes online or joins voice. Needs presence events, which Sunbird passes untyped.
 10. More User Tags and Staff tag: member and author decorations. Needs each user's flags, which plugins only get from raw JSON.
-11. Mute All Servers: one press mutes every server. Changes your settings in bulk, so it ships switched off with a confirm dialog.
-12. Pause Invites Forever: server menu row on servers you manage. Changes a real server, so proof only on a test server.
+11. Mute All Servers: done (`plugins/hc-mute-all-servers`). Ships switched off with a confirm box.
+12. Pause Invites Forever: done (`plugins/hc-pause-invites-forever`). Ships switched off. Changes a real server, so proof only on a test server.
 13. Sort Friends, Dead Members, Last Active, Message Fetch Timer, Better Blocked Users: pages built from Discord API reads.
 14. Copy File Contents, Fix File Extensions, Download All, Embedded URLs: need the http grant to Discord's file host.
 15. Auto Camera Off: needs to change the outgoing voice state (gateway send hook, desktop only). Fake Voice is done inside the Stream Deck plugin (`plugins/hc-deck`): fake mute, deafen and camera rewrite the outgoing voice state, cut mic mutes for real while others still see you unmuted, and fake game adds a game to your presence. Fake stream cannot work: Phoenix gives plugins no way to announce a stream without really sharing a screen, so the key shows N/A.
-16. Lyrics Status: needs the http grant and Discord's custom status call. Large; its own pass.
+16. Lyrics Status: done (`plugins/hc-lyrics-status`), switched off. It reads the playing song from SESSIONS_REPLACE. Putting the cover on Dopamine's own activity needs a local activity hook Sunbird lacks, so the cover shows in the song panel only.
+17. Quick Msg, Message Burst and AntiLog Premium: done (`plugins/hc-quick-msg`, `plugins/hc-message-burst`, `plugins/hc-antilog-premium`), all switched off. Message Burst holds back the merged message with a request hook, which may leave a failed copy on screen; a silent cancel needs a Sunbird change.
 
 ## Cannot port (and why)
 

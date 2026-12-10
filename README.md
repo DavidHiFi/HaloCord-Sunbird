@@ -73,6 +73,17 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 
+### Account tools
+
+These act as you on Discord, so each one comes switched off. Turn one on in Sunbird Settings when you want it.
+
+- **Mute All Servers:** a server menu row that mutes every server you are in with no end date, hides @everyone and role pings, and marks everything read, after a yes or no box. Each part is a setting.
+- **Pause Invites Forever:** a server menu row on servers you own or manage that stops all invites with no end date, and a row to turn them back on.
+- **Quick Msg:** `/quickmsg <text>` sends a silent message and deletes it after the wait you set.
+- **Message Burst:** a message you send within a few seconds of your last one is added to that message instead of sent on its own.
+- **AntiLog Premium:** AntiLog Delete on your own messages, and `/silentpurgeenhanced <count>`, edit a message to a stand-in before deleting it so message loggers keep only the stand-in.
+- **Lyrics Status:** shows the line of the song playing in Dopamine, Spotify or TIDAL as your custom status, with synced lyrics from LrcLib, a song panel with the cover, a pause button and timing nudges, and paced saves that stay under Discord's limit.
+
 ### Look
 
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours and rounder corners. Each of the eight colours and the corner roundness is its own setting.
