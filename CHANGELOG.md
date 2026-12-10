@@ -28,3 +28,4 @@
 - Vaporwave Text: ported from TestCord's VaporwaveText.
 - Vibe Check: ported from TestCord's VibeCheck.
 - Ship Calc: ported from TestCord's ShipCalc.
+- Wiki Lookup: ported from TestCord's WikiLookup.

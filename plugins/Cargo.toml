@@ -32,6 +32,7 @@ members  = [
    "hc-vibe-check",
    "hc-voice-count",
    "hc-voice-download",
+   "hc-wiki-lookup",
    "hc-zero-width-sanitizer",
 ]
 resolver = "3"
