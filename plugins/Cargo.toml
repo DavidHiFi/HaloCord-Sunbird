@@ -6,6 +6,7 @@
 members  = [
    "hc-copy-file-contents",
    "hc-copy-media-link",
+   "hc-copy-profile-colors",
    "hc-copy-sticker-link",
    "hc-copy-user-mention",
    "hc-copy-user-url",

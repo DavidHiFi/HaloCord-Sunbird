@@ -44,6 +44,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Copy Media Link:** copies the links of every picture, video and file in a message, with the choice of original or proxy links.
 - **Copy Sticker Link:** copies a sticker's picture link at the size you pick, or its animation file.
 - **Copy File Contents:** a message menu row that copies the text inside an attached text or code file, so you can paste it anywhere.
+- **Copy Profile Colors:** a person menu row that copies the two colours of their profile theme, as plain hex, labelled hex or RGB.
 
 ### Chat
 
