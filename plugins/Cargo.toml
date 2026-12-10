@@ -26,6 +26,7 @@ members  = [
    "hc-normalize-links",
    "hc-notify-user-changes",
    "hc-poll-maker",
+   "hc-profanity-filter",
    "hc-quick-mention",
    "hc-reaction-logger",
    "hc-song-link",

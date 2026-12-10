@@ -62,6 +62,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Grammar Fix:** your own word swaps, a capital at the start and a full stop at the end of messages you send, with an optional dictionary link. Off until you switch it on.
 - **Leet Text:** `/leet` sends your text in 1337 speak, or shows it only to you. Off until you switch it on.
 - **Poll Maker:** `/poll question | option | option` sends a numbered poll with up to ten options. Off until you switch it on.
+- **Profanity Filter:** takes the words on your own list out of messages you send, with a shortcut (Ctrl+Alt+P) to pause it. Off until you switch it on.
 
 ### Voice
 
