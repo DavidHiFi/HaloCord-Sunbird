@@ -8,6 +8,7 @@ use logic::{
    Step,
 };
 use sunbird::plugin::{
+   host::now,
    messages::{
       SendHook,
       hook_send,
@@ -28,6 +29,13 @@ struct Options {
       default = true
    )]
    same_text: bool,
+   #[setting(
+      key = "window",
+      title = "Seconds to confirm",
+      description = "How long the second send has before the message is held again. 0 waits forever",
+      default = 60.0
+   )]
+   window:    f64,
    #[setting(
       key = "servers",
       title = "Guard server channels",
@@ -68,6 +76,14 @@ thread_local! {
    static GUARD: RefCell<Guard> = RefCell::new(Guard::default());
 }
 
+#[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to a day first")]
+fn window_ms(seconds: f64) -> u64 {
+   if !seconds.is_finite() || seconds <= 0.0 {
+      return 0;
+   }
+   (seconds.min(86_400.0) * 1000.0) as u64
+}
+
 struct FirstMessageGuard;
 
 #[sunbird_sdk::plugin(
@@ -98,7 +114,9 @@ impl Plugin for FirstMessageGuard {
       if !guarded || text.trim().is_empty() {
          return Verdict::Keep;
       }
-      match GUARD.with_borrow_mut(|guard| guard.decide(channel, &text, options.same_text)) {
+      let window = window_ms(options.window);
+      let step = GUARD.with_borrow_mut(|guard| guard.decide(channel, &text, options.same_text, now(), window));
+      match step {
          Step::Send => Verdict::Keep,
          Step::Hold => {
             if !options.note.trim().is_empty() {
