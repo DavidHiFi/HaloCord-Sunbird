@@ -28,6 +28,23 @@ jobs:
         run: cargo test --locked
       - name: cargo clippy
         run: cargo clippy --all-targets --locked -- -D warnings
+      # Each plugin's logic.rs uses only std, so its tests run here on the host;
+      # the plugins workspace itself only builds for wasm.
+      - name: plugin logic tests
+        shell: bash
+        run: |
+          mkdir -p target/logic-tests
+          failed=""
+          for file in plugins/hc-*/src/logic.rs; do
+            name=$(basename "$(dirname "$(dirname "$file")")")
+            echo "::group::$name"
+            if ! { rustc --edition 2024 --test --crate-name "${name//-/_}" "$file" -o "target/logic-tests/$name" \
+                   && "target/logic-tests/$name" --quiet; }; then
+              failed="$failed $name"
+            fi
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "Failed:$failed"; exit 1; fi
 
   plugins:
     name: Build plugins
