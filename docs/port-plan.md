@@ -43,6 +43,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 
 - Plain Folder Icon (partial): draws one picture on each server folder. Phoenix gives plugins no way to draw its own folder glyph in the folder colour, so the picture comes from a web link (Twemoji's folder by default). Fork change `new:plain-folder-glyph` would close the gap.
 - Universal Mention (partial): a `/mention` command with a name list as you type, read from Discord's saved people. Phoenix gives plugins no way to add people to the `@` list itself, so fork change `new:mention-completions` would make it work the original way.
+- Husk: a message menu row (Phoenix has no hover bar for plugins) that reacts with the husk emoji, looking for one of that name in the server first. Ships switched off.
 
 ## Cannot port (and why)
 

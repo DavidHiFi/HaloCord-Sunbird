@@ -19,3 +19,4 @@
 - Toast Notifications: ported from HaloCord's ToastNotifications.
 - Plain Folder Icon: ported from Vencord's PlainFolderIcon.
 - Universal Mention: ported from Equicord's UniversalMention.
+- Husk: ported from Equicord's Husk.
