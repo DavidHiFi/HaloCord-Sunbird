@@ -2,3 +2,4 @@
 - **Fast Delete Channels:** new plugin, ported from Equicord's FastDeleteChannels, ships switched off.
 - **Friend Invites:** new plugin, ported from Vencord's FriendInvites, ships switched off.
 - **Custom Commands:** new plugin, ported from Vencord's CustomCommands, ships switched off.
+- **Content Warning:** new plugin, ported from Equicord's ContentWarning.
