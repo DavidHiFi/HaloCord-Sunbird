@@ -1,0 +1,262 @@
+'use strict';
+// Sunbird's hc-deck plugin, run against a pretend Discord client and the real
+// bridge. The pretend client sends a voice state (gateway op 4) through the
+// plugin's hook every time its own state changes, the way Phoenix does, so the
+// test sees exactly what other people would see.
+
+const test = require('node:test');
+const assert = require('node:assert');
+const http = require('node:http');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const path = require('node:path');
+const { Bridge } = require('../com.davidhifi.halocord.sdPlugin/code/bridge.js');
+const { DEFAULTS } = require('../com.davidhifi.halocord.sdPlugin/code/config.js');
+
+const SOURCE = fs.readFileSync(path.join(__dirname, '..', '..', 'plugins', 'hc-deck', 'hc-deck.js'), 'utf8');
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const COMMANDS = [
+  'toggle_self_mute', 'toggle_self_deaf', 'set_self_mute_deaf', 'voice_state', 'voice_input_mode',
+  'set_voice_input_mode', 'set_ptt_active', 'leave_voice', 'start_stream', 'stop_stream', 'voice_screens',
+  'start_camera', 'stop_camera',
+];
+
+function fetchLike(url, init = {}) {
+  return new Promise((resolve, reject) => {
+    const target = new URL(url);
+    let body = init.body;
+    if (body !== undefined && typeof body !== 'string') body = JSON.stringify(body);
+    const req = http.request({
+      host: target.hostname, port: target.port, path: target.pathname + target.search,
+      method: init.method || 'GET', headers: init.headers || {}, agent: false,
+    }, (res) => {
+      let text = '';
+      res.setEncoding('utf8');
+      res.on('data', (part) => { text += part; });
+      res.on('end', () => resolve({
+        status: res.statusCode, ok: res.statusCode >= 200 && res.statusCode < 300,
+        text: () => text, json: () => JSON.parse(text),
+      }));
+    });
+    req.on('error', reject);
+    if (body !== undefined) req.write(body);
+    req.end();
+  });
+}
+
+/** A pretend Phoenix with one voice call's worth of state. */
+function pretendClient({ port, commands = COMMANDS, overrides = {} }) {
+  const hooks = {};
+  const sent = { 3: [], 4: [], 18: [], 19: [] };
+  const calls = [];
+  const unload = [];
+  const stored = {};
+  const logs = [];
+  const voice = { guild_id: 'g1', channel_id: null, self_mute: false, self_deaf: false, self_video: false };
+  const send = (op, d) => {
+    const out = hooks[op] ? hooks[op](JSON.parse(JSON.stringify(d))) : d;
+    sent[op].push(out);
+    return out;
+  };
+  const sendVoice = () => send(4, voice);
+  const screens = [
+    { id: 'screen:main', name: 'Main', bounds: { x: 0, y: 0, width: 2560, height: 1440 } },
+    { id: 'screen:left', name: 'Left', bounds: { x: -1920, y: 0, width: 1920, height: 1080 } },
+    { id: 'screen:right', name: 'Right', bounds: { x: 2560, y: 0, width: 1920, height: 1080 } },
+  ];
+  const run = {
+    hello: () => ({ commands }),
+    voice_state: () => ({ ...voice }),
+    voice_input_mode: () => ({ mode: 'voice_activity' }),
+    voice_screens: () => screens,
+    toggle_self_mute: () => { voice.self_mute = !voice.self_mute; if (!voice.self_mute) voice.self_deaf = false; sendVoice(); return null; },
+    toggle_self_deaf: () => { voice.self_deaf = !voice.self_deaf; sendVoice(); return null; },
+    set_self_mute_deaf: (args) => { voice.self_mute = !!args.self_mute; voice.self_deaf = !!args.self_deaf; sendVoice(); return null; },
+    set_voice_input_mode: () => null,
+    set_ptt_active: () => null,
+    start_camera: () => { voice.self_video = true; sendVoice(); return null; },
+    stop_camera: () => { voice.self_video = false; sendVoice(); return null; },
+    leave_voice: () => { voice.channel_id = null; sendVoice(); return null; },
+    start_stream: (args) => { send(18, { type: 'guild', guild_id: voice.guild_id, channel_id: voice.channel_id, source: args.source_id }); return null; },
+    stop_stream: () => { send(19, { stream_key: 'x' }); return null; },
+    ...overrides,
+  };
+  const values = {};
+  const phoenix = {
+    settings: {
+      define(schema) {
+        for (const [name, entry] of Object.entries(schema)) values[name] = entry.default;
+        Object.assign(values, { port, wait: 1000, retry: 100, push: 100, resendWait: 300 });
+        return values;
+      },
+    },
+    storage: { get: (k) => stored[k], set: (k, v) => { stored[k] = JSON.parse(JSON.stringify(v)); } },
+    log: { info: (m) => logs.push(m), warn: (m) => logs.push(m), error: (m) => logs.push(m), debug: () => {} },
+    onUnload: (fn) => unload.push(fn),
+    sleep,
+    fetch: fetchLike,
+    gateway: { onSend(op, handler) { hooks[op] = handler; return () => { delete hooks[op]; }; } },
+    discord: {
+      me: async () => ({ id: '42' }),
+      async command(name, args) {
+        calls.push([name, args]);
+        if (!commands.includes(name) && name !== 'hello') throw new Error(`unknown variant \`${name}\``);
+        const fn = run[name];
+        if (!fn) throw new Error(`unknown variant \`${name}\``);
+        return fn(args || {});
+      },
+    },
+  };
+  return { phoenix, hooks, sent, calls, voice, sendVoice, send, values, stored, logs, stop: () => unload.forEach((fn) => fn()) };
+}
+
+async function setup(t, options = {}) {
+  const config = { ...DEFAULTS, jobTimeout: 3000 };
+  const bridge = new Bridge({ config: () => config });
+  const port = await bridge.listen(0);
+  const client = pretendClient({ port, ...options });
+  vm.runInNewContext(SOURCE, { phoenix: client.phoenix }, { filename: 'hc-deck.js' });
+  t.after(async () => {
+    client.stop();
+    await sleep(1200);
+    await bridge.close();
+  });
+  for (let i = 0; i < 50 && !bridge.view(); i += 1) await sleep(50);
+  assert.ok(bridge.view(), 'hc-deck never reached the bridge');
+  // Join a call.
+  client.voice.channel_id = 'c1';
+  client.sendVoice();
+  return { bridge, client };
+}
+
+const lastVoice = (client) => client.sent[4][client.sent[4].length - 1];
+// Objects made inside the sandbox have its own prototypes; compare plain copies.
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+test('real keys use the client\'s own commands', async (t) => {
+  const { bridge, client } = await setup(t);
+
+  const mute = await bridge.press('mute');
+  assert.deepStrictEqual([mute.ok, mute.via], [true, 'toggle_self_mute']);
+  assert.strictEqual(bridge.view().mute, true);
+  assert.strictEqual(lastVoice(client).self_mute, true);
+  await bridge.press('mute');
+
+  assert.strictEqual((await bridge.press('deafen')).via, 'toggle_self_deaf');
+  assert.strictEqual(bridge.view().deafen, true);
+  await bridge.press('deafen');
+
+  assert.strictEqual((await bridge.press('camera')).via, 'start_camera');
+  assert.strictEqual(bridge.view().camera, true);
+  assert.strictEqual((await bridge.press('camera')).via, 'stop_camera');
+  assert.strictEqual(bridge.view().camera, false);
+
+  const mode = await bridge.press('voice-mode');
+  assert.ok(mode.ok);
+  assert.strictEqual(bridge.view().pttMode, true);
+
+  assert.ok((await bridge.press('talk-down')).ok);
+  assert.strictEqual(bridge.view().talking, true);
+  assert.ok((await bridge.press('talk-up')).ok);
+  assert.strictEqual(bridge.view().talking, false);
+
+  assert.ok((await bridge.press('mute-hold-down')).ok);
+  assert.strictEqual(bridge.view().mute, true);
+  assert.ok((await bridge.press('mute-hold-up')).ok);
+  assert.strictEqual(bridge.view().mute, false);
+
+  // Screens: slot 1 is left of the main screen, 2 the main one, 3 the right, 4 none.
+  const left = await bridge.press('screen-1');
+  assert.ok(left.ok, left.error);
+  assert.deepStrictEqual(plain(client.calls.filter(([n]) => n === 'start_stream').pop()[1]), { source_id: 'screen:left' });
+  let view = bridge.view();
+  assert.deepStrictEqual(view.screens.map((s) => [s.present, s.active]), [[true, true], [true, false], [true, false], [false, false]]);
+  // Another screen key jumps to that screen.
+  assert.ok((await bridge.press('screen-3')).ok);
+  assert.deepStrictEqual(plain(client.calls.filter(([n]) => n === 'start_stream').pop()[1]), { source_id: 'screen:right' });
+  // The same key again stops sharing.
+  assert.ok((await bridge.press('screen-3')).ok);
+  view = bridge.view();
+  assert.strictEqual(view.sharing, false);
+  assert.strictEqual((await bridge.press('screen-4')).ok, false);
+
+  assert.strictEqual((await bridge.press('leave')).via, 'leave_voice');
+  assert.strictEqual(bridge.view().inCall, false);
+  // Leaving never closes the gateway connection itself.
+  assert.ok(!client.calls.some(([n]) => /^disconnect$|logout|close/i.test(n)));
+  const again = await bridge.press('leave');
+  assert.ok(again.ok);
+});
+
+test('fake mute, deafen and camera change only what others see', async (t) => {
+  const { bridge, client } = await setup(t);
+
+  assert.ok((await bridge.press('fake-mute')).ok);
+  let out = lastVoice(client);
+  assert.strictEqual(out.self_mute, true, 'others should see muted');
+  assert.strictEqual(client.voice.self_mute, false, 'the mic itself stays open');
+  assert.strictEqual(bridge.view().mute, false);
+  assert.strictEqual(bridge.view().fakeMute, true);
+
+  assert.ok((await bridge.press('fake-deafen')).ok);
+  out = lastVoice(client);
+  assert.deepStrictEqual([out.self_mute, out.self_deaf], [true, true]);
+  assert.strictEqual(client.voice.self_deaf, false);
+
+  assert.ok((await bridge.press('fake-camera')).ok);
+  assert.strictEqual(lastVoice(client).self_video, true);
+  assert.strictEqual(client.voice.self_video, false);
+
+  // Fake Voice off sends the real state again, switches kept for next time.
+  assert.ok((await bridge.press('fake-enabled')).ok);
+  out = lastVoice(client);
+  assert.deepStrictEqual([out.self_mute, out.self_deaf, out.self_video], [false, false, false]);
+  assert.strictEqual(bridge.view().fakeMute, true);
+  assert.strictEqual(client.stored.fake.enabled, false);
+});
+
+test('cut mic mutes for real but looks open to others', async (t) => {
+  const { bridge, client } = await setup(t);
+  assert.ok((await bridge.press('fake-cutmic')).ok);
+  assert.strictEqual(client.voice.self_mute, true, 'the mic is really off');
+  assert.strictEqual(lastVoice(client).self_mute, false, 'others still see it on');
+  assert.ok((await bridge.press('fake-cutmic')).ok);
+  assert.strictEqual(client.voice.self_mute, false, 'mic back on');
+  assert.strictEqual(lastVoice(client).self_mute, false);
+});
+
+test('fake stream says why it cannot work; fake game rides on presence', async (t) => {
+  const { bridge, client } = await setup(t);
+  const stream = await bridge.press('fake-stream');
+  assert.strictEqual(stream.ok, false);
+  assert.match(bridge.view().support['fake-stream'], /no way to announce a stream/);
+
+  assert.ok((await bridge.press('fake-game')).ok);
+  const presence = client.send(3, { status: 'online', since: 0, afk: false, activities: [{ name: 'Spotify', type: 2 }] });
+  assert.deepStrictEqual(plain(presence.activities.map((a) => a.name)), ['Minecraft', 'Spotify']);
+  client.values.gameName = 'Halo Infinite';
+  assert.strictEqual(client.send(3, { activities: [] }).activities[0].name, 'Halo Infinite');
+  assert.ok((await bridge.press('fake-game')).ok);
+  assert.deepStrictEqual(plain(client.send(3, { activities: [] }).activities), []);
+});
+
+test('without a resend command, fake mute still reaches others by a quick mute toggle', async (t) => {
+  const commands = COMMANDS.filter((name) => name !== 'set_self_mute_deaf');
+  const { bridge, client } = await setup(t, { commands });
+  assert.ok((await bridge.press('fake-mute')).ok);
+  assert.strictEqual(lastVoice(client).self_mute, true);
+  assert.strictEqual(client.voice.self_mute, false, 'two toggles leave the mic where it was');
+  assert.strictEqual(client.calls.filter(([n]) => n === 'toggle_self_mute').length, 2);
+});
+
+test('a key Discord has no command for shows as not available', async (t) => {
+  const commands = COMMANDS.filter((name) => name !== 'set_ptt_active');
+  const { bridge } = await setup(t, { commands });
+  const talk = await bridge.press('talk-down');
+  assert.strictEqual(talk.ok, false);
+  assert.strictEqual(typeof bridge.view().support.talk, 'string');
+  // A failure that is not a missing command does not mark the key.
+  assert.ok((await bridge.press('mute')).ok);
+  assert.strictEqual(bridge.view().support.mute, true);
+});

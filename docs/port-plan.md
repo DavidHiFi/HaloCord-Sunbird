@@ -36,7 +36,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 12. Pause Invites Forever: server menu row on servers you manage. Changes a real server, so proof only on a test server.
 13. Sort Friends, Dead Members, Last Active, Message Fetch Timer, Better Blocked Users: pages built from Discord API reads.
 14. Copy File Contents, Fix File Extensions, Download All, Embedded URLs: need the http grant to Discord's file host.
-15. Auto Camera Off, Fake Voice: need to change the outgoing voice state (gateway send hook, desktop only).
+15. Auto Camera Off: needs to change the outgoing voice state (gateway send hook, desktop only). Fake Voice is done inside the Stream Deck plugin (`plugins/hc-deck`): fake mute, deafen and camera rewrite the outgoing voice state, cut mic mutes for real while others still see you unmuted, and fake game adds a game to your presence. Fake stream cannot work: Phoenix gives plugins no way to announce a stream without really sharing a screen, so the key shows N/A.
 16. Lyrics Status: needs the http grant and Discord's custom status call. Large; its own pass.
 
 ## Cannot port (and why)

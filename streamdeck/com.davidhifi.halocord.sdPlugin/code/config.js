@@ -1,0 +1,70 @@
+'use strict';
+// The plugin's settings. Stream Deck keeps them as the plugin's global
+// settings; the settings page edits them and its reset button puts these
+// defaults back. A missing or broken value falls back to its default.
+
+const DEFAULTS = Object.freeze({
+  port: 47830,
+  header: 'X-HaloCord-Deck: 1',
+  jobTimeout: 4000,
+  staleAfter: 20000,
+  holdRepeat: 1000,
+  redrawEvery: 1000,
+  alertOnFail: true,
+  offlineLabel: 'OFFLINE',
+  naLabel: 'N/A',
+  queueLimit: 16,
+});
+
+const LIMITS = {
+  port: [1024, 65535],
+  jobTimeout: [500, 30000],
+  staleAfter: [3000, 120000],
+  holdRepeat: [0, 10000],
+  redrawEvery: [250, 10000],
+  queueLimit: [1, 256],
+};
+
+/** Every setting, in the order the settings page shows them. */
+const DESCRIBE = [
+  ['port', 'Bridge port', 'Where this plugin listens for Sunbird on this computer. Sunbird\'s hc-deck plugin must use the same port.'],
+  ['header', 'Bridge header', 'Header every request must carry, as Name: value. Must match the hc-deck plugin in Sunbird.'],
+  ['jobTimeout', 'Key wait (ms)', 'How long a key press waits for Sunbird before the key shows an alert.'],
+  ['staleAfter', 'Offline after (ms)', 'How long without word from Sunbird before the keys show OFFLINE.'],
+  ['holdRepeat', 'Hold repeat (ms)', 'How often a held Push to Talk or Push to Mute key repeats itself. 0 turns repeats off.'],
+  ['redrawEvery', 'Redraw check (ms)', 'How often the keys check whether Sunbird went away.'],
+  ['alertOnFail', 'Alert on a failed press', 'Show Stream Deck\'s warning triangle when a press did not work.'],
+  ['offlineLabel', 'Offline word', 'What a key says while Sunbird is closed or its plugin is off.'],
+  ['naLabel', 'Not available word', 'What a key says when Discord Phoenix has no way to do it.'],
+  ['queueLimit', 'Most waiting presses', 'Presses beyond this many, waiting for Sunbird, are dropped.'],
+];
+
+function clean(raw) {
+  const out = { ...DEFAULTS };
+  if (!raw || typeof raw !== 'object') return out;
+  for (const name of Object.keys(DEFAULTS)) {
+    const value = raw[name];
+    if (value === undefined || value === null || value === '') continue;
+    const fallback = DEFAULTS[name];
+    if (typeof fallback === 'number') {
+      const n = Math.round(Number(value));
+      const [lo, hi] = LIMITS[name];
+      if (Number.isFinite(n) && n >= lo && n <= hi) out[name] = n;
+    } else if (typeof fallback === 'boolean') {
+      if (typeof value === 'boolean') out[name] = value;
+      else if (value === 'true' || value === 'false') out[name] = value === 'true';
+    } else if (typeof value === 'string' && value.trim()) {
+      out[name] = value.trim().slice(0, 64);
+    }
+  }
+  if (!/^[A-Za-z0-9-]+\s*:\s*\S/.test(out.header)) out.header = DEFAULTS.header;
+  return out;
+}
+
+/** "X-HaloCord-Deck: 1" -> ["x-halocord-deck", "1"] */
+function splitHeader(header) {
+  const at = header.indexOf(':');
+  return [header.slice(0, at).trim().toLowerCase(), header.slice(at + 1).trim()];
+}
+
+module.exports = { DEFAULTS, LIMITS, DESCRIBE, clean, splitHeader };
