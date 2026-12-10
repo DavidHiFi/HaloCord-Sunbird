@@ -2,7 +2,7 @@ mod logic;
 
 use std::cell::RefCell;
 
-use logic::Tag;
+use logic::Tag as Saved;
 use sunbird::plugin::{
    commands::{
       Argument,
@@ -50,7 +50,7 @@ const FIRST: u32 = 1;
 
 #[derive(Default)]
 struct State {
-   tags:     Vec<Tag>,
+   tags:     Vec<Saved>,
    commands: Vec<Command>,
 }
 
