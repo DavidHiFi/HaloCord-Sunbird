@@ -218,7 +218,7 @@ async fn close_all() -> Result<(), String> {
       if STOPPED.get() {
          break;
       }
-      let reply = send(&Write {
+      let reply = send(Write {
          method: WriteMethod::Delete,
          path:   format!("/channels/{channel}"),
          body:   None,

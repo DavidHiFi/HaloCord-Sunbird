@@ -178,7 +178,7 @@ async fn upload(guild: &str, emoji: &Emoji, options: &Options) -> Result<(), Str
       return Err(format!("couldn't get the picture (status {})", picture.status));
    }
    let name = logic::upload_name(&options.prefix, &emoji.name);
-   let reply = send(&Write {
+   let reply = send(Write {
       method: WriteMethod::Post,
       path:   format!("/guilds/{guild}/emojis"),
       body:   Some(logic::create_body(&name, animated, &picture.body)),

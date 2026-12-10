@@ -138,7 +138,7 @@ impl Plugin for ClearMyServerMute {
       let Some(body) = logic::lift(seat, wants) else {
          return;
       };
-      let answer = send(&Write {
+      let answer = send(Write {
          method: WriteMethod::Patch,
          path:   format!("/guilds/{guild}/members/{me}"),
          body:   Some(body),

@@ -236,7 +236,7 @@ async fn images(user: u64, from: &Profile, pick: Pick) -> Result<Images, String>
 
 async fn patch(path: &str, body: Option<String>) -> Result<(), String> {
    let Some(body) = body else { return Ok(()) };
-   let reply = send(&Write { method: WriteMethod::Patch, path: path.to_owned(), body: Some(body) })
+   let reply = send(Write { method: WriteMethod::Patch, path: path.to_owned(), body: Some(body) })
       .await
       .map_err(|err| format!("{path}: {err:?}"))?;
    if reply.status >= 300 {

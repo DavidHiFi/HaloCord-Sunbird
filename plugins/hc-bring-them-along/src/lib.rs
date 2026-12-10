@@ -122,7 +122,7 @@ async fn bring(guild: u64, channel: u64) {
       if at > 0 && gap > 0 {
          sleep(gap).await;
       }
-      let answer = send(&Write {
+      let answer = send(Write {
          method: WriteMethod::Patch,
          path:   format!("/guilds/{guild}/members/{person}"),
          body:   Some(format!("{{\"channel_id\":\"{channel}\"}}")),

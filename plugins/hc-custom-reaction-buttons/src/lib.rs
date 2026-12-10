@@ -91,7 +91,7 @@ fn sync(options: &Options) {
 }
 
 async fn react(channel: u64, message: u64, emoji: &Emoji) -> bool {
-   let answer = send(&Write {
+   let answer = send(Write {
       method: WriteMethod::Put,
       path:   format!("/channels/{channel}/messages/{message}/reactions/{}/@me", emoji.path),
       body:   None,

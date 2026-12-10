@@ -383,7 +383,7 @@ fn retry_after(body: &str) -> Option<f64> {
 
 async fn unfriend(id: u64) -> Outcome {
    for _ in 0..TRIES {
-      let reply = send(&Write {
+      let reply = send(Write {
          method: WriteMethod::Delete,
          path:   format!("/users/@me/relationships/{id}"),
          body:   None,
