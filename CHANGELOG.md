@@ -42,3 +42,4 @@
 - Leave All Groups: ported from TestCord's LeaveAllGroups.
 - Fast PFP: ported from TestCord's FastPFP.
 - Personify: ported from TestCord's Personify.
+- Good Person: ported from TestCord's GoodPerson.

@@ -19,6 +19,7 @@ members  = [
    "hc-forward-meta",
    "hc-freaky",
    "hc-friend-joins-note",
+   "hc-good-person",
    "hc-grammar",
    "hc-grammar-fix",
    "hc-icon-export",
