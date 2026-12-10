@@ -218,9 +218,9 @@ enum Hook {
    Remove,
    Reschedule,
    SendNow,
+   Shortcut,
 }
 
-const SHORTCUT: u32 = 100;
 const SAVED: &str = "queue";
 const RETRIES: u32 = 3;
 const RETRY_MS: u64 = 30 * logic::SECOND;
@@ -556,7 +556,7 @@ fn sync_shortcut(key: &str) {
          return;
       }
       let shortcut = Shortcut { key: key.to_owned(), ctrl: true, shift: true, alt: false };
-      match add_shortcut(SHORTCUT, &shortcut) {
+      match add_shortcut(Hook::Shortcut.into(), &shortcut) {
          Ok(mounted) => state.shortcut = Some(mounted),
          Err(err) => write(Level::Info, &format!("no shortcut for {key}: {}", err.name())),
       }
@@ -888,11 +888,11 @@ impl Plugin for ScheduledMessages {
       Outcome::Reply(reply)
    }
 
-   async fn ui_event(tag: u32, event: ui_handler::Event, _place: Place) {
+   async fn ui_event(tag: Hook, event: ui_handler::Event, _place: Place) {
       if !matches!(event, ui_handler::Event::Press) {
          return;
       }
-      if tag == u32::from(Hook::Button) || tag == SHORTCUT {
+      if matches!(tag, Hook::Button | Hook::Shortcut) {
          let on = !STATE.with_borrow(|state| state.mode);
          set_mode(on, true);
       }
