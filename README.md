@@ -75,6 +75,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.
 - **Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.
 - **Show Connections:** a person menu row that lists their connected accounts, each opening its page or copying its name, with GitHub organizations on request.
+- **Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.
 
 ### Account tools
 

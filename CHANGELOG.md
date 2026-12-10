@@ -31,3 +31,4 @@
 - Show Connections: ported from Vencord's ShowConnections.
 - At Someone: ported from Equicord's AtSomeone.
 - Better Invites: ported from Equicord's BetterInvites.
+- Mutual Servers: ported from Equicord's BetterMutualServers.
