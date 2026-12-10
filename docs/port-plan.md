@@ -76,3 +76,4 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 - Leet Text (`plugins/hc-leet-text`): slash command that sends as you, so it ships off.
 - Poll Maker (`plugins/hc-poll-maker`): slash command that sends as you, so it ships off; icon, option cap and error text are settings.
 - Profanity Filter (`plugins/hc-profanity-filter`): send hook; fixes the original sending the unfiltered text; drops or sends a duck when nothing is left.
+- Profile Media (`plugins/hc-profile-media`): person menu with four rows; reads the profile through Discord's own API; size, format and server profile are settings.

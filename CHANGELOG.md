@@ -28,3 +28,4 @@
 - Leet Text: ported from TestCord's LeetText.
 - Poll Maker: ported from TestCord's PollMaker.
 - Profanity Filter: ported from TestCord's ProfanityFilter.
+- Profile Media: ported from TestCord's ProfileMedia.
