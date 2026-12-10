@@ -164,7 +164,7 @@ Built on [Sunbird](https://github.com/sunbird-tools/sunbird) and [Rust](https://
 
 Most of this project's code was developed with AI coding agents, including Claude Code. No single AI agent made the project.
 
-The plugins send nothing anywhere. They only read the messages and people you right-click, and they write to your clipboard or your message box when you pick their menu row.
+The plugins never change your account and never send messages for you. Most only read what Discord already shows you, and write to your clipboard or your message box when you pick their menu row. Some read more from Discord itself: Boost Counts asks Discord for a server's boost list, Copy File Contents downloads the attached file, and the notification plugins watch Discord's live events. Song Link is the one plugin that talks to anyone else: it sends the song link you picked to song.link to find it in other music services.
 
 <div align="center">
 <br>
