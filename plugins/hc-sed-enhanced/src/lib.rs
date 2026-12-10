@@ -238,7 +238,7 @@ struct SedEnhanced;
 #[sunbird_sdk::plugin(
    tags: Hook,
    settings: Options,
-   grants: [messages, discord_write],
+   grants: [messages, discord_write, gateway],
    description: "Fix your last message by sending s/find/replace/, with regex and flags",
    version: "0.1.0",
    author: "HaloCord (from Equicord's SedEnhanced by dawn, Willow and kat)",
