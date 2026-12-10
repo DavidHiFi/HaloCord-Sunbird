@@ -15,6 +15,7 @@ members  = [
    "hc-husk",
    "hc-i-love-spam",
    "hc-implicit-relationships",
+   "hc-ingtoninator",
    "hc-message-fetch-timer",
    "hc-mocha-look",
    "hc-new-user-indicator",

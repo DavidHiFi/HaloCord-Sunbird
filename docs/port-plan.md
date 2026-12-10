@@ -47,6 +47,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Ignore Activities (partial): a script plugin that takes hidden activities out of the presence Discord sends (gateway op 3). The Rust interface cannot rewrite outgoing frames yet (upstream changes 316, 1833 and 1834). Activities are listed by name or app id because plugins cannot add toggles to the Registered Games page.
 - I Love Spam: clears the likely-spammer user flag from message authors on new messages and loaded history, so Discord has nothing to fold away. Not yet seen against a real flagged account.
 - Implicit Relationships (partial): `/implicit` opens a page in place of the Implicit tab on the Friends page, which plugins cannot add to (`new:friends-tab`). It reads Discord's affinity list (a read, nothing is sent) and adds non-friends from your DMs.
+- Ingtoninator: done. The send hook changes the text; the composer button needs the composer-actions slot, which this build may lack, so `/ingtoninator` flips it too. Ships off because it changes what you send.
 
 ## Cannot port (and why)
 

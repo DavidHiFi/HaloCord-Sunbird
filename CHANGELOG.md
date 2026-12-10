@@ -23,3 +23,4 @@
 - Ignore Activities: ported from Vencord's IgnoreActivities.
 - I Love Spam: ported from Vencord's iLoveSpam.
 - Implicit Relationships: ported from Vencord's ImplicitRelationships.
+- Ingtoninator: ported from Equicord's Ingtoninator.
