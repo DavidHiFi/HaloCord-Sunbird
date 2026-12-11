@@ -71,6 +71,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Custom Commands:** Make your own slash commands that send a saved message. Off at first.
 - **Dead Members:** Marks messages from people who have left the server.
 - **Define:** `/define` looks up what a word means.
+- **DM Read Receipt:** Shows Seen under your last DM once the other person writes back.
 - **Embed Builder:** `/embedbuild` builds a fancy embed message and copies it for sites like Discohook.
 - **Encrypted Message:** Scrambles your messages so only people with this plugin can read them. It is not real security. Off at first.
 - **Export DM:** saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.
@@ -162,6 +163,7 @@ There's no download yet, so for now you build the plugins yourself:
 
 ### Voice
 
+- **Better User Tools:** Adds mic test and go quiet buttons beside your mute and deafen buttons. Off at first.
 - **Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.
 - **Status While Active:** Changes your status while you're in voice and puts it back after. Off at first.
 - **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. Off at first.

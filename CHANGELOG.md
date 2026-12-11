@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Better User Tools:** ported, off at first. Adds a mic test button and an Off the radar button to your account row.
+- **DM Read Receipt:** new. Shows Seen under your last DM once the other person writes back, and typing while they type.
 - **Quest Completer:** ported, off at first. Finishes your accepted quests for you.
 - **Fix File Extensions:** ported, off at first. Renames uploads Discord cannot preview so they show up properly.
 - **Close All DMs:** a Close all DMs button in the message box, channel header or account panel, and a Keep DM open row on people.

@@ -1,2 +1,0 @@
-- **Better User Tools:** ported, off at first. Adds a mic test button and an Off the radar button to your account row.
-- **DM Read Receipt:** new. Shows Seen under your last DM once the other person writes back, and typing while they type.
