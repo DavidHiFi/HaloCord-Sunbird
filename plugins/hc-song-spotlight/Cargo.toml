@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Song Spotlight:** shows the songs people pick on their profile, from Spotify, Apple Music, SoundCloud and Tidal.'''
+blurb   = '''**Song Spotlight:** shows the songs people pick for their profile. Off at first.'''
