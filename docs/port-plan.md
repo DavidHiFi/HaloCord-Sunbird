@@ -218,3 +218,5 @@ DavidHiFi's unfinished branches, picked up and finished.
 - Better Joined Date (partial, `plugins/hc-better-joined-date`): a row on a person's right-click menu shows the exact day and time their account was made and how many days ago, with copy. Server and channel menus can show theirs too. The tooltip on the profile's date needs a profile hook (fork K).
 - Quest Completer (switched off, `plugins/hc-quest-completer`): finishes accepted quests for you: video, phone video, desktop game, Xbox, PlayStation and activity quests. It starts off because Discord's rules forbid it.
 - Fix File Extensions (`plugins/hc-fix-file-extensions`): renames uploads with endings Discord cannot preview, like .bmp, .tiff or .mkv, to ones it can. Starts off.
+- Better User Tools, SickoHours (switched off, `plugins/hc-better-user-tools`): a mic test button and an Off the radar button on the account row. Off the radar changes the status others see, so it starts off.
+- DM Read Receipt (`plugins/hc-dm-read-receipt`): shows Seen under your last DM once the other person writes back, and typing while they type. Discord does not share real read receipts, so a reply is the signal.

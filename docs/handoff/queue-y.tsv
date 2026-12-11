@@ -1,12 +1,10 @@
 HaloCord: MochaCord theme (CSS)	needs-fork:new	Catppuccin Mocha recolour plus rounded panels, chat bar aligned with the user panel, round
 AllConnectionsEnabled	needs-fork:new	Enables all connections
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
-BetterUserTools	needs-fork:new	Adds mic test shortcut button and off-the-radar button to the user panel, both are toggles
 CancelFriendRequestNC	needs-fork:new	Cancels a pending friend request by clicking the button again.
 CrashHandlerEnhanced	needs-fork:new	Advanced crash handling with detailed logging, statistics, preventive measures, and intell
 deraculpanellayout	needs-fork:new	(no description in source)
 DetectBlock	needs-fork:new	Detects users who have blocked you and warns when they appear in voice channels or group D
-DmReadReceipt	needs-fork:new	Shows a Seen indicator on your messages in DMs when the other person has read them.
 FakeDM	needs-fork:new	Injects fake local messages and calls into any channel or DM with persistence across clien
 FakeFriends	needs-fork:new	Locally simulates Discord friends and requests. Persistent between reloads.
 FakeIndicators	needs-fork:new	Placeholder plugin scaffold for fake indicators.
