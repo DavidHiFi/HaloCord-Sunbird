@@ -11,13 +11,11 @@ ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles
 CopyStatusUrls	needs-fork:C	Copy the users status url when you right-click it
 CustomRPC	needs-fork:G	Add a fully customisable Rich Presence (Game status) to your Discord profile
 CustomUserColors	needs-fork:R	Lets you add a custom color to any user, anywhere! Highly recommend to use with typingTwea
-FindReply	needs-fork:E	Jumps to the earliest reply to a message in a channel (lets you follow past conversations 
 FixImagesQuality	needs-fork:new:image-url-rewrite	Improves quality of images by loading them at their original resolution
 FullSearchContext	needs-fork:new:search-result-menu	Makes the message context menu in message search results have all options you'd expect
 HomeTyping	needs-fork:new:home-button-decoration	Changes the home button to a typing indicator if someone in your dms is typing
 ImageZoom	needs-fork:new:image-viewer-hook	Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel 
 InviteDefaults	needs-fork:new:invite-dialog-hook	Allows you to edit the default values when creating server invites.
-JumpTo	needs-fork:E	Adds context menu options to jump to the start or bottom of a channel/DM.
 KeepCurrentChannel	needs-fork:E	Attempt to navigate to the channel you were in before switching accounts or loading Discor
 MoreUserTags	needs-fork:B	Adds tags for webhooks and moderative roles (owner, admin, etc.)
 NoMaskedUrlPaste	needs-fork:H	Pasting a link while having text selected will not paste as masked URL
@@ -59,7 +57,6 @@ CrashHandlerEnhanced	needs-fork:new	Advanced crash handling with detailed loggin
 CustomAppIcons	needs-fork:L	Add/upload your own custom (In-)App Icon(s).
 deraculpanellayout	needs-fork:new	(no description in source)
 DetectBlock	needs-fork:new	Detects users who have blocked you and warns when they appear in voice channels or group D
-DirectMessageOpener	needs-fork:E	Open a DM with any user by entering their User ID via a toolbar button
 DisableCompression	needs-fork:I	Disables the compression of attachments.
 Disguise	needs-fork:K	Make chosen people look like someone else on your screen. Name, avatar and profile are swa
 Fake DMs	needs-fork:S	Adds messages that exist only on this computer, in any chat. A button in the chat's top ba
@@ -78,7 +75,6 @@ HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles w
 HaloKeybinds	needs-fork:new	Custom keybinds and push to talk that work while HaloCord is in the background.
 HaloOverlay	needs-fork:new	In-game overlay: voice, quick actions, friends' activity and notices over windowed and bor
 Jump to start	needs-fork:E	A button in the channel's top bar that jumps to the first message of the channel or DM you
-LastActive	needs-fork:E	A plugin to jump to last active message from yourself or another user in a channel/server.
 MessageClickActions	needs-fork:M	Customize click actions on messages.
 MicSpamGuard	needs-fork:A	Smoothly balances voice volumes and protects the call from sustained extreme loudness.
 NoOnboarding	needs-fork:new	Bypasses Discord's onboarding process for quicker server entry.

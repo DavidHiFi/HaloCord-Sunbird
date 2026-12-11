@@ -1,0 +1,4 @@
+- **Jump To:** new plugin: right-click a channel, a person or a message to jump to the first or the latest message there.
+- **Find Reply:** new plugin: a Find reply row on messages jumps to the first reply to it.
+- **Direct Message Opener:** new plugin: a button or `/opendm` opens a DM with anyone from their user ID.
+- **Last Active:** new plugin: jump to the last message someone, or you, sent in a channel or server.
