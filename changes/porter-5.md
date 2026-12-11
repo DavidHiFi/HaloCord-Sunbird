@@ -1,0 +1,28 @@
+- **Embed Builder:** new plugin, ported from TestCord's EmbedBuilder.
+- **Freaky:** new plugin, ported from TestCord's Freaky.
+- **Grammar:** new plugin, ported from TestCord's Grammar.
+- **Grammar Fix:** new plugin, ported from TestCord's GrammarFix.
+- **Leet Text:** new plugin, ported from TestCord's LeetText.
+- **Poll Maker:** new plugin, ported from TestCord's PollMaker.
+- **Profanity Filter:** new plugin, ported from TestCord's ProfanityFilter.
+- **Profile Media:** new plugin, ported from TestCord's ProfileMedia.
+- **Icon Export:** new plugin, ported from TestCord's IconExport.
+- **First Message Guard:** new plugin, ported from TestCord's FirstMessageGuard.
+- **Nyaaa:** new plugin, ported from TestCord's Nyaaa.
+- **Message Statistics:** new plugin, ported from TestCord's messageStatistics.
+- **OpSec:** new plugin, ported from TestCord's OpSec.
+- **Mute Unmute Servers:** new plugin, ported from TestCord's MuteUnmuteServers.
+- **Metadata Scanner:** new plugin, ported from TestCord's MetadataViewer.
+- **Friend joins note:** new plugin, ported from TestCord's Friend joins note (HaloCord).
+- **Mod alert:** new plugin, ported from TestCord's Mod alert (HaloCord).
+- **Message Cleaner:** new plugin, ported from TestCord's MessageCleaner and PurgeMessages.
+- **Leave All Groups:** new plugin, ported from TestCord's LeaveAllGroups.
+- **Fast PFP:** new plugin, ported from TestCord's FastPFP.
+- **Personify:** new plugin, ported from TestCord's Personify.
+- **Good Person:** new plugin, ported from TestCord's GoodPerson.
+- **Message Tags:** new plugin, ported from TestCord's MessageTags.
+- **Femboy Command:** new plugin, ported from TestCord's FemboyCommand.
+- **Mutual Server Members:** new plugin, ported from TestCord's MutualServerMembers.
+- **Mini Games:** new plugin, ported from TestCord's MiniGames.
+- **Event Pinner:** new plugin, ported from TestCord's eventPinner. A header bar button and the server menu row both open its window.
+- **Modes:** new plugin, ported from TestCord's Modes. Switches status, custom status and theme, by hand, by time or by server. Leaves out plugin switching and game triggers, which Sunbird can't do.

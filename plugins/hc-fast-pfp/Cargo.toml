@@ -1,0 +1,16 @@
+[package]
+name              = "hc-fast-pfp"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Fast PFP:** adds Use as my profile to messages with pictures: makes the picture your profile picture or your banner. Picks between pictures when there are several, asks first, checks the type and size, and shows Discord's own reason when it says no. Ships switched off.'''

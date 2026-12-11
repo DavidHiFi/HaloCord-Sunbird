@@ -1,0 +1,16 @@
+[package]
+name              = "hc-femboy-command"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Femboy Command:** adds /femboy, which posts a random safe-rated femboy picture from Danbooru, Safebooru, Konachan or Yande.re, trying the next site when one fails. Each site has its own switch and tags, a safe rating is always forced, and the preview option shows it only to you. Ships switched off because it sends messages.'''

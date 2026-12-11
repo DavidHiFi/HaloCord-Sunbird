@@ -147,3 +147,33 @@ The old HaloCord voice panel had: echo cancellation, noise suppression, auto gai
 - AJ. A menu target for emoji and sticker picker items. Blocks rename and delete from the picker.
 - AK. A typed write for Discord's synced user settings (frecency). Blocks removing from frequently used.
 - AL. A hook that can drop or quiet an incoming mention or notification before Discord shows it. Blocks AntiPing.
+
+## TestCord ports (E to P)
+
+Ported from TestCord's own plugins by porter-5. Every row ships switched off when it sends as you.
+- Embed Builder (`plugins/hc-embed-builder`): slash commands that reply with embed JSON and copy it; the site link is a setting.
+- Freaky (`plugins/hc-freaky`): slash command that sends as you, so it ships off; ending emojis and chance are settings.
+- Grammar (`plugins/hc-grammar`): send hook; fixes the original blocking every capital when its block list was empty.
+- Grammar Fix (`plugins/hc-grammar-fix`): send hook; the original's dictionary link is gone, so the list is a setting plus an optional link you choose; links are never capitalised.
+- Leet Text (`plugins/hc-leet-text`): slash command that sends as you, so it ships off.
+- Poll Maker (`plugins/hc-poll-maker`): slash command that sends as you, so it ships off; icon, option cap and error text are settings.
+- Profanity Filter (`plugins/hc-profanity-filter`): send hook; fixes the original sending the unfiltered text; drops or sends a duck when nothing is left.
+- Profile Media (`plugins/hc-profile-media`): person menu with four rows; reads the profile through Discord's own API; size, format and server profile are settings.
+- Icon Export (`plugins/hc-icon-export`): slash command that copies, never sends; type and format are options, the default format is a setting.
+- First Message Guard (`plugins/hc-first-message-guard`): send hook; there is no channel-select event, so moving channels is seen at your next send there, and the original's dialog became 'send it again', with a confirm window (0 for none); servers and DMs are separate settings.
+- Nyaaa (`plugins/hc-nyaaa`): send hook plus a command; the header button became a shortcut, and edits are left alone because Sunbird has no edit hook; code, links, mentions and emojis are never touched.
+- Message Statistics (`plugins/hc-message-statistics`): send hook that only counts, kept a year in local storage; the settings panel became `/mystats full`, and `/mystats reset` clears it.
+- OpSec (`plugins/hc-op-sec`): send hook running the original's 745 rules through the host regex, cached once. Reading nearby messages for context was left out because the send hook cannot read the chat; the possessive fixer was dropped because it added 's to every capitalised word; ellipses and spaces before quotes now survive; curly quotes work (the original's were a no-op); the custom swaps default empty instead of an insult.
+- Mute Unmute Servers (`plugins/hc-mute-unmute-servers`): guild menu row with four children plus four slash commands; server list from GET /users/@me/guilds, private chats from GET /users/@me/channels; the same PATCH bodies as TestCord. The private chat mute sends only muted and mute_config for each chat, since the plugin can't read the client's existing override store.
+- Metadata Scanner (`plugins/hc-metadata-scanner`): message action; downloads the picture with http fetch (link, then Discord's copy) and reads JPEG EXIF, WebP chunks and PNG tEXt, zTXt and iTXt with a small built-in inflate. Shown with choose, which gives the report and up to three buttons.
+- Friend joins note (`plugins/hc-friend-joins-note`): gateway READY, GUILD_CREATE and VOICE_STATE_UPDATE keep a seat map; RELATIONSHIP_ADD, UPDATE and REMOVE plus a one-time read of your friends list keep the friend set. Names come from the event or the local store. Read-only.
+- Mod alert (`plugins/hc-mod-alert`): gateway READY, GUILD_CREATE, VOICE_STATE_UPDATE and the role events keep owner, role permissions and seats; member roles come from the event or the local store. Read-only.
+- Message Cleaner (`plugins/hc-message-cleaner`): channel menu action and declared /purge and /stoppurge commands; pages the channel with discord get and deletes with discord_write, waiting out 429s. PurgeMessages is folded in as /purge.
+- Leave All Groups (`plugins/hc-leave-all-groups`): lists group DMs with discord get and leaves each with a discord_write DELETE, silent by default. The original had no keep list and left groups you own.
+- Fast PFP (`plugins/hc-fast-pfp`): message action with two children; downloads with http fetch, base64-encodes in the plugin and sends PATCH /users/@me through discord_write.
+- Personify (`plugins/hc-personify`): slash command (Sunbird's send hook is synchronous, so the rewrite can't run on every message); http fetch to an OpenAI-style chat endpoint, reply read with json Value.
+- Good Person (`plugins/hc-good-person`): messages send hook for outgoing text; rewrite intercept on MESSAGE_CREATE and MESSAGE_UPDATE with set_content for incoming text.
+- Message Tags (`plugins/hc-message-tags`): message action with one child per tag plus Clear; message-content decoration for the tag line; plugin storage per message; /tags command in place of TestCord's toolbox dialog.
+- Femboy Command (`plugins/hc-femboy-command`): slash command plus http fetch of each site's JSON API; rating lock added to every search and checked on every post. XBooru, TBIB and FemboyFinder left out: no reliable safe filter, and FemboyFinder's site is gone.
+- Mutual Server Members (`plugins/hc-mutual-server-members`): guild menu row opening a dialog with a server dropdown, search input and bots toggle; one SQL join over the client's member cache (members Discord has loaded, as TestCord's GuildMemberStore). TestCord's type-two-IDs mode is covered by the dropdown, which lists every server you are in.
+- Mini Games (`plugins/hc-mini-games`): the game rides in zero-width characters after the fallback text, byte for byte TestCord's wire format; one throttled SQL scan of cached DM messages rebuilds each game; MessageContentMarkup decorator on the latest move; conditional Play message action with a choose list; user menu row with Tic-tac-toe and the three RPS opening moves; SHA-256 commit and reveal with a hand-written hash; nonces from an entropy pool stirred by gateway traffic and timestamps, since wasm32 has no random source. TestCord's in-chat buttons become the Play menu, because Sunbird has no buttons inside messages.
