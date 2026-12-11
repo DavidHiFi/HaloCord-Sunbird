@@ -15,3 +15,4 @@
 - **Message Link Embeds:** new plugin that previews the message a Discord message link points to (port of Vencord's MessageLinkEmbeds).
 - **More Commands:** new plugin with 42 slash commands for dice, text changes, faces and pictures (port of Equicord's MoreCommands), switched off by default.
 - **Profile Sets:** new plugin that saves and switches between whole profiles (port of Equicord's ProfileSets), switched off by default.
+- **Invisible Chat:** new plugin that hides secret text inside a message behind a password and reveals it, readable by Vencord's and Equicord's InvisibleChat (port of Vencord's InvisibleChat).
