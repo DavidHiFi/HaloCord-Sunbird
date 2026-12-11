@@ -76,6 +76,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Encrypted Message:** Scrambles your messages so only people with this plugin can read them. It is not real security. Off at first.
 - **Export DM:** saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.
 - **Femboy Command:** `/femboy` posts a random safe femboy picture. Off at first.
+- **Find Reply:** A Find reply row on messages that jumps to the first reply to it, so you can follow old conversations.
 - **First Message Guard:** Holds your first message in a new channel until you press Enter again, so it can't go to the wrong place. Off at first.
 - **Fix File Extensions:** renames files with odd endings like .mkv or .bmp before they upload, so Discord can preview them. Off at first.
 - **Forward Details:** Shows where a forwarded message came from and when it was first sent.
@@ -92,6 +93,8 @@ There's no download yet, so for now you build the plugins yourself:
 - **Invisible Chat:** Hide a secret message inside a normal one, locked with a password. Works with Vencord's InvisibleChat.
 - **Invite Size Filter:** Hides invites to big servers so invites to small ones stand out. Off at first.
 - **Jump to Start:** a button or `/jumptostart` takes you to the first message in a chat.
+- **Jump To:** Right-click a channel, a person or a message to jump to the first or the latest message there.
+- **Last Active:** Right-click someone or a channel to jump to the last message they or you sent there.
 - **Leet Text:** `/leet` sends your text in 1337 speak. Off at first.
 - **Long Message to File:** a message too long for Discord goes out as a .txt file instead. Off at first.
 - **Message Cleaner:** Deletes your own messages in a channel, newest first. Off at first.
@@ -206,6 +209,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Client Side Badges:** Shows badges you pick on your own profile. Only you can see them. Off at first.
 - **Copy Server:** Copies a server's info, roles and channels, or its emoji.
 - **Custom Folder Icons:** Set your own picture on any server folder.
+- **Direct Message Opener:** A button or `/opendm` opens a DM with anyone from their user ID.
 - **Duplicate Category:** Copies a channel category, with its permissions if you want. Off at first.
 - **Edit Channels:** rename a channel or thread so only you see the new name.
 - **Event Pinner:** Brings back a server event if someone deletes or changes it. Off at first.
