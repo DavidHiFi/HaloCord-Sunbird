@@ -34,8 +34,10 @@ use std::{
    time::Duration,
 };
 
-/// The Sunbird commit the plugins build against; plugin-pack comes from the same one.
-const SUNBIRD_REV: &str = "19fe2220b6dcb145f8759cbd8ea95a6a32f3d43f";
+/// HaloCord's Sunbird fork: upstream Sunbird plus the plugin hooks the ports need.
+const SUNBIRD_GIT: &str = "https://github.com/DavidHiFi/sunbird";
+/// The fork commit the plugins build against; plugin-pack comes from the same one.
+const SUNBIRD_REV: &str = "c83591c7b565cc80d377fa39eff7dbf8a45c1af6";
 const BINARYEN: &str = "version_134.a";
 const SHELL: &str = "127.0.0.1:4242";
 
@@ -177,11 +179,11 @@ fn plugin_pack(tools: &Path) -> Result<PathBuf> {
    if pack.is_file() {
       return Ok(pack);
    }
-   println!("hcs: installing plugin-pack from Sunbird {}", &SUNBIRD_REV[..7]);
+   println!("hcs: installing plugin-pack from the Sunbird fork {}", &SUNBIRD_REV[..7]);
    run(
       quiet("cargo")
          .env_remove("RUSTUP_TOOLCHAIN")
-         .args(["install", "--locked", "--quiet", "--git", "https://github.com/sunbird-tools/sunbird"])
+         .args(["install", "--locked", "--quiet", "--git", SUNBIRD_GIT])
          .args(["--rev", SUNBIRD_REV, "plugin-pack", "--root"])
          .arg(tools),
       "cargo install plugin-pack",
