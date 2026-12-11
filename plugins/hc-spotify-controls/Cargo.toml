@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Spotify Controls:** a Spotify player above your account panel with play, skip, shuffle, repeat, volume and song links, using the Spotify account linked to Discord.'''
+blurb   = '''**Spotify Controls:** a small Spotify player above your account panel. Off at first.'''
