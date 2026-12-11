@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Voice"
-blurb   = '''**Fake Voice:** look muted, deafened or on camera in voice while your mic, sound and camera keep working as they are. Switch each one from the buttons by your name, with Ctrl+J and Ctrl+L, or with `/fakemute`, `/fakedeafen` and `/fakecamera`. Others see a change from your next voice change, so join, mute or deafen once after flipping a switch. Ships switched off.'''
+blurb   = '''**Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.'''
