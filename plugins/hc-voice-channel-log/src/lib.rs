@@ -35,6 +35,12 @@ use sunbird::plugin::{
       now,
       sleep,
    },
+   http::{
+      FetchError,
+      Method,
+      Request,
+      fetch,
+   },
    json::{
       Kind,
       Value,
@@ -75,6 +81,7 @@ use sunbird::plugin::{
       mount,
       open_dialog,
       open_url,
+      save_file,
       toast,
    },
 };
@@ -104,6 +111,29 @@ const LOG_ICON: &str = concat!(
    r#"stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 "#,
    r#"2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>"#,
 );
+
+/// Where soundboard sounds come from.
+const SOUNDS: &str = "https://cdn.discordapp.com/soundboard-sounds/";
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
+enum SoundFile {
+   #[choice(value = ".ogg", label = ".ogg")]
+   Ogg,
+   #[choice(value = ".mp3", label = ".mp3")]
+   Mp3,
+   #[choice(value = ".wav", label = ".wav")]
+   Wav,
+}
+
+impl SoundFile {
+   fn ending(self) -> &'static str {
+      match self {
+         Self::Ogg => ".ogg",
+         Self::Mp3 => ".mp3",
+         Self::Wav => ".wav",
+      }
+   }
+}
 
 #[derive(sunbird_sdk::Settings)]
 struct Options {
@@ -199,6 +229,13 @@ struct Options {
       default = ""
    )]
    shortcut:       String,
+   #[setting(
+      key = "soundboardFileType",
+      title = "Saved sound file type",
+      description = "The file ending a saved soundboard sound gets",
+      default = SoundFile::Ogg
+   )]
+   sound_file:     SoundFile,
 }
 
 impl Options {
@@ -241,6 +278,7 @@ enum Hook {
    Dialog,
    Clear,
    Play,
+   Download,
    View,
    Save,
    Header,
@@ -795,7 +833,11 @@ fn open(channel: u64) -> Result<(), UiError> {
    )?;
    if entries.iter().any(|entry| entry.sound.is_some()) {
       tools.insert(
-         &button(Hook::Play, "Play or save a sound", ButtonStyle::Secondary)?,
+         &button(Hook::Play, "Play a sound", ButtonStyle::Secondary)?,
+         None,
+      );
+      tools.insert(
+         &button(Hook::Download, "Save a sound", ButtonStyle::Secondary)?,
          None,
       );
    }
@@ -994,11 +1036,54 @@ fn open_or_say(channel: u64) {
 
 struct VoiceChannelLog;
 
+/// Fetches a soundboard sound and saves it under its id, like the original.
+async fn download(sound: u64) {
+   let request = Request {
+      method:  Method::Get,
+      url:     format!("{SOUNDS}{sound}"),
+      headers: Vec::new(),
+      body:    None,
+   };
+   let bytes = match fetch(request).await {
+      Ok(response) if (200..300).contains(&response.status) => response.body,
+      Ok(response) => {
+         toast(&format!(
+            "Voice Channel Logs: could not get the sound ({})",
+            response.status
+         ));
+         return;
+      },
+      Err(err) => {
+         let why = match err {
+            FetchError::TooLarge => "it is too big".to_owned(),
+            FetchError::Timeout => "it timed out".to_owned(),
+            FetchError::BadUrl => "bad link".to_owned(),
+            FetchError::Network(why) => why,
+         };
+         toast(&format!(
+            "Voice Channel Logs: could not get the sound, {why}"
+         ));
+         return;
+      },
+   };
+   let name = format!("{sound}{}", Options::load().sound_file.ending());
+   match save_file(name.clone(), bytes).await {
+      Ok(true) => toast(&format!("Saved {name}")),
+      Ok(false) => {},
+      Err(err) => {
+         toast(&format!(
+            "Voice Channel Logs: could not save, {}",
+            err.name()
+         ))
+      },
+   }
+}
+
 #[sunbird_sdk::plugin(
    platform: "desktop",
    settings: Options,
    tags: Hook,
-   grants: [gateway, discord_read],
+   grants: [gateway, discord_read, http],
    description: "Logs voice channel activity including joins, leaves, soundboard, mute, camera, \
                  screenshare, and more.",
    version: "0.1.0",
@@ -1120,13 +1205,20 @@ impl Plugin for VoiceChannelLog {
             save();
          },
          (Hook::Play, UiEvent::Press) => {
-            if let Some(sound) = pick("Play or save a sound", |entry| entry.sound.is_some())
+            if let Some(sound) = pick("Play a sound", |entry| entry.sound.is_some())
                .await
                .and_then(|entry| entry.sound)
-               && let Err(err) =
-                  open_url(&format!("https://cdn.discordapp.com/soundboard-sounds/{sound}"))
+               && let Err(err) = open_url(&format!("{SOUNDS}{sound}"))
             {
                toast(&format!("Voice Channel Logs: {}", err.name()));
+            }
+         },
+         (Hook::Download, UiEvent::Press) => {
+            if let Some(sound) = pick("Save a sound", |entry| entry.sound.is_some())
+               .await
+               .and_then(|entry| entry.sound)
+            {
+               download(sound).await;
             }
          },
          (Hook::View, UiEvent::Press) => {

@@ -143,6 +143,12 @@ Needs-fork rows from S to Z that Sunbird's script plugins can already do, as Jav
 - Show Badges In Chat: `hc-show-badges-in-chat` (script). Discord profile badges and Nitro beside names in chat. No Vencord or Equicord donor and contributor badges; Nitro after a profile is opened.
 - Show Roles In Chat: `hc-show-roles-in-chat` (script). Highest role in its colour on each message, after the time. Hide and unhide from the message menu; no menu on role mentions or the server's role list.
 
+## Vencord and Equicord ports (porter-3c)
+
+Rows that waited on a fork hook, done once the hooks reached the fork's main.
+
+- Server Search (partial): a button at the top of the server list opens a search for your servers and the text, announcement and forum channels you can see, and opens the one you pick with the navigate call. Discord's own quick switcher cannot be opened from a plugin, so the search is the plugin's own: it finds no people, DMs or voice channels. A server opens on the channel you last had open there, or on a setting-chosen channel, and a shortcut can open the search.
+
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).

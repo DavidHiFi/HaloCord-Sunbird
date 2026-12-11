@@ -44,6 +44,7 @@ use sunbird::plugin::{
       choose,
       copy,
       open_dialog,
+      save_file,
       toast,
    },
 };
@@ -52,6 +53,7 @@ const ROW: u32 = 0;
 const DIALOG: u32 = 1;
 const FILE_DIALOG: u32 = 2;
 const COPY: u32 = 3;
+const DOWNLOAD: u32 = 4;
 const CRUMB: u32 = 100;
 const FOLDER: u32 = 10_000;
 const FILE: u32 = 1_000_000;
@@ -165,7 +167,9 @@ struct Browse {
    root:    Node,
    body:    Option<Node>,
    _dialog: Mounted,
-   file:    Option<(Mounted, String)>,
+   /// The open file's dialog, its text for Copy, and its place in the ZIP for
+   /// Download.
+   file:    Option<(Mounted, String, usize)>,
 }
 
 #[derive(Default)]
@@ -567,8 +571,14 @@ fn open_file(index: usize) -> Result<(), String> {
          &Node::create(FILE_DIALOG, &Component::Image(Image { url, width, height })).map_err(ui)?,
          None,
       );
+      let footer =
+         Node::create(FILE_DIALOG, &Component::Row(stack(Space::Sm, Align::End))).map_err(ui)?;
+      footer.insert(
+         &button(DOWNLOAD, "Download".to_owned(), ButtonStyle::Primary).map_err(ui)?,
+         None,
+      );
       (
-         open_dialog(&dialog, &root, None).map_err(ui)?,
+         open_dialog(&dialog, &root, Some(&footer)).map_err(ui)?,
          String::new(),
       )
    } else {
@@ -594,6 +604,10 @@ fn open_file(index: usize) -> Result<(), String> {
          &button(COPY, "Copy".to_owned(), ButtonStyle::Secondary).map_err(ui)?,
          None,
       );
+      footer.insert(
+         &button(DOWNLOAD, "Download".to_owned(), ButtonStyle::Primary).map_err(ui)?,
+         None,
+      );
       (
          open_dialog(&dialog, &root, Some(&footer)).map_err(ui)?,
          content,
@@ -601,10 +615,38 @@ fn open_file(index: usize) -> Result<(), String> {
    };
    STATE.with_borrow_mut(|state| {
       if let Some(open) = state.open.as_mut() {
-         open.file = Some((mounted, copied));
+         open.file = Some((mounted, copied, index));
       }
    });
    Ok(())
+}
+
+/// Saves the open file where the user picks, with Windows' Save dialog.
+async fn download() {
+   let options = Options::load();
+   let picked = STATE.with_borrow(|state| {
+      let open = state.open.as_ref()?;
+      Some((open.zip.clone()?, open.file.as_ref()?.2))
+   });
+   let Some((zip, index)) = picked else { return };
+   let Some(entry) = zip.archive.entries.get(index) else {
+      return;
+   };
+   let name = logic::file_name(&entry.name).to_owned();
+   let data = match unpack(&zip, index, options.max_preview()) {
+      Ok(data) => data,
+      Err(message) => return toast(&message),
+   };
+   match save_file(name.clone(), data).await {
+      Ok(true) => toast(&format!("Saved {name}")),
+      Ok(false) => {},
+      Err(err) => {
+         toast(&format!(
+            "ZIP Preview: could not save {name} ({})",
+            err.name()
+         ))
+      },
+   }
 }
 
 fn go(path: String) {
@@ -699,13 +741,14 @@ impl Plugin for ZipPreview {
                state
                   .open
                   .as_ref()
-                  .and_then(|open| open.file.as_ref().map(|(_, text)| text.clone()))
+                  .and_then(|open| open.file.as_ref().map(|(_, text, _)| text.clone()))
             });
             if let Some(content) = content {
                copy(&content);
                toast("File contents copied to clipboard!");
             }
          },
+         (DOWNLOAD, UiEvent::Press) => download().await,
          (CRUMB..FOLDER, UiEvent::Press) => {
             let index = (tag - CRUMB) as usize;
             let path = STATE.with_borrow(|state| state.open.as_ref()?.crumbs.get(index).cloned());
