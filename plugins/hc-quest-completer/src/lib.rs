@@ -1,0 +1,793 @@
+//! Quest Completer: finishes Discord quests for you once you accept them. Video
+//! quests report their watch progress the way the player does, and play quests
+//! send the same heartbeats a running game would. Ported from TestCord's
+//! Questify auto-complete.
+
+mod logic;
+
+use std::{
+   cell::RefCell,
+   collections::{
+      BTreeSet,
+      VecDeque,
+   },
+};
+
+use logic::{
+   Kind,
+   Rng,
+   Tone,
+   Video,
+};
+use sunbird::plugin::{
+   discord::{
+      Endpoint,
+      Interceptor,
+      Method,
+      Pattern,
+      Request,
+      Route,
+      get,
+      observe,
+   },
+   discord_write::{
+      Write,
+      WriteMethod,
+      send,
+   },
+   entities::Body,
+   host::{
+      current_user,
+      defer,
+      now,
+      sleep,
+   },
+   json::Value,
+   log::{
+      Level,
+      write,
+   },
+   storage,
+   ui::{
+      notify,
+      play_sound,
+   },
+};
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
+enum Sound {
+   #[choice(value = "chime", label = "Chime")]
+   Chime,
+   #[choice(value = "bop", label = "Bop")]
+   Bop,
+   #[choice(value = "fanfare", label = "Fanfare")]
+   Fanfare,
+   #[choice(value = "none", label = "No sound")]
+   None,
+}
+
+impl Sound {
+   const fn tone(self) -> Option<Tone> {
+      match self {
+         Self::Chime => Some(Tone::Chime),
+         Self::Bop => Some(Tone::Bop),
+         Self::Fanfare => Some(Tone::Fanfare),
+         Self::None => None,
+      }
+   }
+}
+
+#[derive(sunbird_sdk::Settings)]
+struct Options {
+   #[setting(
+      key = "watchVideo",
+      title = "Video quests",
+      description = "Finish quests that ask you to watch a video",
+      default = true
+   )]
+   video:        bool,
+   #[setting(
+      key = "watchVideoOnMobile",
+      title = "Phone video quests",
+      description = "Finish video quests meant for the phone app from here too",
+      default = true
+   )]
+   mobile_video: bool,
+   #[setting(
+      key = "playOnDesktop",
+      title = "Play quests",
+      description = "Finish quests that ask you to play a game on your PC",
+      default = true
+   )]
+   desktop:      bool,
+   #[setting(
+      key = "playOnXbox",
+      title = "Xbox quests",
+      description = "Finish quests that ask you to play on Xbox",
+      default = true
+   )]
+   xbox:         bool,
+   #[setting(
+      key = "playOnPlaystation",
+      title = "PlayStation quests",
+      description = "Finish quests that ask you to play on PlayStation",
+      default = true
+   )]
+   playstation:  bool,
+   #[setting(
+      key = "playActivity",
+      title = "Activity quests",
+      description = "Finish quests that ask you to play an activity in a call",
+      default = true
+   )]
+   activity:     bool,
+   #[setting(
+      key = "completeVideoQuestsQuicker",
+      title = "Finish videos quicker",
+      description = "Counts the time since you accepted a video quest and ends 24 seconds early, \
+                     as Discord allows",
+      default = true
+   )]
+   quicker:      bool,
+   #[setting(
+      key = "autoCompleteQuestsSimultaneously",
+      title = "Run quests side by side",
+      description = "Work on every accepted quest at once. Off finishes them one after another",
+      default = true
+   )]
+   together:     bool,
+   #[setting(
+      key = "resumeInterruptedQuests",
+      title = "Pick up after a restart",
+      description = "Carry on with quests that were still running when Discord closed",
+      default = true
+   )]
+   resume:       bool,
+   #[setting(
+      key = "autoCompleteQuests",
+      title = "Finish every accepted quest",
+      description = "Also finish quests you accepted before, not only the ones you accept from \
+                     now on",
+      default = false
+   )]
+   all_accepted: bool,
+   #[setting(
+      key = "autoEnrollQuests",
+      title = "Accept new quests for me",
+      description = "Accepts each new quest Discord offers that this plugin can finish",
+      default = false
+   )]
+   enroll:       bool,
+   #[setting(
+      key = "questFetchInterval",
+      title = "Check for quests every (seconds)",
+      description = "How often to look for new quests. At least 300",
+      default = 1800.0
+   )]
+   interval:     f64,
+   #[setting(
+      key = "notifyOnNewQuests",
+      title = "Sound for new quests",
+      description = "Plays a sound when a new quest shows up",
+      default = true
+   )]
+   new_sound_on: bool,
+   #[setting(
+      key = "newQuestBanner",
+      title = "Banner for new quests",
+      description = "Also shows a banner. Sunbird's own Questify shows one already, so this \
+                     starts off",
+      default = false
+   )]
+   new_banner:   bool,
+   #[setting(key = "newQuestAlertSound", title = "New quest sound", default = Sound::Chime)]
+   new_sound:    Sound,
+   #[setting(
+      key = "newQuestAlertVolume",
+      title = "New quest volume",
+      description = "From 0 to 100",
+      default = 100.0
+   )]
+   new_volume:   f64,
+   #[setting(
+      key = "notifyOnQuestComplete",
+      title = "Tell me when a quest is done",
+      description = "Shows a banner and plays a sound when a quest is ready to claim",
+      default = true
+   )]
+   done_notify:  bool,
+   #[setting(key = "questCompletedAlertSound", title = "Quest done sound", default = Sound::Bop)]
+   done_sound:   Sound,
+   #[setting(
+      key = "questCompletedAlertVolume",
+      title = "Quest done volume",
+      description = "From 0 to 100",
+      default = 100.0
+   )]
+   done_volume:  f64,
+}
+
+impl Options {
+   fn allows(&self, task: &str) -> bool {
+      match task {
+         "WATCH_VIDEO" => self.video,
+         "WATCH_VIDEO_ON_MOBILE" => self.mobile_video,
+         "PLAY_ON_DESKTOP" => self.desktop,
+         "PLAY_ON_XBOX" => self.xbox,
+         "PLAY_ON_PLAYSTATION" => self.playstation,
+         "PLAY_ACTIVITY" => self.activity,
+         _ => false,
+      }
+   }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Tag)]
+enum Hook {
+   Enroll,
+   List,
+   Poll,
+   Run,
+   Queue,
+}
+
+#[derive(Default)]
+struct State {
+   generation: u64,
+   poll:       u64,
+   active:     BTreeSet<u64>,
+   queue:      VecDeque<u64>,
+   draining:   bool,
+   _hooks:     Vec<Interceptor>,
+}
+
+thread_local! {
+   static STATE: RefCell<State> = RefCell::default();
+}
+
+fn log(text: &str) {
+   write(Level::Info, &format!("quest completer: {text}"));
+}
+
+fn field(value: &Value, path: &[&str]) -> Option<Value> {
+   let (first, rest) = path.split_first()?;
+   let next = value.get(first)?;
+   if rest.is_empty() {
+      Some(next)
+   } else {
+      field(&next, rest)
+   }
+}
+
+fn text(value: &Value, path: &[&str]) -> Option<String> {
+   field(value, path)?.text().filter(|text| !text.is_empty())
+}
+
+fn number(value: &Value, path: &[&str]) -> Option<f64> {
+   field(value, path)?.number()
+}
+
+fn current(generation: u64) -> bool {
+   STATE.with_borrow(|state| state.generation == generation)
+}
+
+fn polling(poll: u64) -> bool {
+   STATE.with_borrow(|state| state.poll == poll)
+}
+
+fn volume(percent: f64) -> u8 {
+   #[expect(
+      clippy::cast_possible_truncation,
+      clippy::cast_sign_loss,
+      reason = "clamped to 0..=100"
+   )]
+   let volume = percent.clamp(0.0, 100.0).round() as u8;
+   volume
+}
+
+fn ring(sound: Sound, percent: f64) {
+   if let Some(tone) = sound.tone() {
+      let _ = play_sound(Some(&logic::wav(tone)), volume(percent));
+   }
+}
+
+// --- remembered quest ids
+// ------------------------------------------------------------------
+
+fn key(name: &str) -> Option<String> {
+   current_user().map(|me| format!("{name}:{me}"))
+}
+
+fn load_ids(name: &str) -> Vec<u64> {
+   key(name)
+      .and_then(|key| storage::get(&key))
+      .map(|text| logic::id_list(&text))
+      .unwrap_or_default()
+}
+
+fn save_ids(name: &str, ids: &[u64]) {
+   if let Some(key) = key(name) {
+      let _ = storage::set(&key, &logic::id_text(ids));
+   }
+}
+
+fn remember_running(id: u64, running: bool) {
+   let mut ids = load_ids("running");
+   ids.retain(|&have| have != id);
+   if running {
+      ids.push(id);
+   }
+   save_ids("running", &ids);
+}
+
+// --- talking to Discord
+// --------------------------------------------------------------------
+
+async fn quests() -> Vec<Value> {
+   match get("/quests/@me".to_owned()).await {
+      Ok(response) if (200..300).contains(&response.status) => {
+         Value::parse(&response.body)
+            .and_then(|json| json.get("quests"))
+            .map(|list| list.items())
+            .unwrap_or_default()
+      },
+      Ok(response) => {
+         log(&format!("quest list refused (HTTP {})", response.status));
+         Vec::new()
+      },
+      Err(err) => {
+         log(&format!("quest list failed: {}", err.name()));
+         Vec::new()
+      },
+   }
+}
+
+async fn quest(id: u64) -> Option<Value> {
+   let wanted = id.to_string();
+   quests()
+      .await
+      .into_iter()
+      .find(|quest| text(quest, &["id"]).as_deref() == Some(wanted.as_str()))
+}
+
+/// Sends `body` to `/quests/{id}/{what}` up to three times, 2.5 seconds apart,
+/// and gives back the quest status Discord answers with.
+async fn post(id: u64, what: &str, body: String) -> Option<Value> {
+   for attempt in 1..=3 {
+      let request = Write {
+         method: WriteMethod::Post,
+         path:   format!("/quests/{id}/{what}"),
+         body:   Some(body.clone()),
+      };
+      match send(request).await {
+         Ok(response) if (200..300).contains(&response.status) => {
+            let json = Value::parse(&response.body)?;
+            return Some(json.get("user_status").unwrap_or(json));
+         },
+         Ok(response) => {
+            log(&format!(
+               "{what} for quest {id} refused (HTTP {}), try {attempt} of 3",
+               response.status
+            ))
+         },
+         Err(err) => {
+            log(&format!(
+               "{what} for quest {id} failed: {}, try {attempt} of 3",
+               err.name()
+            ))
+         },
+      }
+      if attempt < 3 {
+         sleep(2500).await;
+      }
+   }
+   None
+}
+
+fn completed(status: &Value) -> bool {
+   text(status, &["completed_at"]).is_some()
+}
+
+// --- quest choice
+// --------------------------------------------------------------------------
+
+struct Plan {
+   name:     String,
+   task:     String,
+   target:   f64,
+   app:      Option<String>,
+   enrolled: Option<u64>,
+   progress: f64,
+}
+
+fn plan(quest: &Value, options: &Options) -> Option<Plan> {
+   if text(quest, &["user_status", "completed_at"]).is_some() {
+      return None;
+   }
+   if let Some(expires) =
+      text(quest, &["config", "expires_at"]).and_then(|at| logic::parse_time(&at))
+   {
+      if expires <= now() {
+         return None;
+      }
+   }
+   let tasks = field(quest, &["config", "task_config_v2", "tasks"])
+      .or_else(|| field(quest, &["config", "task_config", "tasks"]))?;
+   let entries = tasks.entries();
+   let and = text(quest, &["config", "task_config_v2", "join_operator"])
+      .is_some_and(|op| op.eq_ignore_ascii_case("and"));
+   if and && entries.len() > 1 {
+      return None;
+   }
+   let names = entries
+      .iter()
+      .map(|(name, _)| name.as_str())
+      .collect::<Vec<_>>();
+   let task = logic::pick(&names, |ty| options.allows(ty))?.to_owned();
+   let detail = tasks.get(&task)?;
+   Some(Plan {
+      name: text(quest, &["config", "messages", "quest_name"])
+         .unwrap_or_else(|| "A quest".to_owned()),
+      target: number(&detail, &["target"])?,
+      app: field(&detail, &["applications"])
+         .and_then(|apps| apps.items().into_iter().next())
+         .and_then(|app| text(&app, &["id"]))
+         .or_else(|| text(quest, &["config", "application", "id"])),
+      enrolled: text(quest, &["user_status", "enrolled_at"]).and_then(|at| logic::parse_time(&at)),
+      progress: number(quest, &["user_status", "progress", task.as_str(), "value"]).unwrap_or(0.0),
+      task,
+   })
+}
+
+// --- running one quest
+// ---------------------------------------------------------------------
+
+async fn run_video(id: u64, plan: &Plan, generation: u64) -> bool {
+   let options = Options::load();
+   #[expect(
+      clippy::cast_precision_loss,
+      reason = "milliseconds since accepting fit easily"
+   )]
+   let elapsed = plan
+      .enrolled
+      .map_or(0.0, |at| now().saturating_sub(at) as f64 / 1000.0);
+   let mut video = Video::new(plan.target, options.quicker, elapsed, plan.progress);
+   let mut rng = Rng::new(now() ^ id);
+   if let Some(first) = video.opening(&mut rng) {
+      if !video.finished() {
+         let status = post(id, "video-progress", format!("{{\"timestamp\":{first}}}")).await;
+         if status.as_ref().is_some_and(completed) {
+            return true;
+         }
+         if status.is_none() {
+            return false;
+         }
+      }
+   }
+   while !video.finished() {
+      sleep(1000).await;
+      if !current(generation) {
+         return false;
+      }
+      if let Some(at) = video.tick(1.0, &mut rng) {
+         match post(id, "video-progress", format!("{{\"timestamp\":{at}}}")).await {
+            Some(status) if completed(&status) => return true,
+            Some(_) => {},
+            None => return false,
+         }
+      }
+   }
+   post(
+      id,
+      "video-progress",
+      format!("{{\"timestamp\":{}}}", video.closing()),
+   )
+   .await
+   .is_some_and(|status| completed(&status))
+}
+
+fn heartbeat_body(plan: &Plan, terminal: bool) -> String {
+   match &plan.app {
+      Some(app) => format!("{{\"application_id\":\"{app}\",\"terminal\":{terminal}}}"),
+      None => format!("{{\"terminal\":{terminal}}}"),
+   }
+}
+
+async fn run_play(id: u64, plan: &Plan, generation: u64) -> bool {
+   loop {
+      let Some(status) = post(id, "heartbeat", heartbeat_body(plan, false)).await else {
+         return false;
+      };
+      let progress = number(&status, &["progress", plan.task.as_str(), "value"]).unwrap_or(0.0);
+      if completed(&status) || progress >= plan.target {
+         let _ = post(id, "heartbeat", heartbeat_body(plan, true)).await;
+         return true;
+      }
+      let wait = logic::heartbeat_wait_ms(progress, plan.target);
+      sleep(u32::try_from(wait).unwrap_or(60_000)).await;
+      if !current(generation) {
+         return false;
+      }
+   }
+}
+
+async fn complete(id: u64, generation: u64) {
+   let options = Options::load();
+   let Some(quest) = quest(id).await else {
+      return;
+   };
+   let Some(plan) = plan(&quest, &options) else {
+      remember_running(id, false);
+      return;
+   };
+   if plan.enrolled.is_none() {
+      return;
+   }
+   remember_running(id, true);
+   log(&format!(
+      "starting {} ({}, target {})",
+      plan.name, plan.task, plan.target
+   ));
+   let done = match logic::kind(&plan.task) {
+      Some(Kind::Watch) => run_video(id, &plan, generation).await,
+      Some(Kind::Play) => run_play(id, &plan, generation).await,
+      None => false,
+   };
+   if !current(generation) {
+      return;
+   }
+   remember_running(id, false);
+   if done {
+      log(&format!("finished {}", plan.name));
+      let options = Options::load();
+      if options.done_notify {
+         notify(
+            "Quest complete",
+            Some(&format!("{} is ready to claim", plan.name)),
+            false,
+         );
+         ring(options.done_sound, options.done_volume);
+      }
+   } else {
+      notify(
+         "Quest stopped",
+         Some(&format!(
+            "{} could not be finished. Discord said no",
+            plan.name
+         )),
+         false,
+      );
+   }
+}
+
+async fn run(id: u64, generation: u64) {
+   complete(id, generation).await;
+   STATE.with_borrow_mut(|state| {
+      state.active.remove(&id);
+   });
+}
+
+async fn drain(generation: u64) {
+   loop {
+      let next = STATE.with_borrow_mut(|state| {
+         let next = state.queue.pop_front();
+         if next.is_none() {
+            state.draining = false;
+         }
+         next
+      });
+      let Some(id) = next else {
+         return;
+      };
+      run(id, generation).await;
+      if !current(generation) {
+         return;
+      }
+   }
+}
+
+fn start(id: u64) {
+   let together = Options::load().together;
+   let (generation, first) = STATE.with_borrow_mut(|state| {
+      if !state.active.insert(id) {
+         return (state.generation, None);
+      }
+      if together {
+         return (state.generation, Some(Hook::Run));
+      }
+      state.queue.push_back(id);
+      if state.draining {
+         return (state.generation, None);
+      }
+      state.draining = true;
+      (state.generation, Some(Hook::Queue))
+   });
+   match first {
+      Some(Hook::Run) => defer(Hook::Run.into(), id),
+      Some(_) => defer(Hook::Queue.into(), generation),
+      None => {},
+   }
+}
+
+// --- new quests
+// ----------------------------------------------------------------------------
+
+/// Plays the new-quest sound for quests not seen before, accepting them when
+/// asked to.
+async fn look(list: &[Value]) {
+   if list.is_empty() {
+      return;
+   }
+   let options = Options::load();
+   let known = key("seen").and_then(|key| storage::get(&key));
+   let first = known.is_none();
+   let known = known.map(|text| logic::id_list(&text)).unwrap_or_default();
+   let mut seen = Vec::new();
+   let mut fresh = Vec::new();
+   for quest in list {
+      let Some(id) = text(quest, &["id"]).and_then(|id| id.parse::<u64>().ok()) else {
+         continue;
+      };
+      seen.push(id);
+      if !known.contains(&id) && text(quest, &["user_status", "claimed_at"]).is_none() {
+         fresh.push((
+            id,
+            text(quest, &["config", "messages", "quest_name"])
+               .unwrap_or_else(|| "A quest".to_owned()),
+         ));
+      }
+   }
+   save_ids("seen", &seen);
+   if first || fresh.is_empty() {
+      return;
+   }
+   if options.new_sound_on {
+      ring(options.new_sound, options.new_volume);
+   }
+   if options.new_banner {
+      let names = fresh
+         .iter()
+         .map(|(_, name)| name.as_str())
+         .collect::<Vec<_>>()
+         .join(", ");
+      let title = if fresh.len() == 1 {
+         "New quest".to_owned()
+      } else {
+         format!("{} new quests", fresh.len())
+      };
+      notify(&title, Some(&names), false);
+   }
+   if !options.enroll {
+      return;
+   }
+   for (id, _) in fresh {
+      let Some(quest) = list
+         .iter()
+         .find(|quest| text(quest, &["id"]).as_deref() == Some(id.to_string().as_str()))
+      else {
+         continue;
+      };
+      if text(quest, &["user_status", "enrolled_at"]).is_some() || plan(quest, &options).is_none() {
+         continue;
+      }
+      let body = "{\"location\":11,\"is_targeted\":false,\"metadata_raw\":null}".to_owned();
+      if post(id, "enroll", body).await.is_some() {
+         start(id);
+      }
+   }
+}
+
+async fn poll(round: u64) {
+   let mut first = true;
+   while polling(round) {
+      let list = quests().await;
+      if !polling(round) {
+         return;
+      }
+      if first {
+         first = false;
+         let options = Options::load();
+         let running = load_ids("running");
+         for quest in &list {
+            let Some(id) = text(quest, &["id"]).and_then(|id| id.parse::<u64>().ok()) else {
+               continue;
+            };
+            let accepted = text(quest, &["user_status", "enrolled_at"]).is_some();
+            if accepted && (options.all_accepted || (options.resume && running.contains(&id))) {
+               start(id);
+            }
+         }
+      }
+      look(&list).await;
+      let every = Options::load().interval.max(300.0);
+      #[expect(
+         clippy::cast_possible_truncation,
+         clippy::cast_sign_loss,
+         reason = "at least 300 seconds, capped at a day"
+      )]
+      let wait = (every.min(86_400.0) * 1000.0) as u32;
+      sleep(wait).await;
+   }
+}
+
+/// Starts the quest check loop again. Running quests carry on.
+fn restart_poll() {
+   let round = STATE.with_borrow_mut(|state| {
+      state.poll += 1;
+      state.poll
+   });
+   defer(Hook::Poll.into(), round);
+}
+
+struct QuestCompleter;
+
+#[sunbird_sdk::plugin(
+   platform: "desktop",
+   settings: Options,
+   tags: Hook,
+   grants: [discord_read, discord_write],
+   enabled: false,
+   warning: "Finishes Discord quests for you. Discord's rules forbid this and can take rewards away or ban the account",
+   description: "Finishes the quests you accept: videos, PC, console and activity play quests",
+   version: "0.1.0",
+   author: "HaloCord (from TestCord's Questify)",
+)]
+impl Plugin for QuestCompleter {
+   async fn init() -> Result<(), String> {
+      let enroll = observe(Hook::Enroll.into(), &Route {
+         method:   Some(Method::Post),
+         endpoint: Endpoint::Path(Pattern {
+            prefix: "/quests/".to_owned(),
+            suffix: Some("/enroll".to_owned()),
+         }),
+      });
+      let list = observe(Hook::List.into(), &Route {
+         method:   Some(Method::Get),
+         endpoint: Endpoint::Path(Pattern {
+            prefix: "/quests/@me".to_owned(),
+            suffix: Some("/@me".to_owned()),
+         }),
+      });
+      STATE.with_borrow_mut(|state| {
+         state._hooks = vec![enroll, list];
+         state.generation = now();
+      });
+      restart_poll();
+      Ok(())
+   }
+
+   async fn deferred(tag: Hook, id: u64) {
+      let generation = STATE.with_borrow(|state| state.generation);
+      match tag {
+         Hook::Poll => poll(id).await,
+         Hook::Queue => drain(id).await,
+         Hook::Run => run(id, generation).await,
+         Hook::Enroll | Hook::List => {},
+      }
+   }
+
+   async fn discord_response(tag: Hook, request: Request, status: u16, body: &Body) {
+      if !(200..300).contains(&status) {
+         return;
+      }
+      match tag {
+         Hook::Enroll => {
+            if let Some(id) = logic::quest_in_path(&request.path) {
+               log(&format!("you accepted quest {id}"));
+               start(id);
+            }
+         },
+         Hook::List => {
+            if let Some(list) = body.json().and_then(|json| json.get("quests")) {
+               look(&list.items()).await;
+            }
+         },
+         _ => {},
+      }
+   }
+
+   async fn setting_changed(key: OptionsKey, _options: Options) {
+      if matches!(key, OptionsKey::Interval | OptionsKey::AllAccepted) {
+         restart_poll();
+      }
+   }
+}
