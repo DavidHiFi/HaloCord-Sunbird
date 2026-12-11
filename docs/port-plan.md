@@ -72,6 +72,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Unindent (partial): removes the shared indent from code blocks you send or edit. Trimming code blocks other people sent needs a message render hook (fork change `new:render-rewrite`). Ships switched off because it changes what you send.
 - Unread Count Badge: shows how many unread messages each channel has in the channel list, with the +99 cap, muted channel and colour settings.
 - Voice Channel Log (partial): keeps a log of joins, leaves, moves, mutes, cameras, streams, soundboard and activities in voice channels, opened from a channel's menu or a shortcut. Playing or saving a soundboard sound opens it in the browser, since plugins have no sound call (fork change `new:play-sound`) or save dialog (fork change `new:save-file`).
+- Voice Chat Utilities: a voice channel's menu mentions, mutes, deafens, moves or disconnects everyone in it at once. Ships switched off because it changes other people's voice state.
 
 ## Cannot port (and why)
 

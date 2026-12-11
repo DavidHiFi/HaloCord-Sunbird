@@ -1,0 +1,1 @@
+- **Voice Chat Utilities:** new plugin, ported from Equicord's VoiceChatUtilities.
