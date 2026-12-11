@@ -1,0 +1,16 @@
+[package]
+name              = "hc-fake-voice"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Voice"
+blurb   = '''**Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.'''
