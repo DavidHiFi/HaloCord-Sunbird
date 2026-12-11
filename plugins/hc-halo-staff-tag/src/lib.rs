@@ -38,7 +38,10 @@ use sunbird::plugin::{
       defer,
       sleep,
    },
-   json::Value,
+   json::{
+      Kind as JsonKind,
+      Value,
+   },
    log::{
       Level,
       write,
@@ -366,8 +369,12 @@ const fn marked(options: &Options, kind: Kind) -> bool {
 /// What `user` is on `guild`, for a profile opened there: roles from the profile's own
 /// `guild_member` where it has them, else from what the plugin knows.
 async fn profile_kind(guild: u64, user: u64, profile: &Value) -> Option<Kind> {
-   // Only a `roles` list the profile actually carries overrides what is known.
-   let from_profile = profile.get("guild_member").and_then(|member| member.get("roles")).map(|roles| ids(Some(roles)));
+   // Only a `roles` array the profile actually carries (even empty) overrides what is known.
+   let from_profile = profile
+      .get("guild_member")
+      .and_then(|member| member.get("roles"))
+      .filter(|roles| roles.kind() == JsonKind::Array)
+      .map(|roles| ids(Some(roles)));
    let open = STATE.with_borrow(|state| {
       (state.guild == Some(guild)).then(|| (state.owner, state.roles.clone(), state.members.get(&user).cloned()))
    });
@@ -393,7 +400,7 @@ struct StaffTag;
    settings: Options,
    grants: [gateway, discord_write],
    description: "Marks a server's owner, admins and moderators with a crown after their name on messages, in the member list and in voice channels, and a badge on their profile",
-   version: "0.2.1",
+   version: "0.2.2",
    author: "Halo",
 )]
 impl Plugin for StaffTag {
