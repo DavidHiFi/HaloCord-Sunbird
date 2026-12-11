@@ -2069,6 +2069,7 @@ fn song_link(index: usize) -> Option<String> {
 struct SongSpotlight;
 
 #[sunbird_sdk::plugin(
+   platform: "desktop",
    grants: [discord_write, http],
    enabled: false,
    warning: "Signs in to dc.songspotlight.nexpid.xyz with your Discord account, sends it your \
