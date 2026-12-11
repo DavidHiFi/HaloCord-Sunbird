@@ -1,0 +1,4 @@
+# Read by `cargo hcs readme`. hc-show-roles-in-chat is a script plugin, so it has no Cargo.toml.
+[hcs]
+section = "Chat"
+blurb   = '''**Show Roles In Chat:** shows a message author's highest server role on their messages, in the role's colour. Hide a role from the message menu. Only this device changes. A script plugin, set up in [plugins/hc-show-roles-in-chat](plugins/hc-show-roles-in-chat/README.md).'''
