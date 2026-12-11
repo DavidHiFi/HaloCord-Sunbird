@@ -1,0 +1,1 @@
+- **Voice Channel Log:** new plugin, ported from Equicord's VoiceChannelLog.

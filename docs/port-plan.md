@@ -71,6 +71,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Trivia AI (partial): a message row asks an AI service you choose, with your own key, and puts the answer in your chat bar, a reply, or a Clyde note only you see. Earlier messages are read over the network and capped at 100, there is no hover-bar button, and the time given to the AI has no long zone name. Ships switched off because it sends messages to an outside service, and the key setting starts empty.
 - Unindent (partial): removes the shared indent from code blocks you send or edit. Trimming code blocks other people sent needs a message render hook (fork change `new:render-rewrite`). Ships switched off because it changes what you send.
 - Unread Count Badge: shows how many unread messages each channel has in the channel list, with the +99 cap, muted channel and colour settings.
+- Voice Channel Log (partial): keeps a log of joins, leaves, moves, mutes, cameras, streams, soundboard and activities in voice channels, opened from a channel's menu or a shortcut. Playing or saving a soundboard sound opens it in the browser, since plugins have no sound call (fork change `new:play-sound`) or save dialog (fork change `new:save-file`).
 
 ## Cannot port (and why)
 
