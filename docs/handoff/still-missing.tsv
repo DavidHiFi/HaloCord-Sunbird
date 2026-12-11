@@ -22,7 +22,6 @@ KeepCurrentChannel	needs-fork:E	Attempt to navigate to the channel you were in b
 MoreUserTags	needs-fork:B	Adds tags for webhooks and moderative roles (owner, admin, etc.)
 NoMaskedUrlPaste	needs-fork:H	Pasting a link while having text selected will not paste as masked URL
 NotificationTitle	needs-fork:new:notification-text-hook	Makes desktop notifications more informative
-NoTypingAnimation	needs-fork:N	Disables the CPU-intensive typing dots animation
 NoUnblockToJump	needs-fork:E	Allows you to jump to messages of blocked or ignored users and likely spammers without unb
 PinDMs	needs-fork:new:dm-list-order	Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pi
 RandomVoice	needs-fork:F	Adds a button near mute to join a random voice channel.
