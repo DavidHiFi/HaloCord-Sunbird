@@ -1,0 +1,3 @@
+- **Custom RPC:** new plugin: show an activity you write yourself on your profile.
+- **Animated Status:** new plugin: cycle your custom status through a list of lines.
+- **Keep Current Channel:** new plugin: open the channel you were in after a restart or an account switch.

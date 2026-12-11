@@ -1,0 +1,151 @@
+mod logic;
+
+use std::cell::RefCell;
+
+use logic::Look;
+use sunbird::plugin::{
+   discord_write::{
+      Activity,
+      show_activity,
+   },
+   host::now,
+   log::{
+      Level,
+      write,
+   },
+   ui::toast,
+};
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
+enum Kind {
+   #[choice(value = "playing", label = "Playing")]
+   Playing,
+   #[choice(value = "listening", label = "Listening to")]
+   Listening,
+   #[choice(value = "watching", label = "Watching")]
+   Watching,
+   #[choice(value = "competing", label = "Competing in")]
+   Competing,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
+enum Timer {
+   #[choice(value = "none", label = "No timer")]
+   None,
+   #[choice(value = "since", label = "Time since it was turned on")]
+   Since,
+}
+
+#[derive(sunbird_sdk::Settings)]
+struct Options {
+   #[setting(
+      key = "appID",
+      title = "App ID",
+      description = "The ID of a Discord app you made at discord.com/developers. Its name is the activity's name",
+      default = ""
+   )]
+   app:         String,
+   #[setting(key = "type", title = "Kind", description = "The word before the app's name", default = Kind::Playing)]
+   kind:        Kind,
+   #[setting(key = "details", title = "First line", description = "The line under the name", default = "")]
+   details:     String,
+   #[setting(key = "state", title = "Second line", description = "The line under that", default = "")]
+   state:       String,
+   #[setting(key = "imageBig", title = "Big picture", description = "A picture link, or the name of an image uploaded to your app", default = "")]
+   large_image: String,
+   #[setting(key = "imageBigTooltip", title = "Big picture tip", description = "Text shown when someone points at the big picture", default = "")]
+   large_text:  String,
+   #[setting(key = "imageSmall", title = "Small picture", description = "A picture link, or the name of an image uploaded to your app", default = "")]
+   small_image: String,
+   #[setting(key = "imageSmallTooltip", title = "Small picture tip", description = "Text shown when someone points at the small picture", default = "")]
+   small_text:  String,
+   #[setting(key = "buttonOneText", title = "First button", description = "The first button's label. Empty for none", default = "")]
+   one_label:   String,
+   #[setting(key = "buttonOneURL", title = "First button link", description = "Where the first button goes, starting with https://", default = "")]
+   one_url:     String,
+   #[setting(key = "buttonTwoText", title = "Second button", description = "The second button's label. Empty for none", default = "")]
+   two_label:   String,
+   #[setting(key = "buttonTwoURL", title = "Second button link", description = "Where the second button goes, starting with https://", default = "")]
+   two_url:     String,
+   #[setting(key = "timestampMode", title = "Timer", description = "Show how long the activity has been up", default = Timer::None)]
+   timer:       Timer,
+}
+
+#[derive(Default)]
+struct State {
+   shown:   Option<Activity>,
+   sent:    Option<(u64, String)>,
+   started: Option<u64>,
+}
+
+thread_local! {
+   static STATE: RefCell<State> = RefCell::new(State::default());
+}
+
+fn look(options: &Options, started: u64) -> Look {
+   Look {
+      kind:        match options.kind {
+         Kind::Playing => 0,
+         Kind::Listening => 2,
+         Kind::Watching => 3,
+         Kind::Competing => 5,
+      },
+      details:     options.details.clone(),
+      state:       options.state.clone(),
+      large_image: options.large_image.clone(),
+      large_text:  options.large_text.clone(),
+      small_image: options.small_image.clone(),
+      small_text:  options.small_text.clone(),
+      buttons:     vec![(options.one_label.clone(), options.one_url.clone()), (options.two_label.clone(), options.two_url.clone())],
+      start:       (options.timer == Timer::Since).then_some(started),
+   }
+}
+
+async fn show(options: &Options) {
+   let Some(client) = logic::app_id(&options.app) else {
+      STATE.with_borrow_mut(|state| {
+         state.shown = None;
+         state.sent = None;
+      });
+      return;
+   };
+   let started = STATE.with_borrow_mut(|state| *state.started.get_or_insert_with(now));
+   let json = logic::activity(&look(options, started));
+   if STATE.with_borrow(|state| state.sent.as_ref().is_some_and(|(id, sent)| *id == client && *sent == json)) {
+      return;
+   }
+   match show_activity(client, json.clone()).await {
+      Ok(activity) => STATE.with_borrow_mut(|state| {
+         // The old handle goes only after the new activity is up, so it never flickers off.
+         state.shown = Some(activity);
+         state.sent = Some((client, json));
+      }),
+      Err(err) => {
+         write(Level::Info, &format!("hc-custom-rpc: {err}"));
+         toast("Custom RPC could not show the activity. Check the app ID");
+      },
+   }
+}
+
+struct CustomRpc;
+
+#[sunbird_sdk::plugin(
+   platform: "desktop",
+   settings: Options,
+   grants: [discord_write],
+   enabled: false,
+   warning: "Shows the activity you write on your profile for everyone who can see your activity",
+   description: "Shows an activity you write yourself on your profile",
+   version: "0.1.0",
+   author: "DavidHiFi",
+)]
+impl Plugin for CustomRpc {
+   async fn init() -> Result<(), String> {
+      show(&Options::load()).await;
+      Ok(())
+   }
+
+   async fn setting_changed(_key: OptionsKey, options: Options) {
+      show(&options).await;
+   }
+}

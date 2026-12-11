@@ -9,14 +9,12 @@ BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right
 CharacterCounter	needs-fork:H	Adds a character counter to the chat input
 ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles and the member list to see which members have them.
 CopyStatusUrls	needs-fork:C	Copy the users status url when you right-click it
-CustomRPC	needs-fork:G	Add a fully customisable Rich Presence (Game status) to your Discord profile
 CustomUserColors	needs-fork:R	Lets you add a custom color to any user, anywhere! Highly recommend to use with typingTwea
 FixImagesQuality	needs-fork:new:image-url-rewrite	Improves quality of images by loading them at their original resolution
 FullSearchContext	needs-fork:new:search-result-menu	Makes the message context menu in message search results have all options you'd expect
 HomeTyping	needs-fork:new:home-button-decoration	Changes the home button to a typing indicator if someone in your dms is typing
 ImageZoom	needs-fork:new:image-viewer-hook	Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel 
 InviteDefaults	needs-fork:new:invite-dialog-hook	Allows you to edit the default values when creating server invites.
-KeepCurrentChannel	needs-fork:E	Attempt to navigate to the channel you were in before switching accounts or loading Discor
 MoreUserTags	needs-fork:B	Adds tags for webhooks and moderative roles (owner, admin, etc.)
 NoMaskedUrlPaste	needs-fork:H	Pasting a link while having text selected will not paste as masked URL
 NotificationTitle	needs-fork:new:notification-text-hook	Makes desktop notifications more informative
@@ -38,7 +36,6 @@ HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and 
 HaloCord: MochaCord theme (CSS)	needs-fork:new	Catppuccin Mocha recolour plus rounded panels, chat bar aligned with the user panel, round
 HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and screen share value in config.json
 AllConnectionsEnabled	needs-fork:new	Enables all connections
-AnimatedStatus	needs-fork:G	Cycle through status messages automatically
 BetterFormattingRedux	needs-fork:H	Adds a formatting toolbar to the chat bar with text styling options.
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
 BigFileUpload	needs-fork:I	Bypass Discord's upload limit by uploading to external file uploaders via drag-drop, paste
