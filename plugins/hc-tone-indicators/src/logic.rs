@@ -127,7 +127,8 @@ pub fn find(
       if markdown && text[..start].ends_with('\\') {
          start -= 1;
       }
-      let before_ok = text[..start].chars().next_back().is_none_or(char::is_whitespace);
+      // A backtick only survives here when code is read too, so `/j` still counts.
+      let before_ok = text[..start].chars().next_back().is_none_or(|c| c.is_whitespace() || c == '`');
       if !before_ok {
          continue;
       }
