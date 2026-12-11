@@ -1,7 +1,0 @@
-- **Fake Voice:** ported from TestCord's FakeMuteDeafen and FakeVoice. Others see you as muted, deafened or on camera while your mic, sound and camera keep working. Ships switched off.
-- **Jump to Start:** ported from Yapfast's Jump to start, as a button by the chat header and the /jumptostart command.
-- **Edit Channels:** ported from TestCord's EditChannels. The new name shows only for you.
-- **Export DM:** ported from TestCord's ExportDM. Saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.
-- **Long Message to File:** ported from TestCord's LongMsgTxt. A message over Discord's length limit is sent as a .txt file. Ships switched off.
-- **Navidrome RPC:** ported from TestCord's NavidromeRPC. Signs in with a one-time token, never shows your server's address, and finds covers on Apple's public music search. Ships switched off.
-- **Last.fm Rich Presence:** ported from TestCord's LastFMRichPresence. Bring your own free Last.fm key and Discord app id; adds an optional profile button and custom text lines. Ships switched off.

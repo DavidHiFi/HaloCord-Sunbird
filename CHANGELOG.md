@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Fake Voice:** ported from TestCord's FakeMuteDeafen and FakeVoice. Others see you as muted, deafened or on camera while your mic, sound and camera keep working. Ships switched off.
+- **Jump to Start:** ported from Yapfast's Jump to start, as a button by the chat header and the /jumptostart command.
+- **Edit Channels:** ported from TestCord's EditChannels. The new name shows only for you.
+- **Export DM:** ported from TestCord's ExportDM. Saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.
+- **Long Message to File:** ported from TestCord's LongMsgTxt. A message over Discord's length limit is sent as a .txt file. Ships switched off.
+- **Navidrome RPC:** ported from TestCord's NavidromeRPC. Signs in with a one-time token, never shows your server's address, and finds covers on Apple's public music search. Ships switched off.
+- **Last.fm Rich Presence:** ported from TestCord's LastFMRichPresence. Bring your own free Last.fm key and Discord app id; adds an optional profile button and custom text lines. Ships switched off.
 - **Show Badges In Chat:** ported from Equicord's ShowBadgesInChat as a script plugin. A message author's Discord profile badges and Nitro badge show beside their name in chat.
 - **Show Roles In Chat:** ported from Equicord's ShowRolesInChat as a script plugin. A message author's highest server role shows on their messages in its colour, and a role can be hidden from the message menu.
 - **Sticker Blocker:** ported from Equicord's StickerBlocker as a script plugin. Block a sticker from the message menu and it is hidden in new messages and history, with a line where it was.

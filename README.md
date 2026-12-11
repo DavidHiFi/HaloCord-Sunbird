@@ -73,6 +73,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Define:** `/define` looks up what a word means.
 - **Embed Builder:** `/embedbuild` builds a fancy embed message and copies it for sites like Discohook.
 - **Encrypted Message:** Scrambles your messages so only people with this plugin can read them. It is not real security. Off at first.
+- **Export DM:** saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.
 - **Femboy Command:** `/femboy` posts a random safe femboy picture. Off at first.
 - **First Message Guard:** Holds your first message in a new channel until you press Enter again, so it can't go to the wrong place. Off at first.
 - **Forward Details:** Shows where a forwarded message came from and when it was first sent.
@@ -88,7 +89,9 @@ There's no download yet, so for now you build the plugins yourself:
 - **ID Translater:** Turns bare ID numbers in messages into names and links you can click.
 - **Invisible Chat:** Hide a secret message inside a normal one, locked with a password. Works with Vencord's InvisibleChat.
 - **Invite Size Filter:** Hides invites to big servers so invites to small ones stand out. Off at first.
+- **Jump to Start:** a button or `/jumptostart` takes you to the first message in a chat.
 - **Leet Text:** `/leet` sends your text in 1337 speak. Off at first.
+- **Long Message to File:** a message too long for Discord goes out as a .txt file instead. Off at first.
 - **Message Cleaner:** Deletes your own messages in a channel, newest first. Off at first.
 - **Message Colors:** Shows a colour swatch next to colour codes like #FF0042.
 - **Message Link Embeds:** Shows a preview of the message a Discord message link points to.
@@ -158,6 +161,7 @@ There's no download yet, so for now you build the plugins yourself:
 
 ### Voice
 
+- **Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.
 - **Status While Active:** Changes your status while you're in voice and puts it back after. Off at first.
 - **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. Off at first.
 - **Voice Channel Search:** `/vcsearch` finds voice channels across all your servers.
@@ -197,6 +201,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Copy Server:** Copies a server's info, roles and channels, or its emoji.
 - **Custom Folder Icons:** Set your own picture on any server folder.
 - **Duplicate Category:** Copies a channel category, with its permissions if you want. Off at first.
+- **Edit Channels:** rename a channel or thread so only you see the new name.
 - **Event Pinner:** Brings back a server event if someone deletes or changes it. Off at first.
 - **Fast Delete Channels:** Delete a channel without the "are you sure" box. Off at first.
 - **Fast PFP:** Right-click a picture in chat to make it your profile picture or banner. Off at first.
@@ -251,10 +256,12 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Husk:** Reacts with the husk emoji in one click. Off at first.
 - **Ignore Activities:** Hides the games, music and streams you pick from your status. [How to add it](plugins/hc-ignore-activities/README.md).
 - **Ingtoninator:** Adds "ington" to a word in your messages. Off at first.
+- **Last.fm Rich Presence:** shows the track you scrobble on Last.fm as your Listening to status. Off at first.
 - **Lyrics Status:** Shows the song lyric you're hearing in Dopamine, Spotify or TIDAL as your status. Off at first.
 - **Message Burst:** Messages you send quickly in a row get added to your last message. Off at first.
 - **Modes:** Save your status and theme as modes and switch between them in one click. Off at first.
 - **Mute All Servers:** Mutes every server you're in at once. Off at first.
+- **Navidrome RPC:** shows the song playing on your Navidrome server as your Listening to status. Off at first.
 - **Pause Invites Forever:** Pause all invites to a server you run, with no end date. Off at first.
 - **Polish Wording:** Tidies your messages as you send them, like fixing apostrophes and adding full stops. Off at first.
 - **Profile Copy:** Copies someone's avatar, name, bio and colours onto your profile. Undo puts yours back. Off at first.
