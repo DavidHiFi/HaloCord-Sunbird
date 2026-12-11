@@ -1,0 +1,16 @@
+[package]
+name              = "hc-chat-gpt"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**ChatGPT:** a `/chatgpt` command that asks an OpenAI-style chat service with your own key. The key starts empty.'''
