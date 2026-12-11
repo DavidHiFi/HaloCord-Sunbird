@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Performance and Caches:** new plugin, off at first: `/performance` and `/caches` pages.
+- **Do Not Disturb While Gaming:** new plugin, off at first: Do Not Disturb while you play a game, and back after.
+- **HaloBridge:** new plugin: lets desktop tools (mute keys, a bar mic, a voice overlay, a Stream Deck page) drive Discord through a local helper, as HaloCord's HaloBridge did.
+- **Staff Tag:** new plugin: a crown after the names of a server's owner, admins and moderators.
+- **More User Tags:** new plugin, off at first: Owner, Admin, Staff, Mod, VC Mod or Chat Mod after names.
+- **People Info:** new plugin, off at first: a Mod View page of what a server knows about a member.
+- **Show Hidden Things:** new plugin, off at first: paused invites, and a page of hidden and resource channels.
+- **Account Panel Server Profile:** new plugin: your server nickname and picture above your account row.
+- **Server Profiles Toolbox:** new plugin, off at first: copy, paste or reset your server profile.
+- **Invite Defaults:** new plugin, off at first: the invite dialog's first link never expires.
+- **Pin DMs:** new plugin: pin people's DMs, with a pin mark and `/pinned`.
+- **Disguise:** new plugin, off at first: your own names for people and made-up connections, only for you.
 - **Call Preferences:** new plugin, off at first: opens streams in your call and joins calls unmuted or deafened.
 - **Voice Guards:** new plugin, off at first: voice state fix, auto camera off for staff and a fake mute detector.
 - **HaloCord Engine:** new plugin (Linux): microphone bit rate, equalizer, reverb and loudness guards in Discord's voice engine.

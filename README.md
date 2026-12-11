@@ -181,6 +181,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Follow Majority:** When most of the people in your voice channel move to another channel, it moves you with them. Off at first.
 - **Follow User:** Right-click someone and pick Follow to join every voice channel they go to. Off at first.
 - **Halo Keybinds:** Keys that mute, deafen or leave your call even while another program is in front.
+- **HaloBridge:** Lets desktop tools (a mute key, a bar mic, a voice overlay) drive Discord through a local helper.
 - **HaloCord Engine:** Higher microphone quality, an equalizer and loudness guards inside Discord's voice. Linux only.
 - **Random Voice:** A dice button by your name joins a random voice channel that has people in it. You can limit it to some servers and to channels of a certain size. Off at first.
 - **Solo Audio:** Right-click someone in your voice channel and pick Solo to hear only them. Pick Stop solo to hear everyone again. Only you hear the change.
@@ -221,6 +222,7 @@ There's no download yet, so for now you build the plugins yourself:
 
 ### People and servers
 
+- **Account Panel Server Profile:** In a server, shows your nickname and picture there above your account row.
 - **Better Joined Date:** Right-click someone to see the exact day and time they joined Discord.
 - **Blocked List:** A searchable list of everyone you blocked.
 - **Boost Counts:** Right-click a server to see who boosts it and how many times.
@@ -229,6 +231,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Copy Server:** Copies a server's info, roles and channels, or its emoji.
 - **Custom Folder Icons:** Set your own picture on any server folder.
 - **Direct Message Opener:** A button or `/opendm` opens a DM with anyone from their user ID.
+- **Disguise:** Your own names for people and made-up connections on your profile, only you see them. Off at first.
 - **Duplicate Category:** Copies a channel category, with its permissions if you want. Off at first.
 - **Edit Channels:** rename a channel or thread so only you see the new name.
 - **Event Pinner:** Brings back a server event if someone deletes or changes it. Off at first.
@@ -241,11 +244,15 @@ There's no download yet, so for now you build the plugins yourself:
 - **I Remember You:** Keeps a list of the people you talk to, so you still have their names if you lose a server.
 - **Implicit Relationships:** `/implicit` lists people you talk to a lot who aren't on your friends list.
 - **In Role:** See who has a role with `/inrole`.
+- **Invite Defaults:** The invite dialog's first link never expires and has no use limit. Off at first.
 - **Leave All Groups:** Leaves all your group DMs at once, after asking first. Off at first.
+- **More User Tags:** Owner, Admin, Staff, Mod, VC Mod or Chat Mod after member names. Off at first.
 - **Mutual Group DMs:** Shows the group chats you share with someone.
 - **Mutual Server Members:** Lists everyone who is in both of two servers you pick.
 - **Mutual Servers:** Right-click someone to see the servers you share, with their join date and top roles.
 - **Owner Crown:** Always shows the crown next to the server owner, even in big servers.
+- **People Info:** A Mod View page of what a server knows about a member. Off at first.
+- **Pin DMs:** Pin people's DMs: a pin after their name and `/pinned` to open them.
 - **Profile Media:** Right-click someone to open or copy their avatar or banner at full size.
 - **Punishment Commands:** Right-click someone to send your mod bot's mute command for them. Off at first.
 - **Relationship Indicators:** Marks friends and blocked people next to their names. Off at first.
@@ -254,11 +261,14 @@ There's no download yet, so for now you build the plugins yourself:
 - **Server Backup:** Back up a server's roles and channels, and rebuild them later. Off at first.
 - **Server Diff:** Shows what changed in a server's channels, roles and settings since you last looked. Off at first.
 - **Server Info:** Right-click a server to see facts about it.
+- **Server Profiles Toolbox:** Copy, paste or reset your server profile from a server's menu. Off at first.
 - **Server Pruner:** Goes through your servers one by one so you can pick which to leave. Off at first.
 - **Server Search:** a search button at the top of the server list that finds and opens any server or channel.
 - **Show Connections:** Shows the accounts someone has linked to Discord.
+- **Show Hidden Things:** Paused invites in server tooltips, and a page of hidden and resource channels. Off at first.
 - **Show Song Name:** Shows the song people listen to in place of "Spotify" under their name.
 - **Song Spotlight:** Shows the songs people pick for their profile. Off at first.
+- **Staff Tag:** A crown after the names of a server's owner, admins and moderators.
 - **Streaks:** Shows a streak next to people you message every day. Off at first.
 - **Timezones:** Shows people's local time next to their messages and on their profile. Off at first.
 - **Typing Friends:** Shows which friends are typing right now, and where. Off at first.
@@ -286,6 +296,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Clone Emoji:** Copies a custom emoji from a message into your own server. Off at first.
 - **Close All DMs:** Closes every one-to-one DM at once from a button, keeping people you pick. Off at first.
 - **Custom RPC:** Shows an activity you write yourself on your profile: playing, listening, watching or competing, with your own lines, pictures, buttons and timer. Needs a Discord app ID from the developer portal. Off at first.
+- **Do Not Disturb While Gaming:** Your status goes to Do Not Disturb while you play, and back after. Off at first.
 - **Fake URL:** `/fakeurl` sends a link that shows one text but opens another page. Off at first.
 - **Ghost Typing:** Keeps "is typing" showing under your name until you turn it off. Off at first.
 - **Husk:** Reacts with the husk emoji in one click. Off at first.
@@ -298,6 +309,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Mute All Servers:** Mutes every server you're in at once. Off at first.
 - **Navidrome RPC:** shows the song playing on your Navidrome server as your Listening to status. Off at first.
 - **Pause Invites Forever:** Pause all invites to a server you run, with no end date. Off at first.
+- **Performance and Caches:** `/performance` and `/caches` pages of Sunbird's and Discord's numbers. Off at first.
 - **Polish Wording:** Tidies your messages as you send them, like fixing apostrophes and adding full stops. Off at first.
 - **Profile Copy:** Copies someone's avatar, name, bio and colours onto your profile. Undo puts yours back. Off at first.
 - **Profile Sets:** Save your profile as a set and switch back to it later. Off at first.
