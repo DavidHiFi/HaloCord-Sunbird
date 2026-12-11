@@ -12,7 +12,6 @@ CopyStatusUrls	needs-fork:C	Copy the users status url when you right-click it
 CustomRPC	needs-fork:G	Add a fully customisable Rich Presence (Game status) to your Discord profile
 CustomUserColors	needs-fork:R	Lets you add a custom color to any user, anywhere! Highly recommend to use with typingTwea
 FindReply	needs-fork:E	Jumps to the earliest reply to a message in a channel (lets you follow past conversations 
-FixFileExtensions	needs-fork:I	Fixes file extensions by renaming them to a compatible supported format if possible
 FixImagesQuality	needs-fork:new:image-url-rewrite	Improves quality of images by loading them at their original resolution
 FullSearchContext	needs-fork:new:search-result-menu	Makes the message context menu in message search results have all options you'd expect
 HomeTyping	needs-fork:new:home-button-decoration	Changes the home button to a typing indicator if someone in your dms is typing
