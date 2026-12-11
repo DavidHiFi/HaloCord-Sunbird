@@ -42,9 +42,7 @@ pub fn acronym(name: &str) -> String {
    let mut in_word = false;
    for ch in name.chars() {
       let word = ch.is_alphanumeric() || ch == '_';
-      if word && !in_word {
-         out.push(ch);
-      } else if !word && !ch.is_whitespace() {
+      if (word && !in_word) || (!word && !ch.is_whitespace()) {
          out.push(ch);
       }
       in_word = word;
@@ -112,7 +110,7 @@ pub struct Mutual {
 /// Most shared servers first, then re-sorted by name the way the original's
 /// second sort does.
 pub fn sort_mutuals(mutuals: &mut [Mutual], sort: Sort) {
-   mutuals.sort_by(|a, b| b.guilds.len().cmp(&a.guilds.len()));
+   mutuals.sort_by_key(|a| std::cmp::Reverse(a.guilds.len()));
    mutuals.sort_by(|a, b| compare(sort, &a.person, &b.person));
 }
 
