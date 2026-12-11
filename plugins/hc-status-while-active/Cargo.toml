@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Voice"
-blurb   = '''**Status While Active:** changes your online status while you sit in a voice channel and puts it back when you leave.'''
+blurb   = '''**Status While Active:** changes your status while you are in voice and puts it back after. Off at first.'''
