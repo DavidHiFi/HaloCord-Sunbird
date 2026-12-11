@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Copy Status URLs:** offers a button's link when the presence carries it in `metadata.button_urls`, even without a session to look it up, and still offers the Spotify song link when Show Song Name has put the song in place of "Spotify".
+- **Show Song Name:** your own song shows from the start when it was already playing on another device as Discord signed in.
 - **Performance and Caches:** new plugin, off at first: `/performance` and `/caches` pages.
 - **Do Not Disturb While Gaming:** new plugin, off at first: Do Not Disturb while you play a game, and back after.
 - **HaloBridge:** new plugin: lets desktop tools (mute keys, a bar mic, a voice overlay, a Stream Deck page) drive Discord through a local helper, as HaloCord's HaloBridge did.
