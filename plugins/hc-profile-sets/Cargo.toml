@@ -1,0 +1,16 @@
+[package]
+name              = "hc-profile-sets"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Profile Sets:** saves your profile as a named set and puts it back later: display name, avatar, banner, about me, pronouns, profile colours and custom status. Use `/profileset save`, `load`, `list` and `delete`. It asks before changing your profile. Server profiles, avatar decorations, profile effects, nameplates and name styles are left out. Ships switched off because it changes your account.'''
