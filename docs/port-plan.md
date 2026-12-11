@@ -151,17 +151,21 @@ Rows that waited on a fork hook, done once the hooks reached the fork's main.
 ## Unlocked by the fork at 09630b2
 
 Rows that waited on the fork's voice, window, global key, view hiding and typing dots changes (DavidHiFi/sunbird#2, #5, #8, #9 and #10).
-- No Typing Animation (`plugins/hc-no-typing-animation`): the typing indicator's three dots stay still. Uses the fork's `no-animation-typing-dots` switch (fork change N), Windows only. Sunbird's own No Animations plugin from its catalog has no such switch yet, so this is its own small plugin.
+- No Typing Animation (`plugins/hc-no-typing-animation`): the typing indicator's three dots stay still. Uses the fork's `no-animation-typing-dots` switch (DavidHiFi/sunbird#10), Windows only. Sunbird's own No Animations plugin from its catalog has no such switch yet, so this is its own small plugin.
 - Halo Keybinds, HaloCord's global keybinds and HaloKeybinds (partial, `plugins/hc-halo-keybinds`): mute, deafen, leave, rejoin the last call and camera off keys that work while another program is in front, through the fork's global shortcuts and voice calls. Windows only. Push to talk is left out: a plugin hears when a key goes down but not when it comes back up.
+- HaloCord app icon choice, Windows acrylic backdrop (mcblur) and CustomAppIcons: no plugin needed. The fork's Window card in Sunbird's General tab (DavidHiFi/sunbird#5) has the Windows title bar, glass with tint, strength and shade, and an app icon picker (stock, green, Mocha or your own .ico or .png) for the window, taskbar, Alt+Tab, tray and shortcuts.
+- HaloCord mic engine (partial): the fork's Stereo voice section in Discord's own Voice & Video page (DavidHiFi/sunbird#2, from Zak's Phoenix Stereo) covers stereo send up to 510 kbps, the Opus controls, gain with a soft limiter and the raw voice switches. The equaliser, voice effects and extra mics and speakers stay in still-missing as `HaloCord: mic EQ and effects`. StereoMode and Force Mono stay too: plugins cannot switch the stereo section or the output to mono.
 
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).
-- HaloCord window features (transparency, own title bar, tray motion): those were Electron window code. Sunbird owns the window.
+- HaloCord tray motion: that was Electron window code. Sunbird owns the window. The glass, title bar and app icon parts now live in Sunbird itself (see Unlocked by the fork at 09630b2).
 - BetterDiscord and Vencord plugins that patch React components: there is no React in Phoenix.
 - Old voice panel parts tied to the browser voice stack: Krisp and Speex switches, VST host, spatial audio, WebRTC stats chip. Phoenix's voice engine is native; these return only through the voice module below.
 
 ## Where the coming voice settings module plugs in
+
+Update: DavidHiFi/sunbird#2 built the stereo and Opus half of this into Sunbird itself, as a Stereo voice section in Discord's Voice & Video page, so no `halocord-voice` plugin is needed for it. The plan below is kept for the equaliser and extra devices.
 
 The stereo patcher (stereo, multi-channel, unlocked bitrate, flat pass-through) becomes one HaloCord-Sunbird plugin, `halocord-voice`, in two halves:
 

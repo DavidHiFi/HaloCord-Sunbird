@@ -1,0 +1,1 @@
+- **Docs:** the app icon, glass and stereo rows are marked as done by Sunbird itself, since the fork now has them built in.
