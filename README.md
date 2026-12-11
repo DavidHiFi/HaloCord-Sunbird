@@ -70,19 +70,30 @@ There is no release yet. Until there is, build the plugins yourself:
 - **GIF Collections:** right-click a GIF in the GIF picker to add it to a collection, then pick from your collections in their own window, with rename, move, import, export and reset.
 - **Google That:** a `/googlethat` command that sends a search link for what you type, on Google or nine other engines or your own. Ships switched off.
 - **Hop On:** opens Fortnite (or any link you set) when someone in the channel you have open says "hop on fortnite" or matches your own pattern. Ships switched off.
+- **I Love Spam:** shows messages Discord would fold away as from a "likely spammer", new ones and older ones alike.
+- **Invisible Chat:** hides secret text inside a normal message behind a password, in the same format as Vencord's and Equicord's InvisibleChat, so both sides can read each other. The lock button by the message box writes one, and Reveal hidden text on a message's menu opens one; a line under hidden messages shows what they say when a saved password fits.
+- **Message Colors:** finds color codes in messages, like #FF0042, rgb(255, 0, 66) or hsl(340, 100%, 50%), and shows each as a colored swatch with its code under the message.
+- **Message Link Embeds:** shows a preview of the message a Discord message link points to, as a quote under the message with the link: who wrote it, where, and what it says. It reads the client's cache first and asks Discord only when needed, and can be limited to or kept away from listed servers, channels and people.
 - **Message Load Timer:** shows how long a channel's messages took to load. It only watches and never sends a request.
+- **More Commands:** adds 42 slash commands in five groups, each with its own switch: 24 faces like `/lenny` and `/smug`, fun ones (`/choose`, `/rolldice`, `/flipcoin`, `/ask`, `/randomnumber`, `/gifroulette`), text ones (`/transform`, `/wordcount`, `/mock`, `/slap`, `/freaky`, `/morse`, `/uwuify`), only-you ones (`/ping`, `/echo`, `/gettime`) and pictures (`/randomanimal`, `/nekos`, off until you turn them on). Ships switched off because it sends messages as you.
 - **New User Indicator:** marks accounts made in the last few days beside their name in chat and in member lists, with the days, label and colour your choice.
 - **No Bullet Points:** lines you start with `-`, `*` or `+` go out as you typed them instead of turning into a bulleted list.
 - **Normalize Links:** turns Canary, PTB and old discordapp.com message links you send into plain discord.com links, so they open for everyone.
+- **Pin Icon:** marks pinned messages with a small pin and the word Pinned under their text. It learns which messages are pinned from what the client loads and from live pin changes, and can remember them across restarts.
 - **Pin Without Asking:** Pin Now and Unpin Now rows on the message menu that skip the confirm prompt. Ships switched off.
 - **Plus Reacts:** the number of plus signs before an emoji picks the message to react to, so `+++:emoji:` reacts to the third newest. Ships switched off.
 - **Poll Details:** shows each poll answer's votes and share under the poll before you vote, with optional bars.
+- **Preview Message:** an eye button in the message box that shows your next message only to you, to see how it looks, without sending it. Also /preview. A script plugin, set up in [plugins/hc-preview-message](plugins/hc-preview-message/README.md).
 - **Pronouns:** shows pronouns beside names in chat, from their profile or their server profile, with the format, colour and separator your choice.
 - **Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.
+- **Replace Google Search:** a message menu row that searches the message's text with the engine you pick: Google, DuckDuckGo, Brave, Bing, Yahoo, Yandex, GitHub, Reddit, Wikipedia, Startpage, Kagi or your own.
+- **Reveal All Spoilers:** a message menu row that uncovers every spoiler in a message, text and images, and a switch to uncover spoilers in new messages as they arrive. Only this device changes. A script plugin, set up in [plugins/hc-reveal-all-spoilers](plugins/hc-reveal-all-spoilers/README.md).
+- **Rich Magnet Links:** shows each magnet link's file name and size under the message, and adds a message menu row that copies the links. Sunbird can't open magnet links itself, so paste them into your torrent app.
 - **Song Link:** opens a shared song in the music service you use, through song.link, or copies its song page.
 - **Time Mention:** a `/time` command that makes timestamps from durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00, with every timestamp style to pick from.
 - **Tone Indicators:** explains tone tags like /j or /srs in a line under the messages that use them, with your own tags and colour as settings.
 - **Unit Converter:** a message menu row that converts metric amounts to imperial or back, as the whole message or just the conversions.
+- **Universal Mention:** a `/mention` command that finds anyone in the server, everyone Discord has seen, or only people you have DMs with, and types their mention into your message box, even when they cannot see the channel.
 
 ### Voice
 
@@ -94,6 +105,7 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Calendar:** a month calendar from a header button or `/calendar`, with notes per day, reminders and a copy button for a Discord timestamp.
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
 - **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
+- **Ping Notifications:** a desktop banner when you are pinged, get a DM, or a friend talks in a server, with the channel name and @names filled in. Skips muted servers, muted channels, blocked people and the channel you are reading. Ships off so it does not double up with Toast Notifications.
 - **Reaction Logger:** tells you when someone reacts to one of your messages, in DMs, servers or both, with a bot filter and a quiet time so one message does not ping you over and over.
 - **Reply Ping Control:** decides whether replies to your messages ping you, with lists of people who always or never ping you.
 - **Silence Users:** stops chosen people's @mentions from pinging you or adding to server badges. Their messages still show. @everyone and role pings from them can be silenced too.
@@ -113,6 +125,10 @@ There is no release yet. Until there is, build the plugins yourself:
 - **Friend Invites:** `/create-friend-invite`, `/view-friend-invites` and `/revoke-friend-invites`, answered only to you.
 - **Friendship Ranks:** shows how long you have been friends with someone as a rank, from Sprout to Besties, beside names and on a friend's right-click menu.
 - **GitHub Repos:** shows a person's public GitHub repositories, with stars, languages and their organizations, from their connected GitHub account.
+- **I Remember You:** keeps a list of the people you talk with, per server, so you still have their names and IDs if you lose a server. It saves server owners, members of servers you own, the people in your DMs, and anyone you reply to or mention. `/remembered` shows the list, with Copy all for a text copy.
+- **Implicit Relationships:** `/implicit` opens a page of people you talk to who are not your friends, closest first, with buttons to mention them or copy their ID.
+- **In Role:** `/inrole` or the menu on a message that mentions a role opens a page of who has that role, with Mention and Copy ID on each row. Lists the members this client has loaded.
+- **Mutual Group DMs:** a Mutual Groups tab on profiles (on desktop, a row on a message's menu) listing the group DMs you share with that person, with links to open or copy each one.
 - **Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.
 - **Owner Crown:** shows the crown next to the server owner in the member list, even in large servers where Discord leaves it out.
 - **Show Connections:** a person menu row that lists their connected accounts, each opening its page or copying its name, with GitHub organizations on request.
@@ -130,11 +146,16 @@ These act as you on Discord, so each one comes switched off. Turn one on in Sunb
 - **Clone Emoji:** a message menu row that copies a custom emoji from a message into a server where you may add emojis, or copies its picture link. Ships switched off.
 - **Close All DMs:** closes every one-to-one DM at once from a person or server menu, after you confirm. Group DMs stay. Messages are not deleted. Ships switched off.
 - **Fake URL:** a `/fakeurl` command that sends a link showing one text and opening another address. Discord still shows the real address before it opens. Ships switched off.
+- **Husk:** a message menu row that reacts with the husk emoji, or any emoji you set. Ships switched off, since it adds reactions as you.
+- **Ignore Activities:** hides chosen games, streams, music and other activities from your status, by name or app id or by kind. Only what others see changes. A script plugin, set up in [plugins/hc-ignore-activities](plugins/hc-ignore-activities/README.md).
+- **Ingtoninator:** adds "ington" to one word of each message you send. A button by the message box and `/ingtoninator` turn it on or off, and a setting picks how often. Ships switched off.
 - **Lyrics Status:** shows the line of the song playing in Dopamine, Spotify or TIDAL as your custom status, with synced lyrics from LrcLib, a song panel with the cover, a pause button and timing nudges, and paced saves that stay under Discord's limit.
 - **Message Burst:** a message you send within a few seconds of your last one is added to that message instead of sent on its own.
 - **Mute All Servers:** a server menu row that mutes every server you are in with no end date, hides @everyone and role pings, and marks everything read, after a yes or no box. Each part is a setting.
 - **Pause Invites Forever:** a server menu row on servers you own or manage that stops all invites with no end date, and a row to turn them back on.
+- **Polish Wording:** tidies messages as you send them. It adds missing apostrophes, and can also write contractions in full, add capital letters and add full stops. Code is left alone. Ships switched off.
 - **Profile Copy:** a person menu row that copies their avatar, name, bio, pronouns, banner and colours onto your profile. Your own profile is saved first and Undo puts it back. Ships switched off.
+- **Profile Sets:** saves your profile as a named set and puts it back later: display name, avatar, banner, about me, pronouns, profile colours and custom status. Use `/profileset save`, `load`, `list` and `delete`. It asks before changing your profile. Server profiles, avatar decorations, profile effects, nameplates and name styles are left out. Ships switched off because it changes your account.
 - **Purge DMs:** a row on a person's right-click menu that deletes every message you sent in your DM with them, newest first, after a yes or no box. A dialog shows the count, each deleted line and a Stop button. Pace, a count cap and the feed length are settings.
 - **Quick Msg:** `/quickmsg <text>` sends a silent message and deletes it after the wait you set.
 - **Quick React:** a message menu row with your own list of emoji, server emoji too, and an All of them row. Ships switched off.
@@ -153,6 +174,7 @@ These act as you on Discord, so each one comes switched off. Turn one on in Sunb
 - **Auto Theme Switcher:** switches between a light and a dark theme by the time of day, from your themes folder or online links.
 - **Channel Badges:** colored badges at the end of each channel row: Text, Voice, Forum, Thread and the other types, plus Locked, NSFW and Rules. Every badge can be hidden, renamed and recolored.
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours, including every button, list row, tick box, switch, text box and scrollbar state, so nothing turns white when you point at it or press it. Each colour is its own setting, with a switch to go back to the defaults. Corner roundness stays at Discord's own size by default, because Sunbird's corner reshaper can draw white boxes and see-through menus.
+- **Plain Folder Icon:** shows one plain folder picture on each server folder in place of the four small server icons, tinted by the folder's colour when the picture link asks for it.
 - **Quick Theme Switcher:** steps through your themes with Ctrl+Shift and the arrow keys or `/theme` commands, from Sunbird's themes folder and theme links you list. Desktop only.
 
 ### Stream Deck
