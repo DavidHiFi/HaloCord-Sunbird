@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Duplicate Category:** a Duplicate Category row on a category's right-click menu makes a new category with the same name and, if you like, the same permissions.'''
+blurb   = '''**Duplicate Category:** Copies a channel category, with its permissions if you want. Off at first.'''

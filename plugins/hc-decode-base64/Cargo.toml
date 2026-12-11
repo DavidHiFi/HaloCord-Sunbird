@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Decode Base64:** a message menu row that shows and copies the base64 text in a message, decoded.'''
+blurb   = '''**Decode Base64:** Decodes scrambled base64 text in a message so you can read it.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Privacy"
-blurb   = '''**Temp Mail:** `/tempmail` makes a throwaway email address from the free mail.tm or mail.gw service, checks its inbox, reads mail and tells you when something arrives. Ships switched off.'''
+blurb   = '''**Temp Mail:** `/tempmail` makes a throwaway email address and shows its inbox. Off at first.'''

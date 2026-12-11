@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Content Warning:** hides messages holding words you pick under a spoiler until you click them, attachments included.'''
+blurb   = '''**Content Warning:** Hides messages with words you pick behind a spoiler.'''

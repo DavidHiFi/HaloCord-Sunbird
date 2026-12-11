@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Roles Nahuy:** `/roleoverwrites` lists every category and channel where a role has its own rules, and which channels follow their category.'''
+blurb   = '''**Roles Nahuy:** `/roleoverwrites` shows every channel where a role has its own rules. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Freaky:** `/freakytransform` sends your text in curly script letters, with a chance of a tongue or a heart on the end. Off until you switch it on.'''
+blurb   = '''**Freaky:** `/freakytransform` sends your text in curly letters. Off at first.'''

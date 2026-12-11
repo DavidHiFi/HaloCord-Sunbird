@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Typing Friends:** a small panel above your account that lists the friends typing right now, and where.'''
+blurb   = '''**Typing Friends:** Shows which friends are typing right now, and where. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Voice Download:** a message menu row that opens or copies the audio file of a voice message.'''
+blurb   = '''**Voice Download:** Downloads a voice message.'''

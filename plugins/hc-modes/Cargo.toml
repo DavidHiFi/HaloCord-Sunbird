@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Modes:** save sets of status, custom status and theme as modes and switch with one click, /mode or by itself at set times or in set servers. Shares modes as text and imports TestCord mode files. Ships off.'''
+blurb   = '''**Modes:** Save your status and theme as modes and switch between them in one click. Off at first.'''

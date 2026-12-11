@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Friendship Ranks:** shows how long you have been friends with someone as a rank, from Sprout to Besties, beside names and on a friend's right-click menu.'''
+blurb   = '''**Friendship Ranks:** Shows how long you've been friends with someone as a fun rank.'''

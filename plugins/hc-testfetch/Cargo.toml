@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Testfetch:** `/testfetch` shows an info card about your HaloCord setup, for bug reports. Off at first.'''
+blurb   = '''**Testfetch:** `/testfetch` shows a card about your setup, handy for bug reports. Off at first.'''

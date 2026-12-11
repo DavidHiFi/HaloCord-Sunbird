@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**7TV Emotes:** 7TV's global emotes, plus any emote sets you name, in the message box's `:` list and in `/7tv`, sent as image links. Uses 7TV's free public list, no account or key. Ships switched off.'''
+blurb   = '''**7TV Emotes:** Use 7TV emotes in your messages. Off at first.'''

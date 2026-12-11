@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Invisible Chat:** hides secret text inside a normal message behind a password, in the same format as Vencord's and Equicord's InvisibleChat, so both sides can read each other. The lock button by the message box writes one, and Reveal hidden text on a message's menu opens one; a line under hidden messages shows what they say when a saved password fits.'''
+blurb   = '''**Invisible Chat:** Hide a secret message inside a normal one, locked with a password. Works with Vencord's InvisibleChat.'''

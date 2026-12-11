@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Encrypted Message:** a lock button by the message box scrambles what you send so it reads as noise, and "Decrypt message" in the message menu shows the plain text under it. It reads and writes TestCord's format, so TestCord users can read yours. This is scrambling anyone with the plugin can undo, not real encryption, so never use it for secrets.'''
+blurb   = '''**Encrypted Message:** Scrambles your messages so only people with this plugin can read them. It is not real security. Off at first.'''

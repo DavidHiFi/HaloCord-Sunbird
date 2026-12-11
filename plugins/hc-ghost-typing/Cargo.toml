@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Ghost Typing:** a button by the message box, or `/ghosttyping`, keeps "is typing" showing under your name in that channel until you switch it off. It can stop by itself after a set number of minutes.'''
+blurb   = '''**Ghost Typing:** Keeps "is typing" showing under your name until you turn it off. Off at first.'''

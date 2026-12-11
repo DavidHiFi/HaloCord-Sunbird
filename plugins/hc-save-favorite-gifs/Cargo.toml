@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Save Favorite GIFs:** copies the links of your favourite GIFs, all of them or only the ones that still load, newest first if you like, with `/savegifs` and `/saveworkinggifs`.'''
+blurb   = '''**Save Favorite GIFs:** Copies the links to all your favourite GIFs. Off at first.'''

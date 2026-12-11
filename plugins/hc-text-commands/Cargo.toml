@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Text Commands:** `/annoil`, `/clap` and `/bold`, which change your text before it goes out. Ships switched off.'''
+blurb   = '''**Text Commands:** `/clap`, `/bold` and `/annoil` change your text before it's sent. Off at first.'''

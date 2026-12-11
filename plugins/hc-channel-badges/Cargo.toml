@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Look"
-blurb   = '''**Channel Badges:** colored badges at the end of each channel row: Text, Voice, Forum, Thread and the other types, plus Locked, NSFW and Rules. Every badge can be hidden, renamed and recolored.'''
+blurb   = '''**Channel Badges:** Coloured tags on channels showing what kind they are, like Voice, Forum or NSFW.'''

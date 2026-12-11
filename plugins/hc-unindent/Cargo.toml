@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Unindent:** lines up pasted code in the code blocks you send. Off at first.'''
+blurb   = '''**Unindent:** Lines up pasted code in the code blocks you send. Off at first.'''

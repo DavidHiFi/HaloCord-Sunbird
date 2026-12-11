@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Pronouns:** shows pronouns beside names in chat, from their profile or their server profile, with the format, colour and separator your choice.'''
+blurb   = '''**Pronouns:** Shows people's pronouns next to their name in chat. Off at first.'''

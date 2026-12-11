@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Copy Server:** server menu rows that copy its info, its roles and channels, or its emoji.'''
+blurb   = '''**Copy Server:** Copies a server's info, roles and channels, or its emoji.'''

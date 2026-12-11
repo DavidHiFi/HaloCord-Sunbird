@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Fast Delete Channels:** a Delete Channel Now row on a channel's right-click menu that deletes it without the confirm box.'''
+blurb   = '''**Fast Delete Channels:** Delete a channel without the "are you sure" box. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Notifications"
-blurb   = '''**Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.'''
+blurb   = '''**Notify User Changes:** Tells you when someone changes their status, moves in voice or sends a message.'''

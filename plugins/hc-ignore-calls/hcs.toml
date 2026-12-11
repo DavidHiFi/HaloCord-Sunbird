@@ -1,4 +1,4 @@
 # Read by `cargo hcs readme`. hc-ignore-calls is a script plugin, so it has no Cargo.toml.
 [hcs]
 section = "Notifications"
-blurb   = '''**Ignore Calls:** calls from people and group chats you pick stop ringing, set from their right click menu or a call message's menu. You can still join from the chat, and the caller sees it ring as usual. A script plugin, set up in [plugins/hc-ignore-calls](plugins/hc-ignore-calls/README.md).'''
+blurb   = '''**Ignore Calls:** Stops calls from people you pick from ringing. You can still join from the chat. [How to add it](plugins/hc-ignore-calls/README.md).'''

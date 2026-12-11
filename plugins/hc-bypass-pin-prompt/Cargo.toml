@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Pin Without Asking:** Pin Now and Unpin Now rows on the message menu that skip the confirm prompt. Ships switched off.'''
+blurb   = '''**Pin Without Asking:** Pin and unpin messages without the "are you sure" box. Off at first.'''

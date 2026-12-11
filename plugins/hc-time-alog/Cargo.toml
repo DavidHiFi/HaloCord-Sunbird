@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Time Alog:** `/timealog` switches on deleting the messages you send after a delay you choose. Off at first.'''
+blurb   = '''**Time Alog:** `/timealog` makes your messages delete themselves after a set time. Off at first.'''

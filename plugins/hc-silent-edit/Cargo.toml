@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Silent Edit:** edits a message without the (edited) tag by sending the new text and deleting the old message. Off at first.'''
+blurb   = '''**Silent Edit:** Edit a message without the "(edited)" tag. Off at first.'''

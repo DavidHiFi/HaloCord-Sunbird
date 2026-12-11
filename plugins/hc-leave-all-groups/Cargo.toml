@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Leave All Groups:** leaves all your group DMs at once from /leavegroups or a server's right-click menu. Asks first with the groups named, leaves quietly where Discord allows, keeps groups you own and any you list, waits between groups and retries when Discord says slow down. Ships switched off.'''
+blurb   = '''**Leave All Groups:** Leaves all your group DMs at once, after asking first. Off at first.'''

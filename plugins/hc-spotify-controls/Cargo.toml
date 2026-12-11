@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Spotify Controls:** a small Spotify player above your account panel. Off at first.'''
+blurb   = '''**Spotify Controls:** A small Spotify player above your account panel. Off at first.'''

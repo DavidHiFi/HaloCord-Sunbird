@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Quick React:** a message menu row with your own list of emoji, server emoji too, and an All of them row. Ships switched off.'''
+blurb   = '''**Quick React:** Your own quick list of emoji to react with from a message's right-click menu. Off at first.'''

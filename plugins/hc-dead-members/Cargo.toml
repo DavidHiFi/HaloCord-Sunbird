@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Dead Members:** marks messages from people who have since left the server.'''
+blurb   = '''**Dead Members:** Marks messages from people who have left the server.'''

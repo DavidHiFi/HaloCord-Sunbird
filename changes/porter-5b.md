@@ -1,8 +1,0 @@
-- **Encrypted Message:** new plugin, ported from TestCord's EncryptedMessage.
-- **Freeze Presence:** new plugin, ported from TestCord's FreezePresence.
-- **Ghost Typing:** new plugin, ported from TestCord's GhostTyping.
-- **ID Translater:** new plugin, ported from TestCord's ID Translater.
-- **Invite Size Filter:** new plugin, ported from TestCord's InviteSizeFilter.
-- **Native Translate:** new plugin, ported from TestCord's NativeTranslate.
-- **No Edited Timestamp:** new plugin, ported from TestCord's NoEditedTimestamp.
-- **Punishment Commands:** new plugin, ported from TestCord's PunishmentCommands.

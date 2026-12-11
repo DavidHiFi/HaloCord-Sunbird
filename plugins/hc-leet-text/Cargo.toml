@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Leet Text:** `/leet` sends your text in 1337 speak, or shows it only to you. Off until you switch it on.'''
+blurb   = '''**Leet Text:** `/leet` sends your text in 1337 speak. Off at first.'''

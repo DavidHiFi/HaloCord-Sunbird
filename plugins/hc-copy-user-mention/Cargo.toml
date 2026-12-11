@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Copy User Mention:** a row on a person's right-click menu that copies their `<@id>` mention.'''
+blurb   = '''**Copy User Mention:** Right-click someone to copy their mention.'''
