@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Write Upper Case:** starts every sentence you send with a capital letter, leaving code and words you list alone.'''
+blurb   = '''**Write Upper Case:** Starts every sentence you send with a capital letter. Off at first.'''

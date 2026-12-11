@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**AI Chat:** `/ai` asks Groq, or any service that speaks the OpenAI chat format, and shows the answer only to you. It remembers the chat until you say `/ai reset`. Bring your own key; the key box starts empty. Ships switched off.'''
+blurb   = '''**AI Chat:** `/ai` chats with an AI, using your own key. Only you see the answers. Off at first.'''

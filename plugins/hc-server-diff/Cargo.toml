@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Server Diff:** keeps a picture of the channels, roles, emojis and settings of servers you choose, and shows what changed since, like a role gaining Administrator. Off at first.'''
+blurb   = '''**Server Diff:** Shows what changed in a server's channels, roles and settings since you last looked. Off at first.'''

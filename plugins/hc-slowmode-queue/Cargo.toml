@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Slowmode Queue:** holds messages you send during slowmode and sends each one as soon as the wait is over, with a page to see or clear the queue. Off at first.'''
+blurb   = '''**Slowmode Queue:** Holds messages during slowmode and sends them when the wait is over. Off at first.'''

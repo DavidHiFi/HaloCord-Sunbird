@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**More Commands:** adds 42 slash commands in five groups, each with its own switch: 24 faces like `/lenny` and `/smug`, fun ones (`/choose`, `/rolldice`, `/flipcoin`, `/ask`, `/randomnumber`, `/gifroulette`), text ones (`/transform`, `/wordcount`, `/mock`, `/slap`, `/freaky`, `/morse`, `/uwuify`), only-you ones (`/ping`, `/echo`, `/gettime`) and pictures (`/randomanimal`, `/nekos`, off until you turn them on). Ships switched off because it sends messages as you.'''
+blurb   = '''**More Commands:** Adds 42 fun slash commands like `/lenny`, `/rolldice` and `/uwuify`. Off at first.'''

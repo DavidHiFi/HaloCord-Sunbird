@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Copy Media Link:** copies the links of every picture, video and file in a message, with the choice of original or proxy links.'''
+blurb   = '''**Copy Media Link:** Copies the links to every picture, video and file in a message.'''

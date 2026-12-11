@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Auto Vaporwave:** every message you send goes out in full-width letters. Ships switched off.'''
+blurb   = '''**Auto Vaporwave:** Sends every message in wide letters. Off at first.'''

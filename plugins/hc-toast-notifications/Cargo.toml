@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Notifications"
-blurb   = '''**Toast Notifications:** shows a banner for new messages and friend requests, with filters for DMs, group DMs, friends and chosen channels.'''
+blurb   = '''**Toast Notifications:** Pops up a small alert for new messages and friend requests.'''

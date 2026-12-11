@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Notifications"
-blurb   = '''**Wellbeing:** a private record of your time on Discord, kept on this device, with gentle break nudges. Off at first.'''
+blurb   = '''**Wellbeing:** Keeps track of your time on Discord and nudges you to take breaks. Off at first.'''

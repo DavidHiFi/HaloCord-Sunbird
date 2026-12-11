@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**New User Indicator:** marks accounts made in the last few days beside their name in chat and in member lists, with the days, label and colour your choice.'''
+blurb   = '''**New User Indicator:** Marks brand new accounts next to their name.'''

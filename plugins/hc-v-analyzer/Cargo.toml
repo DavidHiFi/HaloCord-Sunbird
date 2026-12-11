@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**VAnalyzer:** a Check links row on messages that asks free safety services about each link and file in it, like a phishing list, how old the site is and whether it was archived before. Off at first, since it sends links to those services.'''
+blurb   = '''**VAnalyzer:** Checks the links and files in a message for scams. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Better Formatting:** write `^^small^^`, `%%caps%%`, `##wide##`, `&&flip&&` and more, and the text between the marks goes out in that style.'''
+blurb   = '''**Better Formatting:** Wrap text in marks like `^^small^^` or `&&flip&&` to send it in that style.'''

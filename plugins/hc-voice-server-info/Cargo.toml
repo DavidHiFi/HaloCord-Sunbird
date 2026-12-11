@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Voice"
-blurb   = '''**Voice Server Info:** shows the address, place and owner of the voice server you are connected to. It looks the address up online, so it is off at first.'''
+blurb   = '''**Voice Server Info:** Shows where the voice server you're on is. Off at first.'''

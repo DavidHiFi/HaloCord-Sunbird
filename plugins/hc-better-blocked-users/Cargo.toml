@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Blocked List:** a searchable page of everyone you blocked, opened from the plugin's settings, with a copy button on each person.'''
+blurb   = '''**Blocked List:** A searchable list of everyone you blocked.'''

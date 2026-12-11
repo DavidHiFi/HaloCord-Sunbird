@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Voice"
-blurb   = '''**Webcam Start Notifier:** shows a short banner when someone in your voice call turns their camera on or off. The original played a sound, which needs a hook Sunbird does not have yet.'''
+blurb   = '''**Webcam Start Notifier:** Tells you when someone in your call turns their camera on or off. Off at first.'''

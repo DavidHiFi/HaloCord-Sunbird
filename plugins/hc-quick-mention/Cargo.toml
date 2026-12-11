@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Quick Mention:** a message menu row that types the author's mention into your message box, with or without a space after it.'''
+blurb   = '''**Quick Mention:** Mention a message's author in one click.'''

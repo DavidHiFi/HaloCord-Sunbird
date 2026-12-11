@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Ship Calc:** /ship gives two names a love score that is always the same for the same pair. Off at first.'''
+blurb   = '''**Ship Calc:** `/ship` gives two names a love score. Off at first.'''

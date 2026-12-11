@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Quick Msg:** `/quickmsg <text>` sends a silent message and deletes it after the wait you set.'''
+blurb   = '''**Quick Msg:** `/quickmsg` sends a message that deletes itself after a while. Off at first.'''

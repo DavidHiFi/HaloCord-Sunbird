@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Boost Counts:** a server menu row that lists who boosts the server and how many times, with avatars and a total.'''
+blurb   = '''**Boost Counts:** Right-click a server to see who boosts it and how many times.'''

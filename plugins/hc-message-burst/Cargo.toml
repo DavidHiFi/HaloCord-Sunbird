@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Message Burst:** a message you send within a few seconds of your last one is added to that message instead of sent on its own.'''
+blurb   = '''**Message Burst:** Messages you send quickly in a row get added to your last message. Off at first.'''

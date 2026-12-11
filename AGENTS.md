@@ -95,7 +95,7 @@ GitHub runs the same three checks on every pull request (the `Checks` workflow).
    ```toml
    [package.metadata.hcs]
    section = "Chat"   # Copy things, Chat, Voice, Notifications, People and servers, Account tools, Look or Stream Deck
-   blurb   = '''**Plain Name:** what it does, in one plain sentence.'''
+   blurb   = '''**Plain Name:** What it does, in one short plain sentence.'''
    ```
 5. Write the settings first. Every label, colour, size, time, limit and on/off choice is a setting with a plain `title`, a one-line `description` that says what it does, and a sensible `default`. Hard-code nothing a user might want to change. Setting `key`s are camelCase and never change once released, since users' saved values hang off them.
 6. Anything that changes the user's account, a server or other people (bulk mutes, invites, messages) ships switched off and asks before it acts.
@@ -217,4 +217,4 @@ Rules while checking:
 
 ## README
 
-Keep the Discord join button in the README header and the Credits block in step with `CONTRIBUTORS.md`. The plugin list between the `plugins:start` and `plugins:end` markers is made by `cargo hcs readme` from each plugin's `[package.metadata.hcs]`; change a blurb there, never in the README.
+Keep the Discord join button in the README header and the Credits block in step with `CONTRIBUTORS.md`. The plugin list between the `plugins:start` and `plugins:end` markers is made by `cargo hcs readme` from each plugin's `[package.metadata.hcs]`; change a blurb there, never in the README. Blurbs are for people who don't code: one short sentence, about 15 words, no code words (menu row, proxy, raw data, regex, cache, script plugin), and `Off at first.` at the end when the plugin has `enabled: false`. Put the details in the plugin's settings descriptions or its own README.

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**At Someone:** turns @someone in a message you send into a mention of a random person in the channel. Ships switched off.'''
+blurb   = '''**At Someone:** Typing @someone mentions a random person in the channel. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Space Out:** /spaceout puts a space, or a separator you choose, between every letter. Off at first.'''
+blurb   = '''**Space Out:** `/spaceout` puts spaces between every letter. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Notifications"
-blurb   = '''**Break Reminder:** reminds you to take a break after each stretch on Discord.'''
+blurb   = '''**Break Reminder:** Reminds you to take a break after a while on Discord.'''

@@ -326,8 +326,8 @@ fn status() -> Result {
 }
 
 /// The README sections, in order. A plugin may name a new one; it goes after these.
-const SECTIONS: &[&str] = &["Copy things", "Chat", "Voice", "Notifications", "People and servers", "Account tools", "Look", "Stream Deck"];
-const ACCOUNT_NOTE: &str = "These act as you on Discord, so each one comes switched off. Turn one on in Sunbird Settings when you want it.";
+const SECTIONS: &[&str] = &["Copy things", "Chat", "Voice", "Notifications", "People and servers", "Privacy", "Account tools", "Look", "Stream Deck"];
+const ACCOUNT_NOTE: &str = "These do things on your account, so most start off. Turn them on in Sunbird Settings.";
 const START: &str = "<!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->";
 const END: &str = "<!-- plugins:end -->";
 

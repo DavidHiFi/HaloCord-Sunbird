@@ -1,4 +1,4 @@
 # Read by `cargo hcs readme`. hc-reveal-all-spoilers is a script plugin, so it has no Cargo.toml.
 [hcs]
 section = "Chat"
-blurb   = '''**Reveal All Spoilers:** a message menu row that uncovers every spoiler in a message, text and images, and a switch to uncover spoilers in new messages as they arrive. Only this device changes. A script plugin, set up in [plugins/hc-reveal-all-spoilers](plugins/hc-reveal-all-spoilers/README.md).'''
+blurb   = '''**Reveal All Spoilers:** Uncovers every spoiler in a message at once. [How to add it](plugins/hc-reveal-all-spoilers/README.md).'''
