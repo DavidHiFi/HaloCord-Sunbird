@@ -1,0 +1,9 @@
+- **Staff Tag:** new plugin: a crown after the names of a server's owner, admins and moderators.
+- **More User Tags:** new plugin, off at first: Owner, Admin, Staff, Mod, VC Mod or Chat Mod after names.
+- **People Info:** new plugin, off at first: a Mod View page of what a server knows about a member.
+- **Show Hidden Things:** new plugin, off at first: paused invites, and a page of hidden and resource channels.
+- **Account Panel Server Profile:** new plugin: your server nickname and picture above your account row.
+- **Server Profiles Toolbox:** new plugin, off at first: copy, paste or reset your server profile.
+- **Invite Defaults:** new plugin, off at first: the invite dialog's first link never expires.
+- **Pin DMs:** new plugin: pin people's DMs, with a pin mark and `/pinned`.
+- **Disguise:** new plugin, off at first: your own names for people and made-up connections, only for you.

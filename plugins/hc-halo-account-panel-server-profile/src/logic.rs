@@ -1,0 +1,230 @@
+//! What the server profile panel shows, with no Discord calls.
+
+/// The account as the client's cache keeps it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Account {
+   pub id:          u64,
+   pub username:    Option<String>,
+   pub global_name: Option<String>,
+   pub avatar:      Option<String>,
+}
+
+/// The account's member entry in one server.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Member {
+   pub nick:   Option<String>,
+   pub avatar: Option<String>,
+}
+
+/// What the panel draws.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Shown {
+   pub title:    String,
+   pub subtitle: String,
+   pub image:    Option<String>,
+}
+
+fn filled(text: Option<&str>) -> Option<&str> {
+   text.map(str::trim).filter(|text| !text.is_empty())
+}
+
+/// The panel for `account` in the server `guild` named `guild_name`, or none when it hides:
+/// `only_custom` hides it where the account set neither a nickname nor a server picture.
+#[must_use]
+pub fn shown(
+   account: &Account,
+   member: &Member,
+   guild: u64,
+   guild_name: Option<&str>,
+   only_custom: bool,
+   picture: bool,
+) -> Option<Shown> {
+   let nick = filled(member.nick.as_deref());
+   let server_avatar = filled(member.avatar.as_deref());
+   if only_custom && nick.is_none() && server_avatar.is_none() {
+      return None;
+   }
+   let name = nick
+      .or_else(|| filled(account.global_name.as_deref()))
+      .or_else(|| filled(account.username.as_deref()))
+      .unwrap_or("You");
+   let place = filled(guild_name).unwrap_or("this server");
+   let subtitle = match (nick.is_some(), server_avatar.is_some()) {
+      (false, false) => format!("No server profile in {place}"),
+      _ => format!("Server profile in {place}"),
+   };
+   let image = picture.then(|| match server_avatar {
+      Some(hash) => guild_avatar_url(guild, account.id, hash),
+      None => account_avatar_url(account.id, filled(account.avatar.as_deref())),
+   });
+   Some(Shown {
+      title: cut(name, 40),
+      subtitle: cut(&subtitle, 48),
+      image,
+   })
+}
+
+fn extension(hash: &str) -> &'static str {
+   if hash.starts_with("a_") { "gif" } else { "png" }
+}
+
+/// The address of a server picture.
+#[must_use]
+pub fn guild_avatar_url(guild: u64, user: u64, hash: &str) -> String {
+   format!(
+      "https://cdn.discordapp.com/guilds/{guild}/users/{user}/avatars/{hash}.{}?size=64",
+      extension(hash)
+   )
+}
+
+/// The address of the account's own picture, or Discord's default one.
+#[must_use]
+pub fn account_avatar_url(user: u64, hash: Option<&str>) -> String {
+   match hash {
+      Some(hash) => {
+         format!("https://cdn.discordapp.com/avatars/{user}/{hash}.{}?size=64", extension(hash))
+      },
+      None => format!("https://cdn.discordapp.com/embed/avatars/{}.png", (user >> 22) % 6),
+   }
+}
+
+/// `text` cut to `max` characters, with an ellipsis when cut.
+#[must_use]
+pub fn cut(text: &str, max: usize) -> String {
+   if text.chars().count() <= max {
+      return text.to_owned();
+   }
+   let mut out: String = text.chars().take(max.saturating_sub(1)).collect();
+   out.push('\u{2026}');
+   out
+}
+
+/// The keys the client's cache may file the account's member entry under, server first.
+#[must_use]
+pub fn member_keys(guild: u64, user: u64) -> [String; 2] {
+   [format!("{guild:020}:{user:020}"), format!("{user:020}:{guild:020}")]
+}
+
+/// The key the client's cache files a server or a user under.
+#[must_use]
+pub fn cache_key(id: u64) -> String {
+   format!("{id:020}")
+}
+
+/// The `LIKE` pattern for `channel`'s cache row, whichever server holds it (`<guild:020>:<channel:020>`).
+#[must_use]
+pub fn channel_pattern(channel: u64) -> String {
+   format!("%:{channel:020}")
+}
+
+/// The server in a channel row's cache key, `None` for a DM's (server 0). Sunbird's desktop place
+/// never names the server, so it is read from here.
+#[must_use]
+pub fn guild_in_key(key: &str) -> Option<u64> {
+   key.split_once(':')?.0.parse().ok().filter(|guild| *guild != 0)
+}
+
+#[cfg(test)]
+mod tests {
+   use super::*;
+
+   #[test]
+   fn the_server_comes_from_the_channel_key() {
+      assert_eq!(channel_pattern(42), "%:00000000000000000042");
+      assert_eq!(guild_in_key("00112233445566778899:00000000000000000042"), Some(112_233_445_566_778_899));
+      assert_eq!(guild_in_key("00000000000000000000:00000000000000000042"), None);
+      assert_eq!(guild_in_key("junk"), None);
+   }
+
+   const GUILD: u64 = 1_111_111_111_111_111_111;
+
+   fn account() -> Account {
+      Account {
+         id:          222_222_222_222_222_222,
+         username:    Some("halo".to_owned()),
+         global_name: Some("Halo".to_owned()),
+         avatar:      Some("abc".to_owned()),
+      }
+   }
+
+   #[test]
+   fn a_nickname_and_server_picture_show() {
+      let member = Member {
+         nick:   Some("Server Halo".to_owned()),
+         avatar: Some("a_def".to_owned()),
+      };
+      let shown = shown(&account(), &member, GUILD, Some("Test Server"), false, true)
+         .expect("shown");
+      assert_eq!(shown.title, "Server Halo");
+      assert_eq!(shown.subtitle, "Server profile in Test Server");
+      assert_eq!(
+         shown.image.as_deref(),
+         Some(
+            "https://cdn.discordapp.com/guilds/1111111111111111111/users/222222222222222222/\
+             avatars/a_def.gif?size=64"
+         )
+      );
+   }
+
+   #[test]
+   fn without_a_server_profile_the_account_shows() {
+      let shown = shown(&account(), &Member::default(), GUILD, None, false, true).expect("shown");
+      assert_eq!(shown.title, "Halo");
+      assert_eq!(shown.subtitle, "No server profile in this server");
+      assert_eq!(
+         shown.image.as_deref(),
+         Some("https://cdn.discordapp.com/avatars/222222222222222222/abc.png?size=64")
+      );
+   }
+
+   #[test]
+   fn only_custom_hides_servers_without_one() {
+      assert_eq!(shown(&account(), &Member::default(), GUILD, None, true, true), None);
+      let blank = Member {
+         nick:   Some("  ".to_owned()),
+         avatar: None,
+      };
+      assert_eq!(shown(&account(), &blank, GUILD, None, true, true), None);
+      let nick_only = Member {
+         nick:   Some("N".to_owned()),
+         avatar: None,
+      };
+      assert!(shown(&account(), &nick_only, GUILD, None, true, true).is_some());
+   }
+
+   #[test]
+   fn names_fall_back_in_order() {
+      let mut account = account();
+      account.global_name = None;
+      let shown_now = shown(&account, &Member::default(), GUILD, None, false, false).expect("shown");
+      assert_eq!(shown_now.title, "halo");
+      assert_eq!(shown_now.image, None);
+      account.username = None;
+      let shown_now = shown(&account, &Member::default(), GUILD, None, false, false).expect("shown");
+      assert_eq!(shown_now.title, "You");
+   }
+
+   #[test]
+   fn default_avatar_follows_the_id() {
+      assert_eq!(
+         account_avatar_url(222_222_222_222_222_222, None),
+         format!("https://cdn.discordapp.com/embed/avatars/{}.png", (222_222_222_222_222_222u64 >> 22) % 6)
+      );
+   }
+
+   #[test]
+   fn long_text_is_cut() {
+      assert_eq!(cut("abcdef", 4), "abc\u{2026}");
+      assert_eq!(cut("abc", 4), "abc");
+      assert_eq!(cut("\u{e9}\u{e9}\u{e9}\u{e9}\u{e9}", 3), "\u{e9}\u{e9}\u{2026}");
+   }
+
+   #[test]
+   fn cache_keys_are_padded() {
+      assert_eq!(cache_key(42), "00000000000000000042");
+      assert_eq!(member_keys(1, 2), [
+         "00000000000000000001:00000000000000000002".to_owned(),
+         "00000000000000000002:00000000000000000001".to_owned()
+      ]);
+   }
+}

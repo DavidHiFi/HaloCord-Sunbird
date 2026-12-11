@@ -1,0 +1,289 @@
+mod logic;
+
+use std::cell::RefCell;
+
+use logic::{
+   Account,
+   Member,
+};
+use sunbird::plugin::{
+   gateway::{
+      Filter,
+      Payload,
+      Subscription,
+      subscribe,
+   },
+   host::{
+      current_user,
+      defer,
+      sleep,
+   },
+   json::Value,
+   log::{
+      Level,
+      write,
+   },
+   stores::{
+      Cell,
+      sql,
+   },
+   ui::{
+      Panel,
+      UserPanel,
+      add_user_panel,
+      current_place,
+   },
+};
+
+#[derive(sunbird_sdk::Settings)]
+struct Options {
+   #[setting(
+      key = "prioritizeServerProfile",
+      title = "Show my server profile",
+      description = "In a server, show the nickname and picture you have there above your account \
+                     row. Off hides it",
+      default = true
+   )]
+   show:        bool,
+   #[setting(
+      key = "onlyCustom",
+      title = "Only where I set one",
+      description = "Show it only in servers where you set a nickname or a server picture",
+      default = false
+   )]
+   only_custom: bool,
+   #[setting(
+      key = "showPicture",
+      title = "Show the picture",
+      description = "Draw the server picture, or your own where you have none, beside the name",
+      default = true
+   )]
+   picture:     bool,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Tag)]
+enum Hook {
+   Watch,
+   MemberUpdate,
+}
+
+/// How often the open server is looked at; the client has no event for switching channels.
+const LOOK_MS: u32 = 700;
+
+#[derive(Default)]
+struct State {
+   panel:   Option<UserPanel>,
+   hooks:   Vec<Subscription>,
+   /// The server the panel was last drawn for, and whether a redraw is due.
+   drawn:   Option<u64>,
+   stale:   bool,
+   running: bool,
+}
+
+thread_local! {
+   static STATE: RefCell<State> = RefCell::new(State::default());
+}
+
+fn log(text: &str) {
+   write(Level::Warn, &format!("account-panel-server-profile: {text}"));
+}
+
+fn text(cell: Cell) -> Option<String> {
+   match cell {
+      Cell::Text(text) => Some(text),
+      Cell::Blob(bytes) => String::from_utf8(bytes).ok(),
+      _ => None,
+   }
+}
+
+/// The JSON kept under `key` in the cache table `table`, whichever of `keys` it is under.
+async fn cached(table: &str, keys: &[String]) -> Option<Value> {
+   let marks = vec!["?"; keys.len()].join(", ");
+   let query = format!("SELECT CAST(v AS TEXT) FROM {table} WHERE k IN ({marks}) LIMIT 1");
+   match sql(query, keys.to_vec()).await {
+      Ok(rows) => rows
+         .rows
+         .into_iter()
+         .next()
+         .and_then(|row| row.into_iter().next())
+         .and_then(text)
+         .and_then(|json| Value::parse(&json)),
+      Err(err) => {
+         log(&format!("cache read failed: {err}"));
+         None
+      },
+   }
+}
+
+fn string(json: &Value, key: &str) -> Option<String> {
+   json.get(key).and_then(|value| value.text())
+}
+
+async fn account(user: u64) -> Account {
+   let json = cached("users", &[logic::cache_key(user)]).await;
+   let nested = json.as_ref().and_then(|json| json.get("user"));
+   let field = |key: &str| {
+      nested
+         .as_ref()
+         .and_then(|json| string(json, key))
+         .or_else(|| json.as_ref().and_then(|json| string(json, key)))
+   };
+   Account {
+      id:          user,
+      username:    field("username"),
+      global_name: field("global_name"),
+      avatar:      field("avatar"),
+   }
+}
+
+async fn member(guild: u64, user: u64) -> Member {
+   let Some(json) = cached("members", &logic::member_keys(guild, user)).await else {
+      return Member::default();
+   };
+   Member {
+      nick:   string(&json, "nick"),
+      avatar: string(&json, "avatar"),
+   }
+}
+
+async fn guild_name(guild: u64) -> Option<String> {
+   let json = cached("guilds", &[logic::cache_key(guild)]).await?;
+   string(&json, "name").or_else(|| json.get("properties").and_then(|props| string(&props, "name")))
+}
+
+async fn draw(guild: Option<u64>) {
+   let options = Options::load();
+   let shown = match (guild, current_user()) {
+      (Some(guild), Some(user)) if options.show => {
+         let account = account(user).await;
+         let member = member(guild, user).await;
+         let name = guild_name(guild).await;
+         logic::shown(&account, &member, guild, name.as_deref(), options.only_custom, options.picture)
+      },
+      _ => None,
+   };
+   let panel = shown.map(|shown| Panel {
+      image:    shown.image,
+      title:    shown.title,
+      subtitle: shown.subtitle,
+      progress: None,
+      buttons:  Vec::new(),
+   });
+   let what = match (&panel, guild) {
+      (Some(panel), _) if panel.image.is_some() => "shown with a picture",
+      (Some(_), _) => "shown",
+      (None, Some(_)) => "hidden in this server",
+      (None, None) => "hidden outside servers",
+   };
+   write(Level::Info, &format!("account-panel-server-profile: panel {what}"));
+   STATE.with_borrow(|state| {
+      if let Some(user_panel) = &state.panel {
+         user_panel.update(panel.as_ref());
+      }
+   });
+}
+
+async fn watch() {
+   if STATE.with_borrow_mut(|state| std::mem::replace(&mut state.running, true)) {
+      return;
+   }
+   loop {
+      let guild = place_with_guild().await.guild;
+      let due = STATE.with_borrow_mut(|state| {
+         let due = state.stale || state.drawn != guild;
+         state.drawn = guild;
+         state.stale = false;
+         due
+      });
+      if due {
+         draw(guild).await;
+      }
+      sleep(LOOK_MS).await;
+   }
+}
+
+
+thread_local! {
+   /// The last channel whose server was looked up, and that server.
+   static GUILD_OF: std::cell::Cell<Option<(u64, Option<u64>)>> = const { std::cell::Cell::new(None) };
+}
+
+/// The server `channel` belongs to, from the key Phoenix's cache files the channel under, looked
+/// up once per channel.
+async fn guild_of(channel: u64) -> Option<u64> {
+   if let Some((_, guild)) = GUILD_OF.get().filter(|(known, _)| *known == channel) {
+      return guild;
+   }
+   let rows = sql("SELECT k FROM channels WHERE k LIKE ? LIMIT 1".to_owned(), vec![logic::channel_pattern(channel)]).await.ok()?.rows;
+   let guild = match rows.first().and_then(|row| row.first()) {
+      Some(Cell::Text(key)) => logic::guild_in_key(key),
+      _ => None,
+   };
+   GUILD_OF.set(Some((channel, guild)));
+   guild
+}
+
+/// The open place with its server: Sunbird's desktop place names only the channel.
+async fn place_with_guild() -> sunbird::plugin::types::Place {
+   let mut place = current_place();
+   if place.guild.is_none()
+      && let Some(channel) = place.channel
+   {
+      place.guild = guild_of(channel).await;
+   }
+   place
+}
+
+struct AccountPanelServerProfile;
+
+#[sunbird_sdk::plugin(
+   platform: "desktop",
+   settings: Options,
+   tags: Hook,
+   grants: [gateway],
+   description: "In a server, shows the nickname and picture you have there above your account row",
+   version: "0.1.0",
+   author: "Halo",
+)]
+impl Plugin for AccountPanelServerProfile {
+   async fn init() -> Result<(), String> {
+      let panel = add_user_panel(None).map_err(|err| err.name().to_owned())?;
+      let mut hooks = Vec::new();
+      let all = Filter {
+         channel: None,
+         guild:   None,
+         author:  None,
+      };
+      // Not in the SDK's list; without it a change shows the next time the server opens.
+      if let Ok(hook) = subscribe(Hook::MemberUpdate.into(), "GUILD_MEMBER_UPDATE", all) {
+         hooks.push(hook);
+      }
+      STATE.with_borrow_mut(|state| {
+         state.panel = Some(panel);
+         state.hooks = hooks;
+         // The first look draws, even outside a server, so a reload clears an old panel.
+         state.stale = true;
+      });
+      defer(Hook::Watch.into(), 0);
+      Ok(())
+   }
+
+   async fn deferred(_tag: Hook, _id: u64) {
+      watch().await;
+   }
+
+   async fn gateway_event(_tag: Hook, payload: &Payload) {
+      let json = payload.json();
+      let user = json
+         .get("user")
+         .and_then(|user| user.get("id"))
+         .and_then(|id| id.unsigned());
+      if user.is_some() && user == current_user() {
+         STATE.with_borrow_mut(|state| state.stale = true);
+      }
+   }
+
+   async fn setting_changed(_key: OptionsKey, _settings: Options) {
+      STATE.with_borrow_mut(|state| state.stale = true);
+   }
+}
