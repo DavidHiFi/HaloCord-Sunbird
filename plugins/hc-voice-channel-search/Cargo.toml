@@ -1,0 +1,16 @@
+[package]
+name              = "hc-voice-channel-search"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Voice"
+blurb   = '''**Voice Channel Search:** `/vcsearch name` finds voice and stage channels across all your servers, busiest first, as links you click to jump in. Only you see the list.'''

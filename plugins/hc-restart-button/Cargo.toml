@@ -1,0 +1,16 @@
+[package]
+name              = "hc-restart-button"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Look"
+blurb   = '''**Restart Button:** a button at the top right of the channel header that restarts Discord, with an optional confirm box and an optional Ctrl+Shift shortcut. On at first.'''

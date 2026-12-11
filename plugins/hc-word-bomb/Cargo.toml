@@ -1,0 +1,16 @@
+[package]
+name              = "hc-word-bomb"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Word Bomb:** finds words for word-bomb games from a syllable, in English or French, and tracks the letters you still need. Off at first.'''

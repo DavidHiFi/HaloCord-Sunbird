@@ -1,0 +1,16 @@
+[package]
+name              = "hc-self-destruct"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Self Destruct:** a button by the message box; while it is on, each message you send is deleted after the wait you set, with a countdown under it.'''

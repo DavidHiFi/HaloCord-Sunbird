@@ -1,0 +1,16 @@
+[package]
+name              = "hc-server-backup"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Server Backup:** `/backupsave` keeps a copy of a server's roles and channels on this device, and `/backuprestore` rebuilds them in a server you manage. Restore only adds, it never deletes. Off at first.'''

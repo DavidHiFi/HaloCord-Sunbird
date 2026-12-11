@@ -1,0 +1,368 @@
+mod logic;
+
+use std::cell::{
+   Cell,
+   RefCell,
+};
+
+use exports::sunbird::plugin::{
+   messages_handler,
+   ui_handler,
+};
+use logic::Timers;
+use sunbird::plugin::{
+   discord_write::{
+      Write,
+      WriteMethod,
+      send,
+   },
+   entities::Message,
+   gateway::{
+      Filter,
+      GatewayError,
+      Payload,
+      Subscription,
+      subscribe,
+   },
+   host::{
+      current_user,
+      defer,
+      now,
+      sleep,
+   },
+   log::{
+      Level,
+      write,
+   },
+   messages::{
+      SendHook,
+      hook_send,
+   },
+   types::{
+      Icon,
+      Place,
+   },
+   ui::{
+      Action,
+      Button,
+      ButtonStyle,
+      Choice,
+      Component,
+      Decorator,
+      MessageAction,
+      Mounted,
+      Node,
+      Piece,
+      Rendered,
+      add_message_action,
+      decorate,
+      mount,
+      toast,
+   },
+};
+use sunbird_sdk::{
+   Decoration,
+   Event,
+   Slot,
+};
+
+#[derive(sunbird_sdk::Settings)]
+struct Options {
+   #[setting(
+      key = "showButton",
+      title = "Show the button",
+      description = "Put the self destruct toggle next to the message box",
+      default = true
+   )]
+   show_button: bool,
+   #[setting(
+      key = "delay",
+      title = "Delete after (seconds)",
+      description = "How long each message stays up while self destruct is on. At most 3600",
+      default = 30.0
+   )]
+   delay:       f64,
+   #[setting(
+      key = "showTimer",
+      title = "Show a countdown",
+      description = "Write how long is left under each message that will be deleted",
+      default = true
+   )]
+   show_timer:  bool,
+   #[setting(
+      key = "timerColor",
+      title = "Countdown colour",
+      description = "Hex colour of the countdown, like #ed4245",
+      default = "#ed4245"
+   )]
+   color:       String,
+   #[setting(
+      key = "keepAction",
+      title = "Keep this message",
+      description = "Add a message action that stops one message from being deleted",
+      default = true
+   )]
+   keep_action: bool,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Tag)]
+enum Hook {
+   Button,
+   Send,
+   MessageCreate,
+   Countdown,
+   Timer,
+   Tick,
+   Keep,
+}
+
+const BOMB: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#000" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1 3v6l5 3 1-1.7-4-2.4V7h-2Z"/></svg>"##;
+
+#[derive(Default)]
+struct State {
+   on:      bool,
+   timers:  Timers,
+   button:  Option<(Node, Mounted)>,
+   line:    Option<Decorator>,
+   keep:    Option<Action>,
+   send:    Option<SendHook>,
+   hooks:   Vec<Subscription>,
+}
+
+thread_local! {
+   static STATE: RefCell<State> = RefCell::default();
+   static TICKING: Cell<bool> = const { Cell::new(false) };
+}
+
+fn look(on: bool) -> Component {
+   Component::Button(Button {
+      label:    if on { "Self destruct (on)" } else { "Self destruct (off)" }.to_owned(),
+      icon:     Some(Icon::Svg(BOMB.to_owned())),
+      style:    ButtonStyle::Icon,
+      active:   on,
+      disabled: false,
+   })
+}
+
+fn color(hex: &str) -> Option<u32> {
+   let hex = hex.trim().trim_start_matches('#');
+   (hex.len() == 6)
+      .then(|| u32::from_str_radix(hex, 16).ok())
+      .flatten()
+      .map(|rgb| 0xFF00_0000 | rgb)
+}
+
+impl State {
+   fn set(&mut self, on: bool) {
+      self.on = on;
+      if let Some((node, _)) = &self.button {
+         let _ = node.update(&look(on));
+      }
+   }
+
+   fn show(&mut self, wanted: bool) {
+      if !wanted {
+         self.button = None;
+         return;
+      }
+      if self.button.is_some() {
+         return;
+      }
+      match Node::create(Hook::Button.into(), &look(self.on)) {
+         Ok(node) => match mount(Slot::ComposerActions.name(), &node) {
+            Ok(mounted) => self.button = Some((node, mounted)),
+            Err(err) => write(Level::Info, &format!("no composer button: {}", err.name())),
+         },
+         Err(err) => write(Level::Info, &format!("no composer button: {err}")),
+      }
+   }
+
+   fn keep_row(&mut self, wanted: bool) {
+      self.keep = None;
+      if !wanted {
+         return;
+      }
+      let row = MessageAction {
+         row:         Choice { label: "Keep this message".to_owned(), icon: None, danger: false },
+         priority:    0,
+         conditional: true,
+         children:    Vec::new(),
+      };
+      match add_message_action(Hook::Keep.into(), &row) {
+         Ok(action) => self.keep = Some(action),
+         Err(err) => write(Level::Info, &format!("no keep action: {}", err.name())),
+      }
+   }
+
+   fn redraw(&self, id: Option<u64>) {
+      if let Some(line) = &self.line {
+         line.invalidate(id);
+      }
+   }
+}
+
+fn start_ticking() {
+   if !TICKING.replace(true) {
+      defer(Hook::Tick.into(), 0);
+   }
+}
+
+async fn delete(channel: u64, id: u64) {
+   let request = Write {
+      method: WriteMethod::Delete,
+      path:   format!("/channels/{channel}/messages/{id}"),
+      body:   None,
+   };
+   match send(request).await {
+      Ok(response) if (200..300).contains(&response.status) || response.status == 404 => {},
+      Ok(response) => {
+         toast(&format!("Self Destruct: Discord kept a message ({})", response.status));
+      },
+      Err(err) => toast(&format!("Self Destruct: couldn't delete a message: {}", err.name())),
+   }
+}
+
+struct SelfDestruct;
+
+#[sunbird_sdk::plugin(
+   platform: "desktop",
+   settings: Options,
+   tags: Hook,
+   grants: [gateway, messages, discord_write],
+   enabled: false,
+   warning: "Deletes your own messages after the wait you set while its button is on",
+   description: "A button that deletes each message you send after a wait, with a countdown",
+   version: "0.1.0",
+   author: "DavidHiFi",
+)]
+impl Plugin for SelfDestruct {
+   async fn init() -> Result<(), String> {
+      let options = Options::load();
+      let all = Filter { channel: None, guild: None, author: None };
+      let hook = subscribe(Hook::MessageCreate.into(), Event::MessageCreate.name(), all)
+         .map_err(|err: GatewayError| format!("messages: {}", err.name()))?;
+      let line = decorate(Hook::Countdown.into(), Decoration::MessageContent.name(), -20)
+         .map_err(|err| format!("countdown: {}", err.name()))?;
+      STATE.with_borrow_mut(|state| {
+         state.hooks = vec![hook];
+         state.line = Some(line);
+         state.send = Some(hook_send(Hook::Send.into()));
+         state.show(options.show_button);
+         state.keep_row(options.keep_action);
+      });
+      Ok(())
+   }
+
+   async fn setting_changed(key: OptionsKey, options: Options) {
+      STATE.with_borrow_mut(|state| match key {
+         OptionsKey::ShowButton => state.show(options.show_button),
+         OptionsKey::KeepAction => state.keep_row(options.keep_action),
+         OptionsKey::ShowTimer | OptionsKey::Color => state.redraw(None),
+         OptionsKey::Delay => {},
+      });
+   }
+
+   async fn ui_event(_tag: Hook, event: ui_handler::Event, _place: Place) {
+      if let ui_handler::Event::Press = event {
+         let on = STATE.with_borrow_mut(|state| {
+            let on = !state.on;
+            state.set(on);
+            on
+         });
+         toast(if on { "Self destruct on" } else { "Self destruct off" });
+      }
+   }
+
+   fn send(_tag: Hook, _text: String, place: Place) -> messages_handler::Verdict {
+      if let Some(channel) = place.channel {
+         STATE.with_borrow_mut(|state| {
+            if state.on {
+               state.timers.sent(channel, now());
+            }
+         });
+      }
+      messages_handler::Verdict::Keep
+   }
+
+   async fn gateway_event(_tag: Hook, payload: &Payload) {
+      let (Some(me), Some(author)) = (current_user(), payload.author()) else {
+         return;
+      };
+      let (Some(id), Some(channel)) = (payload.id(), payload.channel()) else {
+         return;
+      };
+      if me != author {
+         return;
+      }
+      let wait = logic::wait_ms(Options::load().delay);
+      let armed = STATE.with_borrow_mut(|state| state.timers.arrived(id, channel, now(), wait));
+      if armed {
+         defer(Hook::Timer.into(), id);
+         start_ticking();
+      }
+   }
+
+   async fn deferred(tag: Hook, id: u64) {
+      match tag {
+         Hook::Timer => {
+            let Some((_, due)) = STATE.with_borrow(|state| state.timers.due(id)) else {
+               return;
+            };
+            let wait = due.saturating_sub(now()).min(logic::MAX_SECS * 1000);
+            sleep(wait as u32).await;
+            let channel = STATE.with_borrow_mut(|state| {
+               let channel = state.timers.due(id).map(|(channel, _)| channel);
+               state.timers.cancel(id);
+               channel
+            });
+            if let Some(channel) = channel {
+               delete(channel, id).await;
+            }
+         },
+         Hook::Tick => loop {
+            sleep(1000).await;
+            let busy = STATE.with_borrow(|state| {
+               state.redraw(None);
+               state.timers.any()
+            });
+            if !busy {
+               TICKING.set(false);
+               return;
+            }
+         },
+         _ => {},
+      }
+   }
+
+   fn render(_tag: Hook, id: u64) -> Option<Rendered> {
+      let options = Options::load();
+      if !options.show_timer {
+         return None;
+      }
+      let (_, due) = STATE.with_borrow(|state| state.timers.due(id))?;
+      let text = format!("Deletes in {}", logic::left(due.saturating_sub(now())));
+      Some(Rendered {
+         pieces: vec![Piece { text, color: color(&options.color), icons: Vec::new() }],
+         tint:   None,
+      })
+   }
+
+   fn action_visible(_tag: Hook, message: &Message) -> bool {
+      message
+         .id()
+         .is_some_and(|id| STATE.with_borrow(|state| state.timers.due(id).is_some()))
+   }
+
+   async fn message_action(_tag: Hook, _child: Option<u32>, message: &Message) {
+      let Some(id) = message.id() else {
+         return;
+      };
+      if STATE.with_borrow_mut(|state| {
+         let kept = state.timers.cancel(id);
+         state.redraw(Some(id));
+         kept
+      }) {
+         toast("This message stays");
+      }
+   }
+}
