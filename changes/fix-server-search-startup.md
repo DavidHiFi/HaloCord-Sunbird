@@ -1,0 +1,1 @@
+- Server Search: wait for the server list before adding its button, so the button cannot race the list during startup. Not proven yet; the plugin stays out of the installed set until the startup crash is fixed.
