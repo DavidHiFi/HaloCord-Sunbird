@@ -17,3 +17,4 @@
 - **Profile Sets:** new plugin that saves and switches between whole profiles (port of Equicord's ProfileSets), switched off by default.
 - **Invisible Chat:** new plugin that hides secret text inside a message behind a password and reveals it, readable by Vencord's and Equicord's InvisibleChat (port of Vencord's InvisibleChat).
 - **Replace Google Search:** new plugin with a message menu row that searches the message's text with the engine you pick (port of Equicord's ReplaceGoogleSearch).
+- **Reveal All Spoilers:** new script plugin with a message menu row that uncovers every spoiler in a message, and a switch to uncover new ones (port of Vencord's RevealAllSpoilers).
