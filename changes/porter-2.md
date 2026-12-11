@@ -18,3 +18,4 @@
 - **Invisible Chat:** new plugin that hides secret text inside a message behind a password and reveals it, readable by Vencord's and Equicord's InvisibleChat (port of Vencord's InvisibleChat).
 - **Replace Google Search:** new plugin with a message menu row that searches the message's text with the engine you pick (port of Equicord's ReplaceGoogleSearch).
 - **Reveal All Spoilers:** new script plugin with a message menu row that uncovers every spoiler in a message, and a switch to uncover new ones (port of Vencord's RevealAllSpoilers).
+- **Preview Message:** new script plugin with an eye button that shows your next message only to you instead of sending it, plus `/preview` (port of Vencord's PreviewMessage).

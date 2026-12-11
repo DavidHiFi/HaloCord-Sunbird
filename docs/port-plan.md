@@ -110,6 +110,7 @@ Left out for now:
 | InvisibleChat | hc-invisible-chat | Ported. Same StegCloak format as Vencord and Equicord (AES-256-CTR, PBKDF2-SHA512, zero-width letters), checked both ways against the real StegCloak library. A lock button by the message box writes one and a message menu row opens one; plugins cannot add a button inside a message, so the revealed text shows on a line under it instead of an embed. Only fills the message box, never sends. |
 | ReplaceGoogleSearch | hc-replace-google-search | Ported. A message menu row searches the whole message, because plugins cannot read the selected text. 11 engines plus your own; pick one to get a single "Search with" row, or leave it off for a submenu of all of them. Mentions, emoji codes and markdown marks are cleaned out first (a setting). |
 | RevealAllSpoilers | hc-reveal-all-spoilers | Ported as a script plugin. A message menu row uncovers every spoiler in that message (text and attachments) instead of Ctrl-clicking one, through a local message update. A switch uncovers new messages as they arrive. Nothing is sent. |
+| PreviewMessage | hc-preview-message | Ported as a script plugin. An eye button by the message box turns preview on; the next send shows the message only to you and is not sent. `/preview` does the same for one message. |
 
 ## Cannot port (and why)
 
