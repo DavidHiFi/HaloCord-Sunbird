@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Reveal All Spoilers:** the switch that uncovers spoilers in new messages now works. It listened for an event name Phoenix does not use.
+- **Ignore Calls:** new script plugin. Calls from people and group chats you pick stop ringing; add them from their right click menu or a call message.
 - **Plain Folder Icon:** new plugin that shows one plain folder picture on each server folder in place of the four small server icons (port of Vencord's PlainFolderIcon).
 - **Universal Mention:** new plugin that adds a `/mention` command that types anyone's mention into your message box, even when they cannot see the channel (port of Equicord's UniversalMention).
 - **Husk:** new plugin that adds a Husk row to the message menu to react with the husk emoji (port of Equicord's Husk), switched off by default.

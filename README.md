@@ -103,6 +103,7 @@ There is no release yet. Until there is, build the plugins yourself:
 
 - **Break Reminder:** reminds you to take a break after each stretch on Discord.
 - **Calendar:** a month calendar from a header button or `/calendar`, with notes per day, reminders and a copy button for a Discord timestamp.
+- **Ignore Calls:** calls from people and group chats you pick stop ringing, set from their right click menu or a call message's menu. You can still join from the chat, and the caller sees it ring as usual. A script plugin, set up in [plugins/hc-ignore-calls](plugins/hc-ignore-calls/README.md).
 - **Last Online:** shows how long ago someone went offline, after their name in your DM list.
 - **Notify User Changes:** a person menu row that tells you when they change status, move in voice or send a message.
 - **Ping Notifications:** a desktop banner when you are pinged, get a DM, or a friend talks in a server, with the channel name and @names filled in. Skips muted servers, muted channels, blocked people and the channel you are reading. Ships off so it does not double up with Toast Notifications.
