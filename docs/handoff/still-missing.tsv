@@ -51,7 +51,6 @@ AntiMoveDeco	needs-fork:F	Adds a button to prevent being moved or disconnected f
 Auto camera off	needs-fork:F	Turns your camera off when the server's owner, an admin or a moderator joins the voice cha
 BetterFormattingRedux	needs-fork:H	Adds a formatting toolbar to the chat bar with text styling options.
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
-BetterUserTools	needs-fork:new	Adds mic test shortcut button and off-the-radar button to the user panel, both are toggles
 BigFileUpload	needs-fork:I	Bypass Discord's upload limit by uploading to external file uploaders via drag-drop, paste
 BigFileUploadEnhanced	needs-fork:I	Bypass Discord's upload limit by uploading files to a third-party host and sending the lin
 CancelFriendRequestNC	needs-fork:new	Cancels a pending friend request by clicking the button again.
@@ -64,7 +63,6 @@ DetectBlock	needs-fork:new	Detects users who have blocked you and warns when the
 DirectMessageOpener	needs-fork:E	Open a DM with any user by entering their User ID via a toolbar button
 DisableCompression	needs-fork:I	Disables the compression of attachments.
 Disguise	needs-fork:K	Make chosen people look like someone else on your screen. Name, avatar and profile are swa
-DmReadReceipt	needs-fork:new	Shows a Seen indicator on your messages in DMs when the other person has read them.
 Fake DMs	needs-fork:S	Adds messages that exist only on this computer, in any chat. A button in the chat's top ba
 FakeConnections	needs-fork:K	Add fake connections to your own profile, visible only to you. Supports custom display nam
 FakeDM	needs-fork:new	Injects fake local messages and calls into any channel or DM with persistence across clien
