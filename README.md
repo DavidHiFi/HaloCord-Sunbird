@@ -76,6 +76,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Export DM:** saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.
 - **Femboy Command:** `/femboy` posts a random safe femboy picture. Off at first.
 - **First Message Guard:** Holds your first message in a new channel until you press Enter again, so it can't go to the wrong place. Off at first.
+- **Fix File Extensions:** renames files with odd endings like .mkv or .bmp before they upload, so Discord can preview them. Off at first.
 - **Forward Details:** Shows where a forwarded message came from and when it was first sent.
 - **Freaky:** `/freakytransform` sends your text in curly letters. Off at first.
 - **Ghosted:** Shows a ghost next to people whose DMs you haven't answered.
@@ -269,6 +270,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Profile Copy:** Copies someone's avatar, name, bio and colours onto your profile. Undo puts yours back. Off at first.
 - **Profile Sets:** Save your profile as a set and switch back to it later. Off at first.
 - **Purge DMs:** Deletes every message you sent in a DM with someone. Off at first.
+- **Quest Completer:** finishes the Discord quests you accept for you, from videos to games, and plays a sound when each one is ready to claim. Off at first.
 - **Quick Msg:** `/quickmsg` sends a message that deletes itself after a while. Off at first.
 - **Quick React:** Your own quick list of emoji to react with from a message's right-click menu. Off at first.
 - **Repeat Messages:** Sends a message again, or as a reply to the original. Off at first.
