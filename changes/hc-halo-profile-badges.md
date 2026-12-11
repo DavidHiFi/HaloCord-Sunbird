@@ -1,0 +1,1 @@
+- **Profile Badges:** new plugin: badges on profiles for the voice channel someone is in, a new account, the day and time the account was made, and each account they linked.
