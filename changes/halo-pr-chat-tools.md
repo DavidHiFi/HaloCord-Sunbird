@@ -1,0 +1,7 @@
+- **Show Message Embeds:** new plugin: Show Embed on a message brings back link previews Discord left out.
+- **Ghost Ping:** new plugin: tells you when someone pings you and deletes the message.
+- **Add Attachments:** new plugin, off at first: `/addfiles` adds a file to a message you already sent.
+- **GIF Maker:** new plugin, off at first: `/gifmaker` turns pictures into one looping GIF.
+- **Big File Upload:** new plugin, off at first: `/bigupload` puts a big file on Catbox or Litterbox.
+- **Music Link:** new plugin: `/musiclink` posts a song's link for every music service.
+- **Open In App:** new plugin, off at first: opens music, Steam and Discord links in their app.
