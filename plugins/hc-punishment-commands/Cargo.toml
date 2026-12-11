@@ -1,0 +1,16 @@
+[package]
+name              = "hc-punishment-commands"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "People and servers"
+blurb   = '''**Punishment Commands:** adds Punish to the right-click menu on a person, with a mute length to pick, and a /punish command. Either one sends your moderation bot's command, like `+Cg 1234 1h spam`, to the channel you are in or one you set. Ships switched off because it sends messages.'''
