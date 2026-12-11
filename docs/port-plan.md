@@ -73,6 +73,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Unread Count Badge: shows how many unread messages each channel has in the channel list, with the +99 cap, muted channel and colour settings.
 - Voice Channel Log (partial): keeps a log of joins, leaves, moves, mutes, cameras, streams, soundboard and activities in voice channels, opened from a channel's menu or a shortcut. Playing or saving a soundboard sound opens it in the browser, since plugins have no sound call (fork change `new:play-sound`) or save dialog (fork change `new:save-file`).
 - Voice Chat Utilities: a voice channel's menu mentions, mutes, deafens, moves or disconnects everyone in it at once. Ships switched off because it changes other people's voice state.
+- Voice Join Messages (partial): adds a note only you see to a friend's DM when they join a voice channel. It only sees channels Discord sent this client, and it cannot load a DM that is not open yet or check channel permissions.
 
 ## Cannot port (and why)
 
