@@ -227,3 +227,11 @@ DavidHiFi's unfinished branches, picked up and finished.
 - Better User Tools, SickoHours (switched off, `plugins/hc-better-user-tools`): a mic test button and an Off the radar button on the account row. Off the radar changes the status others see, so it starts off.
 - DM Read Receipt (`plugins/hc-dm-read-receipt`): shows Seen under your last DM once the other person writes back, and typing while they type. Discord does not share real read receipts, so a reply is the signal.
 - Voice VU Meters, Kurtzon (partial, `plugins/hc-voice-vu-meters`): a meter beside each name in the voice channel, one at the end of your own channel's row, and a microphone panel with its peak above your account. Other people's levels come from Discord's call stats, which refresh about once a second; your own mic moves every frame. Left and right meters and meters on call tiles wait on Discord giving stereo levels and a call tile slot.
+
+## Triage pass (10 December 2026)
+
+Rows the triage in `docs/handoff/triage-2026-12-10.md` found buildable with fork `09630b26`.
+- Jump To (`plugins/hc-jump-to`): Jump to rows with First message and Latest message on channels, people (your DM with them) and messages; one `discord get` for the end message, then `navigate`.
+- Find Reply (`plugins/hc-find-reply`): Find reply message row; pages forward 100 messages at a time until one replies to it (or pings its author, a setting), then `navigate`. The original's hide-the-row-when-no-reply needs a sync answer the row can't give, so the row always shows and says when there is none.
+- Direct Message Opener (`plugins/hc-direct-message-opener`): a header or account button and `/opendm`; a small dialog takes a user ID or mention, `POST /users/@me/channels` opens the DM and `navigate` shows it.
+- Last Active (`plugins/hc-last-active`): Last message on people (this channel or this server) and Your last message here on channels, through Discord's message search, then `navigate`.
