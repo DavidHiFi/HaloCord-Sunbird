@@ -1,0 +1,16 @@
+[package]
+name              = "hc-invite-size-filter"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Invite Size Filter:** hides messages that carry an invite to a server with at least 1000 members (you pick the number), so invites to small servers stand out. It asks Discord how big each server is, once per invite. A list of invites or servers that always stay visible. Only changes what you see.'''
