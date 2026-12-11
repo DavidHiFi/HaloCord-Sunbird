@@ -1,0 +1,1 @@
+- **HaloBridge:** new plugin: lets desktop tools (mute keys, a bar mic, a voice overlay, a Stream Deck page) drive Discord through a local helper, as HaloCord's HaloBridge did.
