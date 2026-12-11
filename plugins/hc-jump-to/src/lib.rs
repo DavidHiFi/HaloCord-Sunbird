@@ -141,7 +141,7 @@ struct JumpTo;
    grants: [discord_read],
    description: "Adds Jump to rows on channels, people and messages that show the first or the latest message there",
    version: "0.1.0",
-   author: "HaloCord (from Equicord's JumpTo)",
+   author: "DavidHiFi",
 )]
 impl Plugin for JumpTo {
    async fn init() -> Result<(), String> {

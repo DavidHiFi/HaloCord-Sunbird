@@ -118,7 +118,7 @@ struct FindReply;
    grants: [discord_read],
    description: "Adds a Find reply row on messages that jumps to the first reply to it",
    version: "0.1.0",
-   author: "HaloCord (from Equicord's FindReply)",
+   author: "DavidHiFi",
 )]
 impl Plugin for FindReply {
    async fn init() -> Result<(), String> {

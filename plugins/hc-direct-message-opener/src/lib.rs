@@ -214,7 +214,7 @@ struct DirectMessageOpener;
    grants: [discord_write],
    description: "Opens a DM with anyone from their user ID, from a button or /opendm",
    version: "0.1.0",
-   author: "HaloCord (from TestCord's DirectMessageOpener)",
+   author: "DavidHiFi",
 )]
 impl Plugin for DirectMessageOpener {
    async fn init() -> Result<(), String> {

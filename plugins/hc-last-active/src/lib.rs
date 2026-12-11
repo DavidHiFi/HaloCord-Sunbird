@@ -161,7 +161,7 @@ struct LastActive;
    grants: [discord_read],
    description: "Jumps to the last message someone, or you, sent in a channel or server",
    version: "0.1.0",
-   author: "HaloCord (from Equicord's LastActive)",
+   author: "DavidHiFi",
 )]
 impl Plugin for LastActive {
    async fn init() -> Result<(), String> {
