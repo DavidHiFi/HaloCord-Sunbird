@@ -88,7 +88,7 @@
 
   addRow();
 
-  const created = phoenix.gateway.MESSAGE_CREATE;
+  const created = phoenix.gateway.messageCreate;
   if (created) {
     phoenix.hook(created, {
       before: (message) => (settings.revealNew ? uncover(message) : undefined),

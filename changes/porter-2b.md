@@ -1,0 +1,1 @@
+- **Reveal All Spoilers:** the switch that uncovers spoilers in new messages now works. It listened for an event name Phoenix does not use.
