@@ -1,1 +1,0 @@
-- **Solo Audio:** a Solo group (Add to Solo group on people) and an account row button that solos the whole group, then hears everyone again.

@@ -184,7 +184,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **HaloBridge:** Lets desktop tools (a mute key, a bar mic, a voice overlay) drive Discord through a local helper.
 - **HaloCord Engine:** Higher microphone quality, an equalizer and loudness guards inside Discord's voice. Linux only.
 - **Random Voice:** A dice button by your name joins a random voice channel that has people in it. You can limit it to some servers and to channels of a certain size. Off at first.
-- **Solo Audio:** Right-click someone in your voice channel and pick Solo to hear only them. Pick Stop solo to hear everyone again. Only you hear the change.
+- **Solo Audio:** Right-click someone in your voice channel and pick Solo to hear only them, or keep a Solo group and solo them all from a button in your account row. Pick Stop solo, or press the button again, to hear everyone. Only you hear the change.
 - **Status While Active:** Changes your status while you're in voice and puts it back after. Off at first.
 - **StreamEnhancer:** Your own picture as your Go Live preview, and a higher Go Live bit rate cap. Linux only. Off at first.
 - **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. Off at first.

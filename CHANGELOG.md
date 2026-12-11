@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Solo Audio:** a Solo group (Add to Solo group on people) and an account row button that solos the whole group, then hears everyone again.
 - **Profile Badges:** new plugin: badges on profiles for the voice channel someone is in, a new account, the day and time the account was made, and each account they linked.
 - **Copy Status URLs:** offers a button's link when the presence carries it in `metadata.button_urls`, even without a session to look it up, and still offers the Spotify song link when Show Song Name has put the song in place of "Spotify".
 - **Show Song Name:** your own song shows from the start when it was already playing on another device as Discord signed in.
