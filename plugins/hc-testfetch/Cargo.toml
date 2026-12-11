@@ -1,0 +1,16 @@
+[package]
+name              = "hc-testfetch"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Account tools"
+blurb   = '''**Testfetch:** `/testfetch` shows an info card about your HaloCord setup, for bug reports. Off at first.'''
