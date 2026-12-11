@@ -28,6 +28,7 @@
 - **Voice Server Info:** ported from TestCord's VoiceServerInfo.
 - **Wakatime:** ported from TestCord's Wakatime. Bring your own WakaTime key.
 - **Wellbeing:** ported from TestCord's Wellbeing.
+- **Webhook Send:** ported from TestCord's WebhookSend as a page from the header. It sends text, one embed, a name and picture, read-aloud, a thread or a new forum post, plus any extra JSON fields. The tabbed editor, several embeds, buttons and the mention editor are left out; mentions can still go in the extra JSON.
 - **Word Bomb:** ported from TestCord's WordBomb, without auto-typing or AI definitions.
 - **Yaoi:** ported from TestCord's Yaoi.
 - **Yuri:** ported from TestCord's Yuri.
