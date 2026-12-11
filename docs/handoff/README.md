@@ -1,6 +1,7 @@
 # Handoff: where the plugin port stands
 
 Written 11 December 2026 when DavidHiFi handed the work to [Biszare](https://github.com/Biszare).
+Updated 10 December 2026 after the first full work session.
 Start here. Everything below is on GitHub, nothing lives only on DavidHiFi's PC.
 
 ## The goal
@@ -10,9 +11,11 @@ On top of that: the stereo patcher inside Voice & Video, the Stream Deck functio
 
 ## Where it stands
 
-- `main` has 233 plugins, all building and passing the checks.
+- `main` has 256 plugins, all building and passing the checks.
 - 78 plugins are still missing. They are in [still-missing.tsv](still-missing.tsv). The triage in [triage-2026-12-10.md](triage-2026-12-10.md) sorts each row into buildable now, partly buildable, or needs a new fork hook (and names the hook).
 - [queue-x.tsv](queue-x.tsv) and [queue-y.tsv](queue-y.tsv) are the next two work queues, split so two people or agents can work side by side without touching the same files.
+- 23 plugins landed on 10 December in pull requests #34 to #45: Close All DMs, Better Joined Date, Quest Completer, Fix File Extensions, Better User Tools, DM Read Receipt, Voice VU Meters, No Typing Animation, Halo Keybinds, Jump To, Find Reply, Direct Message Opener, Last Active, Follow User, Solo Audio, Random Voice, Anti Move, Voice Rejoin, Follow Majority, Mod Alert (camera off), Custom RPC, Animated Status and Keep Current Channel.
+- The fork moved to `09630b2` and the plugin repo now builds against it. The installed app on Biszare's PC runs that loader with 224 plugins. Server Search is held out until its startup crash is proven fixed.
 
 ## The two repos
 
@@ -21,31 +24,22 @@ On top of that: the stereo patcher inside Voice & Video, the Stream Deck functio
 
 ## Open pull requests
 
-| Repo | PR | What | State |
-|---|---|---|---|
-| sunbird fork | [#5](https://github.com/DavidHiFi/sunbird/pull/5) | Native title bar, glass and the HaloCord app icon | Open, not a draft |
-| sunbird fork | [#2](https://github.com/DavidHiFi/sunbird/pull/2) | Stereo voice, raw voice switches, the pin guard, groundwork for Discord build 101368 | Draft. Zak's engine commits keep Zak as author; merge it as a real merge commit |
+None. Every pull request opened up to #45 is merged. SickoHours has no open pull request or issue in either repo.
 
-## Unfinished branches
+## Work in progress
 
-These were saved part way through. Each top commit starts with `WIP:` and says what is left. Pick one up, finish it, open a PR.
+These branches are pushed. They are not finished, and neither is ready to merge as it stands.
 
 | Repo | Branch | What is in it |
 |---|---|---|
-| sunbird fork | `hooks-b` | Second batch of plugin hooks (8 commits done, more in progress) |
-| sunbird fork | `hooks-voice` | Voice hooks for the VU meters |
-| sunbird fork | `wave4-x` | Composer and profile hooks |
-| sunbird fork | `wave4-y` | Tweaks and UI hooks |
-| sunbird fork | `hooks-a`, `hooks-c`, `plugins-101368` | Earlier hook batches; check against `main` before reusing |
-| plugins | `porter-3c` | Server search, voice channel log, zip preview |
-| plugins | `porter-5d` | Quest completer, fix file extensions |
-| plugins | `feat/voice-plugins` | VU meters (authored as Kurtzon) |
-| plugins | `wave4-x` | Close all DMs, better joined date |
-| plugins | `wave4-y` | Better user tools (authored as SickoHours), DM read receipt |
+| sunbird fork | `hook-h-composer-read` | Probe for the composer read hook (hook H). It reaches the live entity state through `modal::entity_state` and logs it. The plugin-facing hook is not written yet. |
+| plugins | `fix/server-search-startup` | Server Search waits for the server list before adding its button. The startup crash is not proven fixed, so the plugin stays out of the installed set. |
+
+The branches named in the previous handoff are merged or superseded: `hooks-a`, `hooks-b`, `hooks-c`, `hooks-voice`, `wave4-x`, `wave4-y`, `porter-3c`, `porter-5d`, `feat/voice-plugins`, `qa` and `ven-qz`. Start from `main`.
 
 ## How to carry on
 
-1. Pick a row in `queue-x.tsv` or `queue-y.tsv`. The second column says which fork hook it needs.
+1. Pick the WIP branch above, or a row in `queue-x.tsv` or `queue-y.tsv`. The second column says which fork hook it needs.
 2. Build the hook in the fork first, on its own branch, and open a PR there.
 3. Port the plugin here as `plugins/hc-<name>`. Copy the shape of a finished plugin that uses a similar hook.
 4. Give it a plain one-line blurb (what it does for the user, no code words). `cargo hcs readme` rebuilds the README list.
