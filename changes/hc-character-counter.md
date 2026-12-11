@@ -1,1 +1,0 @@
-- **Character Counter:** new plugin that shows how long your message is beside the message box, turning the accent colour near the limit and red at it.

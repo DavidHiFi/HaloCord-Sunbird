@@ -1,1 +1,0 @@
-- **No Masked URL Paste:** new plugin: pasting a link over selected text puts in the plain link instead of a hidden one.

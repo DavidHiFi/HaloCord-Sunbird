@@ -64,10 +64,11 @@ There's no download yet, so for now you build the plugins yourself:
 - **Add Attachments:** `/addfiles` adds a file to a message you already sent. Off at first.
 - **AI Chat:** `/ai` chats with an AI, using your own key. Only you see the answers. Off at first.
 - **At Someone:** Typing @someone mentions a random person in the channel. Off at first.
-- **Better Formatting:** Wrap text in marks like `^^small^^` or `&&flip&&` to send it in that style.
+- **Better Formatting:** Wrap text in marks like `^^small^^`, or style selected text from a button menu.
 - **Better Invites:** Shows who sent an invite and when it runs out, and lets you peek at the server first. Off at first.
 - **Big File Upload:** `/bigupload` puts a file too big for Discord on Catbox or Litterbox. Off at first.
 - **Bookmarks:** Save messages privately with no 50-pin limit, and find them again with `/bookmarks`.
+- **Character Counter:** Shows how long your message is beside the box, turning red near the limit.
 - **ChatGPT:** `/chatgpt` asks ChatGPT a question using your own key.
 - **Chinese Whispers:** `/whisper` runs your text through a chain of languages for a garbled result.
 - **Content Warning:** Hides messages with words you pick behind a spoiler.
@@ -115,6 +116,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **New User Indicator:** Marks brand new accounts next to their name.
 - **No Bullet Points:** Stops lines starting with `-` or `*` turning into a bullet list.
 - **No Edited Timestamp:** Hides the "(edited)" label on messages.
+- **No Masked URL Paste:** Pasting a link over selected text pastes the plain link, not a hidden one.
 - **Normalize Links:** Turns Canary and PTB message links into normal ones that open for everyone.
 - **Nyaaa:** Turns what you send into cute nya speak. Off at first.
 - **Open In App:** Opens music, Steam and Discord links from a message in their own app. Off at first.

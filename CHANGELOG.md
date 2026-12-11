@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Better Formatting:** the button menu now formats the selected text (bold, italic, underline, strikethrough, spoiler, code, quote, list and every letter style), can sit in the header bar, and the marks on send can be switched off.
+- **Character Counter:** new plugin that shows how long your message is beside the message box, turning the accent colour near the limit and red at it.
+- **No Masked URL Paste:** new plugin: pasting a link over selected text puts in the plain link instead of a hidden one.
 - **HaloCord Engine:** StereoGuard is gone. Force Mono stays, now its own switch, and covers stereo earrape on its own.
 **Mocha Look:** colour every surface Discord draws (cards, modals, popouts, inputs, tables, code blocks and the text and icons on them), not only the main panels, so a light base theme cannot leave white buttons, rows, panes or popouts.
 - **Staff Tag:** also marks staff with a crown badge on profiles opened in the server, and after their names in voice channels where Sunbird has the `voice-user` decoration; learns roles from voice states and looks up people not yet known once.
