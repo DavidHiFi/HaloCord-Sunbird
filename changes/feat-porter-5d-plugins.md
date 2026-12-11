@@ -1,0 +1,2 @@
+- **Quest Completer:** ported, off at first. Finishes your accepted quests for you.
+- **Fix File Extensions:** ported, off at first. Renames uploads Discord cannot preview so they show up properly.

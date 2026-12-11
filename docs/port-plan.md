@@ -216,3 +216,5 @@ Ported from TestCord's own plugins by porter-5. Every row ships switched off whe
 DavidHiFi's unfinished branches, picked up and finished.
 - Close All DMs, ChatsScrapper's button (`plugins/hc-close-all-dms`): a Close all DMs button in the message box, the channel header or the account panel (a setting picks which, or none), and a Keep DM open row on people that puts them on the Always keep list. It still asks before it closes anything.
 - Better Joined Date (partial, `plugins/hc-better-joined-date`): a row on a person's right-click menu shows the exact day and time their account was made and how many days ago, with copy. Server and channel menus can show theirs too. The tooltip on the profile's date needs a profile hook (fork K).
+- Quest Completer (switched off, `plugins/hc-quest-completer`): finishes accepted quests for you: video, phone video, desktop game, Xbox, PlayStation and activity quests. It starts off because Discord's rules forbid it.
+- Fix File Extensions (`plugins/hc-fix-file-extensions`): renames uploads with endings Discord cannot preview, like .bmp, .tiff or .mkv, to ones it can. Starts off.
