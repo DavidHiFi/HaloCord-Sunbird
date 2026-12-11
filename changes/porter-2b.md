@@ -1,0 +1,2 @@
+- **Reveal All Spoilers:** the switch that uncovers spoilers in new messages now works. It listened for an event name Phoenix does not use.
+- **Ignore Calls:** new script plugin. Calls from people and group chats you pick stop ringing; add them from their right click menu or a call message.
