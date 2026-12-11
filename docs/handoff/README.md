@@ -11,7 +11,7 @@ On top of that: the stereo patcher inside Voice & Video, the Stream Deck functio
 ## Where it stands
 
 - `main` has 233 plugins, all building and passing the checks.
-- 104 plugins are still missing. They are in [still-missing.tsv](still-missing.tsv). Every one of them needs a new hook in the Sunbird fork first (86 need a hook already planned, 19 need a new kind of hook).
+- 78 plugins are still missing. They are in [still-missing.tsv](still-missing.tsv). The triage in [triage-2026-12-10.md](triage-2026-12-10.md) sorts each row into buildable now, partly buildable, or needs a new fork hook (and names the hook).
 - [queue-x.tsv](queue-x.tsv) and [queue-y.tsv](queue-y.tsv) are the next two work queues, split so two people or agents can work side by side without touching the same files.
 
 ## The two repos
