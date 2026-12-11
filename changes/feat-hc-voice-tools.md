@@ -1,7 +1,0 @@
-- **Follow User:** new plugin: pick Follow on someone to join every voice channel they go to.
-- **Solo Audio:** new plugin: pick Solo on someone in your voice channel to hear only them.
-- **Random Voice:** new plugin: a dice button by your name joins a random voice channel with people in it.
-- **Anti Move:** new plugin: takes you back when someone else moves you or disconnects you from voice.
-- **Voice Rejoin:** new plugin: puts you back in your voice channel after Discord closes or reloads.
-- **Follow Majority:** new plugin: moves you along when most of your voice channel moves to another channel.
-- **Mod alert:** can now turn your camera off when staff join your voice channel.

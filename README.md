@@ -166,14 +166,20 @@ There's no download yet, so for now you build the plugins yourself:
 
 ### Voice
 
+- **Anti Move:** When someone else moves you to another voice channel or kicks you out of voice, it takes you back to where you were. Moves you make yourself are left alone. Off at first.
 - **Better User Tools:** Adds mic test and go quiet buttons beside your mute and deafen buttons. Off at first.
 - **Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.
+- **Follow Majority:** When most of the people in your voice channel move to another channel, it moves you with them. Off at first.
+- **Follow User:** Right-click someone and pick Follow to join every voice channel they go to. Off at first.
 - **Halo Keybinds:** Keys that mute, deafen or leave your call even while another program is in front.
+- **Random Voice:** A dice button by your name joins a random voice channel that has people in it. You can limit it to some servers and to channels of a certain size. Off at first.
+- **Solo Audio:** Right-click someone in your voice channel and pick Solo to hear only them. Pick Stop solo to hear everyone again. Only you hear the change.
 - **Status While Active:** Changes your status while you're in voice and puts it back after. Off at first.
 - **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. Off at first.
 - **Voice Channel Search:** `/vcsearch` finds voice channels across all your servers.
 - **Voice Chat Utilities:** Mute, move or disconnect everyone in a voice channel at once. Off at first.
 - **Voice Count:** Shows how many people are in each voice channel.
+- **Voice Rejoin:** If Discord closes or reloads while you are in voice, it puts you back in the same channel when it starts again. Leaving on purpose is remembered too, so it won't pull you back in. Off at first.
 - **Voice Server Info:** Shows where the voice server you're on is. Off at first.
 - **Voice Stats:** Shows how long you've spent in voice with each person.
 - **Voice VU Meters:** Shows a live sound meter beside everyone in your voice call.
@@ -186,7 +192,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Friend joins note:** Tells you when a friend joins a voice channel.
 - **Ignore Calls:** Stops calls from people you pick from ringing. You can still join from the chat. [How to add it](plugins/hc-ignore-calls/README.md).
 - **Last Online:** Shows how long ago someone went offline, in your DM list.
-- **Mod alert:** Tells you when an admin or moderator joins your voice channel.
+- **Mod alert:** Tells you when an admin or moderator joins your voice channel, and can turn your camera off when they do.
 - **Mute Unmute Servers:** Mutes or unmutes every server or DM at once. Off at first.
 - **Notify User Changes:** Tells you when someone changes their status, moves in voice or sends a message.
 - **Ping Notifications:** Pops up a desktop alert when you're pinged or get a DM. Off at first.
