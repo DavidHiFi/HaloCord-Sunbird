@@ -1,0 +1,4 @@
+# Read by `cargo hcs readme`. hc-sticker-blocker is a script plugin, so it has no Cargo.toml.
+[hcs]
+section = "Chat"
+blurb   = '''**Sticker Blocker:** block a sticker from the message menu and it stops showing, in new messages and in history, with a line saying it was blocked. Only this device changes. A script plugin, set up in [plugins/hc-sticker-blocker](plugins/hc-sticker-blocker/README.md).'''
