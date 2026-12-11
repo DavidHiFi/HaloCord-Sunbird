@@ -55,7 +55,7 @@ impl Sort {
 
 /// Most stars first, as the original sorts every list.
 pub fn by_stars(repos: &mut [Repo]) {
-   repos.sort_by(|a, b| b.stars.cmp(&a.stars));
+   repos.sort_by_key(|r| std::cmp::Reverse(r.stars));
 }
 
 /// The person's own repositories first, then each organisation that has any.

@@ -128,7 +128,7 @@ pub fn favorites(settings: &[u8]) -> Option<Vec<Gif>> {
 /// Newest saved first when asked, else as Discord keeps them.
 pub fn ordered(mut gifs: Vec<Gif>, newest_first: bool) -> Vec<Gif> {
    if newest_first {
-      gifs.sort_by(|a, b| b.order.cmp(&a.order));
+      gifs.sort_by_key(|g| std::cmp::Reverse(g.order));
    }
    gifs
 }
