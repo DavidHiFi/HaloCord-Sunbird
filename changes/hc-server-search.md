@@ -1,0 +1,1 @@
+- **Server Search:** ported from Equicord's ServerSearch. A search button at the top of the server list finds your servers and the channels you can see, and opens the one you pick. A shortcut can open it too.
