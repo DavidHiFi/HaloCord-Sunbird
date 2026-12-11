@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Halo Keybinds:** ported from HaloCord. Keys that mute, deafen, leave or rejoin your call and turn your camera off, even while another program is in front (Windows).
 - **Handoff:** a triage of every missing plugin against the current Sunbird fork: what is covered, what can be built now and which hooks are still needed.
 - **Voice VU Meters (Kurtzon):** a live sound meter beside everyone in your voice call, on your channel's row and in a microphone panel above your account, with a button by mute and deafen to turn them on and off.
 - **No Typing Animation:** ported. The dots that show someone is typing stay still instead of bouncing (Windows).

@@ -165,6 +165,7 @@ There's no download yet, so for now you build the plugins yourself:
 
 - **Better User Tools:** Adds mic test and go quiet buttons beside your mute and deafen buttons. Off at first.
 - **Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.
+- **Halo Keybinds:** Keys that mute, deafen or leave your call even while another program is in front.
 - **Status While Active:** Changes your status while you're in voice and puts it back after. Off at first.
 - **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. Off at first.
 - **Voice Channel Search:** `/vcsearch` finds voice channels across all your servers.
