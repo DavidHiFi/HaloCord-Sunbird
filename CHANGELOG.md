@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Show Badges In Chat:** ported from Equicord's ShowBadgesInChat as a script plugin. A message author's Discord profile badges and Nitro badge show beside their name in chat.
+- **Show Roles In Chat:** ported from Equicord's ShowRolesInChat as a script plugin. A message author's highest server role shows on their messages in its colour, and a role can be hidden from the message menu.
+- **Sticker Blocker:** ported from Equicord's StickerBlocker as a script plugin. Block a sticker from the message menu and it is hidden in new messages and history, with a line where it was.
+- **Encrypted Message:** new plugin, ported from TestCord's EncryptedMessage.
+- **Freeze Presence:** new plugin, ported from TestCord's FreezePresence.
+- **Ghost Typing:** new plugin, ported from TestCord's GhostTyping.
+- **ID Translater:** new plugin, ported from TestCord's ID Translater.
+- **Invite Size Filter:** new plugin, ported from TestCord's InviteSizeFilter.
+- **Native Translate:** new plugin, ported from TestCord's NativeTranslate.
+- **No Edited Timestamp:** new plugin, ported from TestCord's NoEditedTimestamp.
+- **Punishment Commands:** new plugin, ported from TestCord's PunishmentCommands.
 - **Server Info:** new plugin, ported from Vencord's ServerInfo.
 - **Song Spotlight:** new plugin, ported from Equicord's SongSpotlight.
 - **Spotify Controls:** new plugin, ported from Vencord's SpotifyControls.

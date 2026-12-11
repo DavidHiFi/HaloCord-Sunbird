@@ -1,1 +1,0 @@
-- **Show Badges In Chat:** ported from Equicord's ShowBadgesInChat as a script plugin. A message author's Discord profile badges and Nitro badge show beside their name in chat.
