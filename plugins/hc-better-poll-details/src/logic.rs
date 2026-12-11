@@ -56,7 +56,7 @@ impl Poll {
 /// `count` out of `total` as a whole percentage, rounded like Discord does.
 #[must_use]
 pub fn percent(count: u64, total: u64) -> u64 {
-   if total == 0 { 0 } else { (count * 100 + total / 2) / total }
+   (count * 100 + total / 2).checked_div(total).unwrap_or(0)
 }
 
 /// A bar of `width` blocks, filled for `share` percent.

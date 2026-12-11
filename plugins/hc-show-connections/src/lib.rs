@@ -265,11 +265,10 @@ async fn page(list: &[Connection], options: &Options) -> Result<(Node, Vec<Targe
    let mut links = Vec::new();
    let mut add = |row: &Node, icon: Option<String>, label: String, target: Target| -> Result<(), String> {
       let tag = LINK + u32::try_from(links.len()).unwrap_or(u32::MAX - LINK);
-      if let Some(url) = icon.filter(|_| options.show_icons) {
-         if let Ok(image) = Node::create(tag, &Component::Image(Image { url, width: size, height: size })) {
+      if let Some(url) = icon.filter(|_| options.show_icons)
+         && let Ok(image) = Node::create(tag, &Component::Image(Image { url, width: size, height: size })) {
             row.insert(&image, None);
          }
-      }
       row.insert(
          &node(tag, &Component::Button(Button {
             label,

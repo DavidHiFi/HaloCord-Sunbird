@@ -26,7 +26,7 @@ pub fn tally(boosts: impl IntoIterator<Item = (u64, String, Option<String>)>, or
    }
    match order {
       Order::Most => people.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| folded(a).cmp(&folded(b)))),
-      Order::Name => people.sort_by(|a, b| folded(a).cmp(&folded(b))),
+      Order::Name => people.sort_by_key(folded),
    }
    people
 }

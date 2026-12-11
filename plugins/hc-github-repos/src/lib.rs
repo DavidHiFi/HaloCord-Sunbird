@@ -290,11 +290,10 @@ fn body(shown: &Shown, options: &Options) -> Result<(Node, Vec<String>), String>
       let tabs = node(PAGE, &row(Space::Sm, true))?;
       for (i, group) in shown.groups.iter().enumerate() {
          let tag = GROUP + u32::try_from(i).unwrap_or(0);
-         if let Some(url) = group.avatar.clone().filter(|_| options.icons) {
-            if let Ok(image) = Node::create(tag, &Component::Image(Image { url, width: 20, height: 20 })) {
+         if let Some(url) = group.avatar.clone().filter(|_| options.icons)
+            && let Ok(image) = Node::create(tag, &Component::Image(Image { url, width: 20, height: 20 })) {
                tabs.insert(&image, None);
             }
-         }
          let label = format!("{} {}", group.label, group.repos.len());
          tabs.insert(&node(tag, &button(label, ButtonStyle::Pill, group.key == shown.active))?, None);
       }
@@ -308,11 +307,10 @@ fn body(shown: &Shown, options: &Options) -> Result<(Node, Vec<String>), String>
    for repo in group.map(|g| g.repos.as_slice()).unwrap_or_default().iter().take(logic::MOST_SHOWN) {
       let tag = REPO + u32::try_from(links.len()).unwrap_or(0);
       let card = node(PAGE, &row(Space::Sm, false))?;
-      if options.icons {
-         if let Ok(image) = Node::create(tag, &Component::Image(Image { url: logic::language_icon(&repo.language), width: 32, height: 32 })) {
+      if options.icons
+         && let Ok(image) = Node::create(tag, &Component::Image(Image { url: logic::language_icon(&repo.language), width: 32, height: 32 })) {
             card.insert(&image, None);
          }
-      }
       let info = node(PAGE, &column(Space::Xs))?;
       info.insert(&node(tag, &button(repo.name.clone(), ButtonStyle::Secondary, false))?, None);
       if !repo.description.is_empty() {
@@ -360,11 +358,10 @@ async fn show(user: u64, tab: bool) {
       Loaded::NoGitHub => (Vec::new(), "No GitHub account connected".to_owned()),
       Loaded::Failed(why) => (Vec::new(), format!("Error: {why}")),
    };
-   if groups.is_empty() {
-      if let Ok(line) = node(PAGE, &text(empty, TextStyle::Muted, None)) {
+   if groups.is_empty()
+      && let Ok(line) = node(PAGE, &text(empty, TextStyle::Muted, None)) {
          root.insert(&line, None);
       }
-   }
    let mounted = if tab {
       STATE.with_borrow(|state| state.tab.as_ref().map(|t| t.show(user, &root).map_err(ui)))
    } else {
@@ -383,12 +380,11 @@ async fn show(user: u64, tab: bool) {
 
 fn press(index: usize) {
    let url = STATE.with_borrow(|state| state.shown.as_ref().and_then(|s| s.links.get(index).cloned()));
-   if let Some(url) = url.filter(|u| !u.is_empty()) {
-      if open_url(&url).is_err() {
+   if let Some(url) = url.filter(|u| !u.is_empty())
+      && open_url(&url).is_err() {
          copy(&url);
          toast("Link copied");
       }
-   }
 }
 
 struct GitHubRepos;
@@ -432,11 +428,10 @@ impl Plugin for GitHubRepos {
             redraw(state);
          }),
          (tag, Event::Press) if (GROUP..REPO).contains(&tag) => STATE.with_borrow_mut(|state| {
-            if let Some(shown) = state.shown.as_mut() {
-               if let Some(group) = shown.groups.get((tag - GROUP) as usize) {
+            if let Some(shown) = state.shown.as_mut()
+               && let Some(group) = shown.groups.get((tag - GROUP) as usize) {
                   shown.active = group.key.clone();
                }
-            }
             redraw(state);
          }),
          (tag, Event::Press) if tag >= REPO => press((tag - REPO) as usize),

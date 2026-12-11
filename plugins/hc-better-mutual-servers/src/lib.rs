@@ -237,11 +237,10 @@ fn member(json: &Value) -> Member {
 /// `user` in `guild`, from the client's cache or, when `ask` allows, from Discord.
 async fn find(guild: u64, user: u64, ask: bool) -> Option<Member> {
    let query = "SELECT CAST(v AS TEXT) FROM members WHERE k = ? LIMIT 1";
-   if let Some(json) = first_row(query, format!("{guild:020}:{user:020}")).await.and_then(|row| text(row.first())) {
-      if let Some(json) = Value::parse(&json) {
+   if let Some(json) = first_row(query, format!("{guild:020}:{user:020}")).await.and_then(|row| text(row.first()))
+      && let Some(json) = Value::parse(&json) {
          return Some(member(&json));
       }
-   }
    let kept = STATE.with_borrow(|state| state.members.as_ref().and_then(|cache| cache.get(&(guild, user)).cloned()));
    if let Some(kept) = kept {
       return kept;
