@@ -1,0 +1,16 @@
+[package]
+name              = "hc-no-edited-timestamp"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**No Edited Timestamp:** hides the "(edited)" label on every message, yours and other people's, with a switch for each. The words of the message stay the same.'''

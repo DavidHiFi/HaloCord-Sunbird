@@ -1,0 +1,16 @@
+[package]
+name              = "hc-op-sec"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**OpSec:** autocorrects the messages you send in English, and Italian if you switch it on: contractions, about 500 common misspellings and joined words, punctuation, spaces, capitals and a closing full stop. Code, links, mentions and emoji are left alone. Ships off.'''

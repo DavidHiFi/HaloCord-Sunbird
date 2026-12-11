@@ -1,0 +1,1 @@
+- **Spotify Share Commands:** new plugin, ported from Vencord's SpotifyShareCommands.

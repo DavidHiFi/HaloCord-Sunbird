@@ -1,0 +1,16 @@
+[package]
+name              = "hc-native-translate"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Native Translate:** translates a message from its menu and shows the result under it in a relaxed style: lower case, with no full stops or commas. A button by the message box turns on translating what you send. Uses Google's free translator with no key. A translated send goes out as a plain message, so a reply loses its reply link. Ships switched off because it sends text to Google.'''

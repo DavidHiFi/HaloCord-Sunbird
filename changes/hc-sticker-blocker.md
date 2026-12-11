@@ -1,0 +1,1 @@
+- **Sticker Blocker:** ported from Equicord's StickerBlocker as a script plugin. Block a sticker from the message menu and it is hidden in new messages and history, with a line where it was.

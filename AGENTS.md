@@ -120,14 +120,14 @@ Plugins send nothing off the machine unless that is their whole point and a sett
 
 ## The Sunbird pin
 
-The plugins build against one Sunbird commit. It appears in two places, and they always move together:
+The plugins build against one commit of HaloCord's Sunbird fork, [DavidHiFi/sunbird](https://github.com/DavidHiFi/sunbird). The fork's `main` is upstream Sunbird plus the plugin hooks the ports need (sounds, saving files, uploads, presence, outgoing frames and more). The pin appears in three places, and they always move together:
 
-- the `rev` of `sunbird-sdk` in `plugins/Cargo.toml`
-- `SUNBIRD_REV` in `crates/hcs/src/main.rs` (it picks the `plugin-pack` that packs the plugins)
+- the `git` and `rev` of `sunbird-sdk` in `plugins/Cargo.toml`
+- `SUNBIRD_GIT` and `SUNBIRD_REV` in `crates/hcs/src/main.rs` (they pick the `plugin-pack` that packs the plugins)
 
 To move the pin:
 
-1. Pick a commit on `main` of `sunbird-tools/sunbird`, never a fork or a branch.
+1. Pick a commit on `main` of `DavidHiFi/sunbird`, never a branch. A new hook lands in the fork's `main` through a fork pull request first, then the pin moves to it.
 2. Change both values to its full 40-character hash.
 3. Compare `plugins/rust-toolchain.toml` with the same file in Sunbird at that commit, and copy the nightly date over if it changed.
 4. Delete `.tools/bin/plugin-pack` (`plugin-pack.exe` on Windows). `cargo hcs build` reuses the installed copy, so without this the old one keeps packing.
