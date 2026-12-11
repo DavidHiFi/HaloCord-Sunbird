@@ -18,7 +18,7 @@ HaloCord-Sunbird rebuilds HaloCord's plugins for [Sunbird](https://github.com/su
 6. Build every plugin: `cargo hcs build`. The first run also installs Sunbird's `plugin-pack` and downloads Binaryen's `wasm-opt` into `.tools/` (it uses the `curl` and `tar` that come with Windows 10 and 11). The plugins land in `dist/`.
 7. Only if you work on the Stream Deck keys: install [Node.js](https://nodejs.org) 24 or newer and the Stream Deck app 6.5 or newer.
 
-On Linux the same steps work with the default `stable` toolchain; Sunbird's folder is `~/.local/share/DiscordPhoenix/sunbird`.
+On Linux the same steps work with the default `stable` toolchain; Sunbird's folder is `~/.local/share/discord-phoenix/sunbird` (`$XDG_DATA_HOME/discord-phoenix/sunbird` when that is set). On macOS it is `~/Library/Application Support/libdiscord/sunbird`. `LIBDISCORD_DATA_DIR` moves it on both, as in Sunbird's own `scripts/dev-linux.sh` and `dev-macos.sh`.
 
 ## Build, test and install
 

@@ -1,0 +1,1 @@
+- `cargo hcs install` and `cargo hcs status` find Sunbird's folder on Linux (`discord-phoenix/sunbird`) and macOS (`libdiscord/sunbird`), and honour `LIBDISCORD_DATA_DIR`, as Sunbird's own dev scripts do.

@@ -249,15 +249,28 @@ fn build(root: &Path, args: &[String]) -> Result {
    Ok(())
 }
 
+/// Sunbird's home beside Phoenix's data, where its plugins and debug shell token live.
+/// Linux and macOS keep that data in `discord-phoenix` and `libdiscord` (or
+/// `LIBDISCORD_DATA_DIR`), as Sunbird's `scripts/dev-linux.sh` and `dev-macos.sh` read it.
 fn sunbird_home() -> Option<PathBuf> {
-   let base = if cfg!(windows) {
-      env::var_os("LOCALAPPDATA").map(PathBuf::from)
+   if cfg!(windows) {
+      let base = env::var_os("LOCALAPPDATA").map(PathBuf::from)?;
+      return Some(base.join("DiscordPhoenix").join("sunbird"));
+   }
+   if let Some(set) = env::var_os("LIBDISCORD_DATA_DIR").filter(|set| !set.is_empty()) {
+      return Some(PathBuf::from(set).join("sunbird"));
+   }
+   let home = env::var_os("HOME").map(PathBuf::from);
+   let data = if cfg!(target_os = "macos") {
+      home?.join("Library/Application Support/libdiscord")
    } else {
       env::var_os("XDG_DATA_HOME")
+         .filter(|set| !set.is_empty())
          .map(PathBuf::from)
-         .or_else(|| env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/share")))
-   }?;
-   Some(base.join("DiscordPhoenix").join("sunbird"))
+         .or_else(|| home.map(|home| home.join(".local/share")))?
+         .join("discord-phoenix")
+   };
+   Some(data.join("sunbird"))
 }
 
 /// The debug shell's token, when Sunbird's developer shell is on. Never printed.
