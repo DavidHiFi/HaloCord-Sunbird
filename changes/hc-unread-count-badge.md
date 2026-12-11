@@ -1,0 +1,1 @@
+- **Unread Count Badge:** new plugin, ported from Equicord's UnreadCountBadge.

@@ -1,6 +1,11 @@
 //! What HaloCord-Sunbird plugins compute, apart from the Sunbird calls, so
 //! `cargo test` checks it on the host. Each plugin crate depends on this one.
 
+pub mod json;
+pub mod local;
+pub mod time;
+pub mod voice;
+
 /// How a user is mentioned in a message.
 #[must_use]
 pub fn mention(user: u64) -> String {

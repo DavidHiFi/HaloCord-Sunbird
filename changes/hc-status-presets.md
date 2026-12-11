@@ -1,0 +1,1 @@
+- **Status Presets:** new plugin, ported from Equicord's StatusPresets.

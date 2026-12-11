@@ -1,0 +1,1 @@
+- **Status While Active:** new plugin, ported from Equicord's StatusWhileActive.

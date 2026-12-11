@@ -1,0 +1,1 @@
+- **Spotify Controls:** new plugin, ported from Vencord's SpotifyControls.
