@@ -256,7 +256,7 @@ pub fn diff(old: &[Item], new: &[Item], ignore: &[&str]) -> Vec<Change> {
          Some(old) => changes.extend(changed(old, item, ignore)),
       }
    }
-   changes.sort_by(|left, right| right.severity.cmp(&left.severity));
+   changes.sort_by_key(|change| std::cmp::Reverse(change.severity));
    changes
 }
 
