@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Status Presets:** save custom statuses and switch back to one in a click. Off at first.'''
+blurb   = '''**Status Presets:** Save custom statuses and switch back to one in a click. Off at first.'''

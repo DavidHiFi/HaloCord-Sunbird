@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Grammar:** puts capitals after full stops and adds the apostrophe to words like dont and im as you send them, with your own skip lists. Off until you switch it on.'''
+blurb   = '''**Grammar:** Adds capitals and apostrophes, like "dont" to "don't", as you send. Off at first.'''

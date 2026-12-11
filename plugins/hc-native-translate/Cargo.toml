@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Native Translate:** translates a message from its menu and shows the result under it in a relaxed style: lower case, with no full stops or commas. A button by the message box turns on translating what you send. Uses Google's free translator with no key. A translated send goes out as a plain message, so a reply loses its reply link. Ships switched off because it sends text to Google.'''
+blurb   = '''**Native Translate:** Translates messages, and what you send if you like, using Google Translate. Off at first.'''

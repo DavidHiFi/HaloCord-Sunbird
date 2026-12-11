@@ -51,8 +51,11 @@ There's no download yet, so for now you build the plugins yourself:
 - **Copy User URL:** Copies a link to someone's profile.
 - **Decode Base64:** Decodes scrambled base64 text in a message so you can read it.
 - **Download All Attachments:** Downloads every picture, video and sound in a message at once.
+- **Icon Export:** `/icons` copies a list of every emoji and sticker in the server.
+- **Metadata Scanner:** Shows hidden photo details, like the camera and where and when a picture was taken.
 - **View Raw Variant:** Shows the full hidden details of a person, channel or server. Off at first.
 - **Voice Download:** Downloads a voice message.
+- **Zip Preview:** Shows what's inside a ZIP file sent in chat.
 
 ### Chat
 
@@ -68,25 +71,47 @@ There's no download yet, so for now you build the plugins yourself:
 - **Custom Commands:** Make your own slash commands that send a saved message. Off at first.
 - **Dead Members:** Marks messages from people who have left the server.
 - **Define:** `/define` looks up what a word means.
+- **Embed Builder:** `/embedbuild` builds a fancy embed message and copies it for sites like Discohook.
+- **Encrypted Message:** Scrambles your messages so only people with this plugin can read them. It is not real security. Off at first.
+- **Femboy Command:** `/femboy` posts a random safe femboy picture. Off at first.
+- **First Message Guard:** Holds your first message in a new channel until you press Enter again, so it can't go to the wrong place. Off at first.
 - **Forward Details:** Shows where a forwarded message came from and when it was first sent.
+- **Freaky:** `/freakytransform` sends your text in curly letters. Off at first.
 - **Ghosted:** Shows a ghost next to people whose DMs you haven't answered.
 - **GIF Collections:** Sort your GIFs into your own collections. Off at first.
+- **Good Person:** Swaps slurs, insults and rude words for harmless ones, in your messages and other people's. Off at first.
 - **Google That:** `/googlethat` sends a search link for what you type. Off at first.
+- **Grammar Fix:** Fixes your own common typos and adds a capital and full stop when you send. Off at first.
+- **Grammar:** Adds capitals and apostrophes, like "dont" to "don't", as you send. Off at first.
 - **Hop On:** Opens Fortnite when someone says "hop on fortnite". You can change the game and the words. Off at first.
 - **I Love Spam:** Shows messages Discord hides as likely spam.
+- **ID Translater:** Turns bare ID numbers in messages into names and links you can click.
 - **Invisible Chat:** Hide a secret message inside a normal one, locked with a password. Works with Vencord's InvisibleChat.
+- **Invite Size Filter:** Hides invites to big servers so invites to small ones stand out. Off at first.
+- **Leet Text:** `/leet` sends your text in 1337 speak. Off at first.
+- **Message Cleaner:** Deletes your own messages in a channel, newest first. Off at first.
 - **Message Colors:** Shows a colour swatch next to colour codes like #FF0042.
 - **Message Link Embeds:** Shows a preview of the message a Discord message link points to.
 - **Message Load Timer:** Shows how long a channel took to load.
+- **Message Statistics:** `/mystats` shows how many messages you send each day, week and year.
+- **Message Tags:** Put private labels on messages and find them later with `/tags`.
+- **Mini Games:** Play tic-tac-toe and rock, paper, scissors in DMs. Off at first.
 - **More Commands:** Adds 42 fun slash commands like `/lenny`, `/rolldice` and `/uwuify`. Off at first.
+- **Native Translate:** Translates messages, and what you send if you like, using Google Translate. Off at first.
 - **New User Indicator:** Marks brand new accounts next to their name.
 - **No Bullet Points:** Stops lines starting with `-` or `*` turning into a bullet list.
+- **No Edited Timestamp:** Hides the "(edited)" label on messages.
 - **Normalize Links:** Turns Canary and PTB message links into normal ones that open for everyone.
+- **Nyaaa:** Turns what you send into cute nya speak. Off at first.
+- **OpSec:** Fixes spelling, capitals and full stops in messages you send. Off at first.
+- **Personify:** `/persona` rewrites what you type in a voice you describe, using an AI and your own key. Off at first.
 - **Pin Icon:** Marks pinned messages with a small pin.
 - **Pin Without Asking:** Pin and unpin messages without the "are you sure" box. Off at first.
 - **Plus Reacts:** Type `+:emoji:` to react to the last message. More plus signs go further back. Off at first.
 - **Poll Details:** Shows the votes on each poll answer before you vote.
+- **Poll Maker:** `/poll` sends a numbered poll with up to ten choices. Off at first.
 - **Preview Message:** See how your message will look before you send it. [How to add it](plugins/hc-preview-message/README.md).
+- **Profanity Filter:** Takes words you list out of messages you send. Off at first.
 - **Pronouns:** Shows people's pronouns next to their name in chat. Off at first.
 - **Quick Mention:** Mention a message's author in one click.
 - **Realtime Timestamps:** Shows the exact second each message was sent. Off at first.
@@ -97,20 +122,27 @@ There's no download yet, so for now you build the plugins yourself:
 - **Search Utility:** Search the web for a message, or reverse search its picture. Off at first.
 - **Sent From My Uname:** Signs your messages with "Sent from my" and your computer's name. Off at first.
 - **Ship Calc:** `/ship` gives two names a love score. Off at first.
+- **Show Badges In Chat:** Shows people's Discord badges next to their name in chat. [How to add it](plugins/hc-show-badges-in-chat/README.md).
+- **Show Roles In Chat:** Shows each person's top role, in its colour, on their messages. [How to add it](plugins/hc-show-roles-in-chat/README.md).
 - **Silent Edit:** Edit a message without the "(edited)" tag. Off at first.
 - **Silly Kitten:** Turns your messages into cute kitten talk :3 Off at first.
 - **Slowmode Queue:** Holds messages during slowmode and sends them when the wait is over. Off at first.
 - **Small Caps:** `/smallcaps` writes your message in small capitals. Off at first.
 - **Song Link:** Opens a shared song in the music app you use.
 - **Space Out:** `/spaceout` puts spaces between every letter. Off at first.
+- **Spotify Share Commands:** `/track`, `/album` and `/artist` share what you're playing on Spotify. Off at first.
 - **Starify:** `/starify` wraps your message in sparkles. Off at first.
+- **Sticker Blocker:** Hides any sticker you block. [How to add it](plugins/hc-sticker-blocker/README.md).
 - **Summarize AI:** `/summary` sums up a channel's recent chat with AI, using your own key. Off at first.
 - **Time Alog:** `/timealog` makes your messages delete themselves after a set time. Off at first.
 - **Time Mention:** `/time` turns things like "in 2 hours" or "3pm Berlin" into a timestamp everyone sees in their own time.
 - **Tone Indicators:** Explains tone tags like /j or /srs under the message. Off at first.
 - **Translate Premium:** Translates every message from the people you pick. Off at first.
+- **Translate+:** Translates a message from its right-click menu. Off at first.
 - **Trigger Warning:** Hides files and GIFs with words you pick behind a spoiler.
+- **Trivia AI:** Asks an AI about a message, using your own key. Off at first.
 - **Tsundere Talk:** Rewrites your messages in a tsundere voice with AI, using your own key. Off at first.
+- **Unindent:** Lines up pasted code in the code blocks you send. Off at first.
 - **Unit Converter:** Converts amounts in a message between metric and imperial. Off at first.
 - **Universal Mention:** `/mention` finds anyone and mentions them, even if they can't see the channel.
 - **VAnalyzer:** Checks the links and files in a message for scams. Off at first.
@@ -126,17 +158,24 @@ There's no download yet, so for now you build the plugins yourself:
 
 ### Voice
 
+- **Status While Active:** Changes your status while you're in voice and puts it back after. Off at first.
+- **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. Off at first.
 - **Voice Channel Search:** `/vcsearch` finds voice channels across all your servers.
+- **Voice Chat Utilities:** Mute, move or disconnect everyone in a voice channel at once. Off at first.
 - **Voice Count:** Shows how many people are in each voice channel.
 - **Voice Server Info:** Shows where the voice server you're on is. Off at first.
+- **Voice Stats:** Shows how long you've spent in voice with each person.
 - **Webcam Start Notifier:** Tells you when someone in your call turns their camera on or off. Off at first.
 
 ### Notifications
 
 - **Break Reminder:** Reminds you to take a break after a while on Discord.
 - **Calendar:** A monthly calendar with notes and reminders for each day.
+- **Friend joins note:** Tells you when a friend joins a voice channel.
 - **Ignore Calls:** Stops calls from people you pick from ringing. You can still join from the chat. [How to add it](plugins/hc-ignore-calls/README.md).
 - **Last Online:** Shows how long ago someone went offline, in your DM list.
+- **Mod alert:** Tells you when an admin or moderator joins your voice channel.
+- **Mute Unmute Servers:** Mutes or unmutes every server or DM at once. Off at first.
 - **Notify User Changes:** Tells you when someone changes their status, moves in voice or sends a message.
 - **Ping Notifications:** Pops up a desktop alert when you're pinged or get a DM. Off at first.
 - **Reaction Logger:** Tells you when someone reacts to your messages.
@@ -145,6 +184,8 @@ There's no download yet, so for now you build the plugins yourself:
 - **Silence Users:** Stops chosen people's mentions from pinging you. Off at first.
 - **Status Bypass:** Lets chosen people, channels and servers still reach you while you're on Do Not Disturb.
 - **Toast Notifications:** Pops up a small alert for new messages and friend requests.
+- **Unread Count Badge:** Shows how many unread messages each channel has.
+- **Voice Join Messages:** Tells you in a friend's DM when they join a voice channel.
 - **Wellbeing:** Keeps track of your time on Discord and nudges you to take breaks. Off at first.
 
 ### People and servers
@@ -156,23 +197,34 @@ There's no download yet, so for now you build the plugins yourself:
 - **Copy Server:** Copies a server's info, roles and channels, or its emoji.
 - **Custom Folder Icons:** Set your own picture on any server folder.
 - **Duplicate Category:** Copies a channel category, with its permissions if you want. Off at first.
+- **Event Pinner:** Brings back a server event if someone deletes or changes it. Off at first.
 - **Fast Delete Channels:** Delete a channel without the "are you sure" box. Off at first.
+- **Fast PFP:** Right-click a picture in chat to make it your profile picture or banner. Off at first.
+- **Freeze Presence:** Freezes everyone's status so the member list stops jumping while you read it.
 - **Friend Invites:** Make, see and cancel friend invite links with slash commands. Off at first.
 - **Friendship Ranks:** Shows how long you've been friends with someone as a fun rank.
 - **GitHub Repos:** Shows someone's public GitHub projects on their profile. Off at first.
 - **I Remember You:** Keeps a list of the people you talk to, so you still have their names if you lose a server.
 - **Implicit Relationships:** `/implicit` lists people you talk to a lot who aren't on your friends list.
 - **In Role:** See who has a role with `/inrole`.
+- **Leave All Groups:** Leaves all your group DMs at once, after asking first. Off at first.
 - **Mutual Group DMs:** Shows the group chats you share with someone.
+- **Mutual Server Members:** Lists everyone who is in both of two servers you pick.
 - **Mutual Servers:** Right-click someone to see the servers you share, with their join date and top roles.
 - **Owner Crown:** Always shows the crown next to the server owner, even in big servers.
+- **Profile Media:** Right-click someone to open or copy their avatar or banner at full size.
+- **Punishment Commands:** Right-click someone to send your mod bot's mute command for them. Off at first.
 - **Relationship Indicators:** Marks friends and blocked people next to their names. Off at first.
 - **Role Duplication:** `/duplicaterole` copies a role, with its colour and permissions. Off at first.
 - **Roles Nahuy:** `/roleoverwrites` shows every channel where a role has its own rules. Off at first.
 - **Server Backup:** Back up a server's roles and channels, and rebuild them later. Off at first.
 - **Server Diff:** Shows what changed in a server's channels, roles and settings since you last looked. Off at first.
+- **Server Info:** Right-click a server to see facts about it.
 - **Server Pruner:** Goes through your servers one by one so you can pick which to leave. Off at first.
 - **Show Connections:** Shows the accounts someone has linked to Discord.
+- **Song Spotlight:** Shows the songs people pick for their profile. Off at first.
+- **Streaks:** Shows a streak next to people you message every day. Off at first.
+- **Timezones:** Shows people's local time next to their messages and on their profile. Off at first.
 - **Typing Friends:** Shows which friends are typing right now, and where. Off at first.
 - **User Flags:** `/flag` puts a coloured warning label under someone's messages. Off at first.
 - **User Notes:** Notes on people with no limit, searchable with `/notes`. Off at first.
@@ -195,11 +247,13 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Clone Emoji:** Copies a custom emoji from a message into your own server. Off at first.
 - **Close All DMs:** Closes every one-to-one DM at once. Your messages stay. Off at first.
 - **Fake URL:** `/fakeurl` sends a link that shows one text but opens another page. Off at first.
+- **Ghost Typing:** Keeps "is typing" showing under your name until you turn it off. Off at first.
 - **Husk:** Reacts with the husk emoji in one click. Off at first.
 - **Ignore Activities:** Hides the games, music and streams you pick from your status. [How to add it](plugins/hc-ignore-activities/README.md).
 - **Ingtoninator:** Adds "ington" to a word in your messages. Off at first.
 - **Lyrics Status:** Shows the song lyric you're hearing in Dopamine, Spotify or TIDAL as your status. Off at first.
 - **Message Burst:** Messages you send quickly in a row get added to your last message. Off at first.
+- **Modes:** Save your status and theme as modes and switch between them in one click. Off at first.
 - **Mute All Servers:** Mutes every server you're in at once. Off at first.
 - **Pause Invites Forever:** Pause all invites to a server you run, with no end date. Off at first.
 - **Polish Wording:** Tidies your messages as you send them, like fixing apostrophes and adding full stops. Off at first.
@@ -216,6 +270,8 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Signature:** Adds your signature to the end of your messages. Off at first.
 - **Split Large Messages:** Sends a message that's too long as several smaller ones. Off at first.
 - **Spotify Activity Toggle:** A button that shows or hides your Spotify on your profile. Off at first.
+- **Spotify Controls:** A small Spotify player above your account panel. Off at first.
+- **Status Presets:** Save custom statuses and switch back to one in a click. Off at first.
 - **Talk In Reverse:** Sends your messages backwards. Off at first.
 - **Testfetch:** `/testfetch` shows a card about your setup, handy for bug reports. Off at first.
 - **Text Commands:** `/clap`, `/bold` and `/annoil` change your text before it's sent. Off at first.

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Freeze Presence:** freeze everyone's status dot and activity where they are, so the member list stops jumping while you read it, from settings or an optional header button. It can also show everyone as online, only to you. People already offline when you load a list stay grey.'''
+blurb   = '''**Freeze Presence:** Freezes everyone's status so the member list stops jumping while you read it.'''

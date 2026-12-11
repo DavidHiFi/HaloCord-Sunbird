@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Translate+:** translates a message from its right-click menu. Off at first.'''
+blurb   = '''**Translate+:** Translates a message from its right-click menu. Off at first.'''

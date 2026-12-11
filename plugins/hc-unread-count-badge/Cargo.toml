@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Notifications"
-blurb   = '''**Unread Count Badge:** shows how many unread messages each channel has.'''
+blurb   = '''**Unread Count Badge:** Shows how many unread messages each channel has.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**ID Translater:** turns bare user, channel and role ids in messages into mentions, and message ids into jump links, for the ones the client already knows. Ids inside links, mentions or names stay as they are. Only changes what you see.'''
+blurb   = '''**ID Translater:** Turns bare ID numbers in messages into names and links you can click.'''

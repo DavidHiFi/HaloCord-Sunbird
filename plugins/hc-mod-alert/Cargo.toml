@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Notifications"
-blurb   = '''**Mod alert:** shows a notice when the server's owner, an admin or a moderator joins the voice channel you are in. You pick which ranks count and what makes a moderator, and it can also check who is already there when you join. Banner only: Sunbird has no sound for plugins yet.'''
+blurb   = '''**Mod alert:** Tells you when an admin or moderator joins your voice channel.'''
