@@ -67,6 +67,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Status While Active: changes your online status while you sit in a voice channel and puts it back when you leave. Ships switched off because it changes your status.
 - Streaks (partial): a streak beside people you swap DMs with on days in a row, synced with streaks.equicord.org. There is no hover tooltip on the streak, no badge on member list names, no move of old saved streaks, and your time zone is guessed from your clock offset. Ships switched off because it signs in to an outside service with your Discord account.
 - Timezones (partial): people's local time beside their messages and on their profile, from a zone you set or one they shared on timezone.creations.works. The time sits after the name instead of in Discord's header spot, has no hover tooltip, and "is it their local time" is judged from offsets. Ships switched off because it loads from and signs in to an outside service.
+- Translate+ (partial): a message row translates it with Google Translate, and reads Toki Pona, sitelen pona and Shavian too. There is no translate button on the message hover bar, and Dismiss is a message row. Ships switched off because it sends messages to Google.
 
 ## Cannot port (and why)
 

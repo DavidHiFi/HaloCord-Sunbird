@@ -1,0 +1,1 @@
+- **Translate+:** new plugin, ported from Equicord's Translate+.
