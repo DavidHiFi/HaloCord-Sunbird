@@ -1,0 +1,2 @@
+- **Copy Status URLs:** offers a button's link when the presence carries it in `metadata.button_urls`, even without a session to look it up, and still offers the Spotify song link when Show Song Name has put the song in place of "Spotify".
+- **Show Song Name:** your own song shows from the start when it was already playing on another device as Discord signed in.
