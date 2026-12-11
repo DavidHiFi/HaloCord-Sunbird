@@ -2,7 +2,6 @@ AddAttachments	needs-fork:H	Allows you to add new attachments while editing mess
 BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right click
 CharacterCounter	needs-fork:H	Adds a character counter to the chat input
 NoMaskedUrlPaste	needs-fork:H	Pasting a link while having text selected will not paste as masked URL
-NoTypingAnimation	needs-fork:N	Disables the CPU-intensive typing dots animation
 ShowHiddenThings	needs-fork:K	Displays various hidden & moderator-only things regardless of permissions.
 USRBG	needs-fork:K	Displays user banners from USRBG, allowing anyone to get a banner without Nitro
 BetterFormattingRedux	needs-fork:H	Adds a formatting toolbar to the chat bar with text styling options.

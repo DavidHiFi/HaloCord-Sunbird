@@ -1,0 +1,1 @@
+- **No Typing Animation:** ported. The dots that show someone is typing stay still instead of bouncing (Windows).

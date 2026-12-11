@@ -148,6 +148,11 @@ Rows that waited on a fork hook, done once the hooks reached the fork's main.
 
 - Server Search (partial): a button at the top of the server list opens a search for your servers and the text, announcement and forum channels you can see, and opens the one you pick with the navigate call. Discord's own quick switcher cannot be opened from a plugin, so the search is the plugin's own: it finds no people, DMs or voice channels. A server opens on the channel you last had open there, or on a setting-chosen channel, and a shortcut can open the search.
 
+## Unlocked by the fork at 09630b2
+
+Rows that waited on the fork's voice, window, global key, view hiding and typing dots changes (DavidHiFi/sunbird#2, #5, #8, #9 and #10).
+- No Typing Animation (`plugins/hc-no-typing-animation`): the typing indicator's three dots stay still. Uses the fork's `no-animation-typing-dots` switch (fork change N), Windows only. Sunbird's own No Animations plugin from its catalog has no such switch yet, so this is its own small plugin.
+
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).
