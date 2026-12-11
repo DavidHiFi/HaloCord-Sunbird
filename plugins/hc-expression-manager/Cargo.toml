@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Clone Emoji:** a message menu row that copies a custom emoji from a message into a server where you may add emojis, or copies its picture link. Ships switched off.'''
+blurb   = '''**Clone Emoji:** Copies a custom emoji from a message into your own server. Off at first.'''

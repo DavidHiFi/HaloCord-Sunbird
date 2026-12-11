@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Profanity Filter:** takes the words on your own list out of messages you send, with a shortcut (Ctrl+Alt+P) to pause it. Off until you switch it on.'''
+blurb   = '''**Profanity Filter:** Takes words you list out of messages you send. Off at first.'''

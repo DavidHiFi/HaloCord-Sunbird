@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Voice"
-blurb   = '''**Voice Stats:** shows how long you have spent in voice with each person.'''
+blurb   = '''**Voice Stats:** Shows how long you've spent in voice with each person.'''

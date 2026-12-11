@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Translate Premium:** translates every message from the people you pick, shown under the message. It asks Google Translate, so it is off at first.'''
+blurb   = '''**Translate Premium:** Translates every message from the people you pick. Off at first.'''

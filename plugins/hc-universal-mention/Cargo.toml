@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Universal Mention:** a `/mention` command that finds anyone in the server, everyone Discord has seen, or only people you have DMs with, and types their mention into your message box, even when they cannot see the channel.'''
+blurb   = '''**Universal Mention:** `/mention` finds anyone and mentions them, even if they can't see the channel.'''

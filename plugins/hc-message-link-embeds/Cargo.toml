@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Message Link Embeds:** shows a preview of the message a Discord message link points to, as a quote under the message with the link: who wrote it, where, and what it says. It reads the client's cache first and asks Discord only when needed, and can be limited to or kept away from listed servers, channels and people.'''
+blurb   = '''**Message Link Embeds:** Shows a preview of the message a Discord message link points to.'''

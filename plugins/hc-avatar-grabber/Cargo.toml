@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Avatar Grabber:** an `/avatar` command that gives the full-size picture link of anyone's avatar, yours when you name nobody.'''
+blurb   = '''**Avatar Grabber:** `/avatar` gives you the full-size picture of anyone's avatar.'''

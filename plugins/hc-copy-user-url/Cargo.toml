@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Copy User URL:** copies a link to a person's profile, as a web link or a `discord://` app link, with no preview card when pasted.'''
+blurb   = '''**Copy User URL:** Copies a link to someone's profile.'''

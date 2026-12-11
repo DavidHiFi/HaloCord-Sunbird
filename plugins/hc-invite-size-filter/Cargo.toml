@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Invite Size Filter:** hides messages that carry an invite to a server with at least 1000 members (you pick the number), so invites to small servers stand out. It asks Discord how big each server is, once per invite. A list of invites or servers that always stay visible. Only changes what you see.'''
+blurb   = '''**Invite Size Filter:** Hides invites to big servers so invites to small ones stand out. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Friend Invites:** `/create-friend-invite`, `/view-friend-invites` and `/revoke-friend-invites`, answered only to you.'''
+blurb   = '''**Friend Invites:** Make, see and cancel friend invite links with slash commands. Off at first.'''

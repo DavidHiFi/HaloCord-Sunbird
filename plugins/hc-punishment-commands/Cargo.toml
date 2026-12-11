@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Punishment Commands:** adds Punish to the right-click menu on a person, with a mute length to pick, and a /punish command. Either one sends your moderation bot's command, like `+Cg 1234 1h spam`, to the channel you are in or one you set. Ships switched off because it sends messages.'''
+blurb   = '''**Punishment Commands:** Right-click someone to send your mod bot's mute command for them. Off at first.'''

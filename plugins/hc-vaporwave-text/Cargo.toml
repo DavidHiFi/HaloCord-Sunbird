@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Vaporwave Text:** /vaporwave writes your message in wide letters. Off at first.'''
+blurb   = '''**Vaporwave Text:** `/vaporwave` writes your message in wide letters. Off at first.'''

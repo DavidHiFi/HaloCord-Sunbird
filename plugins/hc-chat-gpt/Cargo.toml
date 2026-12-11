@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**ChatGPT:** a `/chatgpt` command that asks an OpenAI-style chat service with your own key. The key starts empty.'''
+blurb   = '''**ChatGPT:** `/chatgpt` asks ChatGPT a question using your own key.'''

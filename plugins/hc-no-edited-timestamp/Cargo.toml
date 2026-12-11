@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**No Edited Timestamp:** hides the "(edited)" label on every message, yours and other people's, with a switch for each. The words of the message stay the same.'''
+blurb   = '''**No Edited Timestamp:** Hides the "(edited)" label on messages.'''

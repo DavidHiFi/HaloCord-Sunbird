@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Bookmarks:** privately bookmark messages past Discord's 50-pin limit, then open them from `/bookmarks` or a header button.'''
+blurb   = '''**Bookmarks:** Save messages privately with no 50-pin limit, and find them again with `/bookmarks`.'''

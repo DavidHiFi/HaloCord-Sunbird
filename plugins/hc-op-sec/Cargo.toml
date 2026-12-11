@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**OpSec:** autocorrects the messages you send in English, and Italian if you switch it on: contractions, about 500 common misspellings and joined words, punctuation, spaces, capitals and a closing full stop. Code, links, mentions and emoji are left alone. Ships off.'''
+blurb   = '''**OpSec:** Fixes spelling, capitals and full stops in messages you send. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Look"
-blurb   = '''**Top Bar:** a small panel above your name with a live clock, the date and how long Discord takes to answer, each one switchable, in 24 or 12 hour time. Desktop only.'''
+blurb   = '''**Top Bar:** A small bar with a clock, the date and your ping. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Poll Maker:** `/poll question | option | option` sends a numbered poll with up to ten options. Off until you switch it on.'''
+blurb   = '''**Poll Maker:** `/poll` sends a numbered poll with up to ten choices. Off at first.'''

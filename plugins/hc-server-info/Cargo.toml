@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Server Info:** shows facts about a server, opened from its right-click menu.'''
+blurb   = '''**Server Info:** Right-click a server to see facts about it.'''

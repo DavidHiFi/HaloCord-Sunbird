@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Show Connections:** a person menu row that lists their connected accounts, each opening its page or copying its name, with GitHub organizations on request.'''
+blurb   = '''**Show Connections:** Shows the accounts someone has linked to Discord.'''

@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Privacy"
-blurb   = '''**Shy Typing:** only shows others that you are typing in a channel where you spoke recently, or in your voice channel, so lurking stays quiet.'''
+blurb   = '''**Shy Typing:** Only shows you typing where you've spoken lately, so you can lurk quietly. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Metadata Scanner:** adds Scan Metadata to messages with pictures: camera, lens and date details, the photo's location with an Open map button, PNG text chunks and Stable Diffusion prompts. Copies the full report. Leaves out the upload metadata stripper, since Sunbird has no hook on a file before it is sent.'''
+blurb   = '''**Metadata Scanner:** Shows hidden photo details, like the camera and where and when a picture was taken.'''

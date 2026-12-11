@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Event Pinner:** pin a server's events from its right-click menu so a deleted event is made again with the same name, time, place, cover and repeat, and edits on protected ones are undone. A window lists each event with Pin, Undo edits and Make again now, plus a log. Ships off.'''
+blurb   = '''**Event Pinner:** Brings back a server event if someone deletes or changes it. Off at first.'''

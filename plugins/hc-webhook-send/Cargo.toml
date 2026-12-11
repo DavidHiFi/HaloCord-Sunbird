@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Webhook Send:** a page for posting a message or an embed through a webhook link you paste, with your recent webhooks saved on this device. Off at first, since it sends for you.'''
+blurb   = '''**Webhook Send:** Post messages through a webhook link. Off at first.'''

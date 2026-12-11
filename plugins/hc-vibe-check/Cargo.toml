@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Vibe Check:** /vibe picks a random mood from the built-in list, your own list, or both. Off at first.'''
+blurb   = '''**Vibe Check:** `/vibe` picks a random mood. Off at first.'''

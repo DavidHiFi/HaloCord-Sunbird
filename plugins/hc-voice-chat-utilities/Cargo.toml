@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Voice"
-blurb   = '''**Voice Chat Utilities:** mute, move or disconnect everyone in a voice channel at once.'''
+blurb   = '''**Voice Chat Utilities:** Mute, move or disconnect everyone in a voice channel at once. Off at first.'''

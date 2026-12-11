@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Realtime Timestamps:** shows the exact second each message was sent, in 24 or 12 hour time or Discord's own format, in a small line under it.'''
+blurb   = '''**Realtime Timestamps:** Shows the exact second each message was sent. Off at first.'''
