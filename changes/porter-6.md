@@ -17,6 +17,7 @@
 - **User Notes:** unlimited notes on people, with search and import from Discord's notes.
 - **Reaction Tracker:** see who reacts to your messages most with /reactionstats.
 - **Server Backup:** ported from TestCord's ServerBackup. Restore only adds roles and channels and never wipes the target server first.
+- **Server Diff:** ported from TestCord's ServerDiff as a Server changes row in the server menu. It takes pictures, lists changes with permission gains and losses named, and can watch servers live. Undoing changes, the audit-log who-did-it, sounds, banners and the stats tab are left out.
 - **Silent Edit:** ported from TestCord's SilentEdit.
 - **Slowmode Queue:** ported from TestCord's SlowmodeQueue. Replies and attachments in held messages are not kept, and the message box is not unlocked.
 - **Spotify Activity Toggle:** ported from TestCord's SpotifyActivityToggle.
