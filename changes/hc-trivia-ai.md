@@ -1,0 +1,1 @@
+- **Trivia AI:** new plugin, ported from Equicord's TriviaAI.

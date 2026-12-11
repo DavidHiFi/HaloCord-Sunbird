@@ -1,0 +1,17 @@
+[package]
+name              = "hc-trivia-ai"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+hcs-logic   = { workspace = true }
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Trivia AI:** a message row asks an AI service you choose, with your own key, and puts the answer in your chat bar, a reply or a note only you see.'''
