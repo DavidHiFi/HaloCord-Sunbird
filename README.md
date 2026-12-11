@@ -352,7 +352,7 @@ Thanks for every star.
 - **Author:** Myself, [DavidHiFi](https://github.com/DavidHiFi)
 
 <!-- contributors:start -->
-- **Contributors:** [SickoHours](https://github.com/SickoHours), [Zak](https://github.com/ZakJavaScript) and [Kurtzon](https://github.com/kurtzonaudio). Who does what is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+- **Contributors:** [SickoHours](https://github.com/SickoHours), [Zak](https://github.com/ZakJavaScript), [Kurtzon](https://github.com/kurtzonaudio) and [Biszare](https://github.com/Biszare). Who does what is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 - **AI coding agents:** [Claude Code](https://github.com/anthropics/claude-code)
 
 <p>
@@ -360,6 +360,7 @@ Thanks for every star.
   <a href="https://github.com/SickoHours"><img src="https://github.com/SickoHours.png?size=96" width="48" height="48" alt="SickoHours" title="SickoHours"></a>
   <a href="https://github.com/ZakJavaScript"><img src="https://github.com/ZakJavaScript.png?size=96" width="48" height="48" alt="Zak" title="Zak"></a>
   <a href="https://github.com/kurtzonaudio"><img src="https://github.com/kurtzonaudio.png?size=96" width="48" height="48" alt="Kurtzon" title="Kurtzon"></a>
+  <a href="https://github.com/Biszare"><img src="https://github.com/Biszare.png?size=96" width="48" height="48" alt="Biszare" title="Biszare"></a>
   <a href="https://github.com/anthropics/claude-code"><img src="https://github.com/claude.png?size=96" width="48" height="48" alt="Claude Code" title="Claude Code"></a>
 </p>
 <!-- contributors:end -->
