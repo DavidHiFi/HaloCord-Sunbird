@@ -58,6 +58,10 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Google That: `/googlethat` sends a search link, with the engine, custom engine, hyperlink and embed settings. Ships switched off because it sends a message as you.
 - Hop On: the pattern and the link to open are settings, blocked people are skipped, with a cooldown and a skip-my-own switch added. Ships switched off because it opens another program.
 
+## Vencord and Equicord ports (porter-3)
+
+- Server Info (partial): a Server Info row on a server's menu opens a page with the server's facts, roles, features and pictures. Pictures open in the browser instead of Discord's image viewer, the guild header menu takes no plugin rows, and opening the owner's profile needs the navigate call (fork E).
+
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).

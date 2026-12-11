@@ -1,0 +1,1 @@
+- **Server Info:** new plugin, ported from Vencord's ServerInfo.
