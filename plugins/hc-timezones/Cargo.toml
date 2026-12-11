@@ -16,4 +16,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Timezones:** shows people's local time beside their messages and on their profile, from a time zone you set or one they shared.'''
+blurb   = '''**Timezones:** shows people's local time next to their messages and on their profile. Off at first.'''
