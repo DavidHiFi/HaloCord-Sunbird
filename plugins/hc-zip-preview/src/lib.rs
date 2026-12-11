@@ -637,7 +637,7 @@ async fn download() {
       Ok(data) => data,
       Err(message) => return toast(&message),
    };
-   match save_file(&name, &data).await {
+   match save_file(name.clone(), data).await {
       Ok(true) => toast(&format!("Saved {name}")),
       Ok(false) => {},
       Err(err) => {

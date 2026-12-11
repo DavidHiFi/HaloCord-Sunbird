@@ -1067,7 +1067,7 @@ async fn download(sound: u64) {
       },
    };
    let name = format!("{sound}{}", Options::load().sound_file.ending());
-   match save_file(&name, &bytes).await {
+   match save_file(name.clone(), bytes).await {
       Ok(true) => toast(&format!("Saved {name}")),
       Ok(false) => {},
       Err(err) => {
