@@ -64,7 +64,7 @@ pub fn shape_svg(shape: Shape) -> &'static str {
 /// A filled swatch for a menu row, in the colour itself.
 pub fn swatch_svg(rgb: u32) -> String {
    format!(
-      r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="{}" stroke="#80808080" stroke-width="1"/></svg>"#,
+      r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="{}" stroke="#80808080" stroke-width="1"/></svg>"##,
       hex(rgb)
    )
 }
