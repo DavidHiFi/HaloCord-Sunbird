@@ -403,12 +403,11 @@ fn plan(quest: &Value, options: &Options) -> Option<Plan> {
    if text(quest, &["user_status", "completed_at"]).is_some() {
       return None;
    }
-   if let Some(expires) =
-      text(quest, &["config", "expires_at"]).and_then(|at| logic::parse_time(&at))
+   if text(quest, &["config", "expires_at"])
+      .and_then(|at| logic::parse_time(&at))
+      .is_some_and(|expires| expires <= now())
    {
-      if expires <= now() {
-         return None;
-      }
+      return None;
    }
    let tasks = field(quest, &["config", "task_config_v2", "tasks"])
       .or_else(|| field(quest, &["config", "task_config", "tasks"]))?;
@@ -452,15 +451,15 @@ async fn run_video(id: u64, plan: &Plan, generation: u64) -> bool {
       .map_or(0.0, |at| now().saturating_sub(at) as f64 / 1000.0);
    let mut video = Video::new(plan.target, options.quicker, elapsed, plan.progress);
    let mut rng = Rng::new(now() ^ id);
-   if let Some(first) = video.opening(&mut rng) {
-      if !video.finished() {
-         let status = post(id, "video-progress", format!("{{\"timestamp\":{first}}}")).await;
-         if status.as_ref().is_some_and(completed) {
-            return true;
-         }
-         if status.is_none() {
-            return false;
-         }
+   if let Some(first) = video.opening(&mut rng)
+      && !video.finished()
+   {
+      let status = post(id, "video-progress", format!("{{\"timestamp\":{first}}}")).await;
+      if status.as_ref().is_some_and(completed) {
+         return true;
+      }
+      if status.is_none() {
+         return false;
       }
    }
    while !video.finished() {
