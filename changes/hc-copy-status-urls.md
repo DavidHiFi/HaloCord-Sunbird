@@ -1,0 +1,1 @@
+- **Copy Status URLs:** new plugin that copies the links behind someone's activity buttons, stream or Spotify song from their right-click menu.
