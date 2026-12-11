@@ -173,7 +173,7 @@ pub fn folders(proto: &str) -> Option<BTreeMap<u64, u64>> {
          while let Some((number, field)) = folder.next() {
             match (number, field) {
                (1, Field::Bytes(packed)) => {
-                  servers.extend(packed.chunks_exact(8).map(|b| u64::from_le_bytes(b.try_into().unwrap_or_default())));
+                  servers.extend(packed.as_chunks::<8>().0.iter().map(|b| u64::from_le_bytes(*b))));
                },
                (1, Field::Fixed64(server)) => servers.push(server),
                (2, Field::Bytes(wrapper)) => id = wrapped(wrapper),
