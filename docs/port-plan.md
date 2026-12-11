@@ -49,7 +49,6 @@ TestCord and HaloCord plugins A to D, done the same way: Abbreviation, Text Comm
 
 Left out for now:
 
-- Plugins Shortcut Button: Sunbird gives plugins no way to open its own plugins page. Needs change AG.
 - BigFileUploadEnhanced: plugins cannot hook Discord's upload flow, and Discord writes only send JSON text, so no file can be uploaded to an outside host and posted in its place. Needs change I.
 - Download All Attachments saving straight to a folder: needs change AH. The port hands files to the browser meanwhile.
 - AntiPing: plugins can read the gateway but not change it, and the request hooks never see incoming pings, so a mention cannot be silenced. Needs change AL.
@@ -175,7 +174,7 @@ The old HaloCord voice panel had: echo cancellation, noise suppression, auto gai
 - A. A `voice-settings` mount slot: let `ui::mount("voice-settings", node)` draw a plugin's nodes inside Discord's Voice & Video settings page. Sunbird already finds GPUI views by type name and already draws native settings pages, so this joins those two. Blocks item 1 of the voice module placement.
 - B. Typed user flags in member and author decorations, so tag plugins need not read raw JSON. Helps items 9 and 10.
 - C. A typed `PRESENCE_UPDATE` payload. Helps item 9.
-- AG. A call that opens Sunbird's own plugins page (and one plugin's settings). Blocks Plugins Shortcut Button.
+- AG. A call that opens Sunbird's own plugins page (and one plugin's settings). Done in the fork (`open-sunbird-settings`, DavidHiFi/sunbird#6); Plugins Shortcut Button is ported as `plugins/hc-plugins-shortcut`.
 - AH. A save-file call (pick a folder once, then write bytes there). Lets Download All Attachments save to disk.
 - AI. Multipart bodies in `discord_write` (a file part plus JSON). Blocks sticker cloning and any upload.
 - AJ. A menu target for emoji and sticker picker items. Blocks rename and delete from the picker.
