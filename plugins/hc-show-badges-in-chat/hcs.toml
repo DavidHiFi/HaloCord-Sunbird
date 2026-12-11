@@ -1,0 +1,4 @@
+# Read by `cargo hcs readme`. hc-show-badges-in-chat is a script plugin, so it has no Cargo.toml.
+[hcs]
+section = "Chat"
+blurb   = '''**Show Badges In Chat:** shows a message author's Discord profile badges and Nitro badge beside their name in chat. Only this device changes. A script plugin, set up in [plugins/hc-show-badges-in-chat](plugins/hc-show-badges-in-chat/README.md).'''

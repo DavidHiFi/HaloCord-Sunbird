@@ -120,6 +120,7 @@ Left out for now:
 Needs-fork rows from S to Z that Sunbird's script plugins can already do, as JavaScript.
 
 - Sticker Blocker: `hc-sticker-blocker` (script). Block from the message menu; the sticker is taken out of new messages and history, with a placeholder line. No picker menu and no gif.
+- Show Badges In Chat: `hc-show-badges-in-chat` (script). Discord profile badges and Nitro beside names in chat. No Vencord or Equicord donor and contributor badges; Nitro after a profile is opened.
 
 ## Cannot port (and why)
 
