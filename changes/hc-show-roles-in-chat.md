@@ -1,0 +1,1 @@
+- **Show Roles In Chat:** ported from Equicord's ShowRolesInChat as a script plugin. A message author's highest server role shows on their messages in its colour, and a role can be hidden from the message menu.

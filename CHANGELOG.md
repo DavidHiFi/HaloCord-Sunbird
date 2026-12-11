@@ -2,6 +2,67 @@
 
 ## Unreleased
 
+- **Server Info:** new plugin, ported from Vencord's ServerInfo.
+- **Song Spotlight:** new plugin, ported from Equicord's SongSpotlight.
+- **Spotify Controls:** new plugin, ported from Vencord's SpotifyControls.
+- **Spotify Share Commands:** new plugin, ported from Vencord's SpotifyShareCommands.
+- **Status Presets:** new plugin, ported from Equicord's StatusPresets.
+- **Status While Active:** new plugin, ported from Equicord's StatusWhileActive.
+- **Streaks:** new plugin, ported from Equicord's Streaks.
+- **Timezones:** new plugin, ported from Equicord's Timezones.
+- **Translate+:** new plugin, ported from Equicord's Translate+.
+- **Trivia AI:** new plugin, ported from Equicord's TriviaAI.
+- **Unindent:** new plugin, ported from Vencord's Unindent.
+- **Unread Count Badge:** new plugin, ported from Equicord's UnreadCountBadge.
+- **Voice Channel Log:** new plugin, ported from Equicord's VoiceChannelLog.
+- **Voice Chat Utilities:** new plugin, ported from Equicord's VoiceChatUtilities.
+- **Voice Join Messages:** new plugin, ported from Equicord's VoiceJoinMessages.
+- **Voice Stats:** new plugin, ported from Equicord's VoiceStats.
+- **Zip Preview:** new plugin, ported from Equicord's ZipPreview.
+- **Embed Builder:** new plugin, ported from TestCord's EmbedBuilder.
+- **Freaky:** new plugin, ported from TestCord's Freaky.
+- **Grammar:** new plugin, ported from TestCord's Grammar.
+- **Grammar Fix:** new plugin, ported from TestCord's GrammarFix.
+- **Leet Text:** new plugin, ported from TestCord's LeetText.
+- **Poll Maker:** new plugin, ported from TestCord's PollMaker.
+- **Profanity Filter:** new plugin, ported from TestCord's ProfanityFilter.
+- **Profile Media:** new plugin, ported from TestCord's ProfileMedia.
+- **Icon Export:** new plugin, ported from TestCord's IconExport.
+- **First Message Guard:** new plugin, ported from TestCord's FirstMessageGuard.
+- **Nyaaa:** new plugin, ported from TestCord's Nyaaa.
+- **Message Statistics:** new plugin, ported from TestCord's messageStatistics.
+- **OpSec:** new plugin, ported from TestCord's OpSec.
+- **Mute Unmute Servers:** new plugin, ported from TestCord's MuteUnmuteServers.
+- **Metadata Scanner:** new plugin, ported from TestCord's MetadataViewer.
+- **Friend joins note:** new plugin, ported from TestCord's Friend joins note (HaloCord).
+- **Mod alert:** new plugin, ported from TestCord's Mod alert (HaloCord).
+- **Message Cleaner:** new plugin, ported from TestCord's MessageCleaner and PurgeMessages.
+- **Leave All Groups:** new plugin, ported from TestCord's LeaveAllGroups.
+- **Fast PFP:** new plugin, ported from TestCord's FastPFP.
+- **Personify:** new plugin, ported from TestCord's Personify.
+- **Good Person:** new plugin, ported from TestCord's GoodPerson.
+- **Message Tags:** new plugin, ported from TestCord's MessageTags.
+- **Femboy Command:** new plugin, ported from TestCord's FemboyCommand.
+- **Mutual Server Members:** new plugin, ported from TestCord's MutualServerMembers.
+- **Mini Games:** new plugin, ported from TestCord's MiniGames.
+- **Event Pinner:** new plugin, ported from TestCord's eventPinner. A header bar button and the server menu row both open its window.
+- **Modes:** new plugin, ported from TestCord's Modes. Switches status, custom status and theme, by hand, by time or by server. Leaves out plugin switching and game triggers, which Sunbird can't do.
+- **7TV Emotes:** ported from TestCord's SevenTVEmotes. Emotes come from 7TV's free public list and are sent as image links. Ships switched off.
+- **AI Chat:** ported from TestCord's TestcordAI. Bring your own Groq or OpenAI-style key; answers are shown only to you, and the AI cannot act on your account. Ships switched off.
+- **Realtime Timestamps:** ported from TestCord's RealtimeTimestamps.
+- **Search Utility:** ported from TestCord's SearchUtility: web search, reverse image search and Urban Dictionary. The quick switcher and search box changes are not part of it yet. Ships switched off.
+- **Self Destruct:** ported from TestCord's SelfDestruct. Ships switched off.
+- **Server Pruner:** ported from TestCord's ServerPruner. Ships switched off.
+- **Shy Typing:** ported from TestCord's ShyTyping.
+- **Silly Kitten:** ported from TestCord's Silly Kitten. The chat bar button is now the /kitten command, and links, mentions, emoji and code are left alone. Ships switched off.
+- **Temp Mail:** ported from TestCord's TempMail. Ships switched off.
+- **Top Bar:** ported from TestCord's TopBar, as a clock, date and ping panel above your user area.
+- **Trigger Warning:** ported from TestCord's TriggerWarning.
+- **Typing Friends:** ported from TestCord's TypingFriends.
+- **Versions:** ported from TestCord's Versions.
+- **Voice Channel Search:** ported from TestCord's VoiceChannelSearch.
+- **Webcam Start Notifier:** ported from TestCord's WebcamStartNotifier.
+- **Word Count:** ported from TestCord's WordCount.
 - **Zero Width Sanitizer:** ported from TestCord's ZeroWidthSanitizer.
 - **Wiki Lookup:** ported from TestCord's WikiLookup.
 - **Roblox Filter:** ported from TestCord's RobloxFilter. Holding Shift to override is now an override word, and the AutoMod word check holds the message back with a note in place of a confirm box.

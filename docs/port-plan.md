@@ -87,6 +87,26 @@ Left out for now:
 - Ghosted (partial): the counter, the ghost list with Clear and Clear All, the orange ghost for questions, exempt channels, bots, group DMs and the inactive limit all match. Ghosts beside group DMs need a group DM decoration (fork change `new:group-dm-decoration`), and the counter's hover list shows as the list's subtitle.
 - GIF Collections (partial): collections, sorting, duplicates, rename, move, remove, information, import and export in the original's file format. Collections live in their own window from a button in the GIF picker, not as picker categories (fork change `new:gif-picker-categories`), and Add To Collection on images in messages needs a message image menu (fork change `new:message-image-menu`). Picking a GIF types its link into the message box. Ships switched off because it loads pictures from where the GIFs live.
 
+## Vencord and Equicord ports (porter-3)
+
+- Server Info (partial): a Server Info row on a server's menu opens a page with the server's facts, roles, features and pictures. Pictures open in the browser instead of Discord's image viewer, the guild header menu takes no plugin rows, and opening the owner's profile needs the navigate call (fork E).
+- Song Spotlight (partial): a Song Spotlight profile tab shows the songs a person picked on Spotify, Apple Music, SoundCloud and Tidal, and its settings button opens a manager to sign in, add, sort, import, copy, save and delete your own songs. Previews open in the browser because plugins cannot play sound (fork change `new:play-sound`), so there is no preview volume setting yet, import reads a text box instead of the clipboard, and the "More" menu items are buttons. Ships switched off because it signs in to the Song Spotlight service with your Discord account and sends it your song list.
+- Spotify Controls (partial): a player above the account panel with play, pause, skip, shuffle, repeat, volume, song, artist and album links, using the Spotify account linked to Discord. There is no hover-only mode, no seek bar to drag (fork change `new:panel-slider`), volume is a list, and changes made in the Spotify app show on the next Spotify event. Ships switched off because it controls your Spotify account.
+- Spotify Share Commands: `/track`, `/album` and `/artist` send what you are playing on Spotify. Ships switched off because it sends a message as you.
+- Status Presets (partial): saves custom statuses with their emoji and clear time, and sets one again from your own menu. The save button inside Discord's custom status dialog needs a dialog slot (fork change `new:status-dialog-slot`). Ships switched off because it changes your status.
+- Status While Active: changes your online status while you sit in a voice channel and puts it back when you leave. Ships switched off because it changes your status.
+- Streaks (partial): a streak beside people you swap DMs with on days in a row, synced with streaks.equicord.org. There is no hover tooltip on the streak, no badge on member list names, no move of old saved streaks, and your time zone is guessed from your clock offset. Ships switched off because it signs in to an outside service with your Discord account.
+- Timezones (partial): people's local time beside their messages and on their profile, from a zone you set or one they shared on timezone.creations.works. The time sits after the name instead of in Discord's header spot, has no hover tooltip, and "is it their local time" is judged from offsets. Ships switched off because it loads from and signs in to an outside service.
+- Translate+ (partial): a message row translates it with Google Translate, and reads Toki Pona, sitelen pona and Shavian too. There is no translate button on the message hover bar, and Dismiss is a message row. Ships switched off because it sends messages to Google.
+- Trivia AI (partial): a message row asks an AI service you choose, with your own key, and puts the answer in your chat bar, a reply, or a Clyde note only you see. Earlier messages are read over the network and capped at 100, there is no hover-bar button, and the time given to the AI has no long zone name. Ships switched off because it sends messages to an outside service, and the key setting starts empty.
+- Unindent (partial): removes the shared indent from code blocks you send or edit. Trimming code blocks other people sent needs a message render hook (fork change `new:render-rewrite`). Ships switched off because it changes what you send.
+- Unread Count Badge: shows how many unread messages each channel has in the channel list, with the +99 cap, muted channel and colour settings.
+- Voice Channel Log (partial): keeps a log of joins, leaves, moves, mutes, cameras, streams, soundboard and activities in voice channels, opened from a channel's menu or a shortcut. Playing or saving a soundboard sound opens it in the browser, since plugins have no sound call (fork change `new:play-sound`) or save dialog (fork change `new:save-file`).
+- Voice Chat Utilities: a voice channel's menu mentions, mutes, deafens, moves or disconnects everyone in it at once. Ships switched off because it changes other people's voice state.
+- Voice Join Messages (partial): adds a note only you see to a friend's DM when they join a voice channel. It only sees channels Discord sent this client, and it cannot load a DM that is not open yet or check channel permissions.
+- Voice Stats: counts how long you have spent in voice with each person and shows it in a Voice Time tab on their profile.
+- Zip Preview (partial): a message row lists what is inside a ZIP attachment and shows its text and pictures. The panel opens as a page instead of inside the message, downloading one file needs a save call (fork change `new:save-file`), names sort by bytes instead of by language, and ZIP64 archives are not read.
+
 ## Vencord and Equicord ports (porter-2)
 
 - Plain Folder Icon (partial): draws one picture on each server folder. Phoenix gives plugins no way to draw its own folder glyph in the folder colour, so the picture comes from a web link (Twemoji's folder by default). Fork change `new:plain-folder-glyph` would close the gap.
@@ -114,6 +134,14 @@ Left out for now:
 | RichMagnetLinks | hc-rich-magnet-links | Partial. Each magnet link's file name, size and (optionally) hash show on a line under the message, and a menu row copies the links. Sunbird only opens web and discord links, so there is no open button; paste the link into your torrent app. |
 | IgnoreCalls | hc-ignore-calls | Ported as a script plugin. Right click a person or group chat (or a call message) to stop their calls ringing; the call arrives with nobody marked as rung, so Phoenix shows no popup and plays no ring. Phoenix gives plugins no button on the call popup, so the one-off Ignore button became the list. Not tried on a live call yet. |
 | IrcColors | hc-irc-colors | Partial, script plugin. Same colour per person as Vencord (xxHash64 of the id as the hue, checked against the library Vencord uses). Phoenix cannot recolour only a name, so the colour is a dot after the name (default) or tints the name and message text together. Member list gets a dot beside the role colour. Not ported: the "only people without a role colour" switch. |
+
+## Vencord and Equicord ports (porter-3b)
+
+Needs-fork rows from S to Z that Sunbird's script plugins can already do, as JavaScript.
+
+- Sticker Blocker: `hc-sticker-blocker` (script). Block from the message menu; the sticker is taken out of new messages and history, with a placeholder line. No picker menu and no gif.
+- Show Badges In Chat: `hc-show-badges-in-chat` (script). Discord profile badges and Nitro beside names in chat. No Vencord or Equicord donor and contributor badges; Nitro after a profile is opened.
+- Show Roles In Chat: `hc-show-roles-in-chat` (script). Highest role in its colour on each message, after the time. Hide and unhide from the message menu; no menu on role mentions or the server's role list.
 
 ## Cannot port (and why)
 
@@ -147,3 +175,33 @@ The old HaloCord voice panel had: echo cancellation, noise suppression, auto gai
 - AJ. A menu target for emoji and sticker picker items. Blocks rename and delete from the picker.
 - AK. A typed write for Discord's synced user settings (frecency). Blocks removing from frequently used.
 - AL. A hook that can drop or quiet an incoming mention or notification before Discord shows it. Blocks AntiPing.
+
+## TestCord ports (E to P)
+
+Ported from TestCord's own plugins by porter-5. Every row ships switched off when it sends as you.
+- Embed Builder (`plugins/hc-embed-builder`): slash commands that reply with embed JSON and copy it; the site link is a setting.
+- Freaky (`plugins/hc-freaky`): slash command that sends as you, so it ships off; ending emojis and chance are settings.
+- Grammar (`plugins/hc-grammar`): send hook; fixes the original blocking every capital when its block list was empty.
+- Grammar Fix (`plugins/hc-grammar-fix`): send hook; the original's dictionary link is gone, so the list is a setting plus an optional link you choose; links are never capitalised.
+- Leet Text (`plugins/hc-leet-text`): slash command that sends as you, so it ships off.
+- Poll Maker (`plugins/hc-poll-maker`): slash command that sends as you, so it ships off; icon, option cap and error text are settings.
+- Profanity Filter (`plugins/hc-profanity-filter`): send hook; fixes the original sending the unfiltered text; drops or sends a duck when nothing is left.
+- Profile Media (`plugins/hc-profile-media`): person menu with four rows; reads the profile through Discord's own API; size, format and server profile are settings.
+- Icon Export (`plugins/hc-icon-export`): slash command that copies, never sends; type and format are options, the default format is a setting.
+- First Message Guard (`plugins/hc-first-message-guard`): send hook; there is no channel-select event, so moving channels is seen at your next send there, and the original's dialog became 'send it again', with a confirm window (0 for none); servers and DMs are separate settings.
+- Nyaaa (`plugins/hc-nyaaa`): send hook plus a command; the header button became a shortcut, and edits are left alone because Sunbird has no edit hook; code, links, mentions and emojis are never touched.
+- Message Statistics (`plugins/hc-message-statistics`): send hook that only counts, kept a year in local storage; the settings panel became `/mystats full`, and `/mystats reset` clears it.
+- OpSec (`plugins/hc-op-sec`): send hook running the original's 745 rules through the host regex, cached once. Reading nearby messages for context was left out because the send hook cannot read the chat; the possessive fixer was dropped because it added 's to every capitalised word; ellipses and spaces before quotes now survive; curly quotes work (the original's were a no-op); the custom swaps default empty instead of an insult.
+- Mute Unmute Servers (`plugins/hc-mute-unmute-servers`): guild menu row with four children plus four slash commands; server list from GET /users/@me/guilds, private chats from GET /users/@me/channels; the same PATCH bodies as TestCord. The private chat mute sends only muted and mute_config for each chat, since the plugin can't read the client's existing override store.
+- Metadata Scanner (`plugins/hc-metadata-scanner`): message action; downloads the picture with http fetch (link, then Discord's copy) and reads JPEG EXIF, WebP chunks and PNG tEXt, zTXt and iTXt with a small built-in inflate. Shown with choose, which gives the report and up to three buttons.
+- Friend joins note (`plugins/hc-friend-joins-note`): gateway READY, GUILD_CREATE and VOICE_STATE_UPDATE keep a seat map; RELATIONSHIP_ADD, UPDATE and REMOVE plus a one-time read of your friends list keep the friend set. Names come from the event or the local store. Read-only.
+- Mod alert (`plugins/hc-mod-alert`): gateway READY, GUILD_CREATE, VOICE_STATE_UPDATE and the role events keep owner, role permissions and seats; member roles come from the event or the local store. Read-only.
+- Message Cleaner (`plugins/hc-message-cleaner`): channel menu action and declared /purge and /stoppurge commands; pages the channel with discord get and deletes with discord_write, waiting out 429s. PurgeMessages is folded in as /purge.
+- Leave All Groups (`plugins/hc-leave-all-groups`): lists group DMs with discord get and leaves each with a discord_write DELETE, silent by default. The original had no keep list and left groups you own.
+- Fast PFP (`plugins/hc-fast-pfp`): message action with two children; downloads with http fetch, base64-encodes in the plugin and sends PATCH /users/@me through discord_write.
+- Personify (`plugins/hc-personify`): slash command (Sunbird's send hook is synchronous, so the rewrite can't run on every message); http fetch to an OpenAI-style chat endpoint, reply read with json Value.
+- Good Person (`plugins/hc-good-person`): messages send hook for outgoing text; rewrite intercept on MESSAGE_CREATE and MESSAGE_UPDATE with set_content for incoming text.
+- Message Tags (`plugins/hc-message-tags`): message action with one child per tag plus Clear; message-content decoration for the tag line; plugin storage per message; /tags command in place of TestCord's toolbox dialog.
+- Femboy Command (`plugins/hc-femboy-command`): slash command plus http fetch of each site's JSON API; rating lock added to every search and checked on every post. XBooru, TBIB and FemboyFinder left out: no reliable safe filter, and FemboyFinder's site is gone.
+- Mutual Server Members (`plugins/hc-mutual-server-members`): guild menu row opening a dialog with a server dropdown, search input and bots toggle; one SQL join over the client's member cache (members Discord has loaded, as TestCord's GuildMemberStore). TestCord's type-two-IDs mode is covered by the dropdown, which lists every server you are in.
+- Mini Games (`plugins/hc-mini-games`): the game rides in zero-width characters after the fallback text, byte for byte TestCord's wire format; one throttled SQL scan of cached DM messages rebuilds each game; MessageContentMarkup decorator on the latest move; conditional Play message action with a choose list; user menu row with Tic-tac-toe and the three RPS opening moves; SHA-256 commit and reveal with a hand-written hash; nonces from an entropy pool stirred by gateway traffic and timestamps, since wasm32 has no random source. TestCord's in-chat buttons become the Play menu, because Sunbird has no buttons inside messages.
