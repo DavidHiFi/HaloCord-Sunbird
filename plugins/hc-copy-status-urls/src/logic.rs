@@ -61,20 +61,23 @@ pub fn web(url: &str) -> bool {
 pub fn links(user: u64, activities: &[Activity], wanted: Wanted) -> Vec<Link> {
    let mut out = Vec::new();
    for activity in activities {
-      if wanted.streams && activity.kind == 1 {
-         if let Some(url) = activity.url.as_deref().filter(|url| web(url)) {
-            let label = activity.details.as_deref().filter(|text| !text.is_empty()).unwrap_or(&activity.name);
-            out.push(Link { label: format!("Stream: {label}"), target: Target::Url(url.to_owned()) });
-         }
+      if wanted.streams
+         && activity.kind == 1
+         && let Some(url) = activity.url.as_deref().filter(|url| web(url))
+      {
+         let label = activity.details.as_deref().filter(|text| !text.is_empty()).unwrap_or(&activity.name);
+         out.push(Link { label: format!("Stream: {label}"), target: Target::Url(url.to_owned()) });
       }
-      if wanted.songs && activity.kind == 2 && activity.name.eq_ignore_ascii_case("spotify") {
-         if let Some(track) = activity.sync_id.as_deref().filter(|id| id.chars().all(char::is_alphanumeric) && !id.is_empty()) {
-            let song = activity.details.as_deref().unwrap_or("Song");
-            out.push(Link {
-               label:  format!("Spotify: {song}"),
-               target: Target::Url(format!("https://open.spotify.com/track/{track}")),
-            });
-         }
+      if wanted.songs
+         && activity.kind == 2
+         && activity.name.eq_ignore_ascii_case("spotify")
+         && let Some(track) = activity.sync_id.as_deref().filter(|id| id.chars().all(char::is_alphanumeric) && !id.is_empty())
+      {
+         let song = activity.details.as_deref().unwrap_or("Song");
+         out.push(Link {
+            label:  format!("Spotify: {song}"),
+            target: Target::Url(format!("https://open.spotify.com/track/{track}")),
+         });
       }
       if !wanted.buttons {
          continue;
@@ -127,14 +130,11 @@ impl Cache {
       self.people.clear();
    }
 
+   /// Only tests read the size; the plugin itself never needs it.
+   #[cfg(test)]
    #[must_use]
    pub fn len(&self) -> usize {
       self.people.len()
-   }
-
-   #[must_use]
-   pub fn is_empty(&self) -> bool {
-      self.people.is_empty()
    }
 }
 
