@@ -513,12 +513,12 @@ impl Plugin for WebhookSend {
 
    async fn setting_changed(key: OptionsKey, options: Options) {
       match key {
-         OptionsKey::ShowButton => sync_button(&options),
-         OptionsKey::SaveHistory if !options.save => {
+         OptionsKey::Icon => sync_button(&options),
+         OptionsKey::Save if !options.save => {
             STATE.with_borrow_mut(|state| state.saved.clear());
             storage::delete(KEY);
          },
-         OptionsKey::HistorySize => {
+         OptionsKey::Size => {
             let list = STATE.with_borrow_mut(|state| {
                state.saved.truncate(limit(&options));
                state.saved.clone()
