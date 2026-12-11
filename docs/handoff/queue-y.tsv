@@ -10,7 +10,6 @@ FakeFriends	needs-fork:new	Locally simulates Discord friends and requests. Persi
 FakeIndicators	needs-fork:new	Placeholder plugin scaffold for fake indicators.
 FakeUserSwitcher	needs-fork:new	Visually impersonate any Discord user client-side. Advanced status, activities, bio, and v
 GifTransfer	needs-fork:new	Export and import all your favorite GIFs between accounts. Bypasses Discord's limit via pa
-HaloKeybinds	needs-fork:new	Custom keybinds and push to talk that work while HaloCord is in the background.
 HaloOverlay	needs-fork:new	In-game overlay: voice, quick actions, friends' activity and notices over windowed and bor
 NoOnboarding	needs-fork:new	Bypasses Discord's onboarding process for quicker server entry.
 PlatformEmulator	needs-fork:new	PlatformEmulator allows you to spoof your Discord platform (Windows, Linux, Android, iOS, 
