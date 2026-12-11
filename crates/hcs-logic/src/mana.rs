@@ -115,7 +115,7 @@ impl Slot {
 }
 
 /// Every token the theme colours, and the slot it takes: all 749 in Discord's
-/// semantic colour table except the 94 the short names in `state_tokens`
+/// semantic colour table except the 90 the short names in `state_tokens`
 /// already set. A token left out keeps Discord's own colour, which is right for
 /// none of them on a light base theme.
 const COLOURS: &[(&str, Slot)] = &[
@@ -867,7 +867,9 @@ mod tests {
          .filter(|name| !themed.iter().any(|seen| seen == name))
          .collect();
       assert!(missing.is_empty(), "not themed: {missing:?}");
-      assert_eq!(themed.len(), PHOENIX_TOKENS.lines().count());
+      // The four button-filled-brand names are older Discord builds' and not in the list.
+      let real = themed.iter().filter(|name| is_phoenix_token(name)).count();
+      assert_eq!(real, PHOENIX_TOKENS.lines().count());
    }
 
    #[test]
