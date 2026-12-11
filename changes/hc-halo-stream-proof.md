@@ -1,0 +1,1 @@
+- **StreamProof:** a shield in the chat header that turns Streamer Mode on, and back off on a second press (on Sunbird builds with the streamer-mode switch).
