@@ -253,6 +253,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Owner Crown:** Always shows the crown next to the server owner, even in big servers.
 - **People Info:** A Mod View page of what a server knows about a member. Off at first.
 - **Pin DMs:** Pin people's DMs: a pin after their name and `/pinned` to open them.
+- **Profile Badges:** Badges on profiles for the voice channel someone is in, a new account, the day and time the account was made, and each account they linked, which opens its page.
 - **Profile Media:** Right-click someone to open or copy their avatar or banner at full size.
 - **Punishment Commands:** Right-click someone to send your mod bot's mute command for them. Off at first.
 - **Relationship Indicators:** Marks friends and blocked people next to their names. Off at first.
