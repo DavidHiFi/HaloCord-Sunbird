@@ -1,0 +1,1 @@
+- **Custom User Colors:** new plugin that marks anyone with a colour you pick from their right-click menu, drawn after their name in the lists and in chat.

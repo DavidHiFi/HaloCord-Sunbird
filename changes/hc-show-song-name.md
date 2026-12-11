@@ -1,0 +1,1 @@
+- **Show Song Name:** new plugin that shows the song someone listens to in place of "Spotify" under their name.

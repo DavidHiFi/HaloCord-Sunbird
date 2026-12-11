@@ -8,8 +8,6 @@ BetterAudioPlayer	needs-fork:new:attachment-canvas-slot	Adds a spectrograph and 
 BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right click
 CharacterCounter	needs-fork:H	Adds a character counter to the chat input
 ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles and the member list to see which members have them.
-CopyStatusUrls	needs-fork:C	Copy the users status url when you right-click it
-CustomUserColors	needs-fork:R	Lets you add a custom color to any user, anywhere! Highly recommend to use with typingTwea
 FixImagesQuality	needs-fork:new:image-url-rewrite	Improves quality of images by loading them at their original resolution
 FullSearchContext	needs-fork:new:search-result-menu	Makes the message context menu in message search results have all options you'd expect
 HomeTyping	needs-fork:new:home-button-decoration	Changes the home button to a typing indicator if someone in your dms is typing
@@ -24,7 +22,6 @@ ShowHiddenChannels	needs-fork:new:channel-list-inject	Shows hidden channels. Dis
 ShowHiddenThings	needs-fork:K	Displays various hidden & moderator-only things regardless of permissions.
 ShowMessageEmbeds	needs-fork:new:embed-inject	Adds a context menu option to show embeds for links that don't have one
 ShowResourceChannels	needs-fork:new:channel-list-inject	shows the channels hidden behind the server resources in the channel list
-ShowSongName	needs-fork:C	Shows song name instead of artist for Spotify activity
 SortFriends	needs-fork:new:friends-list-order	Sorts friend requests by date of receipt
 USRBG	needs-fork:K	Displays user banners from USRBG, allowing anyone to get a banner without Nitro
 VoiceButtons	needs-fork:new:voice-user-row-slot	Quickly DM, mute, or deafen any user right from the voice-call panel.
