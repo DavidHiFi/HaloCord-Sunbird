@@ -64,6 +64,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Spotify Controls (partial): a player above the account panel with play, pause, skip, shuffle, repeat, volume, song, artist and album links, using the Spotify account linked to Discord. There is no hover-only mode, no seek bar to drag (fork change `new:panel-slider`), volume is a list, and changes made in the Spotify app show on the next Spotify event. Ships switched off because it controls your Spotify account.
 - Spotify Share Commands: `/track`, `/album` and `/artist` send what you are playing on Spotify. Ships switched off because it sends a message as you.
 - Status Presets (partial): saves custom statuses with their emoji and clear time, and sets one again from your own menu. The save button inside Discord's custom status dialog needs a dialog slot (fork change `new:status-dialog-slot`). Ships switched off because it changes your status.
+- Status While Active: changes your online status while you sit in a voice channel and puts it back when you leave. Ships switched off because it changes your status.
 
 ## Cannot port (and why)
 
