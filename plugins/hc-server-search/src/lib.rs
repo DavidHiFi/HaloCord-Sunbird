@@ -15,7 +15,10 @@ use logic::{
    Spot,
 };
 use sunbird::plugin::{
-   host::current_user,
+   host::{
+      current_user,
+      sleep,
+   },
    json::{
       Kind,
       Value,
@@ -63,6 +66,9 @@ const DIALOG: u32 = 2;
 const SEARCH: u32 = 3;
 const CLOSE: u32 = 4;
 const SHORTCUT: u32 = 5;
+/// How long after start the server list takes to settle. Adding the button
+/// any sooner can close Discord while it is still starting up.
+const SETTLE_MS: u32 = 5000;
 /// `HIT + n` opens the n-th result.
 const HIT: u32 = 1000;
 /// Most channels one search reads from the cache before ranking.
@@ -174,6 +180,8 @@ struct Shown {
 struct State {
    button:     Option<(Node, Mounted)>,
    shortcut:   Option<Mounted>,
+   /// Set once the server list has had time to appear.
+   settled:    bool,
    shown:      Option<Shown>,
    /// Counts searches so a slow one never draws over a newer one.
    generation: u32,
@@ -748,7 +756,7 @@ async fn go(n: usize) {
 fn place_button(options: &Options) {
    STATE.with_borrow_mut(|state| {
       state.button = None;
-      if !options.button {
+      if !options.button || !state.settled {
          return;
       }
       let icon = Some(Icon::Svg(SEARCH_SVG.to_owned()));
@@ -804,9 +812,10 @@ struct ServerSearch;
 )]
 impl Plugin for ServerSearch {
    async fn init() -> Result<(), String> {
-      let options = Options::load();
-      place_button(&options);
-      place_shortcut(&options);
+      place_shortcut(&Options::load());
+      sleep(SETTLE_MS).await;
+      STATE.with_borrow_mut(|state| state.settled = true);
+      place_button(&Options::load());
       Ok(())
    }
 
