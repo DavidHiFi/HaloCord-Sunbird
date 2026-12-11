@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+- **Call Preferences:** new plugin, off at first: opens streams in your call and joins calls unmuted or deafened.
+- **Voice Guards:** new plugin, off at first: voice state fix, auto camera off for staff and a fake mute detector.
+- **HaloCord Engine:** new plugin (Linux): microphone bit rate, equalizer, reverb and loudness guards in Discord's voice engine.
+- **Show Message Embeds:** new plugin: Show Embed on a message brings back link previews Discord left out.
+- **Ghost Ping:** new plugin: tells you when someone pings you and deletes the message.
+- **Add Attachments:** new plugin, off at first: `/addfiles` adds a file to a message you already sent.
+- **GIF Maker:** new plugin, off at first: `/gifmaker` turns pictures into one looping GIF.
+- **Big File Upload:** new plugin, off at first: `/bigupload` puts a big file on Catbox or Litterbox.
+- **Music Link:** new plugin: `/musiclink` posts a song's link for every music service.
+- **Open In App:** new plugin, off at first: opens music, Steam and Discord links in their app.
+- **StreamEnhancer:** new plugin (Linux), off at first: your own picture as your Go Live preview, and a higher Go Live bit rate cap.
+- **StreamProof:** new plugin: stops Discord from uploading a still of your Go Live as its preview.
+- **Streamer Mode on Go Live:** new plugin, off at first: Streamer Mode while you stream, once Sunbird has a switch for it.
+- **Copy Status URLs:** new plugin that copies the links behind someone's activity buttons, stream or Spotify song from their right-click menu.
+- **Custom App Icons:** new plugin that changes Discord's taskbar icon on Windows to a PNG of your own, from a link or `/appicon`, and keeps up to 10 to switch between.
+- **Custom User Colors:** new plugin that marks anyone with a colour you pick from their right-click menu, drawn after their name in the lists and in chat.
+- **Last Online:** an Import times box takes HaloCord's `halocord-last-online.json` and adds the times it saw for people the plugin has no time for yet.
+- **Show Song Name:** new plugin that shows the song someone listens to in place of "Spotify" under their name.
+- **Song Link:** works again: song.link's public API now answers 401 to every request, so it reads the song's links from song.link's page instead.
 - `cargo hcs install` and `cargo hcs status` find Sunbird's folder on Linux (`discord-phoenix/sunbird`) and macOS (`libdiscord/sunbird`), and honour `LIBDISCORD_DATA_DIR`, as Sunbird's own dev scripts do.
 - Handoff: record the 23 plugins merged on 10 December, the fork 09630b2 pin and the two work-in-progress branches.
 - **Custom RPC:** new plugin: show an activity you write yourself on your profile.

@@ -1,1 +1,0 @@
-- **Custom App Icons:** new plugin that changes Discord's taskbar icon on Windows to a PNG of your own, from a link or `/appicon`, and keeps up to 10 to switch between.

@@ -1,3 +1,0 @@
-- **StreamEnhancer:** new plugin (Linux), off at first: your own picture as your Go Live preview, and a higher Go Live bit rate cap.
-- **StreamProof:** new plugin: stops Discord from uploading a still of your Go Live as its preview.
-- **Streamer Mode on Go Live:** new plugin, off at first: Streamer Mode while you stream, once Sunbird has a switch for it.

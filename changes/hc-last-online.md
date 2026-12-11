@@ -1,1 +1,0 @@
-- **Last Online:** an Import times box takes HaloCord's `halocord-last-online.json` and adds the times it saw for people the plugin has no time for yet.

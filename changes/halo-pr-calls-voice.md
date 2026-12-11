@@ -1,3 +1,0 @@
-- **Call Preferences:** new plugin, off at first: opens streams in your call and joins calls unmuted or deafened.
-- **Voice Guards:** new plugin, off at first: voice state fix, auto camera off for staff and a fake mute detector.
-- **HaloCord Engine:** new plugin (Linux): microphone bit rate, equalizer, reverb and loudness guards in Discord's voice engine.

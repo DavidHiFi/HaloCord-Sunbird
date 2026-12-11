@@ -46,6 +46,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Copy File Contents:** Copies the text inside an attached text or code file.
 - **Copy Media Link:** Copies the links to every picture, video and file in a message.
 - **Copy Profile Colors:** Copies the two colours of someone's profile.
+- **Copy Status URLs:** Copies the links behind someone's activity buttons, stream or song.
 - **Copy Sticker Link:** Copies a link to a sticker's picture.
 - **Copy User Mention:** Right-click someone to copy their mention.
 - **Copy User URL:** Copies a link to someone's profile.
@@ -60,10 +61,12 @@ There's no download yet, so for now you build the plugins yourself:
 ### Chat
 
 - **7TV Emotes:** Use 7TV emotes in your messages. Off at first.
+- **Add Attachments:** `/addfiles` adds a file to a message you already sent. Off at first.
 - **AI Chat:** `/ai` chats with an AI, using your own key. Only you see the answers. Off at first.
 - **At Someone:** Typing @someone mentions a random person in the channel. Off at first.
 - **Better Formatting:** Wrap text in marks like `^^small^^` or `&&flip&&` to send it in that style.
 - **Better Invites:** Shows who sent an invite and when it runs out, and lets you peek at the server first. Off at first.
+- **Big File Upload:** `/bigupload` puts a file too big for Discord on Catbox or Litterbox. Off at first.
 - **Bookmarks:** Save messages privately with no 50-pin limit, and find them again with `/bookmarks`.
 - **ChatGPT:** `/chatgpt` asks ChatGPT a question using your own key.
 - **Chinese Whispers:** `/whisper` runs your text through a chain of languages for a garbled result.
@@ -83,6 +86,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Freaky:** `/freakytransform` sends your text in curly letters. Off at first.
 - **Ghosted:** Shows a ghost next to people whose DMs you haven't answered.
 - **GIF Collections:** Sort your GIFs into your own collections. Off at first.
+- **GIF Maker:** `/gifmaker` turns pictures you pick into one looping GIF and sends it. Off at first.
 - **Good Person:** Swaps slurs, insults and rude words for harmless ones, in your messages and other people's. Off at first.
 - **Google That:** `/googlethat` sends a search link for what you type. Off at first.
 - **Grammar Fix:** Fixes your own common typos and adds a capital and full stop when you send. Off at first.
@@ -106,12 +110,14 @@ There's no download yet, so for now you build the plugins yourself:
 - **Message Tags:** Put private labels on messages and find them later with `/tags`.
 - **Mini Games:** Play tic-tac-toe and rock, paper, scissors in DMs. Off at first.
 - **More Commands:** Adds 42 fun slash commands like `/lenny`, `/rolldice` and `/uwuify`. Off at first.
+- **Music Link:** `/musiclink` posts a song's link with a line for each music service it is on.
 - **Native Translate:** Translates messages, and what you send if you like, using Google Translate. Off at first.
 - **New User Indicator:** Marks brand new accounts next to their name.
 - **No Bullet Points:** Stops lines starting with `-` or `*` turning into a bullet list.
 - **No Edited Timestamp:** Hides the "(edited)" label on messages.
 - **Normalize Links:** Turns Canary and PTB message links into normal ones that open for everyone.
 - **Nyaaa:** Turns what you send into cute nya speak. Off at first.
+- **Open In App:** Opens music, Steam and Discord links from a message in their own app. Off at first.
 - **OpSec:** Fixes spelling, capitals and full stops in messages you send. Off at first.
 - **Personify:** `/persona` rewrites what you type in a voice you describe, using an AI and your own key. Off at first.
 - **Pin Icon:** Marks pinned messages with a small pin.
@@ -132,6 +138,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Sent From My Uname:** Signs your messages with "Sent from my" and your computer's name. Off at first.
 - **Ship Calc:** `/ship` gives two names a love score. Off at first.
 - **Show Badges In Chat:** Shows people's Discord badges next to their name in chat. [How to add it](plugins/hc-show-badges-in-chat/README.md).
+- **Show Message Embeds:** Show Embed on a message brings back the link previews Discord left out.
 - **Show Roles In Chat:** Shows each person's top role, in its colour, on their messages. [How to add it](plugins/hc-show-roles-in-chat/README.md).
 - **Silent Edit:** Edit a message without the "(edited)" tag. Off at first.
 - **Silly Kitten:** Turns your messages into cute kitten talk :3 Off at first.
@@ -169,17 +176,21 @@ There's no download yet, so for now you build the plugins yourself:
 
 - **Anti Move:** When someone else moves you to another voice channel or kicks you out of voice, it takes you back to where you were. Moves you make yourself are left alone. Off at first.
 - **Better User Tools:** Adds mic test and go quiet buttons beside your mute and deafen buttons. Off at first.
+- **Call Preferences:** Opens streams in your call and joins calls unmuted or deafened, as you choose. Off at first.
 - **Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.
 - **Follow Majority:** When most of the people in your voice channel move to another channel, it moves you with them. Off at first.
 - **Follow User:** Right-click someone and pick Follow to join every voice channel they go to. Off at first.
 - **Halo Keybinds:** Keys that mute, deafen or leave your call even while another program is in front.
+- **HaloCord Engine:** Higher microphone quality, an equalizer and loudness guards inside Discord's voice. Linux only.
 - **Random Voice:** A dice button by your name joins a random voice channel that has people in it. You can limit it to some servers and to channels of a certain size. Off at first.
 - **Solo Audio:** Right-click someone in your voice channel and pick Solo to hear only them. Pick Stop solo to hear everyone again. Only you hear the change.
 - **Status While Active:** Changes your status while you're in voice and puts it back after. Off at first.
+- **StreamEnhancer:** Your own picture as your Go Live preview, and a higher Go Live bit rate cap. Linux only. Off at first.
 - **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. Off at first.
 - **Voice Channel Search:** `/vcsearch` finds voice channels across all your servers.
 - **Voice Chat Utilities:** Mute, move or disconnect everyone in a voice channel at once. Off at first.
 - **Voice Count:** Shows how many people are in each voice channel.
+- **Voice Guards:** Fixes a stuck mute, turns your camera off when staff join, spots fake mutes. Off at first.
 - **Voice Rejoin:** If Discord closes or reloads while you are in voice, it puts you back in the same channel when it starts again. Leaving on purpose is remembered too, so it won't pull you back in. Off at first.
 - **Voice Server Info:** Shows where the voice server you're on is. Off at first.
 - **Voice Stats:** Shows how long you've spent in voice with each person.
@@ -191,6 +202,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Break Reminder:** Reminds you to take a break after a while on Discord.
 - **Calendar:** A monthly calendar with notes and reminders for each day.
 - **Friend joins note:** Tells you when a friend joins a voice channel.
+- **Ghost Ping:** Tells you when someone pings you and then deletes the message.
 - **Ignore Calls:** Stops calls from people you pick from ringing. You can still join from the chat. [How to add it](plugins/hc-ignore-calls/README.md).
 - **Last Online:** Shows how long ago someone went offline, in your DM list.
 - **Mod alert:** Tells you when an admin or moderator joins your voice channel, and can turn your camera off when they do.
@@ -245,6 +257,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Server Pruner:** Goes through your servers one by one so you can pick which to leave. Off at first.
 - **Server Search:** a search button at the top of the server list that finds and opens any server or channel.
 - **Show Connections:** Shows the accounts someone has linked to Discord.
+- **Show Song Name:** Shows the song people listen to in place of "Spotify" under their name.
 - **Song Spotlight:** Shows the songs people pick for their profile. Off at first.
 - **Streaks:** Shows a streak next to people you message every day. Off at first.
 - **Timezones:** Shows people's local time next to their messages and on their profile. Off at first.
@@ -255,6 +268,8 @@ There's no download yet, so for now you build the plugins yourself:
 ### Privacy
 
 - **Shy Typing:** Only shows you typing where you've spoken lately, so you can lurk quietly. Off at first.
+- **Streamer Mode on Go Live:** Turns Streamer Mode on while you stream and back off after. Off at first.
+- **StreamProof:** A switch that stops Discord from uploading a still of your Go Live as its preview.
 - **Temp Mail:** `/tempmail` makes a throwaway email address and shows its inbox. Off at first.
 
 ### Account tools
@@ -311,6 +326,8 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 
 - **Auto Theme Switcher:** Switches between your light and dark theme by the time of day.
 - **Channel Badges:** Coloured tags on channels showing what kind they are, like Voice, Forum or NSFW.
+- **Custom App Icons:** Changes Discord's taskbar icon on Windows to a PNG of your own, with up to 10 kept to switch between.
+- **Custom User Colors:** Marks anyone with a colour you pick from their menu, after their name in lists and chat.
 - **IRC Colors:** Gives everyone their own name colour, like an old IRC chat. [How to add it](plugins/hc-irc-colors/README.md).
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours on every part of Discord, so nothing flashes white.
 - **No Typing Animation:** The three dots that show someone is typing stay still instead of bouncing.
