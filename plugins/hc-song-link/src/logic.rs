@@ -47,6 +47,29 @@ pub fn encode(text: &str) -> String {
    out
 }
 
+/// song.link's page for `link`, in `country` when it is two letters. The link goes in
+/// percent-encoded: unencoded, song.link redirects to a broken path.
+#[must_use]
+pub fn page_url(link: &str, country: &str) -> String {
+   let mut url = format!("https://song.link/{}", encode(link));
+   let country = country.trim();
+   if country.len() == 2 && country.bytes().all(|byte| byte.is_ascii_alphabetic()) {
+      url.push_str(&format!("?userCountry={}", country.to_ascii_uppercase()));
+   }
+   url
+}
+
+const DATA_START: &str = "<script id=\"__NEXT_DATA__\" type=\"application/json\">";
+
+/// The JSON song.link's page carries its page link and service links in
+/// (`props.pageProps.pageData`).
+#[must_use]
+pub fn page_data(html: &str) -> Option<&str> {
+   let start = html.find(DATA_START)? + DATA_START.len();
+   let length = html[start..].find("</script>")?;
+   Some(&html[start..start + length])
+}
+
 /// A readable name for one of song.link's platform keys.
 #[must_use]
 pub fn service(key: &str) -> String {
@@ -91,6 +114,21 @@ mod tests {
    #[test]
    fn encodes() {
       assert_eq!(encode("https://a.b/c?d=1&e"), "https%3A%2F%2Fa.b%2Fc%3Fd%3D1%26e");
+   }
+
+   #[test]
+   fn page_addresses() {
+      assert_eq!(page_url("https://a.b/c?d=1", "au"), "https://song.link/https%3A%2F%2Fa.b%2Fc%3Fd%3D1?userCountry=AU");
+      assert_eq!(page_url("x", "AUS"), "https://song.link/x");
+      assert_eq!(page_url("x", "1&"), "https://song.link/x");
+   }
+
+   #[test]
+   fn finds_the_page_data() {
+      let html = r#"<html><script>x</script><script id="__NEXT_DATA__" type="application/json">{"props":{}}</script></html>"#;
+      assert_eq!(page_data(html), Some(r#"{"props":{}}"#));
+      assert_eq!(page_data("<html></html>"), None);
+      assert_eq!(page_data(r#"<script id="__NEXT_DATA__" type="application/json">{"#), None);
    }
 
    #[test]
