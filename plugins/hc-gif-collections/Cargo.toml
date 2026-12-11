@@ -1,0 +1,16 @@
+[package]
+name              = "hc-gif-collections"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**GIF Collections:** right-click a GIF in the GIF picker to add it to a collection, then pick from your collections in their own window, with rename, move, import, export and reset.'''

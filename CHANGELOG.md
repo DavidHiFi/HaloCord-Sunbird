@@ -2,6 +2,72 @@
 
 ## Unreleased
 
+- **IRC Colors:** new script plugin. Every person gets their own colour from their id, the same one Vencord gives them, shown as a dot after their name or as their message colour.
+- **Reveal All Spoilers:** the switch that uncovers spoilers in new messages now works. It listened for an event name Phoenix does not use.
+- **Ignore Calls:** new script plugin. Calls from people and group chats you pick stop ringing; add them from their right click menu or a call message.
+- **Plain Folder Icon:** new plugin that shows one plain folder picture on each server folder in place of the four small server icons (port of Vencord's PlainFolderIcon).
+- **Universal Mention:** new plugin that adds a `/mention` command that types anyone's mention into your message box, even when they cannot see the channel (port of Equicord's UniversalMention).
+- **Husk:** new plugin that adds a Husk row to the message menu to react with the husk emoji (port of Equicord's Husk), switched off by default.
+- **Ignore Activities:** new plugin that hides chosen games, streams, music and other activities from your status (port of Vencord's IgnoreActivities).
+- **I Love Spam:** new plugin that shows messages Discord would fold away as from a likely spammer (port of Vencord's iLoveSpam).
+- **Implicit Relationships:** new plugin that lists people you talk to who are not your friends (port of Vencord's ImplicitRelationships).
+- **Ingtoninator:** new plugin that adds "ington" to a word of each message you send (port of Equicord's Ingtoninator), switched off by default.
+- **Ping Notifications:** new plugin that shows a desktop banner for pings, DMs and friends talking (port of Equicord's PingNotifications), switched off by default.
+- **In Role:** new plugin that lists who has a role (port of Equicord's InRole).
+- **Mutual Group DMs:** new plugin that lists the group DMs you share with someone (port of Vencord's MutualGroupDMs).
+- **Polish Wording:** new plugin that tidies apostrophes, capitals and full stops as you send (port of Equicord's PolishWording), switched off by default.
+- **I Remember You:** new plugin that keeps a list of the people you talk with, per server (port of Equicord's IRememberYou).
+- **Pin Icon:** new plugin that marks pinned messages with a pin (port of Equicord's PinIcon).
+- **Message Colors:** new plugin that shows color codes in messages as colored swatches (port of Equicord's MessageColors).
+- **Message Link Embeds:** new plugin that previews the message a Discord message link points to (port of Vencord's MessageLinkEmbeds).
+- **More Commands:** new plugin with 42 slash commands for dice, text changes, faces and pictures (port of Equicord's MoreCommands), switched off by default.
+- **Profile Sets:** new plugin that saves and switches between whole profiles (port of Equicord's ProfileSets), switched off by default.
+- **Invisible Chat:** new plugin that hides secret text inside a message behind a password and reveals it, readable by Vencord's and Equicord's InvisibleChat (port of Vencord's InvisibleChat).
+- **Replace Google Search:** new plugin with a message menu row that searches the message's text with the engine you pick (port of Equicord's ReplaceGoogleSearch).
+- **Reveal All Spoilers:** new script plugin with a message menu row that uncovers every spoiler in a message, and a switch to uncover new ones (port of Vencord's RevealAllSpoilers).
+- **Preview Message:** new script plugin with an eye button that shows your next message only to you instead of sending it, plus `/preview` (port of Vencord's PreviewMessage).
+- **Rich Magnet Links:** new plugin that shows each magnet link's file name and size under the message, with a row to copy the links (port of Equicord's RichMagnetLinks).
+- MochaCord theme file for Sunbird's Themes tab (`themes/MochaCord.theme.css`), made from the same colours as Mocha Look, including every button, row, switch and scrollbar state.
+- **Checks:** every plugin's own logic tests now run on each pull request. Before, the plugins only built for wasm and their tests never ran.
+- Tone Indicators: with "skip code" off, a tag right after a backtick is now found too.
+- **Better Formatting:** ported from HaloCord's BetterFormatting.
+- **No Bullet Points:** ported from HaloCord's NoBulletPoints.
+- **Close All DMs:** ported from HaloCord's CloseAllDms, switched off by default.
+- **Profile Copy:** ported from HaloCord's ProfileCopyButton, switched off by default, with a saved copy and Undo.
+- **Fake URL:** ported from HaloCord's FakeUrl, switched off by default.
+- **Bulk Friend Remove:** ported from TestCord's BulkFriendRemove, switched off by default.
+- **Download All Attachments:** ported from Equicord's DownloadAllAttachments (browser or copied links; saving to disk needs change AH).
+- **Clone Emoji:** ported from ExpressionManager and HaloCord's ExpressionCloner (emojis only; stickers need change AI), switched off by default.
+- **Text Commands:** ported from TestCord's Annoiler, ClapText and BoldText, switched off by default.
+- **Auto Vaporwave:** ported from TestCord's AutoVaporwave, switched off by default.
+- **Avatar Grabber:** ported from TestCord's AvatarGrabber.
+- **Define:** ported from TestCord's Define.
+- **Abbreviation:** ported from TestCord's Abbreviation, switched off by default.
+- **Break Reminder:** ported from HaloCord's Break reminder.
+- **Copy Server:** ported from HaloCord's Copy server info, layout and emoji.
+- **Clear My Server Mute:** ported from HaloCord's Clear my server mute and the unmute half of TestCord's AskMeToMute, switched off by default.
+- **Bring Them Along:** ported from HaloCord's Bring them along, switched off by default.
+- **Auto Theme Switcher:** ported from TestCord's AutoThemeSwitcher.
+- **Bookmarks:** ported from TestCord's Bookmarks.
+- **ChatGPT:** ported from TestCord's ChatGPT, bring your own key.
+- **Chinese Whispers:** ported from TestCord's ChineseWhispers.
+- **Quick React:** ported from TestCord's CustomReactionButtons, switched off by default.
+- **Client Side Badges:** ported from TestCord's ClientSideBadges, switched off by default.
+- **Channel Gallery:** ported from TestCord's ChannelGallery.
+- **Calendar:** ported from TestCord's Calendar (notes, reminders and timestamps; no Google sync or repeating events).
+- Mocha Look 0.2.0: sets Discord's button, list row, tick box, switch, text box, danger and scrollbar state colours, so hover, press and selected no longer show white or grey blocks. Main buttons use the button fill with a blue edge unless Solid main buttons is on. New colour boxes, a free-text box for any other Discord colour, and a Use MochaCord's colours switch as the reset.
+- Mocha Look: corner roundness now defaults to 1, which leaves Sunbird's corner reshaper off. At 1.25 it drew white boxes behind buttons, see-through menu halves and offset menu layers.
+- **Owner Crown:** new plugin, ported from Vencord's ForceOwnerCrown.
+- **Fast Delete Channels:** new plugin, ported from Equicord's FastDeleteChannels, ships switched off.
+- **Friend Invites:** new plugin, ported from Vencord's FriendInvites, ships switched off.
+- **Custom Commands:** new plugin, ported from Vencord's CustomCommands, ships switched off.
+- **Content Warning:** new plugin, ported from Equicord's ContentWarning.
+- **Duplicate Category:** new plugin, ported from Equicord's DuplicateCategory, ships switched off.
+- **Friendship Ranks:** new plugin, ported from Equicord's FriendshipRanks.
+- **Custom Folder Icons:** new plugin, ported from Equicord's CustomFolderIcons.
+- **GitHub Repos:** new plugin, ported from Equicord's GitHubRepos, ships switched off.
+- **Ghosted:** new plugin, ported from Equicord's Ghosted.
+- **GIF Collections:** new plugin, ported from Equicord's GifCollections, ships switched off.
 - **For contributors:** new plugins need no line in the plugin list, README or CHANGELOG. Each plugin carries its README line in `[package.metadata.hcs]`, each pull request adds a note in `changes/`, and a job writes both lists after the merge.
 - First plugins for Sunbird: Copy User Mention, Copy User URL, Copy Media Link, Copy Sticker Link, Quick Mention and Mocha Look.
 - `cargo hcs` builds, packs and installs the plugins without opening a window.

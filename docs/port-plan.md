@@ -41,6 +41,24 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 17. Quick Msg, Message Burst and AntiLog Premium: done (`plugins/hc-quick-msg`, `plugins/hc-message-burst`, `plugins/hc-antilog-premium`), all switched off. Message Burst holds back the merged message with a request hook, which may leave a failed copy on screen; a silent cancel needs a Sunbird change.
 18. Purge DMs: done (`plugins/hc-purge-dms`), switched off, asks before it starts. Deletes only your own plain messages and replies, paced, and waits out every rate limit.
 
+## Porter-4 pass (HaloCord priority list)
+
+Done, each its own crate with host tests in `src/logic.rs`: Better Formatting, No Bullet Points, Close All DMs, Profile Copy, Fake URL, Bulk Friend Remove, Download All Attachments, Clone Emoji (ExpressionCloner and ExpressionManager together). Everything that writes to the account ships switched off and asks before it acts. Restart Button is in the porter-6 pull request, Purge DMs in batch 3 and Base64 decoding in porter-1's Decode Base64, so they are not repeated here.
+
+TestCord and HaloCord plugins A to D, done the same way: Abbreviation, Text Commands (annoil, clap, bold), Auto Vaporwave, Avatar Grabber, Define, Break Reminder, Copy Server, Clear My Server Mute, Bring Them Along, Auto Theme Switcher, Bookmarks, ChatGPT, Chinese Whispers, Quick React (CustomReactionButtons), Client Side Badges, Channel Gallery and Calendar. Calendar leaves out Google Calendar sync, repeating events and colours; notes can be copied out as text.
+
+Left out for now:
+
+- Plugins Shortcut Button: Sunbird gives plugins no way to open its own plugins page. Needs change AG.
+- BigFileUploadEnhanced: plugins cannot hook Discord's upload flow, and Discord writes only send JSON text, so no file can be uploaded to an outside host and posted in its place. Needs change I.
+- Download All Attachments saving straight to a folder: needs change AH. The port hands files to the browser meanwhile.
+- AntiPing: plugins can read the gateway but not change it, and the request hooks never see incoming pings, so a mention cannot be silenced. Needs change AL.
+- AMRPCStatusDisplayType (G), AnonLi (I and AI), AutoJumpToMention (E), AutoMute (F), BetterDownload (AH), ChannelWallpaper and DisplayServersAsChannels (N to Q), ChatGPTWriting (H): each needs the change named.
+- CustomDNS: needs native networking inside Discord, which plugins cannot reach.
+- CursorMacOS: changes the cursors of the whole PC, not Discord, so it does not belong in a Discord plugin.
+- Not ported on purpose, because they track people, run the account like a bot, send automated or mass messages, or handle tokens: AntiDeleteMessage, AntiNameChange, AntiNickname, AutoNickname, ApiSniper, AutoBanMenu, AutoChannelReact, AutoReact, AutoDeleteDMs, AutoMessageSender, AutoRedeem, AutoReplyContent, DMAway, BetterGodMode, ClanSwitcher, ContextLarp, DsaWarnings and DXTokenImporter.
+- Clone Emoji parts: sticker cloning needs a multipart upload (change AI); editing or removing from the emoji picker needs a picker menu target (change AJ); removing from frequently used needs a settings write (change AK).
+
 ## Vencord and Equicord ports (porter-1)
 
 - Show Connections (partial): a person menu row opens a page of their connected accounts. Phoenix has no profile slot for plugins, so the list cannot sit inside the profile popout itself (fork K).
@@ -57,6 +75,45 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Decode Base64: a message row shows each decoded piece with copy buttons, and a second row copies it straight away. Which row comes first follows the click setting.
 - Google That: `/googlethat` sends a search link, with the engine, custom engine, hyperlink and embed settings. Ships switched off because it sends a message as you.
 - Hop On: the pattern and the link to open are settings, blocked people are skipped, with a cooldown and a skip-my-own switch added. Ships switched off because it opens another program.
+- Force Owner Crown: a crown beside the owner's name in the member list, from each server's owner id. By default only in large servers so it never shows twice; the color can be changed.
+- Fast Delete Channels (partial): a red right-click row deletes the channel at once, with an optional question first. The trash icon that appears on the channel row while a key is held needs a channel-row button and key state (fork change `new:channel-row-button`). Ships switched off because it deletes for the whole server.
+- Friend Invites: the three commands, worded like the original, with the command names as settings. Discord command names cannot hold spaces, so they use dashes. Ships switched off because create and revoke change your account.
+- Custom Commands (partial): commands are written one per line in the settings box, with blanks, defaults, `\\n` line breaks and the ephemeral option; `/tags` lists them. `/tags create` and `/tags delete` are left out because plugins cannot save their own settings (fork change `new:settings-write`); edit the settings box instead. Ships switched off because it sends messages as you.
+- Content Warning (partial): flagged messages are covered with a spoiler, live and in loaded history, with ignore-capitals, attachments and skip-own settings added. Reveal on hover needs plugin CSS (fork change `new:plugin-css`); a click reveals, which is the original's click setting.
+- Duplicate Category: ported. The box asks for the name and whether to copy permissions, then creates the category on the server. Ships switched off because it writes to the server.
+- Friendship Ranks (partial): the seven ranks and their times match the original, shown beside friends' names, on their right-click menu and as a section on phone profiles. Desktop profiles have no badge spot for plugins (fork change `new:profile-badge`).
+- Custom Folder Icons (partial): pick a picture link for a folder from a server's right-click menu, kept per folder and reset per folder. The solid backdrop behind a folder's picture waits on Sunbird drawing one (fork change `new:folder-icon-style`).
+- GitHub Repos: ported. Repositories come from api.github.com (free, no key) for the GitHub account a person has connected. Desktop has no profile tabs, so a message menu row opens them as a page. Ships switched off because it calls an outside service.
+- Ghosted (partial): the counter, the ghost list with Clear and Clear All, the orange ghost for questions, exempt channels, bots, group DMs and the inactive limit all match. Ghosts beside group DMs need a group DM decoration (fork change `new:group-dm-decoration`), and the counter's hover list shows as the list's subtitle.
+- GIF Collections (partial): collections, sorting, duplicates, rename, move, remove, information, import and export in the original's file format. Collections live in their own window from a button in the GIF picker, not as picker categories (fork change `new:gif-picker-categories`), and Add To Collection on images in messages needs a message image menu (fork change `new:message-image-menu`). Picking a GIF types its link into the message box. Ships switched off because it loads pictures from where the GIFs live.
+
+## Vencord and Equicord ports (porter-2)
+
+- Plain Folder Icon (partial): draws one picture on each server folder. Phoenix gives plugins no way to draw its own folder glyph in the folder colour, so the picture comes from a web link (Twemoji's folder by default). Fork change `new:plain-folder-glyph` would close the gap.
+- Universal Mention (partial): a `/mention` command with a name list as you type, read from Discord's saved people. Phoenix gives plugins no way to add people to the `@` list itself, so fork change `new:mention-completions` would make it work the original way.
+- Husk: a message menu row (Phoenix has no hover bar for plugins) that reacts with the husk emoji, looking for one of that name in the server first. Ships switched off.
+- Ignore Activities (partial): a script plugin that takes hidden activities out of the presence Discord sends (gateway op 3). The Rust interface cannot rewrite outgoing frames yet (upstream changes 316, 1833 and 1834). Activities are listed by name or app id because plugins cannot add toggles to the Registered Games page.
+- I Love Spam: clears the likely-spammer user flag from message authors on new messages and loaded history, so Discord has nothing to fold away. Not yet seen against a real flagged account.
+- Implicit Relationships (partial): `/implicit` opens a page in place of the Implicit tab on the Friends page, which plugins cannot add to (`new:friends-tab`). It reads Discord's affinity list (a read, nothing is sent) and adds non-friends from your DMs.
+- Ingtoninator: done. The send hook changes the text; the composer button needs the composer-actions slot, which this build may lack, so `/ingtoninator` flips it too. Ships off because it changes what you send.
+- Reply Ping Control: done. Changes the mentions on incoming replies to you as they arrive (gateway rewrite), so nothing is sent.
+- Ping Notifications: done. Mutes come from the cache (server mute, channel and category overrides). Not ported: the Do Not Disturb check, since plugins cannot read your status yet.
+- In Role: done. `/inrole` plus a message menu row for role mentions. Not ported: the row on a role's own right-click menu, since plugins cannot add to role menus yet.
+- Mutual Group DMs: done as a profile tab; desktop shows it from a message's menu. Missing fork hook: jumping straight into a channel, so rows open the group's link instead.
+- Polish Wording: done. The send hook runs the same four fixes. Equicord's sentence splitter never split on a full stop, so capitals only came after ? and !; this one splits on full stops too, skipping "...", "e.g." and "Mr.". Ships off because it changes what you send.
+- I Remember You: done. Saves from the client's cache (owners, members of servers you own, and the people in your DMs, which Equicord's skipped) and from your own sent messages (replies and mentions). The list lives in the plugin's storage and opens as a page from `/remembered`, since there is no settings-page slot.
+| PinIcon | hc-pin-icon | Ported. Phoenix has no pinned flag in its cache, so the plugin reads `pinned` from loaded messages, the pins list and live message updates. The pin sits under the content, not in the top corner, since plugins can only draw there. |
+| MessageColors | hc-message-colors | Ported. Plugins cannot restyle text inside a message, so the colors show as swatches on a line under it instead of coloring the code in place. Reads hex (short and long), rgb(), rgba() and hsl(); skips links and code. |
+| MessageLinkEmbeds | hc-message-link-embeds | Ported. The preview is a quote drawn under the message (author, channel, text, attachment count) instead of a rich embed card, since plugins cannot draw embeds. Keeps the allow and block list. |
+| MoreCommands | hc-more-commands | Ported, ships off. 42 of 49 commands. Left out: systeminfo and getuptime (no browser details), countdown (one message per command), friendcloud and imgtogif (need canvas and file upload), anime-boys (unreviewed Reddit posts), transform's normalize (no Unicode tables). |
+| ProfileSets | hc-profile-sets | Partial, ships off. A `/profileset` command with a pick list replaces the settings tab; loading changes the profile through discord_write after asking, since Phoenix has no profile editor to fill. Covers display name, avatar, banner, about me, pronouns, colours and custom status. Missing: server profiles, decorations, effects, nameplates and name styles. |
+| InvisibleChat | hc-invisible-chat | Ported. Same StegCloak format as Vencord and Equicord (AES-256-CTR, PBKDF2-SHA512, zero-width letters), checked both ways against the real StegCloak library. A lock button by the message box writes one and a message menu row opens one; plugins cannot add a button inside a message, so the revealed text shows on a line under it instead of an embed. Only fills the message box, never sends. |
+| ReplaceGoogleSearch | hc-replace-google-search | Ported. A message menu row searches the whole message, because plugins cannot read the selected text. 11 engines plus your own; pick one to get a single "Search with" row, or leave it off for a submenu of all of them. Mentions, emoji codes and markdown marks are cleaned out first (a setting). |
+| RevealAllSpoilers | hc-reveal-all-spoilers | Ported as a script plugin. A message menu row uncovers every spoiler in that message (text and attachments) instead of Ctrl-clicking one, through a local message update. A switch uncovers new messages as they arrive. Nothing is sent. |
+| PreviewMessage | hc-preview-message | Ported as a script plugin. An eye button by the message box turns preview on; the next send shows the message only to you and is not sent. `/preview` does the same for one message. |
+| RichMagnetLinks | hc-rich-magnet-links | Partial. Each magnet link's file name, size and (optionally) hash show on a line under the message, and a menu row copies the links. Sunbird only opens web and discord links, so there is no open button; paste the link into your torrent app. |
+| IgnoreCalls | hc-ignore-calls | Ported as a script plugin. Right click a person or group chat (or a call message) to stop their calls ringing; the call arrives with nobody marked as rung, so Phoenix shows no popup and plays no ring. Phoenix gives plugins no button on the call popup, so the one-off Ignore button became the list. Not tried on a live call yet. |
+| IrcColors | hc-irc-colors | Partial, script plugin. Same colour per person as Vencord (xxHash64 of the id as the hue, checked against the library Vencord uses). Phoenix cannot recolour only a name, so the colour is a dot after the name (default) or tints the name and message text together. Member list gets a dot beside the role colour. Not ported: the "only people without a role colour" switch. |
 
 ## Cannot port (and why)
 
@@ -84,6 +141,12 @@ The old HaloCord voice panel had: echo cancellation, noise suppression, auto gai
 - A. A `voice-settings` mount slot: let `ui::mount("voice-settings", node)` draw a plugin's nodes inside Discord's Voice & Video settings page. Sunbird already finds GPUI views by type name and already draws native settings pages, so this joins those two. Blocks item 1 of the voice module placement.
 - B. Typed user flags in member and author decorations, so tag plugins need not read raw JSON. Helps items 9 and 10.
 - C. A typed `PRESENCE_UPDATE` payload. Helps item 9.
+- AG. A call that opens Sunbird's own plugins page (and one plugin's settings). Blocks Plugins Shortcut Button.
+- AH. A save-file call (pick a folder once, then write bytes there). Lets Download All Attachments save to disk.
+- AI. Multipart bodies in `discord_write` (a file part plus JSON). Blocks sticker cloning and any upload.
+- AJ. A menu target for emoji and sticker picker items. Blocks rename and delete from the picker.
+- AK. A typed write for Discord's synced user settings (frecency). Blocks removing from frequently used.
+- AL. A hook that can drop or quiet an incoming mention or notification before Discord shows it. Blocks AntiPing.
 
 ## TestCord ports (E to P)
 
