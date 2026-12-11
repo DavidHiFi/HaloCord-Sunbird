@@ -426,13 +426,12 @@ async fn channels(guild: u64) -> Option<i64> {
 async fn owner(server: &Server) -> Option<(Person, Option<String>)> {
    let owner = server.owner?;
    let mut person = people(&[owner]).await.remove(&owner)?;
-   if person.username.is_empty() {
-      if let Ok(response) = get(format!("/users/{owner}")).await
-         && response.status == 200
-         && let Some(fetched) = Value::parse(&response.body).as_ref().and_then(self::person)
-      {
-         person = fetched;
-      }
+   if person.username.is_empty()
+      && let Ok(response) = get(format!("/users/{owner}")).await
+      && response.status == 200
+      && let Some(fetched) = Value::parse(&response.body).as_ref().and_then(self::person)
+   {
+      person = fetched;
    }
    let row = query(
       "SELECT CAST(v AS TEXT) FROM members WHERE k = ? LIMIT 1",
@@ -1037,9 +1036,7 @@ async fn look_up(guild: u64, turn: u64, options: &Options) {
             state.looked_up.clear();
          }
          state.looked_up.insert((guild, user), member);
-         let Some(open) = state.open.as_mut().filter(|open| open.turn == turn) else {
-            return None;
-         };
+         let open = state.open.as_mut().filter(|open| open.turn == turn)?;
          let person = person?;
          let list = match tab {
             Hook::Friends => &mut open.lists.friends,

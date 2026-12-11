@@ -192,7 +192,7 @@ impl Options {
          border: self.border,
          radius_scale,
       };
-      let states = self.state_colours.then(|| States {
+      let states = self.state_colours.then_some(States {
          control:       self.control,
          control_edge:  self.control_edge,
          hover_edge:    self.hover_edge,

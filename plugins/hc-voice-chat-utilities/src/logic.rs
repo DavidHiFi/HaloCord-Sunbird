@@ -45,7 +45,7 @@ pub fn move_body(channel: u64) -> String {
 #[must_use]
 pub fn pause_after(index: usize, total: usize, wait_after: f64) -> bool {
    let every = clamp(wait_after, 1.0, 20.0) as usize;
-   index + 1 < total && index % every == 0
+   index + 1 < total && index.is_multiple_of(every)
 }
 
 /// The pause between batches, in milliseconds.

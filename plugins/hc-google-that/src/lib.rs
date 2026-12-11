@@ -33,7 +33,7 @@ enum Engine {
    #[choice(value = "Ask", label = "Ask")]
    Ask,
    #[choice(value = "AOL", label = "AOL")]
-   AOL,
+   Aol,
    #[choice(value = "LetMeGoogleThatForYou", label = "LetMeGoogleThatForYou")]
    LetMeGoogleThatForYou,
 }
@@ -68,7 +68,7 @@ fn base(engine: Engine) -> &'static str {
       Engine::Yandex => 5,
       Engine::Ecosia => 6,
       Engine::Ask => 7,
-      Engine::AOL => 8,
+      Engine::Aol => 8,
       Engine::LetMeGoogleThatForYou => 9,
    };
    logic::ENGINES[index].1

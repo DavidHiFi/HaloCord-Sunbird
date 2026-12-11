@@ -48,10 +48,8 @@ pub fn short_name(zone: &str, abbreviation: &str, offset: i32) -> String {
       return "UTC".to_owned();
    }
    let american = ["America/", "US/", "Pacific/Honolulu"];
-   if american.iter().any(|prefix| zone.starts_with(prefix)) {
-      if NAMED.contains(&abbreviation) {
-         return abbreviation.to_owned();
-      }
+   if american.iter().any(|prefix| zone.starts_with(prefix)) && NAMED.contains(&abbreviation) {
+      return abbreviation.to_owned();
    }
    gmt(offset)
 }

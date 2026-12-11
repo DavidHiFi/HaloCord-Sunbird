@@ -79,7 +79,7 @@ pub fn sort(items: &mut [Item], order: Order) {
    let key = |item: &Item| item.name.to_lowercase();
    match order {
       Order::AToZ => items.sort_by_key(key),
-      Order::ZToA => items.sort_by(|a, b| key(b).cmp(&key(a))),
+      Order::ZToA => items.sort_by_key(|a| std::cmp::Reverse(key(a))),
       Order::AsListed => {},
    }
 }

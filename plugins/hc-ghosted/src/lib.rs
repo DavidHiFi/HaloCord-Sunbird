@@ -302,10 +302,10 @@ fn store_cleared(cleared: &BTreeMap<u64, u64>, options: &Options) {
 /// One entry of the list: picture, name, date and Clear.
 fn entry(dm: &Dm, n: u32, offset: i32) -> Result<Node, UiError> {
    let row = Node::create(DIALOG, &Component::Row(Stack { gap: Space::Md, align: Align::Center, wrap: false }))?;
-   if let Some(url) = &dm.avatar {
-      if let Ok(picture) = Node::create(DIALOG, &Component::Image(Image { url: url.clone(), width: 40, height: 40 })) {
-         row.insert(&picture, None);
-      }
+   if let Some(url) = &dm.avatar
+      && let Ok(picture) = Node::create(DIALOG, &Component::Image(Image { url: url.clone(), width: 40, height: 40 }))
+   {
+      row.insert(&picture, None);
    }
    let words = Node::create(DIALOG, &Component::Column(Stack { gap: Space::Xs, align: Align::Start, wrap: false }))?;
    words.insert(&Node::create(OPEN + n, &button(dm.name.clone(), None, ButtonStyle::Ghost, false))?, None);

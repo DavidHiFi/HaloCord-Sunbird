@@ -361,7 +361,7 @@ pub fn rows(typed: &str, now_ms: i64, local: &dyn Fn(i64) -> i32) -> Vec<Row> {
       let before = offset(zone, wall - DAY_MS);
       let after = offset(zone, wall + DAY_MS);
       let mut tries = [before, after];
-      tries.sort_by(|a, b| b.cmp(a));
+      tries.sort_by_key(|t| std::cmp::Reverse(*t));
       let valid = tries.into_iter().find(|tried| offset(zone, wall - i64::from(*tried) * 60_000) == *tried);
       wall - i64::from(valid.unwrap_or(before)) * 60_000
    };

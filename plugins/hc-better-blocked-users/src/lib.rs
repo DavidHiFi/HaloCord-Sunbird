@@ -241,11 +241,10 @@ impl Plugin for BetterBlockedUsers {
    }
 
    async fn setting_pressed(key: String) {
-      if key == OPEN {
-         if let Err(err) = open() {
+      if key == OPEN
+         && let Err(err) = open() {
             toast(&format!("Could not open the blocked list ({})", err.name()));
          }
-      }
    }
 
    async fn gateway_event(tag: u32, payload: &Payload) {

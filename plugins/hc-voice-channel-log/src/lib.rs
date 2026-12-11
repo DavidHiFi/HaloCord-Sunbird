@@ -332,10 +332,11 @@ fn seen(seat: hcs_logic::voice::Seat) -> Seen {
 
 impl State {
    fn remember(&mut self, user: u64, person: Person) {
-      if self.people.len() >= NAMES_MAX && !self.people.contains_key(&user) {
-         if let Some(&gone) = self.people.keys().next() {
-            self.people.remove(&gone);
-         }
+      if self.people.len() >= NAMES_MAX
+         && !self.people.contains_key(&user)
+         && let Some(&gone) = self.people.keys().next()
+      {
+         self.people.remove(&gone);
       }
       self.people.insert(user, person);
    }
@@ -1122,24 +1123,20 @@ impl Plugin for VoiceChannelLog {
             if let Some(sound) = pick("Play or save a sound", |entry| entry.sound.is_some())
                .await
                .and_then(|entry| entry.sound)
+               && let Err(err) =
+                  open_url(&format!("https://cdn.discordapp.com/soundboard-sounds/{sound}"))
             {
-               if let Err(err) = open_url(&format!(
-                  "https://cdn.discordapp.com/soundboard-sounds/{sound}"
-               )) {
-                  toast(&format!("Voice Channel Logs: {}", err.name()));
-               }
+               toast(&format!("Voice Channel Logs: {}", err.name()));
             }
          },
          (Hook::View, UiEvent::Press) => {
             if let Some(app) = pick("View an activity", |entry| entry.app.is_some())
                .await
                .and_then(|entry| entry.app)
-            {
-               if let Err(err) =
+               && let Err(err) =
                   open_url(&format!("https://discord.com/application-directory/{app}"))
-               {
-                  toast(&format!("Voice Channel Logs: {}", err.name()));
-               }
+            {
+               toast(&format!("Voice Channel Logs: {}", err.name()));
             }
          },
          _ => {},

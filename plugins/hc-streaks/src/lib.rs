@@ -648,9 +648,9 @@ async fn on_message(payload: &Payload) {
    if my_flag && their_flag && !needs_zone {
       return;
    }
-   if Some(author_id) == me && (!my_flag || needs_zone) {
-      update(recipient, author_id).await;
-   } else if author_id == recipient && (!their_flag || needs_zone) {
+   let mine_needs = Some(author_id) == me && (!my_flag || needs_zone);
+   let theirs_needs = author_id == recipient && (!their_flag || needs_zone);
+   if mine_needs || theirs_needs {
       update(recipient, author_id).await;
    }
 }
