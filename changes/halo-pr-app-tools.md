@@ -1,0 +1,2 @@
+- **Performance and Caches:** new plugin, off at first: `/performance` and `/caches` pages.
+- **Do Not Disturb While Gaming:** new plugin, off at first: Do Not Disturb while you play a game, and back after.
