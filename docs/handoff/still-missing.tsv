@@ -28,7 +28,7 @@ VolumeBooster	needs-fork:J	Allows you to set the user and stream volume above th
 WhosWatching	needs-fork:new:stream-icon-hover-slot	Hover over the screenshare icon to view what users are watching your stream
 HaloCord: in-game overlay	needs-fork:new	Voice, quick actions and friends' activity widgets plus toasts over games
 HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and third mics and extra speakers with gain
-HaloCord: MochaCord theme (CSS)	needs-fork:new	Catppuccin Mocha recolour plus rounded panels, chat bar aligned with the user panel, round
+HaloCord: MochaCord theme (CSS)	needs-fork:new	Colours done in hc-mocha-look (every Mana colour, button and row states). Still missing, each a layout hook: panels split apart with gaps, the chat bar lined up with the user panel, round avatars, per-part corners
 HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and screen share value in config.json
 AllConnectionsEnabled	needs-fork:new	Enables all connections
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
@@ -63,7 +63,6 @@ PlatformEmulator	needs-fork:new	PlatformEmulator allows you to spoof your Discor
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
 ServerProfilesToolbox	needs-fork:new	Adds a copy/paste/reset button to the server profiles editor
 StaffTag	needs-fork:B	Show owner, administrator and moderator badges in voice channels, member lists, messages a
-StereoGuard	needs-fork:A	Locally silences anyone whose audio is not fully mono: slight panning, stereo width, panni
 StereoMode	needs-fork:A	A user-area button that switches your mic between stereo with no processing and your norma
 StreamEnhancer	needs-fork:A	Stream tuning, native camera previews, viewer controls, and optional spoofed stream badges
 StreamProof	needs-fork:new	Hides messages, links, images, DMs, but not the screen share/voice grid. Toggle via button

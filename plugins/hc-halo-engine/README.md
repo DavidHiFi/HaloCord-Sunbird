@@ -11,8 +11,8 @@ it off, Discord's voice is left exactly as it is. Change it only outside calls.
 - **HaloAudio** on the microphone: a sixteen-band equalizer with HaloAudio's presets, reverb, and a
   switch that sends silence. On call voices: a boost up to 1000%, an off switch and a pan for stereo
   voices.
-- **MicSpamGuard** (dynamic volume, holding extreme loudness at silence) and **StereoGuard** (holding
-  a voice that isn't centred mono, and Force Mono), for this account alone.
+- **MicSpamGuard** (dynamic volume, holding extreme loudness at silence) and **Force Mono** (every
+  call voice the same in both ears), for this account alone.
 - **Measure the microphone** logs once a second what Discord encodes and decodes.
 
 The library finds Phoenix's Opus encoder and decoder by pattern in `libdiscord_media_core.so` on
