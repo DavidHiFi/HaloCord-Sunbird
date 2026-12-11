@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Unindent:** removes the shared indent from code blocks you send or edit, so pasted code lines up.'''
+blurb   = '''**Unindent:** lines up pasted code in the code blocks you send. Off at first.'''
