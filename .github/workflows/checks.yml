@@ -70,7 +70,7 @@ jobs:
       - name: cargo hcs build
         run: cargo hcs build
       - name: Plugin lint
-        run: cd plugins && rustup component add clippy && cargo clippy --workspace -- -D warnings
+        run: cd plugins && rustup component add clippy && cargo clippy --workspace --keep-going -- -D warnings
       - uses: actions/upload-artifact@v4
         with:
           name: plugins
