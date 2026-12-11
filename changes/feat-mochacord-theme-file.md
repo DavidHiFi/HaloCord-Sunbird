@@ -1,1 +1,0 @@
-- MochaCord theme file for Sunbird's Themes tab (`themes/MochaCord.theme.css`), made from the same colours as Mocha Look, including every button, row, switch and scrollbar state.

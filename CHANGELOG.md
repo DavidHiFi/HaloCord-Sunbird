@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MochaCord theme file for Sunbird's Themes tab (`themes/MochaCord.theme.css`), made from the same colours as Mocha Look, including every button, row, switch and scrollbar state.
 - **Checks:** every plugin's own logic tests now run on each pull request. Before, the plugins only built for wasm and their tests never ran.
 - Tone Indicators: with "skip code" off, a tag right after a backtick is now found too.
 - **Better Formatting:** ported from HaloCord's BetterFormatting.
