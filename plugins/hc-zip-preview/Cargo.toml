@@ -1,0 +1,17 @@
+[package]
+name              = "hc-zip-preview"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+miniz_oxide = { version = "0.8", default-features = false, features = [ "with-alloc" ] }
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Copy things"
+blurb   = '''**Zip Preview:** a message row lists what is inside a ZIP attachment and shows its text and pictures.'''

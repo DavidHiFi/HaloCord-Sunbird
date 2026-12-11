@@ -75,6 +75,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Voice Chat Utilities: a voice channel's menu mentions, mutes, deafens, moves or disconnects everyone in it at once. Ships switched off because it changes other people's voice state.
 - Voice Join Messages (partial): adds a note only you see to a friend's DM when they join a voice channel. It only sees channels Discord sent this client, and it cannot load a DM that is not open yet or check channel permissions.
 - Voice Stats: counts how long you have spent in voice with each person and shows it in a Voice Time tab on their profile.
+- Zip Preview (partial): a message row lists what is inside a ZIP attachment and shows its text and pictures. The panel opens as a page instead of inside the message, downloading one file needs a save call (fork change `new:save-file`), names sort by bytes instead of by language, and ZIP64 archives are not read.
 
 ## Cannot port (and why)
 
