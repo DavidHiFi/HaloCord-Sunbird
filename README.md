@@ -194,6 +194,7 @@ There's no download yet, so for now you build the plugins yourself:
 
 ### People and servers
 
+- **Better Joined Date:** Right-click someone to see the exact day and time they joined Discord.
 - **Blocked List:** A searchable list of everyone you blocked.
 - **Boost Counts:** Right-click a server to see who boosts it and how many times.
 - **Cancel Friend Request:** Right-click someone to cancel a friend request you sent. Off at first.
@@ -251,7 +252,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Bulk Friend Remove:** Tick friends from a list and remove them all at once. Off at first.
 - **Clear My Server Mute:** Undoes a server mute or deafen on you straight away, if you have the right to. Off at first.
 - **Clone Emoji:** Copies a custom emoji from a message into your own server. Off at first.
-- **Close All DMs:** Closes every one-to-one DM at once. Your messages stay. Off at first.
+- **Close All DMs:** Closes every one-to-one DM at once from a button, keeping people you pick. Off at first.
 - **Fake URL:** `/fakeurl` sends a link that shows one text but opens another page. Off at first.
 - **Ghost Typing:** Keeps "is typing" showing under your name until you turn it off. Off at first.
 - **Husk:** Reacts with the husk emoji in one click. Off at first.

@@ -1,2 +1,0 @@
-- **Close All DMs:** a Close all DMs button in the message box, channel header or account panel, and a Keep DM open row on people.
-- **Better Joined Date:** ported. Right-click someone to see the exact day and time they joined Discord and how many days ago.
