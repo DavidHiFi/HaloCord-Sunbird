@@ -69,6 +69,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Timezones (partial): people's local time beside their messages and on their profile, from a zone you set or one they shared on timezone.creations.works. The time sits after the name instead of in Discord's header spot, has no hover tooltip, and "is it their local time" is judged from offsets. Ships switched off because it loads from and signs in to an outside service.
 - Translate+ (partial): a message row translates it with Google Translate, and reads Toki Pona, sitelen pona and Shavian too. There is no translate button on the message hover bar, and Dismiss is a message row. Ships switched off because it sends messages to Google.
 - Trivia AI (partial): a message row asks an AI service you choose, with your own key, and puts the answer in your chat bar, a reply, or a Clyde note only you see. Earlier messages are read over the network and capped at 100, there is no hover-bar button, and the time given to the AI has no long zone name. Ships switched off because it sends messages to an outside service, and the key setting starts empty.
+- Unindent (partial): removes the shared indent from code blocks you send or edit. Trimming code blocks other people sent needs a message render hook (fork change `new:render-rewrite`). Ships switched off because it changes what you send.
 
 ## Cannot port (and why)
 
