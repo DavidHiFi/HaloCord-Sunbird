@@ -1,0 +1,1 @@
+- **Halo Keybinds:** ported from HaloCord. Keys that mute, deafen, leave or rejoin your call and turn your camera off, even while another program is in front (Windows).

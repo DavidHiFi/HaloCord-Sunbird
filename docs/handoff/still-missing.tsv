@@ -38,7 +38,6 @@ VoiceRejoin	needs-fork:F	Rejoins DM/Server call automatically when restarting Di
 VolumeBooster	needs-fork:J	Allows you to set the user and stream volume above the default maximum
 WhosWatching	needs-fork:new:stream-icon-hover-slot	Hover over the screenshare icon to view what users are watching your stream
 HaloCord: app icon choice	needs-fork:L	Stock, green or Catppuccin Mocha blue icon on window, taskbar, tray, shortcuts and the exe
-HaloCord: global keybinds (hckeys)	needs-fork:new	Global keybinds outside the window through a helper
 HaloCord: in-game overlay	needs-fork:new	Voice, quick actions and friends' activity widgets plus toasts over games
 HaloCord: mic engine (stereo, Opus, limiter, EQ, effects)	needs-fork:A	Stereo send at 510 kbps, Opus controls, limiter, 16-band EQ, voice effects, second and thi
 HaloCord: MochaCord theme (CSS)	needs-fork:new	Catppuccin Mocha recolour plus rounded panels, chat bar aligned with the user panel, round
@@ -75,7 +74,6 @@ FollowUser	needs-fork:F	Adds a follow option in the user context menu to always 
 Force Mono	needs-fork:A	forces mono audio on audio
 GifTransfer	needs-fork:new	Export and import all your favorite GIFs between accounts. Bypasses Discord's limit via pa
 HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles with full profile pictures.
-HaloKeybinds	needs-fork:new	Custom keybinds and push to talk that work while HaloCord is in the background.
 HaloOverlay	needs-fork:new	In-game overlay: voice, quick actions, friends' activity and notices over windowed and bor
 Jump to start	needs-fork:E	A button in the channel's top bar that jumps to the first message of the channel or DM you
 LastActive	needs-fork:E	A plugin to jump to last active message from yourself or another user in a channel/server.

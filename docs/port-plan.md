@@ -152,6 +152,7 @@ Rows that waited on a fork hook, done once the hooks reached the fork's main.
 
 Rows that waited on the fork's voice, window, global key, view hiding and typing dots changes (DavidHiFi/sunbird#2, #5, #8, #9 and #10).
 - No Typing Animation (`plugins/hc-no-typing-animation`): the typing indicator's three dots stay still. Uses the fork's `no-animation-typing-dots` switch (fork change N), Windows only. Sunbird's own No Animations plugin from its catalog has no such switch yet, so this is its own small plugin.
+- Halo Keybinds, HaloCord's global keybinds and HaloKeybinds (partial, `plugins/hc-halo-keybinds`): mute, deafen, leave, rejoin the last call and camera off keys that work while another program is in front, through the fork's global shortcuts and voice calls. Windows only. Push to talk is left out: a plugin hears when a key goes down but not when it comes back up.
 
 ## Cannot port (and why)
 
