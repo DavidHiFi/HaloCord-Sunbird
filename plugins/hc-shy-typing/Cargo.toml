@@ -1,0 +1,17 @@
+[package]
+name              = "hc-shy-typing"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+
+[package.metadata.hcs]
+section = "Privacy"
+blurb   = '''**Shy Typing:** only shows others that you are typing in a channel where you spoke recently, or in your voice channel, so lurking stays quiet.'''

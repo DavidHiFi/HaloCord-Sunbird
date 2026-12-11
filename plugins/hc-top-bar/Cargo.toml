@@ -1,0 +1,16 @@
+[package]
+name              = "hc-top-bar"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Look"
+blurb   = '''**Top Bar:** a small panel above your name with a live clock, the date and how long Discord takes to answer, each one switchable, in 24 or 12 hour time. Desktop only.'''
