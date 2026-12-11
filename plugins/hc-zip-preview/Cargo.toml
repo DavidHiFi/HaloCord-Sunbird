@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Copy things"
-blurb   = '''**Zip Preview:** a message row lists what is inside a ZIP attachment and shows its text and pictures.'''
+blurb   = '''**Zip Preview:** shows what is inside a ZIP file sent in chat.'''
