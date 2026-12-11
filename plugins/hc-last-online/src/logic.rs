@@ -92,6 +92,21 @@ pub fn decode(json: &str) -> HashMap<u64, Seen> {
       .collect()
 }
 
+/// Adds the times in `json` (`{"id": ms}`, as HaloCord kept them) for people `map` doesn't have,
+/// skipping times after `now` or older than `max_age`. Returns how many it added.
+pub fn import(map: &mut HashMap<u64, Seen>, json: &str, now: u64, max_age: u64) -> usize {
+   let mut added = 0;
+   for (id, seen) in decode(json) {
+      let Some(at) = seen.last_offline else { continue };
+      if at > now || now - at > max_age || map.contains_key(&id) {
+         continue;
+      }
+      map.insert(id, seen);
+      added += 1;
+   }
+   added
+}
+
 #[cfg(test)]
 mod tests {
    use super::*;
@@ -132,5 +147,21 @@ mod tests {
       assert!(!map.contains_key(&1));
       assert!(map.contains_key(&2));
       assert!(decode("{}").is_empty());
+   }
+
+   #[test]
+   fn imports_only_new_people() {
+      let mut map = HashMap::new();
+      map.insert(1, Seen { online: true, last_offline: None });
+      map.insert(2, Seen { online: true, last_offline: Some(9 * DAY) });
+      let pasted = format!("{{\"1\": {}, \"2\": {},\n \"3\": {}, \"4\": {}, \"5\": {}, \"x\": 1}}", 8 * DAY, 8 * DAY, 9 * DAY, DAY, 11 * DAY);
+      assert_eq!(import(&mut map, &pasted, 10 * DAY, 7 * DAY), 1);
+      assert_eq!(map[&1].last_offline, None);
+      assert_eq!(map[&2].last_offline, Some(9 * DAY));
+      assert_eq!(map[&3].last_offline, Some(9 * DAY));
+      assert!(!map.contains_key(&4));
+      assert!(!map.contains_key(&5));
+      assert_eq!(import(&mut map, &pasted, 10 * DAY, 7 * DAY), 0);
+      assert_eq!(import(&mut map, "", 10 * DAY, 7 * DAY), 0);
    }
 }
