@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Translate+:** a message row translates it with Google Translate, and reads Toki Pona, sitelen pona and Shavian too.'''
+blurb   = '''**Translate+:** translates a message from its right-click menu. Off at first.'''
