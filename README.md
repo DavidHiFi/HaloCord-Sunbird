@@ -174,6 +174,7 @@ These act as you on Discord, so each one comes switched off. Turn one on in Sunb
 
 - **Auto Theme Switcher:** switches between a light and a dark theme by the time of day, from your themes folder or online links.
 - **Channel Badges:** colored badges at the end of each channel row: Text, Voice, Forum, Thread and the other types, plus Locked, NSFW and Rules. Every badge can be hidden, renamed and recolored.
+- **IRC Colors:** gives every person their own colour, worked out from their id like an IRC client, the same colour Vencord's IrcColors gives them. It shows as a dot after their name and in the member list, or colours their name and message text. Only this device changes. A script plugin, set up in [plugins/hc-irc-colors](plugins/hc-irc-colors/README.md).
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours, including every button, list row, tick box, switch, text box and scrollbar state, so nothing turns white when you point at it or press it. Each colour is its own setting, with a switch to go back to the defaults. Corner roundness stays at Discord's own size by default, because Sunbird's corner reshaper can draw white boxes and see-through menus.
 - **Plain Folder Icon:** shows one plain folder picture on each server folder in place of the four small server icons, tinted by the folder's colour when the picture link asks for it.
 - **Quick Theme Switcher:** steps through your themes with Ctrl+Shift and the arrow keys or `/theme` commands, from Sunbird's themes folder and theme links you list. Desktop only.
