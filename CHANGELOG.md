@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Docs:** the app icon, glass and stereo rows are marked as done by Sunbird itself, since the fork now has them built in.
 - **Jump To:** new plugin: right-click a channel, a person or a message to jump to the first or the latest message there.
 - **Find Reply:** new plugin: a Find reply row on messages jumps to the first reply to it.
 - **Direct Message Opener:** new plugin: a button or `/opendm` opens a DM with anyone from their user ID.
