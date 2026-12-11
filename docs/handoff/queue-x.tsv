@@ -1,10 +1,7 @@
 AddAttachments	needs-fork:H	Allows you to add new attachments while editing messages
 BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right click
-CharacterCounter	needs-fork:H	Adds a character counter to the chat input
-NoMaskedUrlPaste	needs-fork:H	Pasting a link while having text selected will not paste as masked URL
 ShowHiddenThings	needs-fork:K	Displays various hidden & moderator-only things regardless of permissions.
 USRBG	needs-fork:K	Displays user banners from USRBG, allowing anyone to get a banner without Nitro
-BetterFormattingRedux	needs-fork:H	Adds a formatting toolbar to the chat bar with text styling options.
 Disguise	needs-fork:K	Make chosen people look like someone else on your screen. Name, avatar and profile are swa
 FakeConnections	needs-fork:K	Add fake connections to your own profile, visible only to you. Supports custom display nam
 AccountPanelServerProfile	needs-fork:new:account-panel-menu	Right click your account panel in the bottom left to view your profile in the current serv
