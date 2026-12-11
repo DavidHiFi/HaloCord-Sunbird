@@ -10,7 +10,6 @@ BetterJoinedDate	needs-fork:K	Add a tooltip to the joined date showing the exact
 ChatsScrapper	needs-fork:H	Adds an × button near DM UI to close all 1:1 DMs except whitelist.
 Disguise	needs-fork:K	Make chosen people look like someone else on your screen. Name, avatar and profile are swa
 FakeConnections	needs-fork:K	Add fake connections to your own profile, visible only to you. Supports custom display nam
-Plugins Shortcut Button	needs-fork:AG	Adds a shortcut button to the user area that opens the full TestCord Plugins settings page
 AccountPanelServerProfile	needs-fork:new:account-panel-menu	Right click your account panel in the bottom left to view your profile in the current serv
 AdvancedPermissions	needs-fork:new:settings-page-view-hook	Show advanced permissions card by default.
 AlwaysTrust	needs-fork:new:link-open-hook	Removes the annoying untrusted domain and suspicious file popup

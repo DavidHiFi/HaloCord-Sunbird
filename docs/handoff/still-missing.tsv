@@ -90,7 +90,6 @@ MicSpamGuard	needs-fork:A	Smoothly balances voice volumes and protects the call 
 NoOnboarding	needs-fork:new	Bypasses Discord's onboarding process for quicker server entry.
 NoSystemBadge	needs-fork:L	Disables the taskbar and system tray unread count badge.
 PlatformEmulator	needs-fork:new	PlatformEmulator allows you to spoof your Discord platform (Windows, Linux, Android, iOS, 
-Plugins Shortcut Button	needs-fork:AG	Adds a shortcut button to the user area that opens the full TestCord Plugins settings page
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
 ServerProfilesToolbox	needs-fork:new	Adds a copy/paste/reset button to the server profiles editor
 SoloAudio	needs-fork:J	A button near mute/deafen to solo users/groups. Left-click opens a full control panel, Rig
