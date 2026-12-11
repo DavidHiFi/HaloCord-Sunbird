@@ -1,0 +1,4 @@
+# Read by `cargo hcs readme`. hc-irc-colors is a script plugin, so it has no Cargo.toml.
+[hcs]
+section = "Look"
+blurb   = '''**IRC Colors:** gives every person their own colour, worked out from their id like an IRC client, the same colour Vencord's IrcColors gives them. It shows as a dot after their name and in the member list, or colours their name and message text. Only this device changes. A script plugin, set up in [plugins/hc-irc-colors](plugins/hc-irc-colors/README.md).'''
