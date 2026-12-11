@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+**Mocha Look:** colour every surface Discord draws (cards, modals, popouts, inputs, tables, code blocks and the text and icons on them), not only the main panels, so a light base theme cannot leave white buttons, rows, panes or popouts.
 - **Staff Tag:** also marks staff with a crown badge on profiles opened in the server, and after their names in voice channels where Sunbird has the `voice-user` decoration; learns roles from voice states and looks up people not yet known once.
 - **StreamProof:** a shield in the chat header that turns Streamer Mode on, and back off on a second press (on Sunbird builds with the streamer-mode switch).
 - **Solo Audio:** a Solo group (Add to Solo group on people) and an account row button that solos the whole group, then hears everyone again.
