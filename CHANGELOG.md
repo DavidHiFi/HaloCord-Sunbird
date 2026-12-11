@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Checks:** every plugin's own logic tests now run on each pull request. Before, the plugins only built for wasm and their tests never ran.
+- Tone Indicators: with "skip code" off, a tag right after a backtick is now found too.
 - **Better Formatting:** ported from HaloCord's BetterFormatting.
 - **No Bullet Points:** ported from HaloCord's NoBulletPoints.
 - **Close All DMs:** ported from HaloCord's CloseAllDms, switched off by default.

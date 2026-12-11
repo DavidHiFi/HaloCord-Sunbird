@@ -1,1 +1,0 @@
-- **Checks:** every plugin's own logic tests now run on each pull request. Before, the plugins only built for wasm and their tests never ran.
