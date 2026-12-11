@@ -66,7 +66,6 @@ PlatformEmulator	needs-fork:new	PlatformEmulator allows you to spoof your Discor
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
 ServerProfilesToolbox	needs-fork:new	Adds a copy/paste/reset button to the server profiles editor
 StaffTag	needs-fork:B	Show owner, administrator and moderator badges in voice channels, member lists, messages a
-StereoGuard	needs-fork:A	Locally silences anyone whose audio is not fully mono: slight panning, stereo width, panni
 StereoMode	needs-fork:A	A user-area button that switches your mic between stereo with no processing and your norma
 StreamEnhancer	needs-fork:A	Stream tuning, native camera previews, viewer controls, and optional spoofed stream badges
 StreamProof	needs-fork:new	Hides messages, links, images, DMs, but not the screen share/voice grid. Toggle via button

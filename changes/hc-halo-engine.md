@@ -1,0 +1,1 @@
+- **HaloCord Engine:** StereoGuard is gone. Force Mono stays, now its own switch, and covers stereo earrape on its own.
