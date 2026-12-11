@@ -172,6 +172,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Voice Count:** Shows how many people are in each voice channel.
 - **Voice Server Info:** Shows where the voice server you're on is. Off at first.
 - **Voice Stats:** Shows how long you've spent in voice with each person.
+- **Voice VU Meters:** Shows a live sound meter beside everyone in your voice call.
 - **Webcam Start Notifier:** Tells you when someone in your call turns their camera on or off. Off at first.
 
 ### Notifications

@@ -1,1 +1,0 @@
-- **Handoff:** a triage of every missing plugin against the current Sunbird fork: what is covered, what can be built now and which hooks are still needed.
