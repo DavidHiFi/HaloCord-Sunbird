@@ -16,3 +16,4 @@
 - **More Commands:** new plugin with 42 slash commands for dice, text changes, faces and pictures (port of Equicord's MoreCommands), switched off by default.
 - **Profile Sets:** new plugin that saves and switches between whole profiles (port of Equicord's ProfileSets), switched off by default.
 - **Invisible Chat:** new plugin that hides secret text inside a message behind a password and reveals it, readable by Vencord's and Equicord's InvisibleChat (port of Vencord's InvisibleChat).
+- **Replace Google Search:** new plugin with a message menu row that searches the message's text with the engine you pick (port of Equicord's ReplaceGoogleSearch).

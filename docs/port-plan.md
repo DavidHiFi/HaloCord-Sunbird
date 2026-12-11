@@ -108,6 +108,7 @@ Left out for now:
 | MoreCommands | hc-more-commands | Ported, ships off. 42 of 49 commands. Left out: systeminfo and getuptime (no browser details), countdown (one message per command), friendcloud and imgtogif (need canvas and file upload), anime-boys (unreviewed Reddit posts), transform's normalize (no Unicode tables). |
 | ProfileSets | hc-profile-sets | Partial, ships off. A `/profileset` command with a pick list replaces the settings tab; loading changes the profile through discord_write after asking, since Phoenix has no profile editor to fill. Covers display name, avatar, banner, about me, pronouns, colours and custom status. Missing: server profiles, decorations, effects, nameplates and name styles. |
 | InvisibleChat | hc-invisible-chat | Ported. Same StegCloak format as Vencord and Equicord (AES-256-CTR, PBKDF2-SHA512, zero-width letters), checked both ways against the real StegCloak library. A lock button by the message box writes one and a message menu row opens one; plugins cannot add a button inside a message, so the revealed text shows on a line under it instead of an embed. Only fills the message box, never sends. |
+| ReplaceGoogleSearch | hc-replace-google-search | Ported. A message menu row searches the whole message, because plugins cannot read the selected text. 11 engines plus your own; pick one to get a single "Search with" row, or leave it off for a submenu of all of them. Mentions, emoji codes and markdown marks are cleaned out first (a setting). |
 
 ## Cannot port (and why)
 
