@@ -269,7 +269,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Show Hidden Things:** Paused invites in server tooltips, and a page of hidden and resource channels. Off at first.
 - **Show Song Name:** Shows the song people listen to in place of "Spotify" under their name.
 - **Song Spotlight:** Shows the songs people pick for their profile. Off at first.
-- **Staff Tag:** A crown after the names of a server's owner, admins and moderators.
+- **Staff Tag:** A crown after the names of a server's owner, admins and moderators, in chat, the member list and voice channels, and a badge on their profile.
 - **Streaks:** Shows a streak next to people you message every day. Off at first.
 - **Timezones:** Shows people's local time next to their messages and on their profile. Off at first.
 - **Typing Friends:** Shows which friends are typing right now, and where. Off at first.
@@ -280,7 +280,7 @@ There's no download yet, so for now you build the plugins yourself:
 
 - **Shy Typing:** Only shows you typing where you've spoken lately, so you can lurk quietly. Off at first.
 - **Streamer Mode on Go Live:** Turns Streamer Mode on while you stream and back off after. Off at first.
-- **StreamProof:** A switch that stops Discord from uploading a still of your Go Live as its preview.
+- **StreamProof:** A shield in the chat header that turns Streamer Mode on and off, and a switch that stops Discord from uploading a still of your Go Live as its preview.
 - **Temp Mail:** `/tempmail` makes a throwaway email address and shows its inbox. Off at first.
 
 ### Account tools

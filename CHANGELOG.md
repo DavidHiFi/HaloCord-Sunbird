@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Staff Tag:** also marks staff with a crown badge on profiles opened in the server, and after their names in voice channels where Sunbird has the `voice-user` decoration; learns roles from voice states and looks up people not yet known once.
+- **StreamProof:** a shield in the chat header that turns Streamer Mode on, and back off on a second press (on Sunbird builds with the streamer-mode switch).
 - **Solo Audio:** a Solo group (Add to Solo group on people) and an account row button that solos the whole group, then hears everyone again.
 - **Profile Badges:** new plugin: badges on profiles for the voice channel someone is in, a new account, the day and time the account was made, and each account they linked.
 - **Copy Status URLs:** offers a button's link when the presence carries it in `metadata.button_urls`, even without a session to look it up, and still offers the Spotify song link when Show Song Name has put the song in place of "Spotify".

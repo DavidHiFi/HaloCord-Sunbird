@@ -1,1 +1,0 @@
-- **Staff Tag:** also marks staff with a crown badge on profiles opened in the server, and after their names in voice channels where Sunbird has the `voice-user` decoration; learns roles from voice states and looks up people not yet known once.
