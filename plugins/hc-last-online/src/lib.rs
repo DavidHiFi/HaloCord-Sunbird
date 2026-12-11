@@ -25,12 +25,17 @@ use sunbird::plugin::{
       sleep,
    },
    json::Value,
+   log::{
+      Level,
+      write,
+   },
    storage,
    ui::{
       Decorator,
       Piece,
       Rendered,
       decorate,
+      toast,
    },
 };
 use sunbird_sdk::{
@@ -85,6 +90,14 @@ struct Options {
       default = ""
    )]
    color:   String,
+   #[setting(
+      key = "importTimes",
+      title = "Import times",
+      description = "Paste HaloCord's halocord-last-online.json here to add the times it saw, for people not listed yet",
+      default = "",
+      multiline
+   )]
+   import:  String,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Tag)]
@@ -233,6 +246,25 @@ impl Plugin for LastOnline {
    }
 
    async fn setting_changed(key: OptionsKey, settings: Options) {
+      if matches!(key, OptionsKey::Import) {
+         if settings.import.trim().is_empty() {
+            return;
+         }
+         let added = STATE.with_borrow_mut(|state| {
+            let added = logic::import(&mut state.seen, &settings.import, now(), max_age(&settings));
+            if added > 0 {
+               state.dirty = true;
+               save(state, true);
+               if let Some(decorator) = &state.decorator {
+                  decorator.invalidate(None);
+               }
+            }
+            added
+         });
+         write(Level::Info, &format!("hc-last-online: imported {added} times"));
+         toast(&format!("Added {added} last online times"));
+         return;
+      }
       STATE.with_borrow_mut(|state| {
          if matches!(key, OptionsKey::Keep) {
             if settings.keep {
