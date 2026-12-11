@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Status Presets:** saves custom statuses with their emoji and clear time, and sets one again from your own menu.'''
+blurb   = '''**Status Presets:** save custom statuses and switch back to one in a click. Off at first.'''
