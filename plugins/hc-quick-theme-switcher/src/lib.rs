@@ -598,11 +598,7 @@ impl Plugin for QuickThemeSwitcher {
          | OptionsKey::DisableKey
          | OptionsKey::ReloadKey => sync_shortcuts(&options),
          OptionsKey::Commands => sync_commands(options.commands),
-         OptionsKey::Remember => {
-            if !options.remember {
-               storage::delete(SAVED);
-            }
-         },
+         OptionsKey::Remember if !options.remember => storage::delete(SAVED),
          _ => {},
       }
    }
