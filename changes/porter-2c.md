@@ -1,0 +1,1 @@
+- **IRC Colors:** new script plugin. Every person gets their own colour from their id, the same one Vencord gives them, shown as a dot after their name or as their message colour.

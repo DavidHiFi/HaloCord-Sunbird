@@ -113,6 +113,7 @@ Left out for now:
 | PreviewMessage | hc-preview-message | Ported as a script plugin. An eye button by the message box turns preview on; the next send shows the message only to you and is not sent. `/preview` does the same for one message. |
 | RichMagnetLinks | hc-rich-magnet-links | Partial. Each magnet link's file name, size and (optionally) hash show on a line under the message, and a menu row copies the links. Sunbird only opens web and discord links, so there is no open button; paste the link into your torrent app. |
 | IgnoreCalls | hc-ignore-calls | Ported as a script plugin. Right click a person or group chat (or a call message) to stop their calls ringing; the call arrives with nobody marked as rung, so Phoenix shows no popup and plays no ring. Phoenix gives plugins no button on the call popup, so the one-off Ignore button became the list. Not tried on a live call yet. |
+| IrcColors | hc-irc-colors | Partial, script plugin. Same colour per person as Vencord (xxHash64 of the id as the hue, checked against the library Vencord uses). Phoenix cannot recolour only a name, so the colour is a dot after the name (default) or tints the name and message text together. Member list gets a dot beside the role colour. Not ported: the "only people without a role colour" switch. |
 
 ## Cannot port (and why)
 
