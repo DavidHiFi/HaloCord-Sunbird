@@ -135,13 +135,15 @@ pub fn badge(id: &str, description: &str, icon: &str) -> String {
 }
 
 /// `body` (a profile) with `entry` first in its top-level `badges` list, which it makes when the
-/// body has none. None when the body is not a JSON object, already holds a badge with `id`, or
-/// its `badges` is not a list. Text-level like David's Client Side Badges, so the rest of the
-/// profile goes back byte for byte.
+/// body has none. `listed` is whether the parsed body has a top-level `badges` key: when it does
+/// but the text has none spelled plainly (an escaped key), nothing is added rather than a second
+/// key. None when the body is not a JSON object or its `badges` is not a list. Text-level like
+/// David's Client Side Badges, so the rest of the profile goes back byte for byte; the caller
+/// checks the parsed list for a badge of its own already there.
 #[must_use]
-pub fn add_badge(body: &str, id: &str, entry: &str) -> Option<String> {
+pub fn add_badge(body: &str, entry: &str, listed: bool) -> Option<String> {
    let trimmed = body.trim_start();
-   if !trimmed.starts_with('{') || body.contains(&format!("\"id\":{}", quoted(id))) {
+   if !trimmed.starts_with('{') {
       return None;
    }
    if let Some(at) = top_level_key(body, "badges") {
@@ -155,6 +157,9 @@ pub fn add_badge(body: &str, id: &str, entry: &str) -> Option<String> {
       let split = at + "\"badges\"".len() + colon + 1 + open + 1;
       let joiner = if body[split..].trim_start().starts_with(']') { "" } else { "," };
       return Some(format!("{}{entry}{joiner}{}", &body[..split], &body[split..]));
+   }
+   if listed {
+      return None;
    }
    let split = body.len() - trimmed.len() + 1;
    let joiner = if body[split..].trim_start().starts_with('}') { "" } else { "," };
@@ -209,24 +214,25 @@ mod tests {
       let entry = badge("staff", "Admin", "phx_u_00");
       assert_eq!(entry, r#"{"id":"staff","description":"Admin","icon":"phx_u_00"}"#);
       assert_eq!(
-         add_badge(r#"{"user":{"id":"1"},"badges":[]}"#, "staff", &entry).as_deref(),
+         add_badge(r#"{"user":{"id":"1"},"badges":[]}"#, &entry, true).as_deref(),
          Some(r#"{"user":{"id":"1"},"badges":[{"id":"staff","description":"Admin","icon":"phx_u_00"}]}"#)
       );
       assert_eq!(
-         add_badge(r#"{"badges":[{"id":"a"}]}"#, "staff", &entry).as_deref(),
+         add_badge(r#"{"badges":[{"id":"a"}]}"#, &entry, true).as_deref(),
          Some(r#"{"badges":[{"id":"staff","description":"Admin","icon":"phx_u_00"},{"id":"a"}]}"#)
       );
       assert_eq!(
-         add_badge(r#"{"user":{"id":"1"}}"#, "staff", &entry).as_deref(),
+         add_badge(r#"{"user":{"id":"1"}}"#, &entry, false).as_deref(),
          Some(r#"{"badges":[{"id":"staff","description":"Admin","icon":"phx_u_00"}],"user":{"id":"1"}}"#)
       );
       // A nested list named badges (the guild member's) is not the profile's.
       assert_eq!(
-         add_badge(r#"{"guild_badges":[],"guild_member":{"badges":[]},"badges":[]}"#, "staff", &entry).as_deref(),
+         add_badge(r#"{"guild_badges":[],"guild_member":{"badges":[]},"badges":[]}"#, &entry, true).as_deref(),
          Some(r#"{"guild_badges":[],"guild_member":{"badges":[]},"badges":[{"id":"staff","description":"Admin","icon":"phx_u_00"}]}"#)
       );
-      assert_eq!(add_badge(r#"{"badges":[{"id":"staff"}]}"#, "staff", &entry), None);
-      assert_eq!(add_badge("[]", "staff", &entry), None);
+      // An escaped key the parser saw: no second `badges`.
+      assert_eq!(add_badge(r#"{"\u0062adges":[]}"#, &entry, true), None);
+      assert_eq!(add_badge("[]", &entry, false), None);
       assert_eq!(quoted("a\"b\\c"), r#""a\"b\\c""#);
    }
 

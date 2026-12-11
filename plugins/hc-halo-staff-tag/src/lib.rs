@@ -366,7 +366,8 @@ const fn marked(options: &Options, kind: Kind) -> bool {
 /// What `user` is on `guild`, for a profile opened there: roles from the profile's own
 /// `guild_member` where it has them, else from what the plugin knows.
 async fn profile_kind(guild: u64, user: u64, profile: &Value) -> Option<Kind> {
-   let from_profile = profile.get("guild_member").map(|member| ids(member.get("roles")));
+   // Only a `roles` list the profile actually carries overrides what is known.
+   let from_profile = profile.get("guild_member").and_then(|member| member.get("roles")).map(|roles| ids(Some(roles)));
    let open = STATE.with_borrow(|state| {
       (state.guild == Some(guild)).then(|| (state.owner, state.roles.clone(), state.members.get(&user).cloned()))
    });
@@ -392,7 +393,7 @@ struct StaffTag;
    settings: Options,
    grants: [gateway, discord_write],
    description: "Marks a server's owner, admins and moderators with a crown after their name on messages, in the member list and in voice channels, and a badge on their profile",
-   version: "0.2.0",
+   version: "0.2.1",
    author: "Halo",
 )]
 impl Plugin for StaffTag {
@@ -515,8 +516,18 @@ impl Plugin for StaffTag {
          return None;
       }
       let id = "hc-halo-staff-tag";
+      let listed = profile.get("badges");
+      let mine = listed
+         .as_ref()
+         .map(|badges| badges.items())
+         .unwrap_or_default()
+         .iter()
+         .any(|badge| badge.get("id").and_then(|known| known.text()).as_deref() == Some(id));
+      if mine {
+         return None;
+      }
       let entry = logic::badge(id, label(&options, kind), &logic::badge_icon(CROWN_PNG));
-      Some(Response { status, body: logic::add_badge(&text, id, &entry)? })
+      Some(Response { status, body: logic::add_badge(&text, &entry, listed.is_some())? })
    }
 
    fn render(tag: Hook, user: u64) -> Option<Rendered> {
