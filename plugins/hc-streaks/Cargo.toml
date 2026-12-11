@@ -16,4 +16,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Streaks:** shows a streak beside people you swap DMs with on days in a row.'''
+blurb   = '''**Streaks:** shows a streak next to people you message every day. Off at first.'''
