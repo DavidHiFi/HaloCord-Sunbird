@@ -24,3 +24,5 @@
 - **Femboy Command:** new plugin, ported from TestCord's FemboyCommand.
 - **Mutual Server Members:** new plugin, ported from TestCord's MutualServerMembers.
 - **Mini Games:** new plugin, ported from TestCord's MiniGames.
+- **Event Pinner:** new plugin, ported from TestCord's eventPinner. A header bar button and the server menu row both open its window.
+- **Modes:** new plugin, ported from TestCord's Modes. Switches status, custom status and theme, by hand, by time or by server. Leaves out plugin switching and game triggers, which Sunbird can't do.
