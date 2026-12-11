@@ -294,6 +294,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **IRC Colors:** Gives everyone their own name colour, like an old IRC chat. [How to add it](plugins/hc-irc-colors/README.md).
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours on every part of Discord, so nothing flashes white.
 - **Plain Folder Icon:** Shows a plain folder picture on server folders instead of four tiny icons.
+- **Plugins Shortcut:** A button above your name that opens the Sunbird plugin list in one click.
 - **Quick Theme Switcher:** Flick between your themes with a shortcut or `/theme`. Off at first.
 - **Restart Button:** A button in the top corner that restarts Discord.
 - **Top Bar:** A small bar with a clock, the date and your ping. Off at first.

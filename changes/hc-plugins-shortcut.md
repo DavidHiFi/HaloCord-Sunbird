@@ -1,1 +1,0 @@
-- **Plugins Shortcut:** ported from TestCord's Plugins Shortcut Button. A button above your name opens the Sunbird plugin list, or one plugin's settings if you name it.
