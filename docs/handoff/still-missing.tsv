@@ -96,4 +96,3 @@ User area	needs-fork:new	How the card at the bottom of the channel list looks, a
 Voice state fix	needs-fork:F	When Discord keeps showing you muted or deafened in a call (or not) while you aren't, send
 VoiceFakeDetector	needs-fork:J	Flags people in your voice channel who fake their voice state with any client mod: shown a
 VoiceQualityReadout	needs-fork:A	(no description in source)
-VoiceVUMeters	needs-fork:A	Draws left and right voice meters with a divider next to everyone in your voice channel an
