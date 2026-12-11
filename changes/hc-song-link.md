@@ -1,0 +1,1 @@
+- **Song Link:** works again: song.link's public API now answers 401 to every request, so it reads the song's links from song.link's page instead.

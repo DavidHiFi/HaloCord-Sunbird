@@ -61,27 +61,25 @@ fn add_row(label: String) -> Result<(), String> {
    Ok(())
 }
 
-/// The song.link answer for `link`: its page and each service's link.
+/// The song.link answer for `link`: its page and each service's link, read from song.link's page
+/// for the song, since its public API answers 401 (`PUBLIC_API_ACCESS_DEPRECATED`).
 async fn look_up(link: &str, country: &str) -> Result<(Option<String>, Vec<(String, String)>), String> {
-   let mut url = format!("https://api.song.link/v1-alpha.1/links?url={}", logic::encode(link));
-   let country = country.trim();
-   if country.len() == 2 {
-      url.push_str(&format!("&userCountry={}", logic::encode(&country.to_ascii_uppercase())));
-   }
-   let response = fetch(Request { method: Method::Get, url, headers: Vec::new(), body: None })
-      .await
-      .map_err(|err| format!("{err:?}"))?;
+   let request = Request { method: Method::Get, url: logic::page_url(link, country), headers: Vec::new(), body: None };
+   let response = fetch(request).await.map_err(|err| format!("{err:?}"))?;
    if response.status != 200 {
       return Err(format!("song.link said {}", response.status));
    }
-   let json = Value::parse(&String::from_utf8_lossy(&response.body)).ok_or("song.link sent no JSON")?;
-   let page = json.get("pageUrl").and_then(|page| page.text());
-   let services = json
-      .get("linksByPlatform")
-      .map(|links| links.entries())
+   let html = String::from_utf8_lossy(&response.body);
+   let json = logic::page_data(&html).and_then(Value::parse).ok_or("song.link's page has changed")?;
+   let data = json.get("props").and_then(|props| props.get("pageProps")?.get("pageData"));
+   let page = data.as_ref().and_then(|data| data.get("pageUrl")?.text());
+   let services = data
+      .and_then(|data| data.get("sections"))
+      .map(|sections| sections.items())
       .unwrap_or_default()
-      .into_iter()
-      .filter_map(|(key, value)| Some((key, value.get("url")?.text()?)))
+      .iter()
+      .flat_map(|section| section.get("links").map(|links| links.items()).unwrap_or_default())
+      .filter_map(|entry| Some((entry.get("platform")?.text()?, entry.get("url")?.text()?)))
       .collect();
    Ok((page, services))
 }
