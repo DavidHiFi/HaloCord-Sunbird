@@ -1,0 +1,16 @@
+[package]
+name              = "hc-trigger-warning"
+version           = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = [ "cdylib" ]
+
+[dependencies]
+sunbird-sdk = { workspace = true }
+
+[package.metadata.hcs]
+section = "Chat"
+blurb   = '''**Trigger Warning:** puts files whose names hold words you list under a spoiler, and spoilers GIF links from sites you list. Both lists start empty.'''
