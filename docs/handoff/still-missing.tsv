@@ -6,7 +6,6 @@ AlwaysTrust	needs-fork:new:link-open-hook	Removes the annoying untrusted domain 
 AutoZipper	needs-fork:I	Automatically zips specified file types and folders before uploading to Discord
 BetterAudioPlayer	needs-fork:new:attachment-canvas-slot	Adds a spectrograph and oscilloscope visualizer to audio attachment players.
 BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right click
-CharacterCounter	needs-fork:H	Adds a character counter to the chat input
 ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles and the member list to see which members have them.
 FixImagesQuality	needs-fork:new:image-url-rewrite	Improves quality of images by loading them at their original resolution
 FullSearchContext	needs-fork:new:search-result-menu	Makes the message context menu in message search results have all options you'd expect
@@ -14,7 +13,6 @@ HomeTyping	needs-fork:new:home-button-decoration	Changes the home button to a ty
 ImageZoom	needs-fork:new:image-viewer-hook	Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel 
 InviteDefaults	needs-fork:new:invite-dialog-hook	Allows you to edit the default values when creating server invites.
 MoreUserTags	needs-fork:B	Adds tags for webhooks and moderative roles (owner, admin, etc.)
-NoMaskedUrlPaste	needs-fork:H	Pasting a link while having text selected will not paste as masked URL
 NotificationTitle	needs-fork:new:notification-text-hook	Makes desktop notifications more informative
 NoUnblockToJump	needs-fork:E	Allows you to jump to messages of blocked or ignored users and likely spammers without unb
 PinDMs	needs-fork:new:dm-list-order	Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pi
@@ -33,7 +31,6 @@ HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and 
 HaloCord: MochaCord theme (CSS)	needs-fork:new	Catppuccin Mocha recolour plus rounded panels, chat bar aligned with the user panel, round
 HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and screen share value in config.json
 AllConnectionsEnabled	needs-fork:new	Enables all connections
-BetterFormattingRedux	needs-fork:H	Adds a formatting toolbar to the chat bar with text styling options.
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
 BigFileUpload	needs-fork:I	Bypass Discord's upload limit by uploading to external file uploaders via drag-drop, paste
 BigFileUploadEnhanced	needs-fork:I	Bypass Discord's upload limit by uploading files to a third-party host and sending the lin
