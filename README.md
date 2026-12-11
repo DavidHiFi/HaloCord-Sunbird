@@ -298,6 +298,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Channel Badges:** Coloured tags on channels showing what kind they are, like Voice, Forum or NSFW.
 - **IRC Colors:** Gives everyone their own name colour, like an old IRC chat. [How to add it](plugins/hc-irc-colors/README.md).
 - **Mocha Look:** MochaCord's Catppuccin Mocha colours on every part of Discord, so nothing flashes white.
+- **No Typing Animation:** The three dots that show someone is typing stay still instead of bouncing.
 - **Plain Folder Icon:** Shows a plain folder picture on server folders instead of four tiny icons.
 - **Plugins Shortcut:** A button above your name that opens the Sunbird plugin list in one click.
 - **Quick Theme Switcher:** Flick between your themes with a shortcut or `/theme`. Off at first.
