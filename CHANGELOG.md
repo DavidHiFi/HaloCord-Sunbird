@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `cargo hcs install` and `cargo hcs status` find Sunbird's folder on Linux (`discord-phoenix/sunbird`) and macOS (`libdiscord/sunbird`), and honour `LIBDISCORD_DATA_DIR`, as Sunbird's own dev scripts do.
 - Handoff: record the 23 plugins merged on 10 December, the fork 09630b2 pin and the two work-in-progress branches.
 - **Custom RPC:** new plugin: show an activity you write yourself on your profile.
 - **Animated Status:** new plugin: cycle your custom status through a list of lines.
