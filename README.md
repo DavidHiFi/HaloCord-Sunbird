@@ -94,6 +94,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Invite Size Filter:** Hides invites to big servers so invites to small ones stand out. Off at first.
 - **Jump to Start:** a button or `/jumptostart` takes you to the first message in a chat.
 - **Jump To:** Right-click a channel, a person or a message to jump to the first or the latest message there.
+- **Keep Current Channel:** Opens the channel you were in when Discord starts again or you switch accounts, each account its own. Off at first.
 - **Last Active:** Right-click someone or a channel to jump to the last message they or you sent there.
 - **Leet Text:** `/leet` sends your text in 1337 speak. Off at first.
 - **Long Message to File:** a message too long for Discord goes out as a .txt file instead. Off at first.
@@ -261,6 +262,7 @@ There's no download yet, so for now you build the plugins yourself:
 These do things on your account, so most start off. Turn them on in Sunbird Settings.
 
 - **Abbreviation:** Writes out short forms like brb and idk in full when you send. You can add your own. Off at first.
+- **Animated Status:** Cycles your custom status through a list of lines you write, one every so many seconds. Off at first.
 - **AntiLog Premium:** Swaps your message for harmless text before deleting it, so message loggers only keep the harmless text. Also `/silentpurgeenhanced`. Off at first.
 - **Auto Vaporwave:** Sends every message in wide letters. Off at first.
 - **Bring Them Along:** When you join a voice channel, moves the friends you pick in with you. Off at first.
@@ -268,6 +270,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Clear My Server Mute:** Undoes a server mute or deafen on you straight away, if you have the right to. Off at first.
 - **Clone Emoji:** Copies a custom emoji from a message into your own server. Off at first.
 - **Close All DMs:** Closes every one-to-one DM at once from a button, keeping people you pick. Off at first.
+- **Custom RPC:** Shows an activity you write yourself on your profile: playing, listening, watching or competing, with your own lines, pictures, buttons and timer. Needs a Discord app ID from the developer portal. Off at first.
 - **Fake URL:** `/fakeurl` sends a link that shows one text but opens another page. Off at first.
 - **Ghost Typing:** Keeps "is typing" showing under your name until you turn it off. Off at first.
 - **Husk:** Reacts with the husk emoji in one click. Off at first.
