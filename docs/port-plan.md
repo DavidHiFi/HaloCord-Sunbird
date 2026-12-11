@@ -135,6 +135,14 @@ Left out for now:
 | IgnoreCalls | hc-ignore-calls | Ported as a script plugin. Right click a person or group chat (or a call message) to stop their calls ringing; the call arrives with nobody marked as rung, so Phoenix shows no popup and plays no ring. Phoenix gives plugins no button on the call popup, so the one-off Ignore button became the list. Not tried on a live call yet. |
 | IrcColors | hc-irc-colors | Partial, script plugin. Same colour per person as Vencord (xxHash64 of the id as the hue, checked against the library Vencord uses). Phoenix cannot recolour only a name, so the colour is a dot after the name (default) or tints the name and message text together. Member list gets a dot beside the role colour. Not ported: the "only people without a role colour" switch. |
 
+## Vencord and Equicord ports (porter-3b)
+
+Needs-fork rows from S to Z that Sunbird's script plugins can already do, as JavaScript.
+
+- Sticker Blocker: `hc-sticker-blocker` (script). Block from the message menu; the sticker is taken out of new messages and history, with a placeholder line. No picker menu and no gif.
+- Show Badges In Chat: `hc-show-badges-in-chat` (script). Discord profile badges and Nitro beside names in chat. No Vencord or Equicord donor and contributor badges; Nitro after a profile is opened.
+- Show Roles In Chat: `hc-show-roles-in-chat` (script). Highest role in its colour on each message, after the time. Hide and unhide from the message menu; no menu on role mentions or the server's role list.
+
 ## Cannot port (and why)
 
 - The MochaCord glass, blur, hover rings, panel layout, rounded and full voice avatars, server rail and folder side looks: Phoenix draws with its own GPU renderer, not web pages, so there is no CSS to restyle. Only the nine theme values carry over (item 5).
