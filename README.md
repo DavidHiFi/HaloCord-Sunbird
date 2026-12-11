@@ -226,6 +226,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Server Diff:** Shows what changed in a server's channels, roles and settings since you last looked. Off at first.
 - **Server Info:** Right-click a server to see facts about it.
 - **Server Pruner:** Goes through your servers one by one so you can pick which to leave. Off at first.
+- **Server Search:** a search button at the top of the server list that finds and opens any server or channel.
 - **Show Connections:** Shows the accounts someone has linked to Discord.
 - **Song Spotlight:** Shows the songs people pick for their profile. Off at first.
 - **Streaks:** Shows a streak next to people you message every day. Off at first.

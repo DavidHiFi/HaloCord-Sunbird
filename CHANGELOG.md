@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Server Search:** ported from Equicord's ServerSearch. A search button at the top of the server list finds your servers and the channels you can see, and opens the one you pick. A shortcut can open it too.
+- **Voice Channel Logs:** a separate Save a sound button keeps a soundboard sound as a file, with a setting for its file type.
+- **ZIP Preview:** a Download button saves the open file from the ZIP where you pick.
 - **Fake Voice:** ported from TestCord's FakeMuteDeafen and FakeVoice. Others see you as muted, deafened or on camera while your mic, sound and camera keep working. Ships switched off.
 - **Jump to Start:** ported from Yapfast's Jump to start, as a button by the chat header and the /jumptostart command.
 - **Edit Channels:** ported from TestCord's EditChannels. The new name shows only for you.
