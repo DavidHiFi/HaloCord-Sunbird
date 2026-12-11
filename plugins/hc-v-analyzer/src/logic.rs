@@ -246,7 +246,7 @@ pub fn grade_letter(letter: &str) -> Verdict {
    match letter.chars().next().map(|c| c.to_ascii_uppercase()) {
       Some('A' | 'B') => Verdict::Good,
       Some('C') => Verdict::Warn,
-      Some('D' | 'E' | 'F') => Verdict::Danger,
+      Some('D'..='F') => Verdict::Danger,
       _ => Verdict::Unknown,
    }
 }
