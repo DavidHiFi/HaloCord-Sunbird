@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Server Backup:** `/backupsave` keeps a copy of a server's roles and channels on this device, and `/backuprestore` rebuilds them in a server you manage. Restore only adds, it never deletes. Off at first.'''
+blurb   = '''**Server Backup:** Back up a server's roles and channels, and rebuild them later. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Notifications"
-blurb   = '''**Reply Ping Control:** decides whether replies to your messages ping you, with lists of people who always or never ping you.'''
+blurb   = '''**Reply Ping Control:** Choose whether replies to your messages ping you. Off at first.'''

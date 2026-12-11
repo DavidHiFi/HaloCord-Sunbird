@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Server Pruner:** `/prune`, or a right click on any server, walks through the servers you joined one at a time with your message counts, and you pick Keep or Leave. Asks again before each leave. Ships switched off.'''
+blurb   = '''**Server Pruner:** Goes through your servers one by one so you can pick which to leave. Off at first.'''

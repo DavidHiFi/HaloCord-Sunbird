@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Word Count:** shows how many words and characters a message has, in a small line under it, once it passes a length you set.'''
+blurb   = '''**Word Count:** Shows how many words a long message has. Off at first.'''

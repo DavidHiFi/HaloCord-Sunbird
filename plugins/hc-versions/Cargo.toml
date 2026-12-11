@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Versions:** `/versions` shows which Sunbird build and system you run, only to you, with an option to copy it for a bug report.'''
+blurb   = '''**Versions:** `/versions` shows which Sunbird version you run, for bug reports.'''

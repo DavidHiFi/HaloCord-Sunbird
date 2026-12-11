@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**User Notes:** notes on people with no 500-person limit, from their right-click menu or `/note`, `/notes` to search, `/importnotes` to copy Discord's own notes in. Off at first.'''
+blurb   = '''**User Notes:** Notes on people with no limit, searchable with `/notes`. Off at first.'''

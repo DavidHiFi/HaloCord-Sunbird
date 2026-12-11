@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Signature:** adds your signature under every message you send, with a button by the message box to turn it on and off, and `/signature`.'''
+blurb   = '''**Signature:** Adds your signature to the end of your messages. Off at first.'''

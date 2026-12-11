@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Silly Kitten:** turns what you send into cute kitten talk with faces like :3 and UwU, and `/kitten` switches it on and off. Links, mentions, emoji and code stay as they are. Ships switched off.'''
+blurb   = '''**Silly Kitten:** Turns your messages into cute kitten talk :3 Off at first.'''

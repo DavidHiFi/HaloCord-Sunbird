@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Word Bomb:** finds words for word-bomb games from a syllable, in English or French, and tracks the letters you still need. Off at first.'''
+blurb   = '''**Word Bomb:** Finds words for word bomb games. Off at first.'''

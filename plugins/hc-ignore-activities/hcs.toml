@@ -1,4 +1,4 @@
 # Read by `cargo hcs readme`. hc-ignore-activities is a script plugin, so it has no Cargo.toml.
 [hcs]
 section = "Account tools"
-blurb   = '''**Ignore Activities:** hides chosen games, streams, music and other activities from your status, by name or app id or by kind. Only what others see changes. A script plugin, set up in [plugins/hc-ignore-activities](plugins/hc-ignore-activities/README.md).'''
+blurb   = '''**Ignore Activities:** Hides the games, music and streams you pick from your status. [How to add it](plugins/hc-ignore-activities/README.md).'''

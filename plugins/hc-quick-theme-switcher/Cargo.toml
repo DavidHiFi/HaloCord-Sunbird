@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Look"
-blurb   = '''**Quick Theme Switcher:** steps through your themes with Ctrl+Shift and the arrow keys or `/theme` commands, from Sunbird's themes folder and theme links you list. Desktop only.'''
+blurb   = '''**Quick Theme Switcher:** Flick between your themes with a shortcut or `/theme`. Off at first.'''

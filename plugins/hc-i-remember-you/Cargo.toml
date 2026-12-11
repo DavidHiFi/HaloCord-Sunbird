@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**I Remember You:** keeps a list of the people you talk with, per server, so you still have their names and IDs if you lose a server. It saves server owners, members of servers you own, the people in your DMs, and anyone you reply to or mention. `/remembered` shows the list, with Copy all for a text copy.'''
+blurb   = '''**I Remember You:** Keeps a list of the people you talk to, so you still have their names if you lose a server.'''

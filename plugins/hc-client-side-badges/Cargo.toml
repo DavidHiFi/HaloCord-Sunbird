@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Client Side Badges:** shows the badges you pick on your own profile. Only you see them and nothing is sent to Discord. Ships switched off.'''
+blurb   = '''**Client Side Badges:** Shows badges you pick on your own profile. Only you can see them. Off at first.'''

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Search Utility:** search the web for a message's text or reverse-search its picture from the message menu, `/search` the web with your engine of choice, and `/urban` a word on Urban Dictionary. Ships switched off.'''
+blurb   = '''**Search Utility:** Search the web for a message, or reverse search its picture. Off at first.'''

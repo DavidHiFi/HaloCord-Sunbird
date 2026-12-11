@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Cancel Friend Request:** right-click someone you sent a friend request to and cancel it. Ships switched off.'''
+blurb   = '''**Cancel Friend Request:** Right-click someone to cancel a friend request you sent. Off at first.'''

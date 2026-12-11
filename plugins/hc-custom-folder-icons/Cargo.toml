@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Custom Folder Icons:** sets a custom picture on any server folder from the right-click menu of a server inside it.'''
+blurb   = '''**Custom Folder Icons:** Set your own picture on any server folder.'''

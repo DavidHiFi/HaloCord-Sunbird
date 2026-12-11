@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Self Destruct:** a button by the message box; while it is on, each message you send is deleted after the wait you set, with a countdown under it.'''
+blurb   = '''**Self Destruct:** A button that makes your messages delete themselves after a set time. Off at first.'''

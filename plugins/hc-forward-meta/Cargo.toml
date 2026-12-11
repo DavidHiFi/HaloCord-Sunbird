@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Forward Details:** shows under a forwarded message which channel and server it came from and when it was first sent, with a jump link.'''
+blurb   = '''**Forward Details:** Shows where a forwarded message came from and when it was first sent.'''

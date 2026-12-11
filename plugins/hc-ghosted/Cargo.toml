@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Ghosted:** a ghost counter at the top of the server list and a ghost beside the names of people whose DMs you have not answered, with a list to open or clear them.'''
+blurb   = '''**Ghosted:** Shows a ghost next to people whose DMs you haven't answered.'''

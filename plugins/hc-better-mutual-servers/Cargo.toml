@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Mutual Servers:** a person menu row that lists the servers you share with them, with when they joined and their highest roles.'''
+blurb   = '''**Mutual Servers:** Right-click someone to see the servers you share, with their join date and top roles.'''

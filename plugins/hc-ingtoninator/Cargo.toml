@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Account tools"
-blurb   = '''**Ingtoninator:** adds "ington" to one word of each message you send. A button by the message box and `/ingtoninator` turn it on or off, and a setting picks how often. Ships switched off.'''
+blurb   = '''**Ingtoninator:** Adds "ington" to a word in your messages. Off at first.'''

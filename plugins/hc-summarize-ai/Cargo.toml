@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Summarize AI:** `/summary` sums up a channel's recent chat with your own AI key, shown only to you. Off at first, with the key empty.'''
+blurb   = '''**Summarize AI:** `/summary` sums up a channel's recent chat with AI, using your own key. Off at first.'''

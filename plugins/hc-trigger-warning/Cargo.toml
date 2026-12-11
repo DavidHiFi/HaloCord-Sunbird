@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Trigger Warning:** puts files whose names hold words you list under a spoiler, and spoilers GIF links from sites you list. Both lists start empty.'''
+blurb   = '''**Trigger Warning:** Hides files and GIFs with words you pick behind a spoiler.'''
