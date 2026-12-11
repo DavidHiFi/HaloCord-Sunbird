@@ -104,44 +104,6 @@ enum Surfaces {
    Both,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
-enum Placement {
-   #[choice(value = "background", label = "Background")]
-   Background,
-   #[choice(value = "avatar", label = "Profile picture")]
-   Avatar,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
-enum Side {
-   #[choice(value = "right", label = "Right")]
-   Right,
-   #[choice(value = "left", label = "Left")]
-   Left,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, sunbird_sdk::Choice)]
-enum Spot {
-   #[choice(value = "top-left", label = "Top left")]
-   TopLeft,
-   #[choice(value = "top", label = "Top middle")]
-   Top,
-   #[choice(value = "top-right", label = "Top right")]
-   TopRight,
-   #[choice(value = "left", label = "Middle left")]
-   Left,
-   #[choice(value = "center", label = "Center")]
-   Center,
-   #[choice(value = "right", label = "Middle right")]
-   Right,
-   #[choice(value = "bottom-left", label = "Bottom left")]
-   BottomLeft,
-   #[choice(value = "bottom", label = "Bottom middle")]
-   Bottom,
-   #[choice(value = "bottom-right", label = "Bottom right")]
-   BottomRight,
-}
-
 #[derive(sunbird_sdk::Settings)]
 struct Options {
    #[setting(
@@ -196,12 +158,14 @@ struct Options {
    #[setting(
       key = "peakNumberUsers",
       title = "Whose meters show a number",
+      description = "Pick everyone, only you or only other people",
       default = Users::All
    )]
    number_users:  Users,
    #[setting(
       key = "peakNumberSurfaces",
       title = "Which sound shows a number",
+      description = "Pick voice, screen share sound or both",
       default = Surfaces::Both
    )]
    number_sounds: Surfaces,
@@ -226,41 +190,6 @@ struct Options {
       default = true
    )]
    channel:       bool,
-   #[setting(
-      key = "tileSurfaces",
-      title = "Call tiles: which tiles",
-      description = "Saved for call tiles. Sunbird cannot draw on call tiles yet, so this does nothing for now",
-      default = Surfaces::Both
-   )]
-   tile_sounds:   Surfaces,
-   #[setting(
-      key = "tilePlacement",
-      title = "Call tiles: placement",
-      description = "Saved for call tiles. Sunbird cannot draw on call tiles yet, so this does nothing for now",
-      default = Placement::Background
-   )]
-   tile_place:    Placement,
-   #[setting(
-      key = "tileMeterSide",
-      title = "Call tiles: side",
-      description = "Saved for call tiles. Sunbird cannot draw on call tiles yet, so this does nothing for now",
-      default = Side::Right
-   )]
-   tile_side:     Side,
-   #[setting(
-      key = "tileMeterPosition",
-      title = "Call tiles: position",
-      description = "Saved for call tiles. Sunbird cannot draw on call tiles yet, so this does nothing for now",
-      default = Spot::Right
-   )]
-   tile_spot:     Spot,
-   #[setting(
-      key = "tileMeterHeight",
-      title = "Call tiles: height (%)",
-      description = "Saved for call tiles. Sunbird cannot draw on call tiles yet, so this does nothing for now",
-      default = 50.0
-   )]
-   tile_height:   f64,
    #[setting(
       key = "showWhileDeafened",
       title = "Show while deafened",

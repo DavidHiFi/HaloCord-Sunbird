@@ -1,0 +1,1 @@
+- **Voice VU Meters (Kurtzon):** a live sound meter beside everyone in your voice call, on your channel's row and in a microphone panel above your account, with a button by mute and deafen to turn them on and off.
