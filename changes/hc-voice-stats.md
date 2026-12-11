@@ -1,1 +1,0 @@
-- **Voice Stats:** new plugin, ported from Equicord's VoiceStats.
