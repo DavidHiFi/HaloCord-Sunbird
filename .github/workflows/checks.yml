@@ -1,4 +1,4 @@
-# Runs the same checks CONTRIBUTING.md asks of every pull request:
+# cargo test, cargo clippy --all-targets, each plugin's logic tests and cargo hcs build.
 # cargo test, cargo clippy --all-targets and cargo hcs build.
 name: Checks
 
@@ -30,6 +30,23 @@ jobs:
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Every plugin has a README line
         run: cargo hcs readme --check
+      # Each plugin's logic.rs uses only std, so its tests run here on the host;
+      # the plugins workspace itself only builds for wasm.
+      - name: plugin logic tests
+        shell: bash
+        run: |
+          mkdir -p target/logic-tests
+          failed=""
+          for file in plugins/hc-*/src/logic.rs; do
+            name=$(basename "$(dirname "$(dirname "$file")")")
+            echo "::group::$name"
+            if ! { rustc --edition 2024 --test --crate-name "${name//-/_}" "$file" -o "target/logic-tests/$name" \
+                   && "target/logic-tests/$name" --quiet; }; then
+              failed="$failed $name"
+            fi
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "Failed:$failed"; exit 1; fi
 
   plugins:
     name: Build plugins

@@ -349,8 +349,11 @@ fn value(manifest: &str, key: &str) -> Option<String> {
    None
 }
 
-/// Each plugin folder's (section, line) for the README, and the folders that have none.
-fn blurbs(root: &Path) -> Result<(Vec<(String, String)>, Vec<String>)> {
+/// A plugin's (section, README line).
+type Blurb = (String, String);
+
+/// Each plugin folder's blurb for the README, and the folders that have none.
+fn blurbs(root: &Path) -> Result<(Vec<Blurb>, Vec<String>)> {
    let dir = root.join("plugins");
    let entries = fs::read_dir(&dir).map_err(|err| format!("{}: {err}", dir.display()))?;
    let (mut found, mut missing) = (Vec::new(), Vec::new());
@@ -371,7 +374,7 @@ fn blurbs(root: &Path) -> Result<(Vec<(String, String)>, Vec<String>)> {
 }
 
 /// The README's plugin list, grouped by section and sorted inside each one.
-fn feature_list(mut found: Vec<(String, String)>) -> String {
+fn feature_list(mut found: Vec<Blurb>) -> String {
    let rank = |section: &str| SECTIONS.iter().position(|known| *known == section).unwrap_or(SECTIONS.len());
    found.sort_by(|a, b| (rank(&a.0), &a.0, a.1.to_lowercase()).cmp(&(rank(&b.0), &b.0, b.1.to_lowercase())));
    let mut out = format!("{START}\n");
