@@ -14,4 +14,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Trivia AI:** a message row asks an AI service you choose, with your own key, and puts the answer in your chat bar, a reply or a note only you see.'''
+blurb   = '''**Trivia AI:** asks an AI of your choice about a message, with your own key. Off at first.'''
