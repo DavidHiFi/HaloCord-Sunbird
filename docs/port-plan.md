@@ -63,6 +63,7 @@ Message latency, send timestamps, favourite anything, new server settings, messa
 - Server Info (partial): a Server Info row on a server's menu opens a page with the server's facts, roles, features and pictures. Pictures open in the browser instead of Discord's image viewer, the guild header menu takes no plugin rows, and opening the owner's profile needs the navigate call (fork E).
 - Spotify Controls (partial): a player above the account panel with play, pause, skip, shuffle, repeat, volume, song, artist and album links, using the Spotify account linked to Discord. There is no hover-only mode, no seek bar to drag (fork change `new:panel-slider`), volume is a list, and changes made in the Spotify app show on the next Spotify event. Ships switched off because it controls your Spotify account.
 - Spotify Share Commands: `/track`, `/album` and `/artist` send what you are playing on Spotify. Ships switched off because it sends a message as you.
+- Status Presets (partial): saves custom statuses with their emoji and clear time, and sets one again from your own menu. The save button inside Discord's custom status dialog needs a dialog slot (fork change `new:status-dialog-slot`). Ships switched off because it changes your status.
 
 ## Cannot port (and why)
 
