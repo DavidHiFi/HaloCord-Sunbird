@@ -22,7 +22,6 @@ NoMaskedUrlPaste	needs-fork:H	Pasting a link while having text selected will not
 NotificationTitle	needs-fork:new:notification-text-hook	Makes desktop notifications more informative
 NoUnblockToJump	needs-fork:E	Allows you to jump to messages of blocked or ignored users and likely spammers without unb
 PinDMs	needs-fork:new:dm-list-order	Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pi
-RandomVoice	needs-fork:F	Adds a button near mute to join a random voice channel.
 ShowHiddenChannels	needs-fork:new:channel-list-inject	Shows hidden channels. Discord heavily limited this functionality. More info in the plugin
 ShowHiddenThings	needs-fork:K	Displays various hidden & moderator-only things regardless of permissions.
 ShowMessageEmbeds	needs-fork:new:embed-inject	Adds a context menu option to show embeds for links that don't have one
@@ -32,7 +31,6 @@ SortFriends	needs-fork:new:friends-list-order	Sorts friend requests by date of r
 USRBG	needs-fork:K	Displays user banners from USRBG, allowing anyone to get a banner without Nitro
 VoiceButtons	needs-fork:new:voice-user-row-slot	Quickly DM, mute, or deafen any user right from the voice-call panel.
 VoiceMessages	needs-fork:new:voice-message-record	Allows you to send voice messages like on mobile. To do so, right click the upload button 
-VoiceRejoin	needs-fork:F	Rejoins DM/Server call automatically when restarting Discord.
 VolumeBooster	needs-fork:J	Allows you to set the user and stream volume above the default maximum
 WhosWatching	needs-fork:new:stream-icon-hover-slot	Hover over the screenshare icon to view what users are watching your stream
 HaloCord: in-game overlay	needs-fork:new	Voice, quick actions and friends' activity widgets plus toasts over games
@@ -41,8 +39,6 @@ HaloCord: MochaCord theme (CSS)	needs-fork:new	Catppuccin Mocha recolour plus ro
 HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and screen share value in config.json
 AllConnectionsEnabled	needs-fork:new	Enables all connections
 AnimatedStatus	needs-fork:G	Cycle through status messages automatically
-AntiMoveDeco	needs-fork:F	Adds a button to prevent being moved or disconnected from a voice channel.
-Auto camera off	needs-fork:F	Turns your camera off when the server's owner, an admin or a moderator joins the voice cha
 BetterFormattingRedux	needs-fork:H	Adds a formatting toolbar to the chat bar with text styling options.
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
 BigFileUpload	needs-fork:I	Bypass Discord's upload limit by uploading to external file uploaders via drag-drop, paste
@@ -63,8 +59,6 @@ FakeIndicators	needs-fork:new	Placeholder plugin scaffold for fake indicators.
 FakePerm	needs-fork:S	Visually simulates moderation options in the right-click menu. No real action.
 FakeUserSwitcher	needs-fork:new	Visually impersonate any Discord user client-side. Advanced status, activities, bio, and v
 FakeVoiceStates	needs-fork:F	Allows you to have a fake deafen, mute, stream, and game and adds a context-menu option to
-FollowMajority	needs-fork:F	Automatically follows the crowd: when most of your voice channel moves somewhere else, you
-FollowUser	needs-fork:F	Adds a follow option in the user context menu to always be in the same VC as them
 Force Mono	needs-fork:A	forces mono audio on audio
 GifTransfer	needs-fork:new	Export and import all your favorite GIFs between accounts. Bypasses Discord's limit via pa
 HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles with full profile pictures.
@@ -77,7 +71,6 @@ NoSystemBadge	needs-fork:L	Disables the taskbar and system tray unread count bad
 PlatformEmulator	needs-fork:new	PlatformEmulator allows you to spoof your Discord platform (Windows, Linux, Android, iOS, 
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
 ServerProfilesToolbox	needs-fork:new	Adds a copy/paste/reset button to the server profiles editor
-SoloAudio	needs-fork:J	A button near mute/deafen to solo users/groups. Left-click opens a full control panel, Rig
 StaffTag	needs-fork:B	Show owner, administrator and moderator badges in voice channels, member lists, messages a
 StereoGuard	needs-fork:A	Locally silences anyone whose audio is not fully mono: slight panning, stereo width, panni
 StereoMode	needs-fork:A	A user-area button that switches your mic between stereo with no processing and your norma
