@@ -26,15 +26,12 @@ BigFileUploadEnhanced	needs-fork:I	Bypass Discord's upload limit by uploading fi
 ClickToUnmute	needs-fork:J	Click the mute icon next to a locally muted voice member to unmute them instantly, instead
 CrashHandlerEnhanced	not-needed:Sunbird already recovers from plugin crashes	Advanced crash handling with detailed logging, statistics, preventive measures, and intell
 deraculpanellayout	impossible:no source exists anywhere, nothing to port	(no description in source)
-DetectBlock	needs-fork:new	Detects users who have blocked you and warns when they appear in voice channels or group D
 DisableCompression	needs-fork:I	Disables the compression of attachments.
 Fake DMs	needs-fork:S	Adds messages that exist only on this computer, in any chat. A button in the chat's top ba
-FakeConnections	needs-fork:K	Add fake connections to your own profile, visible only to you. Supports custom display nam
 FakeDM	needs-fork:new	Injects fake local messages and calls into any channel or DM with persistence across clien
 FakeIndicators	not-needed:the original is only an empty placeholder	Placeholder plugin scaffold for fake indicators.
 FakePerm	needs-fork:S	Visually simulates moderation options in the right-click menu. No real action.
 FakeUserSwitcher	needs-fork:new	Visually impersonate any Discord user client-side. Advanced status, activities, bio, and v
-GifTransfer	needs-fork:new	Export and import all your favorite GIFs between accounts. Bypasses Discord's limit via pa
 HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles with full profile pictures.
 HaloOverlay	impossible:no overlay window API; a plugin cannot draw over other programs	In-game overlay: voice, quick actions, friends' activity and notices over windowed and bor
 MessageClickActions	needs-fork:M	Customize click actions on messages.
