@@ -252,6 +252,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Mutual Group DMs:** Shows the group chats you share with someone.
 - **Mutual Server Members:** Lists everyone who is in both of two servers you pick.
 - **Mutual Servers:** Right-click someone to see the servers you share, with their join date and top roles.
+- **No Onboarding:** Answers a server's welcome questions for you, so you get straight in. Off at first.
 - **Owner Crown:** Always shows the crown next to the server owner, even in big servers.
 - **People Info:** A Mod View page of what a server knows about a member. Off at first.
 - **Pin DMs:** Pin people's DMs: a pin after their name and `/pinned` to open them.
