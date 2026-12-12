@@ -1,1 +1,0 @@
-- **Advanced Permissions:** Now also lists what you can do in the channel on screen, at the top of Discord's permissions page.

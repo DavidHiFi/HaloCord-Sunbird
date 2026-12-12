@@ -273,7 +273,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 **People and servers**
 
 - **Account Panel Server Profile:** In a server, shows your nickname and picture there above your account row.
-- **Advanced Permissions:** A channel's permissions page opens in its advanced view, until you pick a view with its toggle. Off at first. Windows only.
+- **Advanced Permissions:** Opens a channel's permissions in the advanced view and lists what you can do there. *(off)*
 - **Better Joined Date:** Right-click someone to see the exact day and time they joined Discord.
 - **Blocked List:** A searchable list of everyone you blocked.
 - **Boost Counts:** Right-click a server to see who boosts it and how many times.
