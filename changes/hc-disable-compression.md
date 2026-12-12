@@ -1,0 +1,1 @@
+- **Disable Compression:** new plugin: `/sendraw` sends the files you pick exactly as they are, so Discord never shrinks or converts them. Off at first.

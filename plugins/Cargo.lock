@@ -539,6 +539,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-disable-compression"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-dm-read-receipt"
 version = "0.1.0"
 dependencies = [
