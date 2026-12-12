@@ -1245,7 +1245,7 @@ dependencies = [
 
 [[package]]
 name = "hc-mocha-look"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "hcs-logic",
  "sunbird-sdk",
@@ -1836,6 +1836,13 @@ name = "hc-status-while-active"
 version = "0.1.0"
 dependencies = [
  "hcs-logic",
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-stereo-mode"
+version = "0.1.0"
+dependencies = [
  "sunbird-sdk",
 ]
 

@@ -26,6 +26,5 @@ HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles w
 HaloOverlay	impossible:no overlay window API; a plugin cannot draw over other programs	In-game overlay: voice, quick actions, friends' activity and notices over windowed and bor
 PlatformEmulator	impossible:the fork refuses gateway Identify rewrites on purpose	PlatformEmulator allows you to spoof your Discord platform (Windows, Linux, Android, iOS, 
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
-StereoMode	needs-fork:A	A user-area button that switches your mic between stereo with no processing and your norma. hc-halo-engine has the stereo loader settings (Linux only); the user-area toggle button is missing (the User area row owns the button row)
 User area	needs-fork:new	How the card at the bottom of the channel list looks, and the buttons on it.
 
