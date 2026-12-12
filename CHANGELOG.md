@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Voice Quality Readout:** new plugin. A panel above the account row shows your call's ping, how many people are speaking and a bar of your mic level, each a setting, and it starts and stops with the call.
 - **Repository:** the plugins now install from Sunbird's Plugin Catalog: add `https://raw.githubusercontent.com/DavidHiFi/HaloCord-Sunbird/catalog/index.json` once with + Repository, and there are no more releases.
 - **Voice Fake Detector:** new plugin, off at first. It marks people in your voice channel who show as muted or deafened but keep talking, with a red label in the member list, a pop-up, and `/fakevoice` to list who is marked now. A mark needs several separate bursts of talk after a short grace, so a speaking light left on from before the mute never marks anyone, and it clears when they leave or really unmute. People you muted on your own device are never marked.
    - Left out: the fake camera check. Sunbird tells plugins only whether someone's camera icon is on, not whether any video is arriving (its sound levels cover voice and screen share sound only), so it cannot tell the two apart.
