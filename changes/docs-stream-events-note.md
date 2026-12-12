@@ -1,0 +1,1 @@
+- **Handoff notes:** the Sunbird upstream notes no longer say stream events are missing; Who's Watching uses them.
