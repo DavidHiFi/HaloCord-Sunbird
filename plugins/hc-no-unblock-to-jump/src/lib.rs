@@ -2,7 +2,6 @@ mod logic;
 
 use std::cell::RefCell;
 
-use exports::sunbird::plugin::commands_handler::Outcome;
 use logic::Target;
 use sunbird::plugin::{
    commands::{
@@ -12,6 +11,7 @@ use sunbird::plugin::{
       Invocation,
       OptionKind,
       OptionValue,
+      Outcome,
       declare_command,
    },
    entities::Message,
