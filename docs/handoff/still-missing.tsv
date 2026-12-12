@@ -41,7 +41,6 @@ GifTransfer	needs-fork:new	Export and import all your favorite GIFs between acco
 HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles with full profile pictures.
 HaloOverlay	needs-fork:new	In-game overlay: voice, quick actions, friends' activity and notices over windowed and bor
 MessageClickActions	needs-fork:M	Customize click actions on messages.
-NoOnboarding	needs-fork:new	Bypasses Discord's onboarding process for quicker server entry.
 NoSystemBadge	needs-fork:L	Disables the taskbar and system tray unread count badge.
 PlatformEmulator	needs-fork:new	PlatformEmulator allows you to spoof your Discord platform (Windows, Linux, Android, iOS, 
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
