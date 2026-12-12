@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Voice Messages:** new plugin (off at first) with `/voicemessage`, which sends a WAV file you pick as a Discord voice message, with its length and waveform worked out from the file. Missing from Vencord's VoiceMessages: recording from the microphone, the Send Voice Message entry on the upload button's menu, and Ogg or MP3 files.
 - **Handoff notes:** the Sunbird upstream notes no longer say stream events are missing; Who's Watching uses them.
 - **Who's Watching:** new plugin that shows who is watching your stream in a panel above your account, adds /watching, and tells you when someone starts watching.
 - **Sunbird pin:** the plugins now build against fork `d635853b`, which has the switches Always Trust, Fix Images Quality, Better GIF Load and Advanced Permissions turn on.

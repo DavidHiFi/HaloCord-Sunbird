@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (312)</b></summary>
+<summary><b>Every plugin (313)</b></summary>
 
 <br>
 
@@ -205,6 +205,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **VAnalyzer:** Checks the links and files in a message for scams. *(off)*
 - **Vaporwave Text:** `/vaporwave` writes your message in wide letters. *(off)*
 - **Vibe Check:** `/vibe` picks a random mood. *(off)*
+- **Voice Messages:** `/voicemessage` sends a WAV file you pick as a Discord voice message, with its length and waveform worked out from the file. *(off)*
 - **Webhook Send:** Post messages through a webhook link. *(off)*
 - **Wiki Lookup:** `/wiki` shows the Wikipedia summary for a topic. *(off)*
 - **Word Bomb:** Finds words for word bomb games. *(off)*

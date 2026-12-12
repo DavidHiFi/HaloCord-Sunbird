@@ -1,1 +1,0 @@
-- **Voice Messages:** new plugin (off at first) with `/voicemessage`, which sends a WAV file you pick as a Discord voice message, with its length and waveform worked out from the file. Missing from Vencord's VoiceMessages: recording from the microphone, the Send Voice Message entry on the upload button's menu, and Ogg or MP3 files.
