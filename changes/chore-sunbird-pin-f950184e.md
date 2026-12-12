@@ -1,0 +1,1 @@
+- **Sunbird pin:** the plugins now build against fork `f950184e`, which lets Volume Booster raise User Volume past 200%.
