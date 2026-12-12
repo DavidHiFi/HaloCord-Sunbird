@@ -3,7 +3,6 @@ AdvancedPermissions	needs-fork:new:settings-page-view-hook	Show advanced permiss
 BetterAudioPlayer	needs-fork:new:attachment-canvas-slot	Adds a spectrograph and oscilloscope visualizer to audio attachment players.
 BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right click
 ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles and the member list to see which members have them.
-FixImagesQuality	needs-fork:new:image-url-rewrite	Improves quality of images by loading them at their original resolution
 FullSearchContext	needs-fork:new:search-result-menu	Makes the message context menu in message search results have all options you'd expect
 ImageZoom	needs-fork:new:image-viewer-hook	Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel 
 NotificationTitle	needs-fork:new:notification-text-hook	Makes desktop notifications more informative
