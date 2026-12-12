@@ -2080,6 +2080,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-voice-fake-detector"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-voice-join-messages"
 version = "0.1.0"
 dependencies = [

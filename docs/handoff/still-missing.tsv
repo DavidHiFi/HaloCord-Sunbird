@@ -31,5 +31,4 @@ PlatformEmulator	impossible:the fork refuses gateway Identify rewrites on purpos
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
 StereoMode	needs-fork:A	A user-area button that switches your mic between stereo with no processing and your norma
 User area	needs-fork:new	How the card at the bottom of the channel list looks, and the buttons on it.
-VoiceFakeDetector	needs-fork:J	Flags people in your voice channel who fake their voice state with any client mod: shown a
 VoiceQualityReadout	needs-fork:A	(no description in source)
