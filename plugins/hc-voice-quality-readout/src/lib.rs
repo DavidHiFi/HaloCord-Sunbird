@@ -63,10 +63,8 @@ fn panel(ping: Option<u32>, speaking: usize, mine: f32, options: &Options) -> Pa
 fn draw(ping: Option<u32>, speaking: usize, mine: f32) {
     let options = Options::load();
     SHOWN.with_borrow(|shown| {
-        if let Some(shown) = shown
-            && let Err(err) = shown.panel.update(Some(&panel(ping, speaking, mine, &options)))
-        {
-            write(LogLevel::Info, &format!("hc-voice-quality-readout: could not draw: {}", err.name()));
+        if let Some(shown) = shown {
+            shown.panel.update(Some(&panel(ping, speaking, mine, &options)));
         }
     });
 }
