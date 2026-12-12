@@ -1,1 +1,0 @@
-- **Quest Completer:** one notice when quests are missing from the list, whether a running quest vanished or the list emptied, instead of two.
