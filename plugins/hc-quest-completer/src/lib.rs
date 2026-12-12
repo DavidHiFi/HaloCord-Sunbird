@@ -299,8 +299,6 @@ struct State {
    active:     BTreeSet<u64>,
    queue:      VecDeque<u64>,
    draining:   bool,
-   /// Whether the owner was told that quests are missing from the list.
-   warned:     bool,
    _hooks:     Vec<Interceptor>,
 }
 
@@ -532,21 +530,34 @@ fn warn_if_hidden(options: &Options, list: &[Value]) {
    }));
    let (warn, next) = logic::hidden_warning(&stored, now(), list.len(), &worrying);
    let _ = storage::set(&key, &next);
-   if warn {
-      log(
-         "the quest list went empty while recent quests were still open: another quest plugin's \
-          Hide setting may be hiding them from the completer",
+   let listed = list
+      .iter()
+      .filter_map(|quest| text(quest, &["id"]).and_then(|id| id.parse::<u64>().ok()))
+      .collect::<Vec<_>>();
+   let missing = logic::missing_ids(&load_ids("running"), &listed);
+   let told = format!("told:{me}");
+   let told_before = storage::get(&told).is_some_and(|value| value == "1");
+   if !warn && missing.is_empty() {
+      storage::delete(&told);
+      return;
+   }
+   if told_before {
+      return;
+   }
+   let _ = storage::set(&told, "1");
+   log(&format!(
+      "quests are missing from the list ({missing:?} running), maybe hidden by another quest \
+       plugin's Hide setting"
+   ));
+   if !options.mute {
+      notify(
+         "Quests look hidden",
+         Some(
+            "Some quests are missing from the list. If another quest plugin's Hide is on, set it \
+             to None so quests can be finished.",
+         ),
+         false,
       );
-      if !options.mute {
-         notify(
-            "Quests look hidden",
-            Some(
-               "The list emptied while quests were still open. If another quest plugin's Hide \
-                is on, set it to None so quests can be finished.",
-            ),
-            false,
-         );
-      }
    }
 }
 
@@ -867,24 +878,6 @@ async fn poll(round: u64) {
          first = false;
          let options = Options::load();
          let running = load_ids("running");
-         // Questify's Hide setting rewrites this same response, so a quest that
-         // was running can be missing from it. Say so once instead of quietly
-         // never finishing it.
-         let missing = !running.is_empty()
-            && running.iter().any(|id| {
-               !list.iter().any(|quest| {
-                  text(quest, &["id"]).and_then(|text| text.parse::<u64>().ok()) == Some(*id)
-               })
-            });
-         if missing && !STATE.with_borrow(|state| state.warned) {
-            STATE.with_borrow_mut(|state| state.warned = true);
-            log("a running quest is missing from the list, maybe hidden by Questify");
-            notify(
-               "Quest Completer is missing quests",
-               Some("Turn Hide off in Questify's settings"),
-               false,
-            );
-         }
          for quest in &list {
             let Some(id) = text(quest, &["id"]).and_then(|id| id.parse::<u64>().ok()) else {
                continue;

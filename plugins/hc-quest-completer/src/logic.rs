@@ -59,6 +59,15 @@ pub fn worrying(quests: impl IntoIterator<Item = (u64, bool)>) -> Vec<u64> {
       .collect()
 }
 
+/// Ids that were running but are not in the list just read.
+pub fn missing_ids(running: &[u64], listed: &[u64]) -> Vec<u64> {
+   running
+      .iter()
+      .copied()
+      .filter(|id| !listed.contains(id))
+      .collect()
+}
+
 /// The remembered list, as `when,id,id` in milliseconds.
 pub fn watch_text(now_ms: u64, ids: &[u64]) -> String {
    if ids.is_empty() {
@@ -415,6 +424,13 @@ mod tests {
       assert!(worrying([]).is_empty());
       assert_eq!(watch_ids(&watch_text(99, &[4, 5])), (99, vec![4, 5]));
       assert_eq!(watch_ids("junk"), (0, Vec::new()));
+   }
+
+   #[test]
+   fn a_running_quest_missing_from_the_list_is_named() {
+      assert_eq!(missing_ids(&[7, 8, 9], &[8]), vec![7, 9]);
+      assert!(missing_ids(&[7], &[7]).is_empty());
+      assert!(missing_ids(&[], &[7]).is_empty());
    }
 
    #[test]
