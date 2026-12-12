@@ -2085,6 +2085,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-voice-buttons"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-voice-channel-log"
 version = "0.1.0"
 dependencies = [
