@@ -149,6 +149,7 @@ Needs-fork rows from S to Z that Sunbird's script plugins can already do, as Jav
 Rows that waited on a fork hook, done once the hooks reached the fork's main.
 
 - Server Search (partial): a button at the top of the server list opens a search for your servers and the text, announcement and forum channels you can see, and opens the one you pick with the navigate call. Discord's own quick switcher cannot be opened from a plugin, so the search is the plugin's own: it finds no people, DMs or voice channels. A server opens on the channel you last had open there, or on a setting-chosen channel, and a shortcut can open the search.
+- Home Typing (switched off, `plugins/hc-home-typing`): while someone types to you in a DM or group DM, a button with typing dots sits right under Home in the server list, named for the typer or counting them when several type; it goes 10 seconds after their last typing or when their message arrives, and opens that DM. Phoenix has no spot to restyle the Home button itself, so it is a button under Home, not a new Home icon.
 
 ## Unlocked by the fork at 09630b2
 

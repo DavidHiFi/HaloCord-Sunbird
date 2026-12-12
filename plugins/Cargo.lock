@@ -1006,6 +1006,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-home-typing"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-hop-on"
 version = "0.1.0"
 dependencies = [
@@ -2091,6 +2098,13 @@ name = "hc-voice-join-messages"
 version = "0.1.0"
 dependencies = [
  "hcs-logic",
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-voice-quality-readout"
+version = "0.1.0"
+dependencies = [
  "sunbird-sdk",
 ]
 
