@@ -1,1 +1,0 @@
-- **Open In App, Performance and Caches, HaloBridge, Call Preferences, Voice guards:** the features that run Discord commands now turn on for any Sunbird build that grants the `commands-in-runtime` capability tweak (and `app-links` for Open In App's Discord row), checked once per start, instead of only on a version ending in `-halo`. Behaviour on a `-halo` build is unchanged.

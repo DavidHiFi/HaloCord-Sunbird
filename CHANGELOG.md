@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Open In App, Performance and Caches, HaloBridge, Call Preferences, Voice guards:** the features that run Discord commands now turn on for any Sunbird build that grants the `commands-in-runtime` capability tweak (and `app-links` for Open In App's Discord row), checked once per start, instead of only on a version ending in `-halo`. Behaviour on a `-halo` build is unchanged.
 - **Better Formatting:** the button menu now formats the selected text (bold, italic, underline, strikethrough, spoiler, code, quote, list and every letter style), can sit in the header bar, and the marks on send can be switched off.
 - **Character Counter:** new plugin that shows how long your message is beside the message box, turning the accent colour near the limit and red at it.
 - **No Masked URL Paste:** new plugin: pasting a link over selected text puts in the plain link instead of a hidden one.
