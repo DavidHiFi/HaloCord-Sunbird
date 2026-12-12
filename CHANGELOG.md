@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Sort Friends:** new plugin. `/friendrequests` lists your open friend requests, newest first, with dates. Off at first.
+- **In Role:** right-click a person in a server and pick Roles to see who else has one of their roles.
 - **Voice Messages:** `/voicemessage` now also sends Ogg and MP3 files.
 - **Advanced Permissions:** Now also lists what you can do in the channel on screen, at the top of Discord's permissions page.
 - **Voice Buttons:** new plugin (off at first) with `/voicebuttons`, which opens a box listing the people in your call with a button on each to open a DM and one to mute or unmute them for yourself. Missing from Equicord's VoiceButtons: the buttons on the voice panel itself, server mute and deafen, and its settings.

@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (314)</b></summary>
+<summary><b>Every plugin (315)</b></summary>
 
 <br>
 
@@ -297,7 +297,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **GitHub Repos:** Shows someone's public GitHub projects on their profile. *(off)*
 - **I Remember You:** Keeps a list of the people you talk to, so you still have their names if you lose a server.
 - **Implicit Relationships:** `/implicit` lists people you talk to a lot who aren't on your friends list.
-- **In Role:** See who has a role with `/inrole`.
+- **In Role:** See who has a role, with `/inrole` or from a person's right-click menu.
 - **Invite Defaults:** The invite dialog's first link never expires and has no use limit. *(off)*
 - **Leave All Groups:** Leaves all your group DMs at once, after asking first. *(off)*
 - **More User Tags:** Owner, Admin, Staff, Mod, VC Mod or Chat Mod after member names. *(off)*
@@ -324,6 +324,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **Show Hidden Things:** Paused invites in server tooltips, and a page of hidden and resource channels. *(off)*
 - **Show Song Name:** Shows the song people listen to in place of "Spotify" under their name.
 - **Song Spotlight:** Shows the songs people pick for their profile. *(off)*
+- **Sort Friends:** `/friendrequests` lists your open friend requests, newest first, with dates. *(off)*
 - **Staff Tag:** A crown after the names of a server's owner, admins and moderators.
 - **Streaks:** Shows a streak next to people you message every day. *(off)*
 - **Timezones:** Shows people's local time next to their messages and on their profile. *(off)*
