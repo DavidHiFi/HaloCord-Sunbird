@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Plain Folder Icon:** Skips folders with no servers in them, which stopped the client crashing on start with every plugin on.
+**Custom Folder Icons:** Only draws pictures on folders that still hold servers, and redraws once the folder list arrives.
+- **Message Click Actions:** new plugin. Double-click a message to reply to it, or your own to edit it, each a setting, with an optional key to hold.
+- **Click to Unmute:** new plugin. Right-click someone in a call for rows that mute or unmute them for yourself, each a setting, with your own words for the rows.
+- **No Unblock to Jump:** new plugin. `/jumpto` jumps to a message by its link or id, and a reply's menu jumps to the message it answers, without unblocking anyone.
+- **USRBG:** new plugin. A profile tab shows someone's USRBG banner, so anyone can have a banner without Nitro; the list is kept for a while and the picture's size is a setting.
+- **Fake DMs:** new plugin. `/fakedm` puts a message only you can see in any chat, from yourself or anyone you name.
+- **Fake Perm:** new plugin. Hide a message or someone's messages from your own screen and bring them back, from the right-click menu, with a count kept across a restart.
+- **No System Badge:** not a port: Discord's own "Enable Unread Message Badge" setting already turns the taskbar badge off, so its row is marked covered.
 - **Sunbird pin:** the plugins now build against fork `f950184e`, which lets Volume Booster raise User Volume past 200%.
 - **Volume Booster:** new plugin, off at first. The User Volume slider in a person's menu goes to 400% instead of 200%. Needs the Sunbird build with the volume boost switch; Stream Volume still stops at 200%.
 - **Detect Block:** new plugin that guesses who has blocked you and warns when they join your voice channel. Off at first.
