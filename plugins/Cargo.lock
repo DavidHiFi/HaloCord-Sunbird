@@ -2208,6 +2208,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-whos-watching"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-wiki-lookup"
 version = "0.1.0"
 dependencies = [
