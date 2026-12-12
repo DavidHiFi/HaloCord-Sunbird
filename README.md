@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (310)</b></summary>
+<summary><b>Every plugin (311)</b></summary>
 
 <br>
 
@@ -270,6 +270,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 **People and servers**
 
 - **Account Panel Server Profile:** In a server, shows your nickname and picture there above your account row.
+- **Advanced Permissions:** A channel's permissions page opens in its advanced view, until you pick a view with its toggle. Off at first. Windows only.
 - **Better Joined Date:** Right-click someone to see the exact day and time they joined Discord.
 - **Blocked List:** A searchable list of everyone you blocked.
 - **Boost Counts:** Right-click a server to see who boosts it and how many times.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Advanced Permissions:** new plugin that opens a channel's permissions page in its advanced view until you pick a view with its toggle (Windows).
 - **Sunbird pin:** moves to the fork's main at 53c7219, for the settings-page decoration place and settings-page-name.
 - **Quest Completer:** finishes achievement quests, leaves quests you list alone, pauses finishing or accepting, mutes its notices, can claim finished rewards, waits out Discord's rate limits, and warns when another quest plugin's Hide setting is hiding quests from it.
 - **Disable Compression:** new plugin: `/sendraw` sends the files you pick exactly as they are, so Discord never shrinks or converts them. Off at first.
