@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Voice Buttons:** new plugin (off at first) with `/voicebuttons`, which opens a box listing the people in your call with a button on each to open a DM and one to mute or unmute them for yourself. Missing from Equicord's VoiceButtons: the buttons on the voice panel itself, server mute and deafen, and its settings.
 - **Voice Messages:** new plugin (off at first) with `/voicemessage`, which sends a WAV file you pick as a Discord voice message, with its length and waveform worked out from the file. Missing from Vencord's VoiceMessages: recording from the microphone, the Send Voice Message entry on the upload button's menu, and Ogg or MP3 files.
 - **Handoff notes:** the Sunbird upstream notes no longer say stream events are missing; Who's Watching uses them.
 - **Who's Watching:** new plugin that shows who is watching your stream in a panel above your account, adds /watching, and tells you when someone starts watching.

@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (313)</b></summary>
+<summary><b>Every plugin (314)</b></summary>
 
 <br>
 
@@ -231,6 +231,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **Status While Active:** Changes your status while you're in voice and puts it back after. *(off)*
 - **Stereo Mode:** A button by your name that turns your mic's voice processing off and back on. *(off)*
 - **StreamEnhancer:** Your own picture as your Go Live preview, and a higher Go Live bit rate cap. Linux only. *(off)*
+- **Voice Buttons:** `/voicebuttons` lists the people in your call in a box, with a button on each to open a DM and one to mute them for yourself. *(off)*
 - **Voice Channel Log:** Keeps a list of who joined, left and moved in voice channels. *(off)*
 - **Voice Channel Search:** `/vcsearch` finds voice channels across all your servers.
 - **Voice Chat Utilities:** Mute, move or disconnect everyone in a voice channel at once. *(off)*
