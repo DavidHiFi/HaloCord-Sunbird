@@ -1,0 +1,1 @@
+- **Sunbird pin:** the plugins now build against fork `df168463`, which adds app links, multi-file picking, clipboard reads, drawn-message marks and send-as-account.
