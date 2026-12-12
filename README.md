@@ -4,7 +4,7 @@
 
 # HaloCord-Sunbird
 
-**HaloCord's plugins and the MochaCord look, made for Sunbird, the mod for Discord's new desktop app.**
+**Every HaloCord plugin Sunbird does not have, and better versions of the ones it does.**
 
 <h6>
   <a href="#install">Install</a>
@@ -13,7 +13,7 @@
   ·
   <a href="https://discord.gg/PETWgTfS9x">Discord</a>
   ·
-  <a href="https://github.com/DavidHiFi/HaloCord-Sunbird/releases">Releases</a>
+  <a href="https://github.com/DavidHiFi/HaloCord-Sunbird">Source</a>
 </h6>
 
 <img src="https://raw.githubusercontent.com/DavidHiFi/.github/main/assets/mocha-bar.svg" width="100%" height="6" alt="">
@@ -28,22 +28,25 @@
 
 <br><br>
 
-<p>Hundreds of small plugins for Discord's new desktop app, each one with its own settings. Anything that acts as you starts switched off.</p>
+<p>Every HaloCord plugin Sunbird does not have, and better versions of the ones it does, in one plugin repository. Add it once and its plugins show up in Sunbird's own catalog, ready to install and update.</p>
 
-<a href="#install"><img src="https://img.shields.io/badge/in%20development-read%20the%20install%20guide-f9e2af?style=for-the-badge&colorA=313244" alt="In development: read the install guide" height="40"></a>
+<a href="#install"><img src="https://img.shields.io/badge/install-add%20the%20repository-a6e3a1?style=for-the-badge&colorA=313244&logo=github&logoColor=cdd6f4" alt="Install: add the repository" height="40"></a>
 <a href="https://discord.gg/PETWgTfS9x"><img src="https://img.shields.io/badge/join%20the%20discord-Davey%20Jones'%20Locker-b4befe?style=for-the-badge&colorA=313244&logo=discord&logoColor=cdd6f4" alt="Join the Discord server" height="40"></a>
 
 </div>
 
 ## Install
 
-There's no download yet, so for now you build the plugins yourself.
+1. In Sunbird, open **User Settings > Sunbird Settings > Plugins**, then the **Plugin Catalog** tab.
+2. Press **+ Repository** and paste this link:
 
-1. Install [Sunbird](https://sunbird.tools) and sign in to Discord with it.
-2. Install [Rust](https://rustup.rs).
-3. Download this project and run `cargo hcs build` in its folder.
-4. Run `cargo hcs install`. The plugins load the next time Sunbird starts.
-5. Turn plugins on and change their settings in **User Settings > Sunbird Settings > Plugins**.
+   ```
+   https://raw.githubusercontent.com/DavidHiFi/HaloCord-Sunbird/catalog/index.json
+   ```
+
+3. Install any plugin from the catalog and turn it on in Sunbird Settings.
+
+Adding the repository once is all it takes. New plugins and updates come from the same link, so there is nothing to download and no release to keep up with.
 
 ## Features
 
@@ -423,6 +426,7 @@ cargo hcs build            # every plugin, packed into dist/
 cargo hcs build --dev      # keeps panic messages, for debugging
 cargo hcs build hc-mocha-look
 cargo hcs install          # load or copy into Sunbird
+cargo hcs index            # writes the catalog index.json for dist/
 cargo hcs status           # is Sunbird's developer shell up?
 cargo test                 # the shared plugin logic
 ```

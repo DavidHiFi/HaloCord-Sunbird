@@ -6,6 +6,8 @@ Each one is rewritten as a small Rust plugin against Sunbird's plugin interface.
 
 ## How a Sunbird plugin works on Windows
 
+- Users install them from Sunbird's Plugin Catalog: the repository index on this repo's `catalog` branch is added once with + Repository. There are no releases; `cargo hcs install` is only for checking a build on your own machine.
+
 - A plugin is a Rust crate built for `wasm32-unknown-unknown` with the `sunbird-sdk` crate (toolchain `nightly-2026-11-20`, `build-std`, size-optimised).
 - Sunbird's `plugin-pack` tool runs binaryen's `wasm-opt`, wraps the module as a component and writes `<name>.wasm`.
 - Sunbird loads `<name>.wasm` from its plugin folder (`%LOCALAPPDATA%\DiscordPhoenix\sunbird\plugins` on Windows) at start, and the local debug shell takes a new copy live with `PUT http://127.0.0.1:4242/plugins/<name>` (header `X-Sunbird-Token` from `debug-shell-token`). No clicks needed.
