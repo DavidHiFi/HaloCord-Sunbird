@@ -1,0 +1,1 @@
+- **Volume Booster:** new plugin, off at first. The User Volume slider in a person's menu goes to 400% instead of 200%. Needs the Sunbird build with the volume boost switch; Stream Volume still stops at 200%.
