@@ -35,7 +35,7 @@ On Linux the same steps work with the default `stable` toolchain. Sunbird's fold
 |---|---|
 | `cargo hcs build` | Builds every plugin into `dist/`. Add `--dev` to keep panic messages, or plugin names to build only those. |
 | `cargo hcs install` | Loads the built plugins into Sunbird, or copies them in for its next start. |
-| `cargo hcs index` | Writes `dist/index.json`, the repository index Sunbird's catalog reads, with a hash per plugin. |
+| `cargo hcs index` | Writes `dist/index.json`, the repository index Sunbird's catalog reads, with a hash per plugin. Name plugins to write a sample of just those. |
 | `cargo hcs status` | Says whether Sunbird's developer shell is up. |
 | `cargo hcs list` | Names the plugins the build will make. |
 | `cargo test` | Tests the shared logic and the build tool. |

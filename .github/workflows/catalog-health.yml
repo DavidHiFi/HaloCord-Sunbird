@@ -48,6 +48,14 @@ jobs:
           if [ "$latest" != "$current" ]; then
             echo "moved=yes" >> "$GITHUB_OUTPUT"
             sed -i "s/$current/$latest/g" plugins/Cargo.toml crates/hcs/src/main.rs
+            # The pinned nightly must match Sunbird's at that commit, or the
+            # build fails for a toolchain reason instead of a plugin one.
+            if curl -fsSL "https://raw.githubusercontent.com/DavidHiFi/sunbird/$latest/plugins/rust-toolchain.toml" -o plugins/rust-toolchain.toml.new; then
+              mv plugins/rust-toolchain.toml.new plugins/rust-toolchain.toml
+              (cd plugins && rustup toolchain install)
+            else
+              rm -f plugins/rust-toolchain.toml.new
+            fi
             rm -rf .tools
           else
             echo "moved=no" >> "$GITHUB_OUTPUT"
