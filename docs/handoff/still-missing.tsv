@@ -11,22 +11,22 @@ VoiceButtons	needs-fork:new:voice-user-row-slot	Quickly DM, mute, or deafen any 
 VoiceMessages	needs-fork:new:voice-message-record	Allows you to send voice messages like on mobile. To do so, right click the upload button 
 WhosWatching	needs-fork:new:stream-icon-hover-slot	Hover over the screenshare icon to view what users are watching your stream
 HaloCord: in-game overlay	impossible:no overlay window API; a plugin cannot draw over other programs	Voice, quick actions and friends' activity widgets plus toasts over games
-HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and third mics and extra speakers with gain
+HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and third mics and extra speakers with gain. hc-halo-engine already has the 16-band EQ, reverb and output boost/pan (Linux only); the second and third mics, extra speakers with gain and Windows support are missing
 HaloCord: MochaCord theme (CSS)	needs-fork:new	Colours done in hc-mocha-look (every Mana colour, button and row states). Still missing, each a layout hook: panels split apart with gaps, the chat bar lined up with the user panel, round avatars, per-part corners
-HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and screen share value in config.json
+HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and screen share value in config.json. hc-halo-engine covers only the EQ, reverb, bit rate and pan (Linux); second and third mics and speakers, spatial audio, VST chains, the limiter, video and screen share values are missing
 AllConnectionsEnabled	needs-fork:new	Enables all connections
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
-BigFileUploadEnhanced	needs-fork:I	Bypass Discord's upload limit by uploading files to a third-party host and sending the lin
+BigFileUploadEnhanced	needs-fork:I	Bypass Discord's upload limit by uploading files to a third-party host and sending the lin. hc-halo-big-upload covers Catbox and Litterbox with a confirm; GoFile, a custom host, image previews and video embeds are missing
 CrashHandlerEnhanced	not-needed:Sunbird already recovers from plugin crashes	Advanced crash handling with detailed logging, statistics, preventive measures, and intell
 deraculpanellayout	impossible:no source exists anywhere, nothing to port	(no description in source)
-DisableCompression	needs-fork:I	Disables the compression of attachments.
+DisableCompression	needs-fork:I	Disables the compression of attachments. Nothing covers it yet: no plugin touches upload compression
 FakeDM	needs-fork:new	Injects fake local messages and calls into any channel or DM with persistence across clien
 FakeIndicators	not-needed:the original is only an empty placeholder	Placeholder plugin scaffold for fake indicators.
 FakeUserSwitcher	needs-fork:new	Visually impersonate any Discord user client-side. Advanced status, activities, bio, and v
-HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles with full profile pictures.
+HaloCalls	needs-fork:A	Rejoins your call after a restart and fills voice tiles with full profile pictures. hc-voice-rejoin covers rejoining; the voice tile pictures (banners, glow, rounding) are missing
 HaloOverlay	impossible:no overlay window API; a plugin cannot draw over other programs	In-game overlay: voice, quick actions, friends' activity and notices over windowed and bor
 PlatformEmulator	impossible:the fork refuses gateway Identify rewrites on purpose	PlatformEmulator allows you to spoof your Discord platform (Windows, Linux, Android, iOS, 
 RoundedVCPFP	needs-fork:new	Fork of FullVCPFP: fills the vc tile with the full-size avatar, with lightly rounded corne
-StereoMode	needs-fork:A	A user-area button that switches your mic between stereo with no processing and your norma
+StereoMode	needs-fork:A	A user-area button that switches your mic between stereo with no processing and your norma. hc-halo-engine has the stereo loader settings (Linux only); the user-area toggle button is missing (the User area row owns the button row)
 User area	needs-fork:new	How the card at the bottom of the channel list looks, and the buttons on it.
 
