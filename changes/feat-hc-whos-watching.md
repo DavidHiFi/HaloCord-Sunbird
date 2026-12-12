@@ -1,1 +1,0 @@
-- **Who's Watching:** new plugin that shows who is watching your stream in a panel above your account, adds /watching, and tells you when someone starts watching.
