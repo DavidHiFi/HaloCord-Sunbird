@@ -247,6 +247,8 @@ struct State {
    active:     BTreeSet<u64>,
    queue:      VecDeque<u64>,
    draining:   bool,
+   /// Whether the owner was told that quests are missing from the list.
+   warned:     bool,
    _hooks:     Vec<Interceptor>,
 }
 
@@ -696,6 +698,24 @@ async fn poll(round: u64) {
          first = false;
          let options = Options::load();
          let running = load_ids("running");
+         // Questify's Hide setting rewrites this same response, so a quest that
+         // was running can be missing from it. Say so once instead of quietly
+         // never finishing it.
+         let missing = !running.is_empty()
+            && running.iter().any(|id| {
+               !list.iter().any(|quest| {
+                  text(quest, &["id"]).and_then(|text| text.parse::<u64>().ok()) == Some(*id)
+               })
+            });
+         if missing && !STATE.with_borrow(|state| state.warned) {
+            STATE.with_borrow_mut(|state| state.warned = true);
+            log("a running quest is missing from the list, maybe hidden by Questify");
+            notify(
+               "Quest Completer is missing quests",
+               Some("Turn Hide off in Questify's settings"),
+               false,
+            );
+         }
          for quest in &list {
             let Some(id) = text(quest, &["id"]).and_then(|id| id.parse::<u64>().ok()) else {
                continue;
