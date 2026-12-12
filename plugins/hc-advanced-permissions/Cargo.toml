@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "People and servers"
-blurb   = '''**Advanced Permissions:** A channel's permissions page opens in its advanced view, until you pick a view with its toggle. Off at first. Windows only.'''
+blurb   = '''**Advanced Permissions:** Opens a channel's permissions in the advanced view and lists what you can do there. Off at first.'''
