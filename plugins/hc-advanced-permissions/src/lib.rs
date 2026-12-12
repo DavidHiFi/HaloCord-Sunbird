@@ -12,6 +12,10 @@ use sunbird::plugin::{
       Cell,
       sql,
    },
+   tweaks::{
+      Held,
+      take,
+   },
    types::Place,
    ui::{
       Decorator,
@@ -23,6 +27,10 @@ use sunbird::plugin::{
    },
 };
 use sunbird_sdk::Decoration;
+
+/// Sunbird's switch that opens the permissions page in its advanced view,
+/// spelled out so this builds against an SDK that does not list it yet.
+const ADVANCED_VIEW: &str = "advanced-permissions";
 
 #[derive(sunbird_sdk::Settings)]
 struct Options {
@@ -65,6 +73,8 @@ struct State {
 
 thread_local! {
    static STATE: RefCell<State> = RefCell::new(State::default());
+   /// Sunbird's switch that opens the page in its advanced view, while it has it.
+   static ADVANCED: RefCell<Option<Held>> = const { RefCell::new(None) };
 }
 
 /// A snowflake key in the cache, zero padded to 20 digits.
@@ -256,6 +266,11 @@ struct AdvancedPermissions;
 )]
 impl Plugin for AdvancedPermissions {
    async fn init() -> Result<(), String> {
+      // The page opens in its advanced view by default; a build without the
+      // switch keeps its own default.
+      if let Ok(held) = take(ADVANCED_VIEW) {
+         ADVANCED.with_borrow_mut(|slot| *slot = Some(held));
+      }
       let decorator = decorate(DRAW, Decoration::SettingsPage.name(), 0)
          .map_err(|err| format!("settings-page: {}", err.name()))?;
       STATE.with_borrow_mut(|state| state.decorator = Some(decorator));

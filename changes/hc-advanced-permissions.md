@@ -1,1 +1,1 @@
-- **Advanced Permissions:** Your permissions in the channel on screen, listed at the top of Discord's permissions settings page.
+- **Advanced Permissions:** Your permissions in the channel on screen, listed at the top of Discord's permissions settings page, which opens in its advanced view by default.
