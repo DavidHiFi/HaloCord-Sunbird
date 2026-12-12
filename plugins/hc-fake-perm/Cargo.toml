@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Chat"
-blurb   = '''**Fake Perm:** Hides a message or a person on your screen only, as if you had the power to, and it stays hidden after a restart.'''
+blurb   = '''**Fake Perm:** Hides a message or a person on your screen only, and keeps it hidden after a restart.'''

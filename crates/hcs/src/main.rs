@@ -342,7 +342,9 @@ fn status() -> Result {
 
 /// The README sections, in order. A plugin may name a new one; it goes after these.
 const SECTIONS: &[&str] = &["Copy things", "Chat", "Voice", "Notifications", "People and servers", "Privacy", "Account tools", "Look", "Stream Deck"];
-const ACCOUNT_NOTE: &str = "These do things on your account, so most start off. Turn them on in Sunbird Settings.";
+const ACCOUNT_NOTE: &str = "These act as you on your account.";
+const LEGEND: &str = "One line each. *(off)* means it starts switched off: turn it on in **User Settings > Sunbird Settings > Plugins**.";
+const OFF: &str = "Off at first.";
 const START: &str = "<!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->";
 const END: &str = "<!-- plugins:end -->";
 
@@ -388,23 +390,46 @@ fn blurbs(root: &Path) -> Result<(Vec<Blurb>, Vec<String>)> {
    Ok((found, missing))
 }
 
-/// The README's plugin list, grouped by section and sorted inside each one.
+/// One plugin's README line: a capital after the name, and a trailing "Off at first." shortened to *(off)*.
+fn short_line(blurb: &str) -> String {
+   let blurb = blurb.trim();
+   let (text, off) = match blurb.strip_suffix(OFF) {
+      Some(rest) => (rest.trim_end(), true),
+      None => (blurb, false),
+   };
+   let mut line = text.to_owned();
+   if let Some(at) = line.find(":** ").map(|at| at + 4)
+      && let Some(first) = line[at..].chars().next()
+      && first.is_ascii_lowercase()
+   {
+      line.replace_range(at..at + 1, &first.to_ascii_uppercase().to_string());
+   }
+   if off {
+      line.push_str(" *(off)*");
+   }
+   line
+}
+
+/// The README's plugin list, folded into one details block, grouped by section and sorted inside each one.
 fn feature_list(mut found: Vec<Blurb>) -> String {
    let rank = |section: &str| SECTIONS.iter().position(|known| *known == section).unwrap_or(SECTIONS.len());
    found.sort_by(|a, b| (rank(&a.0), &a.0, a.1.to_lowercase()).cmp(&(rank(&b.0), &b.0, b.1.to_lowercase())));
-   let mut out = format!("{START}\n");
+   let mut out = format!(
+      "{START}\n\n<details>\n<summary><b>Every plugin ({})</b></summary>\n\n<br>\n\n{LEGEND}\n",
+      found.len()
+   );
    let mut current = None;
    for (section, blurb) in &found {
       if current != Some(section) {
-         out.push_str(&format!("\n### {section}\n\n"));
+         out.push_str(&format!("\n**{section}**\n\n"));
          if section == "Account tools" {
             out.push_str(&format!("{ACCOUNT_NOTE}\n\n"));
          }
          current = Some(section);
       }
-      out.push_str(&format!("- {blurb}\n"));
+      out.push_str(&format!("- {}\n", short_line(blurb)));
    }
-   out.push_str(&format!("\n{END}"));
+   out.push_str(&format!("\n</details>\n\n{END}"));
    out
 }
 
@@ -412,7 +437,7 @@ fn readme(root: &Path, check: bool) -> Result {
    let (found, missing) = blurbs(root)?;
    if !missing.is_empty() {
       return Err(format!(
-         "no [package.metadata.hcs] section and blurb in: {} (see CONTRIBUTING.md)",
+         "no [package.metadata.hcs] section and blurb in: {} (see AGENTS.md)",
          missing.join(", ")
       ));
    }
@@ -467,6 +492,7 @@ mod tests {
    use super::{
       feature_list,
       list,
+      short_line,
       value,
    };
 
@@ -506,9 +532,17 @@ mod tests {
          ("Chat".into(), "**B:** b".into()),
          ("Chat".into(), "**a:** a".into()),
       ]);
-      let chat = list.find("### Chat").unwrap();
-      let look = list.find("### Look").unwrap();
+      let chat = list.find("**Chat**").unwrap();
+      let look = list.find("**Look**").unwrap();
       assert!(chat < look);
       assert!(list.find("**a:**").unwrap() < list.find("**B:**").unwrap());
+      assert!(list.contains("<summary><b>Every plugin (3)</b></summary>"));
+      assert!(list.find("<details>").unwrap() < chat && list.rfind("</details>").unwrap() > look);
+   }
+
+   #[test]
+   fn shortens_each_line() {
+      assert_eq!(short_line("**A:** does a thing. Off at first."), "**A:** Does a thing. *(off)*");
+      assert_eq!(short_line("**B:** `/b` does b."), "**B:** `/b` does b.");
    }
 }
