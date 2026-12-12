@@ -1,0 +1,2406 @@
+[
+   {
+      "name": "hc-abbreviation",
+      "description": "Writes out short forms like brb and idk in full when you send. You can add your own. Off at first.",
+      "format": "wasm",
+      "url": "hc-abbreviation.wasm",
+      "sha256": "3bee3c234358aeb21349017246922e57fdcc0d6a7e8daa9a451e67b5b0997aa0"
+   },
+   {
+      "name": "hc-advanced-permissions",
+      "description": "Opens a channel's permissions in the advanced view and lists what you can do there. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-advanced-permissions.wasm",
+      "sha256": "9e2fea94a909deca7514d9aafb13a4b2f6c2f5ee4c25bc4ca6e8d3741c48231e"
+   },
+   {
+      "name": "hc-always-trust",
+      "description": "Opens links without the \"Leaving Discord\" popup and the suspicious file popup. Off at first. Windows only.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-always-trust.wasm",
+      "sha256": "c5b6fbbb39879fb0832802179528d2f1a17ef0d75246100be188453aa96ce2af"
+   },
+   {
+      "name": "hc-animated-status",
+      "description": "Cycles your custom status through a list of lines you write, one every so many seconds. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-animated-status.wasm",
+      "sha256": "020c849909f425ae2d918bc1033f0e1571456a059b8e7a5018d362671634e191"
+   },
+   {
+      "name": "hc-anti-move",
+      "description": "Takes you back when someone else moves you or kicks you out of voice. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-anti-move.wasm",
+      "sha256": "9c52cc85556ccf26573192183b208f7be6e56dbde1d8de0baf82b2990a2a69d7"
+   },
+   {
+      "name": "hc-antilog-premium",
+      "description": "Swaps a message for harmless text before deleting it, so loggers keep nothing. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-antilog-premium.wasm",
+      "sha256": "4860a1193f2eb5639c72f79390a2d35692512f8326b268a844bcd4a7579c7457"
+   },
+   {
+      "name": "hc-at-someone",
+      "description": "Typing @someone mentions a random person in the channel. Off at first.",
+      "format": "wasm",
+      "url": "hc-at-someone.wasm",
+      "sha256": "85605741b205fcfa0375d0d233d05154dde1cf11f3cc48c3c450015a9ef6f91e"
+   },
+   {
+      "name": "hc-auto-theme-switcher",
+      "description": "Switches between your light and dark theme by the time of day.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-auto-theme-switcher.wasm",
+      "sha256": "b85345a877a2e7dd4b2dcafa2c802627c1d5aaa148f370eb33e438434ed71058"
+   },
+   {
+      "name": "hc-auto-vaporwave",
+      "description": "Sends every message in wide letters. Off at first.",
+      "format": "wasm",
+      "url": "hc-auto-vaporwave.wasm",
+      "sha256": "4ab2d04dd289f3af904af3daf04caac5232549362bdeb559b117bca90463c2e9"
+   },
+   {
+      "name": "hc-auto-zipper",
+      "description": "`/zip` packs files you pick into one zip and sends it to the chat. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-auto-zipper.wasm",
+      "sha256": "df38e329fa4d17d7399ba85a159672b11d6ed12dddbf64c76e3af98d67990b27"
+   },
+   {
+      "name": "hc-avatar-grabber",
+      "description": "`/avatar` gives you the full-size picture of anyone's avatar.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-avatar-grabber.wasm",
+      "sha256": "f768d3c516b331679e9bf422e5c78c39c24216e6e02a456a30df6dd317e5c266"
+   },
+   {
+      "name": "hc-better-blocked-users",
+      "description": "A searchable list of everyone you blocked.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-better-blocked-users.wasm",
+      "sha256": "7e485bd31cd0e13d9c7328b211292ae9fc6a3666cdde808335a5e3d7fd48b210"
+   },
+   {
+      "name": "hc-better-formatting",
+      "description": "Wrap text in marks like `^^small^^`, or style selected text from a button menu.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-better-formatting.wasm",
+      "sha256": "3e4c1feeb8d9ba3402c53da4fe39c60a0c416a68690baff1a78650d3ffe1a6ce"
+   },
+   {
+      "name": "hc-better-gif-load",
+      "description": "The GIF picker loads smaller GIFs, so it uses less data and memory. Pick how small in its settings. Off at first. Windows only.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-better-gif-load.wasm",
+      "sha256": "79fcc4669efdf7ed05fd9130f5599684b794ec94a3e79d2450476b5e12f441cf"
+   },
+   {
+      "name": "hc-better-invites",
+      "description": "Shows who sent an invite and when it runs out, and lets you peek at the server first. Off at first.",
+      "format": "wasm",
+      "url": "hc-better-invites.wasm",
+      "sha256": "5de8cf022034e7092fac058fc60324419178a65f69630d3e5a1b7ce9f38ae28a"
+   },
+   {
+      "name": "hc-better-joined-date",
+      "description": "Right-click someone to see the exact day and time they joined Discord.",
+      "format": "wasm",
+      "url": "hc-better-joined-date.wasm",
+      "sha256": "9633732eb3c7159f0cbbf52fdda1d9a49d07ce20ce69787b5ce740e66ba6363b"
+   },
+   {
+      "name": "hc-better-mutual-servers",
+      "description": "Right-click someone to see the servers you share, with their join date and top roles.",
+      "format": "wasm",
+      "url": "hc-better-mutual-servers.wasm",
+      "sha256": "a9cc6946b618eb6f8f64e4e7b0467fc13c6ca2a4c421dcc517f76799953a8058"
+   },
+   {
+      "name": "hc-better-plus-reacts",
+      "description": "Type `+:emoji:` to react to the last message. More plus signs go further back. Off at first.",
+      "format": "wasm",
+      "url": "hc-better-plus-reacts.wasm",
+      "sha256": "89f2adbe325ddfa683a6693cfec05ad11d00c1b81f295f66b3b9bd8eca6f3d93"
+   },
+   {
+      "name": "hc-better-poll-details",
+      "description": "Shows the votes on each poll answer before you vote.",
+      "format": "wasm",
+      "url": "hc-better-poll-details.wasm",
+      "sha256": "322a520021376e735072608f098d68d844d1d92dff52a7b90825abed09ce3ebe"
+   },
+   {
+      "name": "hc-better-time-mention",
+      "description": "`/time` turns things like \"in 2 hours\" or \"3pm Berlin\" into a timestamp everyone sees in their own time.",
+      "format": "wasm",
+      "url": "hc-better-time-mention.wasm",
+      "sha256": "fc8937d354f4a8fc2f55420902e3999917f268473978457240881c54a45909cf"
+   },
+   {
+      "name": "hc-better-user-tools",
+      "description": "Adds mic test and go quiet buttons beside your mute and deafen buttons. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-better-user-tools.wasm",
+      "sha256": "ec0d5254f1cc6bfa6e5627a309aac47fa2f7926893d1b685acb79900678ef910"
+   },
+   {
+      "name": "hc-bookmarks",
+      "description": "Save messages privately with no 50-pin limit, and find them again with `/bookmarks`.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-bookmarks.wasm",
+      "sha256": "e18c8d3fc93514206c265a9baf630dbb133feafee5a7313feb1d4123c0ce0222"
+   },
+   {
+      "name": "hc-boost-counts",
+      "description": "Right-click a server to see who boosts it and how many times.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-boost-counts.wasm",
+      "sha256": "7e1caecb1576881b22e69b703c24db5b4a9b4ba061192502ab65b93f8a10718a"
+   },
+   {
+      "name": "hc-break-reminder",
+      "description": "Reminds you to take a break after a while on Discord.",
+      "format": "wasm",
+      "url": "hc-break-reminder.wasm",
+      "sha256": "15a7d1ca74b4050dd08ef3987b3befe8e0ea79bfc6c5323edd92fc8c1f74b785"
+   },
+   {
+      "name": "hc-bring-them-along",
+      "description": "When you join a voice channel, moves the friends you pick in with you. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-bring-them-along.wasm",
+      "sha256": "6691a0055282015b7427b3cd0d9dd3d8aa0a8d2c44b262acffd080e484237a40"
+   },
+   {
+      "name": "hc-bulk-friend-remove",
+      "description": "Tick friends from a list and remove them all at once. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-bulk-friend-remove.wasm",
+      "sha256": "371cb6d945dcfcccf7097f542aba64ab3c117ddee567c6dda7cdcc9169d6e842"
+   },
+   {
+      "name": "hc-bypass-pin-prompt",
+      "description": "Pin and unpin messages without the \"are you sure\" box. Off at first.",
+      "format": "wasm",
+      "url": "hc-bypass-pin-prompt.wasm",
+      "sha256": "772b3f0aa308419be0c1f892193d0bc30e3f81dca1af68f1a5121736045dc4a5"
+   },
+   {
+      "name": "hc-bypass-status",
+      "description": "Lets chosen people, channels and servers still reach you while you're on Do Not Disturb.",
+      "format": "wasm",
+      "url": "hc-bypass-status.wasm",
+      "sha256": "7d5164f1887d60a66458a28323c17b569b2c13d98de16b2dadd68aaa5c1388c4"
+   },
+   {
+      "name": "hc-calendar",
+      "description": "A monthly calendar with notes and reminders for each day.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-calendar.wasm",
+      "sha256": "e60ef16dd9654650012f9d13294feaff23c7faad6c4967259b634887fa730a26"
+   },
+   {
+      "name": "hc-cancel-friend-request",
+      "description": "Right-click someone to cancel a friend request you sent. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-cancel-friend-request.wasm",
+      "sha256": "ce0868fe9da4e93b8978242f05a18a4c21544a4f53a5b599935f0da0200efe10"
+   },
+   {
+      "name": "hc-channel-badges",
+      "description": "Coloured tags on channels showing what kind they are, like Voice, Forum or NSFW.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-channel-badges.wasm",
+      "sha256": "088f84628732d16907c5f64599523199fb4423017683a5eeb8215058a84b0787"
+   },
+   {
+      "name": "hc-channel-gallery",
+      "description": "See every picture in a channel or DM as a grid.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-channel-gallery.wasm",
+      "sha256": "fb5d4ad6308baf7b3f10f3b7f75dcf2e5d56c0a4e5990c9e18e3e0b6f7371a92"
+   },
+   {
+      "name": "hc-character-counter",
+      "description": "Shows how long your message is beside the box, turning red near the limit.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-character-counter.wasm",
+      "sha256": "d0a2036eeca113f05ed703a4a822f4bd982875d058d6427a724f22f015b6f332"
+   },
+   {
+      "name": "hc-chat-gpt",
+      "description": "`/chatgpt` asks ChatGPT a question using your own key.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-chat-gpt.wasm",
+      "sha256": "e03d6eb523cb4d5a772bb1928d590411a6189783eeaf4cab2d2ad61dc16c74e6"
+   },
+   {
+      "name": "hc-chinese-whispers",
+      "description": "`/whisper` runs your text through a chain of languages for a garbled result.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-chinese-whispers.wasm",
+      "sha256": "dd75ee99ddef8410b4c40c5e42563ba2b39ebc61fc5ab5cb180860ad38f1134d"
+   },
+   {
+      "name": "hc-clear-my-server-mute",
+      "description": "Undoes a server mute or deafen on you straight away, if you have the right to. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-clear-my-server-mute.wasm",
+      "sha256": "d6b92b8fd824522fa09423fe8b6e587303b10c7e059349efabfecdfa7c26b98d"
+   },
+   {
+      "name": "hc-click-to-unmute",
+      "description": "Right-click someone in a call to mute or unmute them for yourself.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-click-to-unmute.wasm",
+      "sha256": "88be2defe1bec439b92892e0dc3d30de8595c40e66be72960a4ee64df1a00d8b"
+   },
+   {
+      "name": "hc-client-side-badges",
+      "description": "Shows badges you pick on your own profile. Only you can see them. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-client-side-badges.wasm",
+      "sha256": "cc3c1c71bc23c7d26100c344a22f25e8a282e59bc93af72c8c293315ad0ff273"
+   },
+   {
+      "name": "hc-clip-upload",
+      "description": "`/clipupload` sends a video file to the chat as a Discord clip. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-clip-upload.wasm",
+      "sha256": "4f50b887a8163aec6add1ad84b6228d6159b91a5e91fa7388adc33c87baeac2c"
+   },
+   {
+      "name": "hc-close-all-dms",
+      "description": "Closes every one-to-one DM at once from a button, keeping people you pick. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-close-all-dms.wasm",
+      "sha256": "2c6e7f65ef26eecb7fd3e35bd3c4264e3e19ab6084c3725842d45d1495b499a1"
+   },
+   {
+      "name": "hc-content-warning",
+      "description": "Hides messages with words you pick behind a spoiler.",
+      "format": "wasm",
+      "url": "hc-content-warning.wasm",
+      "sha256": "075bdeef23a058646c2808c15518a27173019786f96aa4141f486ced570ebbde"
+   },
+   {
+      "name": "hc-copy-file-contents",
+      "description": "Copies the text inside an attached text or code file.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-file-contents.wasm",
+      "sha256": "ceb9f2c1a38d03654018896dfa8adc50672f74e4cb5307e5cc6bc523ac8aec22"
+   },
+   {
+      "name": "hc-copy-media-link",
+      "description": "Copies the links to every picture, video and file in a message.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-media-link.wasm",
+      "sha256": "e033e54a8e008fb868f91bf1087860ce7db365eb4994b8b8379fe3728a3e7799"
+   },
+   {
+      "name": "hc-copy-profile-colors",
+      "description": "Copies the two colours of someone's profile.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-profile-colors.wasm",
+      "sha256": "d6e6c06d2ae9520a3497a673f92c3859f1698e9caad54a80bda11d48908b4669"
+   },
+   {
+      "name": "hc-copy-server",
+      "description": "Copies a server's info, roles and channels, or its emoji.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-server.wasm",
+      "sha256": "2b4c3270c5eeb4f91f118d75205bb6a8d28dbff91f5f19f4aa16fbe7673fac70"
+   },
+   {
+      "name": "hc-copy-status-urls",
+      "description": "Copies the links behind someone's activity buttons, stream or song.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-status-urls.wasm",
+      "sha256": "8e5126fb21a576195a5ce5c305cbd41abd93f5f27bd3604113995288473a6d3c"
+   },
+   {
+      "name": "hc-copy-sticker-link",
+      "description": "Copies a link to a sticker's picture.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-sticker-link.wasm",
+      "sha256": "3a6c9539523045fd0a1b46c32d89733598b0a21df1c2eeb6327764ebc68967f4"
+   },
+   {
+      "name": "hc-copy-user-mention",
+      "description": "Right-click someone to copy their mention.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-user-mention.wasm",
+      "sha256": "4d556d3c1e362f9fae580fe5a284f306662a6b881700505ba34095e29e1dc045"
+   },
+   {
+      "name": "hc-copy-user-url",
+      "description": "Copies a link to someone's profile.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-copy-user-url.wasm",
+      "sha256": "42a6c7bd540c8206697618fc5bd77287f86c1c13aa4d2bf9b1e9fea7b44f5ec7"
+   },
+   {
+      "name": "hc-custom-app-icons",
+      "description": "Changes Discord's taskbar icon on Windows to a PNG of your own, with up to 10 kept to switch between.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-custom-app-icons.wasm",
+      "sha256": "f86e0b681ae88e49a948e28c9cbf0bcbf5320e37e1fe2c22e9a3735cb4c2aa71"
+   },
+   {
+      "name": "hc-custom-commands",
+      "description": "Make your own slash commands that send a saved message. Off at first.",
+      "format": "wasm",
+      "url": "hc-custom-commands.wasm",
+      "sha256": "b41dfd49b0b0bafdeb33bb852533abcd639c783b260af3f6a950d3274120866e"
+   },
+   {
+      "name": "hc-custom-folder-icons",
+      "description": "Set your own picture on any server folder.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-custom-folder-icons.wasm",
+      "sha256": "0fd4fa36dccf0ac69fbf6bd7fc3cda9b258d9a98a01f62c8d663c52d2b4db5d2"
+   },
+   {
+      "name": "hc-custom-reaction-buttons",
+      "description": "Your own quick list of emoji to react with from a message's right-click menu. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-custom-reaction-buttons.wasm",
+      "sha256": "e53a7214d03b1d681a2929577ce076219a7eefc63ca25bf9686f64cebc7f739d"
+   },
+   {
+      "name": "hc-custom-rpc",
+      "description": "Shows an activity you write yourself on your profile. Needs a Discord app ID. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-custom-rpc.wasm",
+      "sha256": "d20438188d902a11bbe458666ed7b980388a592c1095b8d87795ac48ea8c0d4a"
+   },
+   {
+      "name": "hc-custom-user-colors",
+      "description": "Marks anyone with a colour you pick from their menu, after their name in lists and chat.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-custom-user-colors.wasm",
+      "sha256": "520f060f211a5744746e939fa8cefc0cdee50e56bc8b94a1bcd8e3851d76309a"
+   },
+   {
+      "name": "hc-dead-members",
+      "description": "Marks messages from people who have left the server.",
+      "format": "wasm",
+      "url": "hc-dead-members.wasm",
+      "sha256": "f06160daad6fdd57455b09042f59a4789290ce30ea422639a06b358713a8d676"
+   },
+   {
+      "name": "hc-deck",
+      "description": "Mute, deafen, camera, screen share and push to talk keys for Stream Deck. Setup guide.",
+      "format": "js",
+      "url": "hc-deck.js",
+      "sha256": "2e7aa32fdea212614f73b95a674d3aaae277193114637c68202ea109e7a02adc"
+   },
+   {
+      "name": "hc-decode-base64",
+      "description": "Decodes scrambled base64 text in a message so you can read it.",
+      "format": "wasm",
+      "url": "hc-decode-base64.wasm",
+      "sha256": "e40ebfb52520275df11081be9764515c49652beecee1e64106f9b38de90ad1aa"
+   },
+   {
+      "name": "hc-define",
+      "description": "`/define` looks up what a word means.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-define.wasm",
+      "sha256": "17026122ac6e70623e56ca60c92b901e87f5bc905b2ffc793a4b04f93fd1a69e"
+   },
+   {
+      "name": "hc-detect-block",
+      "description": "Guesses who has blocked you and warns when they join your voice channel. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-detect-block.wasm",
+      "sha256": "6cfaecfcbbc93f4583a01f10afbf4e9f3c00e58e2b10e3c6b8f2316d1c7e0283"
+   },
+   {
+      "name": "hc-direct-message-opener",
+      "description": "A button or `/opendm` opens a DM with anyone from their user ID.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-direct-message-opener.wasm",
+      "sha256": "99646680a9fb4ea99e16482b01e7b027f70742604e4cecb83f5ae5c96f8d8fd0"
+   },
+   {
+      "name": "hc-disable-compression",
+      "description": "`/sendraw` sends files you pick exactly as they are, never shrunk or converted. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-disable-compression.wasm",
+      "sha256": "aa2bf32941c44b9dd1add50c499b95c57ace4fb334145952895193dcb1d218dc"
+   },
+   {
+      "name": "hc-dm-read-receipt",
+      "description": "Shows Seen under your last DM once the other person writes back.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-dm-read-receipt.wasm",
+      "sha256": "d58db080dc358e452282a0c5f7396669620c762f620fa6f26b001618f6058785"
+   },
+   {
+      "name": "hc-download-all-attachments",
+      "description": "Downloads every picture, video and sound in a message at once.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-download-all-attachments.wasm",
+      "sha256": "86e8c4365b8b39a9d25722b71b197e15ca0cd430908d6f11228a38c1dd271f9a"
+   },
+   {
+      "name": "hc-duplicate-category",
+      "description": "Copies a channel category, with its permissions if you want. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-duplicate-category.wasm",
+      "sha256": "79473588c4f155d09587fbac5161e76e290f13129aeb932d1302bd341c5ced9b"
+   },
+   {
+      "name": "hc-edit-channels",
+      "description": "rename a channel or thread so only you see the new name.",
+      "format": "wasm",
+      "url": "hc-edit-channels.wasm",
+      "sha256": "4d6f0c46aaddbe19d8cc636753d95e47bedb18bb238770a61779c98ce045d61a"
+   },
+   {
+      "name": "hc-embed-builder",
+      "description": "`/embedbuild` builds a fancy embed message and copies it for sites like Discohook.",
+      "format": "wasm",
+      "url": "hc-embed-builder.wasm",
+      "sha256": "91289c4fda8efdabc10614b4486b4ff5c6a0cbbe24aacddd73bc4151d85e07bf"
+   },
+   {
+      "name": "hc-encrypted-message",
+      "description": "Scrambles your messages so only people with this plugin can read them. It is not real security. Off at first.",
+      "format": "wasm",
+      "url": "hc-encrypted-message.wasm",
+      "sha256": "940d22e50210f412bc86fc8c40acac568c240c7eb453146e77bf0dcb9808b843"
+   },
+   {
+      "name": "hc-event-pinner",
+      "description": "Brings back a server event if someone deletes or changes it. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-event-pinner.wasm",
+      "sha256": "e305fb6b8129cd0b88fb9639300c96dac7f4ee51719940c3ffc4f0c384ae7fef"
+   },
+   {
+      "name": "hc-export-dm",
+      "description": "saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.",
+      "format": "wasm",
+      "url": "hc-export-dm.wasm",
+      "sha256": "97d253767e56cd702c593bd2f9324357b2dcee0d7a9e896a866b08d005aac489"
+   },
+   {
+      "name": "hc-expression-manager",
+      "description": "Copies a custom emoji from a message into your own server. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-expression-manager.wasm",
+      "sha256": "6368bae1e8ca0fb05a637abf8f50237bdaf7ac46d1c66899c011ac44154f608a"
+   },
+   {
+      "name": "hc-fake-connections",
+      "description": "Adds made-up connections like GitHub or Steam to your own profile, only on your screen. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-fake-connections.wasm",
+      "sha256": "4f0c529dd537ce99c18b1d08a1437eb2a4951bafcbc7ec6ae9af78753cd18848"
+   },
+   {
+      "name": "hc-fake-dms",
+      "description": "Puts a message in any chat that only you can see, from yourself or anyone you name.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-fake-dms.wasm",
+      "sha256": "2c75debbe5879816ded9612531909f5a0772ad864123675695b5d21e1db90063"
+   },
+   {
+      "name": "hc-fake-perm",
+      "description": "Hides a message or a person on your screen only, and keeps it hidden after a restart.",
+      "format": "wasm",
+      "url": "hc-fake-perm.wasm",
+      "sha256": "a710a5c00f5ca30fa7535d28ef5dbc42dce41891397f8d9614014dc896495731"
+   },
+   {
+      "name": "hc-fake-url",
+      "description": "`/fakeurl` sends a link that shows one text but opens another page. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-fake-url.wasm",
+      "sha256": "696a5e458b67a52428562d737840da2a22f0b4c559f3a552f1f7c6fed02b6d2b"
+   },
+   {
+      "name": "hc-fake-voice",
+      "description": "others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.",
+      "format": "wasm",
+      "url": "hc-fake-voice.wasm",
+      "sha256": "90382e182dc2779f1758e8665ea64473a73abefcb8f3facb7a50388353288dfb"
+   },
+   {
+      "name": "hc-fast-delete-channels",
+      "description": "Delete a channel without the \"are you sure\" box. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-fast-delete-channels.wasm",
+      "sha256": "d71e08537b9021918ff8011a0741e787368c41173c7d86868436caa69103f216"
+   },
+   {
+      "name": "hc-fast-pfp",
+      "description": "Right-click a picture in chat to make it your profile picture or banner. Off at first.",
+      "format": "wasm",
+      "url": "hc-fast-pfp.wasm",
+      "sha256": "fda00676d34e4a3a67bb1a41a350dbe9d0af70d102fd89c26032053a76d13910"
+   },
+   {
+      "name": "hc-femboy-command",
+      "description": "`/femboy` posts a random safe femboy picture. Off at first.",
+      "format": "wasm",
+      "url": "hc-femboy-command.wasm",
+      "sha256": "069e961131393c89ee09005f606b8a211962f924439b3b136877d161758f803e"
+   },
+   {
+      "name": "hc-find-reply",
+      "description": "A Find reply row on messages that jumps to the first reply to it, so you can follow old conversations.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-find-reply.wasm",
+      "sha256": "a38460a31cafe2819d685949d1b56ca1fc0d08af08d44cad0226ef9eec2925cd"
+   },
+   {
+      "name": "hc-first-message-guard",
+      "description": "Asks you to press Enter twice for your first message in a new channel. Off at first.",
+      "format": "wasm",
+      "url": "hc-first-message-guard.wasm",
+      "sha256": "7eb9e2660a9046f6af254a7c3416a27d231dc7b6d579a5630f63c2e01b611dd9"
+   },
+   {
+      "name": "hc-fix-file-extensions",
+      "description": "renames files with odd endings like .mkv or .bmp before they upload, so Discord can preview them. Off at first.",
+      "format": "wasm",
+      "url": "hc-fix-file-extensions.wasm",
+      "sha256": "a242c3a6dcc9e47c52fd9c9f77c49ac9a9e757e6927871f8a530c5b056214165"
+   },
+   {
+      "name": "hc-fix-images-quality",
+      "description": "Loads chat images at the size they were uploaded at, so they look sharp instead of scaled down. Off at first. Windows only.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-fix-images-quality.wasm",
+      "sha256": "ef66cbacc4b47383bef488749cadf249d09f050128f23591e49e1895b70a3990"
+   },
+   {
+      "name": "hc-follow-majority",
+      "description": "When most of the people in your voice channel move to another channel, it moves you with them. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-follow-majority.wasm",
+      "sha256": "6e6a7f8a933ad6420da5fa0aaf8aa712a848b7c42d80fb80d6b5bd8a623825d7"
+   },
+   {
+      "name": "hc-follow-user",
+      "description": "Right-click someone and pick Follow to join every voice channel they go to. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-follow-user.wasm",
+      "sha256": "c5dcbdf1d7971c7d6dda9ac06cddb4169979f47055ddfb187e8c7d388a1e6709"
+   },
+   {
+      "name": "hc-force-owner-crown",
+      "description": "Always shows the crown next to the server owner, even in big servers.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-force-owner-crown.wasm",
+      "sha256": "d8c3b7f41e92589bc38988b4fa3cc03556c21acd055a8a7867ef241baffaebdf"
+   },
+   {
+      "name": "hc-forward-meta",
+      "description": "Shows where a forwarded message came from and when it was first sent.",
+      "format": "wasm",
+      "url": "hc-forward-meta.wasm",
+      "sha256": "af81b25bd258001cc4313ece08f063a9b22595e5a36e29c02ca587e9e4c43b71"
+   },
+   {
+      "name": "hc-freaky",
+      "description": "`/freakytransform` sends your text in curly letters. Off at first.",
+      "format": "wasm",
+      "url": "hc-freaky.wasm",
+      "sha256": "68d04763e61d1c5cf8e5b8944d1e53a8227639ebeba62b0ca883744362a94339"
+   },
+   {
+      "name": "hc-freeze-presence",
+      "description": "Freezes everyone's status so the member list stops jumping while you read it.",
+      "format": "wasm",
+      "url": "hc-freeze-presence.wasm",
+      "sha256": "28c021477c0efe54b53364249bcbd4897c53a1efe4c0bda984dc703f3dd6b23e"
+   },
+   {
+      "name": "hc-friend-invites",
+      "description": "Make, see and cancel friend invite links with slash commands. Off at first.",
+      "format": "wasm",
+      "url": "hc-friend-invites.wasm",
+      "sha256": "85479b5476d0d2e0531f2a09ad845f4375759b7b04264ae024f7a75f3ae62367"
+   },
+   {
+      "name": "hc-friend-joins-note",
+      "description": "Tells you when a friend joins a voice channel.",
+      "format": "wasm",
+      "url": "hc-friend-joins-note.wasm",
+      "sha256": "50d34fb4f5b8da14d9a66ef18f69ec9e53ff550f67222cd86887e05db52d0d4d"
+   },
+   {
+      "name": "hc-friendship-ranks",
+      "description": "Shows how long you've been friends with someone as a fun rank.",
+      "format": "wasm",
+      "url": "hc-friendship-ranks.wasm",
+      "sha256": "2ffcacd5fa273e0a3ce8881d37a6dd03815a04bae127c2fef61897f833c324fd"
+   },
+   {
+      "name": "hc-ghost-typing",
+      "description": "Keeps \"is typing\" showing under your name until you turn it off. Off at first.",
+      "format": "wasm",
+      "url": "hc-ghost-typing.wasm",
+      "sha256": "fce7ff2ea9499242d2ac0e230899a4705c9a76f8bccd38b309022f98211d5e36"
+   },
+   {
+      "name": "hc-ghosted",
+      "description": "Shows a ghost next to people whose DMs you haven't answered.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-ghosted.wasm",
+      "sha256": "a397fb9dd75de67ebc81ea8b241315b06434eeace0fecbb5209bf979f4a2e992"
+   },
+   {
+      "name": "hc-gif-collections",
+      "description": "Sort your GIFs into your own collections. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-gif-collections.wasm",
+      "sha256": "1a87980a86d19193dd62b7f98f11ab8a2eb9ba1f1a3790c2bd9f4b13e3b795d7"
+   },
+   {
+      "name": "hc-gif-transfer",
+      "description": "Saves your favourite GIFs to a file and adds them back from one. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-gif-transfer.wasm",
+      "sha256": "66af910f6edf921d1d3104fcd5672e46c939d9ddf64449a51b2e586d4cd78db1"
+   },
+   {
+      "name": "hc-github-repos",
+      "description": "Shows someone's public GitHub projects on their profile. Off at first.",
+      "platform": ["desktop", "android", "ios"],
+      "format": "wasm",
+      "url": "hc-github-repos.wasm",
+      "sha256": "9d6d46b264976ed6bd4d7ed0bd29315a42a36e1b9990c63ceb8925f0a784734b"
+   },
+   {
+      "name": "hc-good-person",
+      "description": "Swaps slurs, insults and rude words for harmless ones, in your messages and other people's. Off at first.",
+      "format": "wasm",
+      "url": "hc-good-person.wasm",
+      "sha256": "e6764cb79f3d831a0f32549262e992a8788372c0b748d80b54001a3b1d28c0a2"
+   },
+   {
+      "name": "hc-google-that",
+      "description": "`/googlethat` sends a search link for what you type. Off at first.",
+      "format": "wasm",
+      "url": "hc-google-that.wasm",
+      "sha256": "1495ec8728f5b04ca3f1e49caa38ceb6d966c76c062de6ca8edc40a488d57b76"
+   },
+   {
+      "name": "hc-grammar",
+      "description": "Adds capitals and apostrophes, like \"dont\" to \"don't\", as you send. Off at first.",
+      "format": "wasm",
+      "url": "hc-grammar.wasm",
+      "sha256": "0f1454a019a740e8383186154cc6783a0e94599062cc5b66acac67a34eae046f"
+   },
+   {
+      "name": "hc-grammar-fix",
+      "description": "Fixes your own common typos and adds a capital and full stop when you send. Off at first.",
+      "format": "wasm",
+      "url": "hc-grammar-fix.wasm",
+      "sha256": "c22802a0ada80b9e1fb865bffc35c9c7acdecb9d91d996544dffb5255053cb50"
+   },
+   {
+      "name": "hc-halo-account-panel-server-profile",
+      "description": "In a server, shows your nickname and picture there above your account row.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-account-panel-server-profile.wasm",
+      "sha256": "1925f6ae778eb826419e8949d227db01f0fcee7304aa4ae5def4e0f9508c81a5"
+   },
+   {
+      "name": "hc-halo-add-attachments",
+      "description": "`/addfiles` adds a file to a message you already sent. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-add-attachments.wasm",
+      "sha256": "c3d6299dc28f336e0b810557c164b25e119ee96d4d5059dda8737272b0abee34"
+   },
+   {
+      "name": "hc-halo-app-pages",
+      "description": "`/performance` and `/caches` pages of Sunbird's and Discord's numbers. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-app-pages.wasm",
+      "sha256": "195e0f4f4b48e3093d11d0e1165fc1fe294e3fe7c906c5f2ea577545773df883"
+   },
+   {
+      "name": "hc-halo-big-upload",
+      "description": "`/bigupload` puts a file too big for Discord on Catbox or Litterbox. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-big-upload.wasm",
+      "sha256": "0bf5b20a1fb9cf528ccabc83d2c86c59ef88b2a7d6d09d47c40c6583c5a0f77b"
+   },
+   {
+      "name": "hc-halo-bridge",
+      "description": "Lets desktop tools (a mute key, a bar mic, a voice overlay) drive Discord through a local helper.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-bridge.wasm",
+      "sha256": "e8e92982ac525aa43a5a801d6c8348392c08ce5a715ca59e96e1c9a2ce476201"
+   },
+   {
+      "name": "hc-halo-call-prefs",
+      "description": "Opens streams in your call and joins calls unmuted or deafened, as you choose. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-call-prefs.wasm",
+      "sha256": "60a27e19fbe3cad80aebe7da64d9d3c7c249e7f531e4ef438ae8afeba1addde1"
+   },
+   {
+      "name": "hc-halo-disguise",
+      "description": "Your own names for people and made-up connections on your profile, only you see them. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-disguise.wasm",
+      "sha256": "f7077f8649ea396ae56baff6eb932e99b094cfbcb279064868907dfd8128c39d"
+   },
+   {
+      "name": "hc-halo-engine",
+      "description": "Higher microphone quality, an equalizer and loudness guards inside Discord's voice. Linux only.",
+      "platform": ["linux"],
+      "format": "wasm",
+      "url": "hc-halo-engine.wasm",
+      "sha256": "91ae4da7e643ec5a4e910bd53beab320add3b06673c754790cdceff33b3037a4"
+   },
+   {
+      "name": "hc-halo-fake-friends",
+      "description": "Shows anyone as your friend or as a friend request, on your screen only. Nothing is sent. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-fake-friends.wasm",
+      "sha256": "e864f7831b8904e0f17f60034848c3026b2af5fcb0bd64ff55db852267c78f95"
+   },
+   {
+      "name": "hc-halo-game-dnd",
+      "description": "Your status goes to Do Not Disturb while you play, and back after. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-game-dnd.wasm",
+      "sha256": "6418394a0c784dfc19da30a097c2b15dc3f2224401dc7eeca4a29dc46d40b756"
+   },
+   {
+      "name": "hc-halo-ghost-ping",
+      "description": "Tells you when someone pings you and then deletes the message.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-ghost-ping.wasm",
+      "sha256": "3a532553e02542449ad485af3286465fbf949fed5e9c5277e19057566d3e6cbb"
+   },
+   {
+      "name": "hc-halo-gif-maker",
+      "description": "`/gifmaker` turns pictures you pick into one looping GIF and sends it. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-gif-maker.wasm",
+      "sha256": "feecf5704b2dc1717d8237376ea1926af67a362b8637fdc2e74b7c364846f7a4"
+   },
+   {
+      "name": "hc-halo-hidden-things",
+      "description": "Paused invites in server tooltips, and a page of hidden and resource channels. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-hidden-things.wasm",
+      "sha256": "3ab677297691a8054801130ec75babe5c0fea7812e0d3a6717f39a68337657ae"
+   },
+   {
+      "name": "hc-halo-invite-defaults",
+      "description": "The invite dialog's first link never expires and has no use limit. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-invite-defaults.wasm",
+      "sha256": "e2844c4739ffab18ede5257ab17e60bc44404f9ebe60befb5f68562b76d35080"
+   },
+   {
+      "name": "hc-halo-keybinds",
+      "description": "Keys that mute, deafen or leave your call even while another program is in front.",
+      "platform": ["windows-x86_64"],
+      "format": "wasm",
+      "url": "hc-halo-keybinds.wasm",
+      "sha256": "73820115fa117e176314ffbb8043fed4f2a0663d52597ecd8423ea73eeb776a6"
+   },
+   {
+      "name": "hc-halo-more-user-tags",
+      "description": "Owner, Admin, Staff, Mod, VC Mod or Chat Mod after member names. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-more-user-tags.wasm",
+      "sha256": "9c71f51bc7b59be878f4e74d2d777442b48c0898470ab07bc79210aee2c04ff2"
+   },
+   {
+      "name": "hc-halo-music-link",
+      "description": "`/musiclink` posts a song's link with a line for each music service it is on.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-music-link.wasm",
+      "sha256": "5806fb21903ba033b8e04bb62db4661c12ba78420e7b6de61a24f9b61bac493a"
+   },
+   {
+      "name": "hc-halo-no-onboarding",
+      "description": "Answers a server's welcome questions for you, so you get straight in. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-no-onboarding.wasm",
+      "sha256": "573fceaff836100d2599d069047f8edeb5527d338d8ff194e318d9add7c560ee"
+   },
+   {
+      "name": "hc-halo-open-in-app",
+      "description": "Opens music, Steam and Discord links from a message in their own app. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-open-in-app.wasm",
+      "sha256": "fad6ebac4d59c93c576a4a514e3bdbd0a6955a202e4a2ce7aa3502d5d5122ebf"
+   },
+   {
+      "name": "hc-halo-people-info",
+      "description": "A Mod View page of what a server knows about a member. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-people-info.wasm",
+      "sha256": "3e50529d068e8b9c319188305b5d1683050626fad9cd4d7220d8870acba40a3f"
+   },
+   {
+      "name": "hc-halo-pin-dms",
+      "description": "Pin people's DMs: a pin after their name and `/pinned` to open them.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-pin-dms.wasm",
+      "sha256": "4c1b8cd06013261e31bfad091fdd2f208ec808afe209acb82c61427ca22dabb6"
+   },
+   {
+      "name": "hc-halo-profile-badges",
+      "description": "Badges on profiles for someone's voice channel, account age and linked accounts.",
+      "format": "wasm",
+      "url": "hc-halo-profile-badges.wasm",
+      "sha256": "440a233b2f88c0aefd56b97ad241ef0fbe9fb09806244af0a1b820c7408d68e0"
+   },
+   {
+      "name": "hc-halo-server-profiles-toolbox",
+      "description": "Copy, paste or reset your server profile from a server's menu. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-server-profiles-toolbox.wasm",
+      "sha256": "cae606c33d76218975e040d05b56dd0d77030ca8c5eb74ac36eda82eb9bb825e"
+   },
+   {
+      "name": "hc-halo-show-message-embeds",
+      "description": "Show Embed on a message brings back the link previews Discord left out.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-show-message-embeds.wasm",
+      "sha256": "a520c3dc4308d4b8bce42ba2bb848f06e5f08f469ffe629b1b1dd6521967b926"
+   },
+   {
+      "name": "hc-halo-staff-tag",
+      "description": "A crown after the names of a server's owner, admins and moderators.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-staff-tag.wasm",
+      "sha256": "9d7af6dfa72dbdbc6ffcaff13fcdb86acec6082e5c615334b56b9014757108a6"
+   },
+   {
+      "name": "hc-halo-stream",
+      "description": "Your own picture as your Go Live preview, and a higher Go Live bit rate cap. Linux only. Off at first.",
+      "platform": ["linux"],
+      "format": "wasm",
+      "url": "hc-halo-stream.wasm",
+      "sha256": "4f392e7d1bc29f2ced79dd12f59d375f7ebdf179084ff5a39c444e6a85b9df2e"
+   },
+   {
+      "name": "hc-halo-stream-proof",
+      "description": "A shield button for Streamer Mode, and stops Discord uploading a still of your Go Live.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-stream-proof.wasm",
+      "sha256": "1ab0b03349d67c287c4465644bea21d1c46d289a05755a28df1a1b1ad26bd9f2"
+   },
+   {
+      "name": "hc-halo-streamer-live",
+      "description": "Turns Streamer Mode on while you stream and back off after. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-streamer-live.wasm",
+      "sha256": "b1b0dfd17e38ff7dbd623f4cff0f3021284220b63a43e978f9a2b8c2d54a80a7"
+   },
+   {
+      "name": "hc-halo-voice-guards",
+      "description": "Fixes a stuck mute, turns your camera off when staff join, spots fake mutes. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-halo-voice-guards.wasm",
+      "sha256": "063dd692a706f9e75ecbc788fe2c0a88a40505a06f6f7e80a22512cecc142f78"
+   },
+   {
+      "name": "hc-home-typing",
+      "description": "Shows typing dots under Home when someone is typing to you in your DMs. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-home-typing.wasm",
+      "sha256": "3f52ab180a5f4ca1f693e93aaeaf2644d27b636c7d5715a5f95e2b03ff496550"
+   },
+   {
+      "name": "hc-hop-on",
+      "description": "Opens Fortnite when someone says \"hop on fortnite\". You can change the game and the words. Off at first.",
+      "format": "wasm",
+      "url": "hc-hop-on.wasm",
+      "sha256": "d969ea0fad8e132cc90d539878980d3fe36b04d8af055afa8b5787e689dcbd0f"
+   },
+   {
+      "name": "hc-husk",
+      "description": "Reacts with the husk emoji in one click. Off at first.",
+      "format": "wasm",
+      "url": "hc-husk.wasm",
+      "sha256": "954d386669d1cf3e5128e02065ee70eb8f5db4e86e51fa2251b068c2eabf6786"
+   },
+   {
+      "name": "hc-i-love-spam",
+      "description": "Shows messages Discord hides as likely spam.",
+      "format": "wasm",
+      "url": "hc-i-love-spam.wasm",
+      "sha256": "adba19d7ca5618f0286bfd8d0949b53348f63d9e039b417c84383846f29b5bc0"
+   },
+   {
+      "name": "hc-i-remember-you",
+      "description": "Keeps a list of the people you talk to, so you still have their names if you lose a server.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-i-remember-you.wasm",
+      "sha256": "bd6c7490d7cb229d2dc6dbd8c0d54a0e59e689f4b65c7d578b436e574b714964"
+   },
+   {
+      "name": "hc-icon-export",
+      "description": "`/icons` copies a list of every emoji and sticker in the server.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-icon-export.wasm",
+      "sha256": "6cd0505fffb2193e1251c1bf544ce4f392ab0ea55139fc2b19e21a8a59421904"
+   },
+   {
+      "name": "hc-id-translater",
+      "description": "Turns bare ID numbers in messages into names and links you can click.",
+      "format": "wasm",
+      "url": "hc-id-translater.wasm",
+      "sha256": "cfe0fb30385329e2cb05c0880d5afaebf6f211c093285ba64f307b0a11e35425"
+   },
+   {
+      "name": "hc-ignore-activities",
+      "description": "Hides the games, music and streams you pick from your status. How to add it.",
+      "format": "js",
+      "url": "hc-ignore-activities.js",
+      "sha256": "0c02eb44fc60fde21c5ff59ff2f915d3f0237b8687546e453628b0e91f8313d2"
+   },
+   {
+      "name": "hc-ignore-calls",
+      "description": "Stops calls from people you pick from ringing. You can still join from the chat. How to add it.",
+      "format": "js",
+      "url": "hc-ignore-calls.js",
+      "sha256": "debb4e36a4fa261353eb0d71df7ed21ecdbcbfa75e39ff2d590a9198babb0037"
+   },
+   {
+      "name": "hc-implicit-relationships",
+      "description": "`/implicit` lists people you talk to a lot who aren't on your friends list.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-implicit-relationships.wasm",
+      "sha256": "7366fc0bf0c5423154237d233ac78930520a5f9345b3b804693d10786c27afdf"
+   },
+   {
+      "name": "hc-in-role",
+      "description": "See who has a role, with `/inrole` or from a person's right-click menu.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-in-role.wasm",
+      "sha256": "669112c89d04327b1ce7f429f565cc0141a05c0fc3b7113188b4cf5fa5640856"
+   },
+   {
+      "name": "hc-ingtoninator",
+      "description": "Adds \"ington\" to a word in your messages. Off at first.",
+      "format": "wasm",
+      "url": "hc-ingtoninator.wasm",
+      "sha256": "4fe8702a8d3e38ec0057adc3cf7315c4b4720d254cb12d9899ce7997d6500602"
+   },
+   {
+      "name": "hc-invisible-chat",
+      "description": "Hide a secret message inside a normal one, locked with a password. Works with Vencord's InvisibleChat.",
+      "format": "wasm",
+      "url": "hc-invisible-chat.wasm",
+      "sha256": "6d693fc2118872554ad270cd7c209845eea35a76e273ef57c1a8950171bf2032"
+   },
+   {
+      "name": "hc-invite-size-filter",
+      "description": "Hides invites to big servers so invites to small ones stand out. Off at first.",
+      "format": "wasm",
+      "url": "hc-invite-size-filter.wasm",
+      "sha256": "a8d41859b0634636f3f50cb6f0eb3d96b8ec7a8183506c511b3cf517ca6fe25a"
+   },
+   {
+      "name": "hc-irc-colors",
+      "description": "Gives everyone their own name colour, like an old IRC chat. How to add it.",
+      "format": "js",
+      "url": "hc-irc-colors.js",
+      "sha256": "e7651707514aa9e432f555b5056129365ebe900b7e3236bb440f36c2cdcdffae"
+   },
+   {
+      "name": "hc-jump-to",
+      "description": "Right-click a channel, a person or a message to jump to the first or the latest message there.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-jump-to.wasm",
+      "sha256": "ffd2ef62b981da4dac8df1a39274369a10450faac5f4cb568d79758e236d757f"
+   },
+   {
+      "name": "hc-jump-to-start",
+      "description": "a button or `/jumptostart` takes you to the first message in a chat.",
+      "format": "wasm",
+      "url": "hc-jump-to-start.wasm",
+      "sha256": "07f7702976411b8993bee5aa2e46393be65933cb0a766875b25eefe961752257"
+   },
+   {
+      "name": "hc-keep-current-channel",
+      "description": "Opens the channel you were in when Discord starts again or you switch accounts, each account its own. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-keep-current-channel.wasm",
+      "sha256": "9dab80be3a715752bce3f9754bcde14f789ece85956a21cb296f249c738fa9f3"
+   },
+   {
+      "name": "hc-last-active",
+      "description": "Right-click someone or a channel to jump to the last message they or you sent there.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-last-active.wasm",
+      "sha256": "093430a34a99e7b151738ff93cdc1fd11e274a35fe0567f2961955ea54a07c61"
+   },
+   {
+      "name": "hc-last-online",
+      "description": "Shows how long ago someone went offline, in your DM list.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-last-online.wasm",
+      "sha256": "e6bccde56b8537b8070904b584da2d23cccd1b2f84d19dba303bd0b8bc2bc36e"
+   },
+   {
+      "name": "hc-lastfm-rich-presence",
+      "description": "shows the track you scrobble on Last.fm as your Listening to status. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-lastfm-rich-presence.wasm",
+      "sha256": "69fd71cbec78c7fbcc008f63285bd56ef012ed8cd96d67d7339025e439b69066"
+   },
+   {
+      "name": "hc-leave-all-groups",
+      "description": "Leaves all your group DMs at once, after asking first. Off at first.",
+      "format": "wasm",
+      "url": "hc-leave-all-groups.wasm",
+      "sha256": "c68c77844b6e1011db32915fc6beec1369b39222c9611a4a1e3f576dfd2991cd"
+   },
+   {
+      "name": "hc-leet-text",
+      "description": "`/leet` sends your text in 1337 speak. Off at first.",
+      "format": "wasm",
+      "url": "hc-leet-text.wasm",
+      "sha256": "b05ad3e599c772a4f7b620aea971ca510f4cf16ee194ea86d1e99624dc05f9da"
+   },
+   {
+      "name": "hc-long-msg-txt",
+      "description": "a message too long for Discord goes out as a .txt file instead. Off at first.",
+      "format": "wasm",
+      "url": "hc-long-msg-txt.wasm",
+      "sha256": "9cc07eb21cc2bfb6048641642d86374f288a887e9953c1e2c521c54bc45beeb4"
+   },
+   {
+      "name": "hc-lyrics-status",
+      "description": "Shows the song lyric you're hearing in Dopamine, Spotify or TIDAL as your status. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-lyrics-status.wasm",
+      "sha256": "84064257fd2eadf6566a471e14cf9fd7523c4be0073f1ed182aa3d21825b9475"
+   },
+   {
+      "name": "hc-message-burst",
+      "description": "Messages you send quickly in a row get added to your last message. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-message-burst.wasm",
+      "sha256": "f90a06a78735dda9f827fc61dd54a8d837947c2d7247063af2385c8f0de5a6a0"
+   },
+   {
+      "name": "hc-message-cleaner",
+      "description": "Deletes your own messages in a channel, newest first. Off at first.",
+      "format": "wasm",
+      "url": "hc-message-cleaner.wasm",
+      "sha256": "fef75ec9150822772f7f698642c39254be994b887761c7b5e08abb7a4fda8598"
+   },
+   {
+      "name": "hc-message-click-actions",
+      "description": "Double-click a message to reply to it, or your own to edit it.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-message-click-actions.wasm",
+      "sha256": "c1ff01055eef44a4dae8f8e7d613fa7edbbb1fc2f731331703122f3d1bde4fc6"
+   },
+   {
+      "name": "hc-message-colors",
+      "description": "Shows a colour swatch next to colour codes like #FF0042.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-message-colors.wasm",
+      "sha256": "7d876df86da74bff474ce0079876e918da7f6ff1ea5ea8191846d7e1f5312aa8"
+   },
+   {
+      "name": "hc-message-fetch-timer",
+      "description": "Shows how long a channel took to load.",
+      "format": "wasm",
+      "url": "hc-message-fetch-timer.wasm",
+      "sha256": "113527e37ccdad8c8794d661e99e5859089aaacf814dcfdc9da53bb1f8c666d2"
+   },
+   {
+      "name": "hc-message-link-embeds",
+      "description": "Shows a preview of the message a Discord message link points to.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-message-link-embeds.wasm",
+      "sha256": "3c81adf5ed41a8e21b5726db02ed0c39b0709924ce59d75f542f94d79dae3a85"
+   },
+   {
+      "name": "hc-message-statistics",
+      "description": "`/mystats` shows how many messages you send each day, week and year.",
+      "format": "wasm",
+      "url": "hc-message-statistics.wasm",
+      "sha256": "d8785e8342ccaadfebc218ea4229bfbcf6be76b57c7e03377bfffe08bcda3814"
+   },
+   {
+      "name": "hc-message-tags",
+      "description": "Put private labels on messages and find them later with `/tags`.",
+      "format": "wasm",
+      "url": "hc-message-tags.wasm",
+      "sha256": "369e36ba3350dedd51c228dd0023d4c22f05ba6d8670b3f7f15a42772f797440"
+   },
+   {
+      "name": "hc-metadata-scanner",
+      "description": "Shows hidden photo details, like the camera and where and when a picture was taken.",
+      "format": "wasm",
+      "url": "hc-metadata-scanner.wasm",
+      "sha256": "f44297a01ba71a18582101693ae18bd21070e05087aa32d9c671aa793d5494bf"
+   },
+   {
+      "name": "hc-mini-games",
+      "description": "Play tic-tac-toe and rock, paper, scissors in DMs. Off at first.",
+      "format": "wasm",
+      "url": "hc-mini-games.wasm",
+      "sha256": "9ee918a645055b21f52944d09e91480e16e953e06b62d66cd14dca366f2760a2"
+   },
+   {
+      "name": "hc-mocha-look",
+      "description": "MochaCord's Catppuccin Mocha colours on every part of Discord, so nothing flashes white.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-mocha-look.wasm",
+      "sha256": "d3a1c579a2d6e66481510517cdb4277e931c29e25e3c1a311cb9660b3cc01c7b"
+   },
+   {
+      "name": "hc-mod-alert",
+      "description": "Tells you when an admin or moderator joins your voice channel, and can turn your camera off when they do.",
+      "format": "wasm",
+      "url": "hc-mod-alert.wasm",
+      "sha256": "a68477dfbec52273187d4e7affd238cd9b99882ecc6f2920b5a10ba24c0d3c0e"
+   },
+   {
+      "name": "hc-modes",
+      "description": "Save your status and theme as modes and switch between them in one click. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-modes.wasm",
+      "sha256": "e703b9a5a1fb46ce0ba1ff96223dddcb9f34e358fcc85cf53b5044044fade377"
+   },
+   {
+      "name": "hc-more-commands",
+      "description": "Adds 42 fun slash commands like `/lenny`, `/rolldice` and `/uwuify`. Off at first.",
+      "format": "wasm",
+      "url": "hc-more-commands.wasm",
+      "sha256": "426a43fd984965233e93d35a9c88c678e310ce35c498d873b7f158e3e00dc3ac"
+   },
+   {
+      "name": "hc-mute-all-servers",
+      "description": "Mutes every server you're in at once. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-mute-all-servers.wasm",
+      "sha256": "fad6264faaba959eb9dba6ca7472c9cce82cea283cfbec1d02bc79c1fd1d4d83"
+   },
+   {
+      "name": "hc-mute-unmute-servers",
+      "description": "Mutes or unmutes every server or DM at once. Off at first.",
+      "format": "wasm",
+      "url": "hc-mute-unmute-servers.wasm",
+      "sha256": "26e43b6425abb602384c21956fbb0983c82fbc600879d576cf98716970009dea"
+   },
+   {
+      "name": "hc-mutual-group-dms",
+      "description": "Shows the group chats you share with someone.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-mutual-group-dms.wasm",
+      "sha256": "ff68101f8e8ef10be18a72e1c1b3d1b6a462b6f050c0067c6fe7c5170c8e0986"
+   },
+   {
+      "name": "hc-mutual-server-members",
+      "description": "Lists everyone who is in both of two servers you pick.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-mutual-server-members.wasm",
+      "sha256": "715b0f51769b0cbe1d2e6e39f919f2cef37669f56e45c4ab8e2147ef05398d2c"
+   },
+   {
+      "name": "hc-native-translate",
+      "description": "Translates messages, and what you send if you like, using Google Translate. Off at first.",
+      "format": "wasm",
+      "url": "hc-native-translate.wasm",
+      "sha256": "9afb2f4d337c38c7f17290dabf71d6fbfe309366b6917b2fc8c8323c6e3f912a"
+   },
+   {
+      "name": "hc-navidrome-rpc",
+      "description": "shows the song playing on your Navidrome server as your Listening to status. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-navidrome-rpc.wasm",
+      "sha256": "a51afcf692e4a35cba965e891e76e1e46d84428f2cf947fe303edb117b22b158"
+   },
+   {
+      "name": "hc-new-user-indicator",
+      "description": "Marks brand new accounts next to their name.",
+      "format": "wasm",
+      "url": "hc-new-user-indicator.wasm",
+      "sha256": "3c49af6cfecb3699c9b6640057e46e0c2d06ed544916d464864e782299af1c63"
+   },
+   {
+      "name": "hc-no-bullet-points",
+      "description": "Stops lines starting with `-` or `*` turning into a bullet list.",
+      "format": "wasm",
+      "url": "hc-no-bullet-points.wasm",
+      "sha256": "a1b03ccec8707aa2ec0838194e181ec1217c2b49a4db5614b2b45ba0e2233ca2"
+   },
+   {
+      "name": "hc-no-edited-timestamp",
+      "description": "Hides the \"(edited)\" label on messages.",
+      "format": "wasm",
+      "url": "hc-no-edited-timestamp.wasm",
+      "sha256": "36a16d33570f43f479905756d78946963bf3b9957e84af1a1784f3487e0df82d"
+   },
+   {
+      "name": "hc-no-masked-url-paste",
+      "description": "Pasting a link over selected text pastes the plain link, not a hidden one.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-no-masked-url-paste.wasm",
+      "sha256": "88560ff2f1df375d896f11c783690f6d70de681abc64ee292990ce3f945ab26b"
+   },
+   {
+      "name": "hc-no-typing-animation",
+      "description": "The three dots that show someone is typing stay still instead of bouncing.",
+      "platform": ["windows-x86_64"],
+      "format": "wasm",
+      "url": "hc-no-typing-animation.wasm",
+      "sha256": "e1a6bcdaad568ca630d3a6d88be62f43f66e5d47b8358bedf838505f7c35097c"
+   },
+   {
+      "name": "hc-no-unblock-to-jump",
+      "description": "Jump to a message by its link, or to the message a reply answers, without unblocking anyone.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-no-unblock-to-jump.wasm",
+      "sha256": "58af91e0193eae7a29c79739ee86dc40e45107ca13ebdb9ba8a6962dfc637cdd"
+   },
+   {
+      "name": "hc-normalize-links",
+      "description": "Turns Canary and PTB message links into normal ones that open for everyone.",
+      "format": "wasm",
+      "url": "hc-normalize-links.wasm",
+      "sha256": "203ccbd1df88f4901f2118aa68fd62fb2dde417c70578e9de939d821fbd0ff33"
+   },
+   {
+      "name": "hc-notify-user-changes",
+      "description": "Tells you when someone changes their status, moves in voice or sends a message.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-notify-user-changes.wasm",
+      "sha256": "c8d10aef7cde2066b319e0a3e23b45dc34d40be217339a83036fc97c938ef980"
+   },
+   {
+      "name": "hc-nyaaa",
+      "description": "Turns what you send into cute nya speak. Off at first.",
+      "format": "wasm",
+      "url": "hc-nyaaa.wasm",
+      "sha256": "283188e96a2a7cda9c04c42336db000a645030aea4304505141a581af3afb011"
+   },
+   {
+      "name": "hc-op-sec",
+      "description": "Fixes spelling, capitals and full stops in messages you send. Off at first.",
+      "format": "wasm",
+      "url": "hc-op-sec.wasm",
+      "sha256": "8a0b7ed960c4a94a44bc1d7906ca420eeed99ac9bb3f5f4743b6e5dc3299cf73"
+   },
+   {
+      "name": "hc-pause-invites-forever",
+      "description": "Pause all invites to a server you run, with no end date. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-pause-invites-forever.wasm",
+      "sha256": "318829891b031c6eb5724f8d5205f053b8f0e19d62ab9df8097d0ddb2605b81c"
+   },
+   {
+      "name": "hc-personify",
+      "description": "`/persona` rewrites what you type in a voice you describe, using an AI and your own key. Off at first.",
+      "format": "wasm",
+      "url": "hc-personify.wasm",
+      "sha256": "c9e9424f75fe8b84d20b35b5703e333051e1a01a422b77ad0e548c64d902df70"
+   },
+   {
+      "name": "hc-pin-icon",
+      "description": "Marks pinned messages with a small pin.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-pin-icon.wasm",
+      "sha256": "e1000e69c592c89530ca1858f15b3098457b2591eaada5009af57ecaa0fa28ba"
+   },
+   {
+      "name": "hc-ping-notifications",
+      "description": "Pops up a desktop alert when you're pinged or get a DM. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-ping-notifications.wasm",
+      "sha256": "6a9a57a4eac47798bc167524d4e9feb7583f09d357d7a24b097ad203ed69499b"
+   },
+   {
+      "name": "hc-plain-folder-icon",
+      "description": "Shows a plain folder picture on server folders instead of four tiny icons.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-plain-folder-icon.wasm",
+      "sha256": "ebd8facaa9e418d86595e6b3a68709e5d6048f35599d1d7ce0d967287262622b"
+   },
+   {
+      "name": "hc-plugins-shortcut",
+      "description": "A button above your name that opens the Sunbird plugin list in one click.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-plugins-shortcut.wasm",
+      "sha256": "4fdb5182794ea3ac22adf0e74eda135f4296012210850976f68d9e54649d4ac5"
+   },
+   {
+      "name": "hc-polish-wording",
+      "description": "Tidies your messages as you send them, like fixing apostrophes and adding full stops. Off at first.",
+      "format": "wasm",
+      "url": "hc-polish-wording.wasm",
+      "sha256": "7e3c5894dd1ead23f0b5547b77c093d30403e7ebf85bd44a38eb3d8371ee18b9"
+   },
+   {
+      "name": "hc-poll-maker",
+      "description": "`/poll` sends a numbered poll with up to ten choices. Off at first.",
+      "format": "wasm",
+      "url": "hc-poll-maker.wasm",
+      "sha256": "cc7e6f119164aec71d3244798123915821c2be12f40edb19b89d54c049585b13"
+   },
+   {
+      "name": "hc-preview-message",
+      "description": "See how your message will look before you send it. How to add it.",
+      "format": "js",
+      "url": "hc-preview-message.js",
+      "sha256": "1651aa6be40a4bcf6f9853772f0c0d0c3d46e3dc5cf8d53e702d098854387597"
+   },
+   {
+      "name": "hc-profanity-filter",
+      "description": "Takes words you list out of messages you send. Off at first.",
+      "format": "wasm",
+      "url": "hc-profanity-filter.wasm",
+      "sha256": "4307b48dc0d63a02e55537f6257a850e2cd4ef3c171b24a57788a3ab54722d3b"
+   },
+   {
+      "name": "hc-profile-copy-button",
+      "description": "Copies someone's avatar, name, bio and colours onto your profile. Undo puts yours back. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-profile-copy-button.wasm",
+      "sha256": "4ffc1f5168cb64235fe2363d06d3a1d90f7c8d6ea4aa374d71c6d56f5da6b572"
+   },
+   {
+      "name": "hc-profile-media",
+      "description": "Right-click someone to open or copy their avatar or banner at full size.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-profile-media.wasm",
+      "sha256": "1c572a4dba18f072e7e0abc34fa990779bcdd0a84aa57d098805ce0c8415e852"
+   },
+   {
+      "name": "hc-profile-sets",
+      "description": "Save your profile as a set and switch back to it later. Off at first.",
+      "format": "wasm",
+      "url": "hc-profile-sets.wasm",
+      "sha256": "153e5c3efa70099f78d432c4807a740998ce0c75564649e69b577ad6a10bde6c"
+   },
+   {
+      "name": "hc-punishment-commands",
+      "description": "Right-click someone to send your mod bot's mute command for them. Off at first.",
+      "format": "wasm",
+      "url": "hc-punishment-commands.wasm",
+      "sha256": "881a43ce858d667b5e5575d93d0b5a7082a041ba4845791398b16e871e0c362a"
+   },
+   {
+      "name": "hc-purge-dms",
+      "description": "Deletes every message you sent in a DM with someone. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-purge-dms.wasm",
+      "sha256": "1a8420aefaa054743021d9bfea27ae4643bdc0a996ad20d7f22a65f842cfc0ac"
+   },
+   {
+      "name": "hc-quest-completer",
+      "description": "Finishes the Discord quests you accept and plays a sound when each is ready. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-quest-completer.wasm",
+      "sha256": "2aa3cf65cd6f5ebea39235b1f1d47302852ff585d33f421d317531fa181de059"
+   },
+   {
+      "name": "hc-quick-mention",
+      "description": "Mention a message's author in one click.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-quick-mention.wasm",
+      "sha256": "32f1b8c41ca24c3f8524829e029bd05002d114cda4f09fc1f74a1feded0aed55"
+   },
+   {
+      "name": "hc-quick-msg",
+      "description": "`/quickmsg` sends a message that deletes itself after a while. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-quick-msg.wasm",
+      "sha256": "19a8bf947b4730f5bc481d32432b3c84cf624a22caff0f177c7835df7aa3c434"
+   },
+   {
+      "name": "hc-quick-theme-switcher",
+      "description": "Flick between your themes with a shortcut or `/theme`. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-quick-theme-switcher.wasm",
+      "sha256": "d5ebc0a6e6c3d0c956e6ce46ee723ae07b582e1f7e0ec3b82163f48c66ee1b8a"
+   },
+   {
+      "name": "hc-random-voice",
+      "description": "A dice button that joins a random voice channel with people in it. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-random-voice.wasm",
+      "sha256": "a349446b60b5925d045d3c7c7dbfc3aee6585b1a8c71ffe4c93eb1b99e779aa1"
+   },
+   {
+      "name": "hc-reaction-logger",
+      "description": "Tells you when someone reacts to your messages.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-reaction-logger.wasm",
+      "sha256": "16cc56ad0b7a34ea3e8da16b502c5dee4ffeb44839da6960fc12cd2e251ad886"
+   },
+   {
+      "name": "hc-reaction-tracker",
+      "description": "Counts who reacts to your messages most, shown with `/reactionstats`. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-reaction-tracker.wasm",
+      "sha256": "44451c7eddafd57e24df9ac32fd7a6384797d3f7318e214b0b89eee318d33bc3"
+   },
+   {
+      "name": "hc-realtime-timestamps",
+      "description": "Shows the exact second each message was sent. Off at first.",
+      "format": "wasm",
+      "url": "hc-realtime-timestamps.wasm",
+      "sha256": "ddc69dbd4359f19be2ce24d37635d4c82f6785363dff8b561d7861f1965568cf"
+   },
+   {
+      "name": "hc-relationship-indicators",
+      "description": "Marks friends and blocked people next to their names. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-relationship-indicators.wasm",
+      "sha256": "6f1c9f6b43bbeacdb39b44aee291181606f45ed4e4452103f7925bd6b8d7e258"
+   },
+   {
+      "name": "hc-repeat-messages",
+      "description": "Sends a message again, or as a reply to the original. Off at first.",
+      "format": "wasm",
+      "url": "hc-repeat-messages.wasm",
+      "sha256": "7b9e9443548771f252724aa2360e8bdd27d685496919c50ad6908541121e8705"
+   },
+   {
+      "name": "hc-replace-google-search",
+      "description": "Searches a message's text on the search site you pick.",
+      "format": "wasm",
+      "url": "hc-replace-google-search.wasm",
+      "sha256": "8584109990b64de695cec5a9bd7e99ce9032eae07b87b971ee203d3e0420c450"
+   },
+   {
+      "name": "hc-reply-ping-control",
+      "description": "Choose whether replies to your messages ping you. Off at first.",
+      "format": "wasm",
+      "url": "hc-reply-ping-control.wasm",
+      "sha256": "6a80d32e0b1ac011f6d2b2565af5cf5e376306fcddafabce3a434328554a3053"
+   },
+   {
+      "name": "hc-restart-button",
+      "description": "A button in the top corner that restarts Discord.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-restart-button.wasm",
+      "sha256": "9f0fcb4cca9b9349a60bae1fc1cac9c224c6d1190ad5275bf9632039c008af79"
+   },
+   {
+      "name": "hc-reveal-all-spoilers",
+      "description": "Uncovers every spoiler in a message at once. How to add it.",
+      "format": "js",
+      "url": "hc-reveal-all-spoilers.js",
+      "sha256": "f2a54c494a4313fd842fcd31682fbae7248054b8145831341df48693708efe48"
+   },
+   {
+      "name": "hc-rich-magnet-links",
+      "description": "Shows the file name and size for magnet links.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-rich-magnet-links.wasm",
+      "sha256": "20f26c7eb78b706c549b8428cc2ecfeb5eb5d18ea6a09c62b2156c7f5a250290"
+   },
+   {
+      "name": "hc-roblox-filter",
+      "description": "Blocks or censors words in your messages that break Discord's rules. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-roblox-filter.wasm",
+      "sha256": "bf7499f183218ef61d2e4b0a6c54d6ec517b5500d7e2c051c357f664054de1d1"
+   },
+   {
+      "name": "hc-role-duplication",
+      "description": "`/duplicaterole` copies a role, with its colour and permissions. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-role-duplication.wasm",
+      "sha256": "296160e333c5305f8e84b2166d95fc0265926b4789e7dd6766311bdb20436fe0"
+   },
+   {
+      "name": "hc-roles-nahuy",
+      "description": "`/roleoverwrites` shows every channel where a role has its own rules. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-roles-nahuy.wasm",
+      "sha256": "83166a1eb5a026ace9ff152c38f70966533ce47f9b96f48a3afdc82b68a21620"
+   },
+   {
+      "name": "hc-save-favorite-gifs",
+      "description": "Copies the links to all your favourite GIFs. Off at first.",
+      "format": "wasm",
+      "url": "hc-save-favorite-gifs.wasm",
+      "sha256": "d561217863615c282ac827741c2972a2e52933351a1b41848189f2f3e3ac83e1"
+   },
+   {
+      "name": "hc-scheduled-messages",
+      "description": "Write a message now and have it sent later. Off at first.",
+      "format": "wasm",
+      "url": "hc-scheduled-messages.wasm",
+      "sha256": "afcf6b01830408f26f303c87ca070fb8448dd2ead8f8298273dd62268d6a3fb9"
+   },
+   {
+      "name": "hc-search-utility",
+      "description": "Search the web for a message, or reverse search its picture. Off at first.",
+      "format": "wasm",
+      "url": "hc-search-utility.wasm",
+      "sha256": "dc8807ce16d994645352f2e5abaf4396e7146e4075ffc9f9358409c965a0926a"
+   },
+   {
+      "name": "hc-sed-enhanced",
+      "description": "Fix your last message by sending `s/old/new/`. Off at first.",
+      "format": "wasm",
+      "url": "hc-sed-enhanced.wasm",
+      "sha256": "02dfabc0dc47793d228cd8c2cbd2f69ea32df8716242c720d2f0c85e0e1e1a47"
+   },
+   {
+      "name": "hc-self-destruct",
+      "description": "A button that makes your messages delete themselves after a set time. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-self-destruct.wasm",
+      "sha256": "e4828c430285cda57852715cd419eed2276f78a5062604c7d29c7030be91e457"
+   },
+   {
+      "name": "hc-sent-from-my-uname",
+      "description": "Signs your messages with \"Sent from my\" and your computer's name. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-sent-from-my-uname.wasm",
+      "sha256": "04a573ad2b0e6bc10e124691889dabe0a671eff8778fe30cd35568a263c66c00"
+   },
+   {
+      "name": "hc-server-backup",
+      "description": "Back up a server's roles and channels, and rebuild them later. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-server-backup.wasm",
+      "sha256": "cc9a93166b8d0dca936dacb7c9176074fae4b57ab55359f2252868abf312baa4"
+   },
+   {
+      "name": "hc-server-diff",
+      "description": "Shows what changed in a server's channels, roles and settings since you last looked. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-server-diff.wasm",
+      "sha256": "88b60f0b5addda9538bef448a73cc10790b5d30fc551072c4e569c35103aa8fa"
+   },
+   {
+      "name": "hc-server-info",
+      "description": "Right-click a server to see facts about it.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-server-info.wasm",
+      "sha256": "a2eb2f0968a465250d58713220aadcfca739c13a1d3c425c4375c301c70da16f"
+   },
+   {
+      "name": "hc-server-pruner",
+      "description": "Goes through your servers one by one so you can pick which to leave. Off at first.",
+      "format": "wasm",
+      "url": "hc-server-pruner.wasm",
+      "sha256": "91e92204f2f9f66070fd269322c8cd28b6c6739dd1013ea9e2c9123c697cb383"
+   },
+   {
+      "name": "hc-server-search",
+      "description": "a search button at the top of the server list that finds and opens any server or channel.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-server-search.wasm",
+      "sha256": "d9f37050e35f21bc4cbb54536ea893ddfd5c4fc875b248303071d20790dd600d"
+   },
+   {
+      "name": "hc-seven-tv-emotes",
+      "description": "Use 7TV emotes in your messages. Off at first.",
+      "format": "wasm",
+      "url": "hc-seven-tv-emotes.wasm",
+      "sha256": "673fc4ee5f0fec202c1df79fdec93aaf595732ed75ffcd4a4cb5c611110d211d"
+   },
+   {
+      "name": "hc-ship-calc",
+      "description": "`/ship` gives two names a love score. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-ship-calc.wasm",
+      "sha256": "ddf0898f2a32b38f1e1064ceee5d70584daf3e9ddb64db9e5b4ebfc8ed5f348d"
+   },
+   {
+      "name": "hc-show-badges-in-chat",
+      "description": "Shows people's Discord badges next to their name in chat. How to add it.",
+      "format": "js",
+      "url": "hc-show-badges-in-chat.js",
+      "sha256": "25ae7a0549a7e1367aceff614de134dde843a06ecf3bbfafa6834627b4074664"
+   },
+   {
+      "name": "hc-show-connections",
+      "description": "Shows the accounts someone has linked to Discord.",
+      "platform": ["desktop", "android", "ios"],
+      "format": "wasm",
+      "url": "hc-show-connections.wasm",
+      "sha256": "f8055d653f72134fb233a9bca592ad93e4287eb9b2d61ff6c957c987c781e633"
+   },
+   {
+      "name": "hc-show-roles-in-chat",
+      "description": "Shows each person's top role, in its colour, on their messages. How to add it.",
+      "format": "js",
+      "url": "hc-show-roles-in-chat.js",
+      "sha256": "49ee21e8d4788f9c056b364c2fede08b17b80678313b81ab9dcbb669ee700aa8"
+   },
+   {
+      "name": "hc-show-song-name",
+      "description": "Shows the song people listen to in place of \"Spotify\" under their name.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-show-song-name.wasm",
+      "sha256": "e7457031bef0e27f2aae22de4436beada99c07b121469402b09970208893a8dc"
+   },
+   {
+      "name": "hc-shy-typing",
+      "description": "Only shows you typing where you've spoken lately, so you can lurk quietly. Off at first.",
+      "format": "wasm",
+      "url": "hc-shy-typing.wasm",
+      "sha256": "5d8a54bbf534d5f6bf2817850e47bbaa9e2258aad05e8be61b8e3df061928865"
+   },
+   {
+      "name": "hc-signature",
+      "description": "Adds your signature to the end of your messages. Off at first.",
+      "format": "wasm",
+      "url": "hc-signature.wasm",
+      "sha256": "4390eb9dfeaf2a4ef1668874ee5b1c70de4beafc408b298bf71220c3581468f4"
+   },
+   {
+      "name": "hc-silence-users",
+      "description": "Stops chosen people's mentions from pinging you. Off at first.",
+      "format": "wasm",
+      "url": "hc-silence-users.wasm",
+      "sha256": "300aa682fa7a805601eb37379e7db515492d4e5afda2b9b905e5494d261057bb"
+   },
+   {
+      "name": "hc-silent-edit",
+      "description": "Edit a message without the \"(edited)\" tag. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-silent-edit.wasm",
+      "sha256": "f0a84d1d6776b17bc67ba72997789734ff3b06ba8eb27693a8c46d133168f64d"
+   },
+   {
+      "name": "hc-silly-kitten",
+      "description": "Turns your messages into cute kitten talk :3 Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-silly-kitten.wasm",
+      "sha256": "32756d6a90939f972cd2c4f7f8cfcf7f0bebaac226e6f8fcbdf48ee7b61bf7e4"
+   },
+   {
+      "name": "hc-slowmode-queue",
+      "description": "Holds messages during slowmode and sends them when the wait is over. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-slowmode-queue.wasm",
+      "sha256": "b735be38c762f6a7ea2f9124560b02f3c919eabe3a896599ba136a9a762e5768"
+   },
+   {
+      "name": "hc-small-caps",
+      "description": "`/smallcaps` writes your message in small capitals. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-small-caps.wasm",
+      "sha256": "bdf9469cec96176cd7d037ec5c3dda67fdc47e54c753c48052a2a5397f4d2345"
+   },
+   {
+      "name": "hc-solo-audio",
+      "description": "Right-click someone in voice and pick Solo to hear only them. Only you hear the change.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-solo-audio.wasm",
+      "sha256": "d148cc37d1865d4acf00dbff785ff9f2ecde25c9da21f26a69eaf9df8cfda8ac"
+   },
+   {
+      "name": "hc-song-link",
+      "description": "Opens a shared song in the music app you use.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-song-link.wasm",
+      "sha256": "a2ecfa92ae9459623bd07cc0d01666c51561ca1f63ed49c319056da221bbf20f"
+   },
+   {
+      "name": "hc-song-spotlight",
+      "description": "Shows the songs people pick for their profile. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-song-spotlight.wasm",
+      "sha256": "9e5191891b01fc13cf109f9cbb6071e0f1cf4ef62ffb16130007630711047b20"
+   },
+   {
+      "name": "hc-sort-friends",
+      "description": "`/friendrequests` lists your open friend requests, newest first, with dates. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-sort-friends.wasm",
+      "sha256": "e12240ecc0ba61bc5cc2bcaf2eb3daf6d79e2b82a49020426ad22a91bf2bbaf1"
+   },
+   {
+      "name": "hc-space-out",
+      "description": "`/spaceout` puts spaces between every letter. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-space-out.wasm",
+      "sha256": "de3eae8af21970390512734701b607e77469dc30ba755065469538df83b1e364"
+   },
+   {
+      "name": "hc-split-large-messages",
+      "description": "Sends a message that's too long as several smaller ones. Off at first.",
+      "format": "wasm",
+      "url": "hc-split-large-messages.wasm",
+      "sha256": "805c937d25609a2c70418ce35a904a37bf1db22cf24e15ad042aa1787d25b5b6"
+   },
+   {
+      "name": "hc-spotify-activity-toggle",
+      "description": "A button that shows or hides your Spotify on your profile. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-spotify-activity-toggle.wasm",
+      "sha256": "086818dd59b45bce2bc2053774a895f60f2b97ba60337760a287888af952d72e"
+   },
+   {
+      "name": "hc-spotify-controls",
+      "description": "A small Spotify player above your account panel. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-spotify-controls.wasm",
+      "sha256": "ac9e392a5458902583e5b068c1eccceedfb7e7cdedd4ed2d5e9b133b671558d8"
+   },
+   {
+      "name": "hc-spotify-share-commands",
+      "description": "`/track`, `/album` and `/artist` share what you're playing on Spotify. Off at first.",
+      "format": "wasm",
+      "url": "hc-spotify-share-commands.wasm",
+      "sha256": "6f8901d9a964a871fcd1edc9ec1881b933d753f832f7646cd5fa58d2f8630542"
+   },
+   {
+      "name": "hc-starify",
+      "description": "`/starify` wraps your message in sparkles. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-starify.wasm",
+      "sha256": "bb421d351d7ab2474a52c5de172f795498d25eeaf66dbaf2961a7283358167ab"
+   },
+   {
+      "name": "hc-status-presets",
+      "description": "Save custom statuses and switch back to one in a click. Off at first.",
+      "format": "wasm",
+      "url": "hc-status-presets.wasm",
+      "sha256": "d01e1c2051a2f7bc796277b83c9808aedd25edd2d329aef5987fa602c1a8630c"
+   },
+   {
+      "name": "hc-status-while-active",
+      "description": "Changes your status while you're in voice and puts it back after. Off at first.",
+      "format": "wasm",
+      "url": "hc-status-while-active.wasm",
+      "sha256": "4a4a1879794337ddb4e6ec68994b0426d103ea4e6dd5223bce7e04f2d0b6a326"
+   },
+   {
+      "name": "hc-stereo-mode",
+      "description": "a button by your name that turns your mic's voice processing off and back on. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-stereo-mode.wasm",
+      "sha256": "99cb1007d6ee0c6368d6c62f162e6bed5cbd2d7383c8083bc4a8763bd376f3d9"
+   },
+   {
+      "name": "hc-sticker-blocker",
+      "description": "Hides any sticker you block. How to add it.",
+      "format": "js",
+      "url": "hc-sticker-blocker.js",
+      "sha256": "47aae159fcf01788d4936226a6b132162612680ed64009cc7aabb72a6bfedd2b"
+   },
+   {
+      "name": "hc-streaks",
+      "description": "Shows a streak next to people you message every day. Off at first.",
+      "format": "wasm",
+      "url": "hc-streaks.wasm",
+      "sha256": "e96a4985d0d5cc049ceac587c766f73e27d6ab500c5587c50aa1b9f48a0d71f4"
+   },
+   {
+      "name": "hc-summarize-ai",
+      "description": "`/summary` sums up a channel's recent chat with AI, using your own key. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-summarize-ai.wasm",
+      "sha256": "944e1681dfdb553cca67b55468851cba9fcd526ceb8cbb377e404fcbd4951af2"
+   },
+   {
+      "name": "hc-talk-in-reverse",
+      "description": "Sends your messages backwards. Off at first.",
+      "format": "wasm",
+      "url": "hc-talk-in-reverse.wasm",
+      "sha256": "8a0069ae0f46d498e50eb9231db63029d37e2fcf3d4be2e6a78c6e10d35ce627"
+   },
+   {
+      "name": "hc-temp-mail",
+      "description": "`/tempmail` makes a throwaway email address and shows its inbox. Off at first.",
+      "format": "wasm",
+      "url": "hc-temp-mail.wasm",
+      "sha256": "84b4d21d1b2507ff061715e892c05cc9ecc2a521785b7a223fcac5c3453257da"
+   },
+   {
+      "name": "hc-testcord-ai",
+      "description": "`/ai` chats with an AI, using your own key. Only you see the answers. Off at first.",
+      "format": "wasm",
+      "url": "hc-testcord-ai.wasm",
+      "sha256": "9fc10b359323ab5722a39a2664fd5092f225df3820f46bc09f6934484b51fefa"
+   },
+   {
+      "name": "hc-testfetch",
+      "description": "`/testfetch` shows a card about your setup, handy for bug reports. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-testfetch.wasm",
+      "sha256": "eb6d8fd82148e0282259dec03d642b2cb7c185500607ba642ff5129b566d0be6"
+   },
+   {
+      "name": "hc-text-commands",
+      "description": "`/clap`, `/bold` and `/annoil` change your text before it's sent. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-text-commands.wasm",
+      "sha256": "926cc3a92b6e14c4b5e360edd18f7057020d5fc27713069f2710f81493236a0b"
+   },
+   {
+      "name": "hc-time-alog",
+      "description": "`/timealog` makes your messages delete themselves after a set time. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-time-alog.wasm",
+      "sha256": "a8510da96f2cd2ddcc0ab2e3887de55560eebc2c9e8c20ecb3c9df35bf5cc5e4"
+   },
+   {
+      "name": "hc-timezones",
+      "description": "Shows people's local time next to their messages and on their profile. Off at first.",
+      "format": "wasm",
+      "url": "hc-timezones.wasm",
+      "sha256": "ff3146a9b7aee5f71431dc777998e4c56a166de3ec7e0b0a617209c4f2287b0d"
+   },
+   {
+      "name": "hc-toast-notifications",
+      "description": "Pops up a small alert for new messages and friend requests.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-toast-notifications.wasm",
+      "sha256": "550b7c75a48ba91569f1fc1bde4e6269f837e6fcc45da117f76866e48679dec8"
+   },
+   {
+      "name": "hc-tone-indicators",
+      "description": "Explains tone tags like /j or /srs under the message. Off at first.",
+      "format": "wasm",
+      "url": "hc-tone-indicators.wasm",
+      "sha256": "25e39f8064986421837e211e92b42c6d1cc06d0f195f123bd7404bc952abec3c"
+   },
+   {
+      "name": "hc-top-bar",
+      "description": "A small bar with a clock, the date and your ping. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-top-bar.wasm",
+      "sha256": "6edfebfdfe1f3aac5cfacb3a8027a1d0c885650ef328c7085eeb52d7bca4c398"
+   },
+   {
+      "name": "hc-translate-plus",
+      "description": "Translates a message from its right-click menu. Off at first.",
+      "format": "wasm",
+      "url": "hc-translate-plus.wasm",
+      "sha256": "1d7a380e1f77fa28da5271057335ecbc79751de057adfe41a58fac2c2980647d"
+   },
+   {
+      "name": "hc-translate-premium",
+      "description": "Translates every message from the people you pick. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-translate-premium.wasm",
+      "sha256": "76b11539e32717497115ab2e384b87f56ef9fe911b1d85dc85bd530d7e314162"
+   },
+   {
+      "name": "hc-trigger-warning",
+      "description": "Hides files and GIFs with words you pick behind a spoiler.",
+      "format": "wasm",
+      "url": "hc-trigger-warning.wasm",
+      "sha256": "22f8bd1785815ea7b53d4e519a8929d7ed819177b5e5873dceca02fbcc31a542"
+   },
+   {
+      "name": "hc-trivia-ai",
+      "description": "Asks an AI about a message, using your own key. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-trivia-ai.wasm",
+      "sha256": "58e52d2b2fb30ec8859faae4c221df68051515be5bc088437c148c450579435b"
+   },
+   {
+      "name": "hc-tsundere-talk",
+      "description": "Rewrites your messages in a tsundere voice with AI, using your own key. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-tsundere-talk.wasm",
+      "sha256": "4efe29fa1d0c493e59205686b15b53e2f6ab5cd6b7ea6ae922e8e0c68f589721"
+   },
+   {
+      "name": "hc-typing-friends",
+      "description": "Shows which friends are typing right now, and where. Off at first.",
+      "format": "wasm",
+      "url": "hc-typing-friends.wasm",
+      "sha256": "42b7a25c3925f03d48b7c40dd9ec8cccb99c066aa5d0aa20a3fccee9d86804e5"
+   },
+   {
+      "name": "hc-unindent",
+      "description": "Lines up pasted code in the code blocks you send. Off at first.",
+      "format": "wasm",
+      "url": "hc-unindent.wasm",
+      "sha256": "5b4413e5937fea75ac274afa1d1d3f98be7616c04477fb7ceaf71e53b91bf134"
+   },
+   {
+      "name": "hc-unit-converter",
+      "description": "Converts amounts in a message between metric and imperial. Off at first.",
+      "format": "wasm",
+      "url": "hc-unit-converter.wasm",
+      "sha256": "a57608896dd56bc8dfaaad7cad77235d7a42c833b49c0f629d2aedad57339e95"
+   },
+   {
+      "name": "hc-universal-mention",
+      "description": "`/mention` finds anyone and mentions them, even if they can't see the channel.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-universal-mention.wasm",
+      "sha256": "a6c50a435db32aef0cf7a0fc136ed6755934a590e57a83c135328f176fc00c12"
+   },
+   {
+      "name": "hc-unread-count-badge",
+      "description": "Shows how many unread messages each channel has.",
+      "format": "wasm",
+      "url": "hc-unread-count-badge.wasm",
+      "sha256": "8afbb74eab12a0a636afe0729b548d177cd7355ebd97a804ff6002aac1cb220d"
+   },
+   {
+      "name": "hc-user-flags",
+      "description": "`/flag` puts a coloured warning label under someone's messages. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-user-flags.wasm",
+      "sha256": "8b157a61f6c4dcaeb318cdd7a42f9c7eb06d742fb1c22d2b3c0b55c8e305df67"
+   },
+   {
+      "name": "hc-user-messages-pronouns",
+      "description": "Shows people's pronouns next to their name in chat. Off at first.",
+      "format": "wasm",
+      "url": "hc-user-messages-pronouns.wasm",
+      "sha256": "793185e3d852734900e2416c3f2bf7749d088096dab43206fdc75042327b768d"
+   },
+   {
+      "name": "hc-user-notes",
+      "description": "Notes on people with no limit, searchable with `/notes`. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-user-notes.wasm",
+      "sha256": "a57afc68368b4bc9fc8bc38135b4bd1c3ea91d032897e4785b2f20c66f61ee43"
+   },
+   {
+      "name": "hc-usrbg",
+      "description": "Shows someone's USRBG banner on their profile, so anyone can have a banner without Nitro.",
+      "format": "wasm",
+      "url": "hc-usrbg.wasm",
+      "sha256": "95e34d610e6ed4fd0858385a68f3ef98d86a928dc9e060ab19fa12c226e13e7f"
+   },
+   {
+      "name": "hc-v-analyzer",
+      "description": "Checks the links and files in a message for scams. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-v-analyzer.wasm",
+      "sha256": "a3f89c3984e217e881cb4c3e42a41699da5d5da0fbeda07d19a5f3a59dc523e0"
+   },
+   {
+      "name": "hc-vaporwave-text",
+      "description": "`/vaporwave` writes your message in wide letters. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-vaporwave-text.wasm",
+      "sha256": "c19f2bad997bfcef3ee97edbdd6019ce8029dcd2e3f347e4a23d4d0f4ab76826"
+   },
+   {
+      "name": "hc-versions",
+      "description": "`/versions` shows which Sunbird version you run, for bug reports.",
+      "format": "wasm",
+      "url": "hc-versions.wasm",
+      "sha256": "bf79658d5d1e5b4b844ae9db74fcb7dd18a83d16c20f2166d60b11d5aa454ac1"
+   },
+   {
+      "name": "hc-vibe-check",
+      "description": "`/vibe` picks a random mood. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-vibe-check.wasm",
+      "sha256": "e9122d0a94f658b44e38afd227c98eb65fe685802cb8d99609f3cb3928af0d18"
+   },
+   {
+      "name": "hc-view-raw-variant",
+      "description": "Shows the full hidden details of a person, channel or server. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-view-raw-variant.wasm",
+      "sha256": "13d868917f548d7d70b0e72a136b752943e620f41a1f011a4e498d176f55334d"
+   },
+   {
+      "name": "hc-voice-buttons",
+      "description": "`/voicebuttons` lists your call, with buttons to DM or mute each person. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-buttons.wasm",
+      "sha256": "4fe544ae7df432f0fb3dee4f4767fec59f656dbcc217524767c6bac6afbfdff5"
+   },
+   {
+      "name": "hc-voice-channel-log",
+      "description": "Keeps a list of who joined, left and moved in voice channels. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-channel-log.wasm",
+      "sha256": "0d42e5d825f8be79a3595bd5b587ef01066dbd17bab1937b31a19dfdc8156ac1"
+   },
+   {
+      "name": "hc-voice-channel-search",
+      "description": "`/vcsearch` finds voice channels across all your servers.",
+      "format": "wasm",
+      "url": "hc-voice-channel-search.wasm",
+      "sha256": "4db029e0136b6fa6a91bd89a670ad6d7167c7997232e4c1a3891c9221c1c9e2d"
+   },
+   {
+      "name": "hc-voice-chat-utilities",
+      "description": "Mute, move or disconnect everyone in a voice channel at once. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-chat-utilities.wasm",
+      "sha256": "3dca43762cd07a0a4757d09c3707451d3c093cfc703dd66b6e43d9fbc752a2bc"
+   },
+   {
+      "name": "hc-voice-count",
+      "description": "Shows how many people are in each voice channel.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-count.wasm",
+      "sha256": "812eee56556212cacba25774e9b3600ae412939702aceff17ea0961a983398e3"
+   },
+   {
+      "name": "hc-voice-download",
+      "description": "Downloads a voice message.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-download.wasm",
+      "sha256": "4ec47307269a96bc7273afeb53d11b6fbe9c580e430cb18403d73e3b50ef4bc0"
+   },
+   {
+      "name": "hc-voice-fake-detector",
+      "description": "Marks people in your voice channel who show as muted or deafened but are still talking. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-fake-detector.wasm",
+      "sha256": "8478765d00dad914af55bc9d066c2ffe08feed870a5bbf914524638631f5f215"
+   },
+   {
+      "name": "hc-voice-join-messages",
+      "description": "Tells you in a friend's DM when they join a voice channel.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-join-messages.wasm",
+      "sha256": "5756b61c68a8d908fbfe0bb3b1baf1573379499a8d76d355c128bee3a3ed2de2"
+   },
+   {
+      "name": "hc-voice-messages",
+      "description": "`/voicemessage` sends a WAV, Ogg or MP3 file you pick as a Discord voice message. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-messages.wasm",
+      "sha256": "5caf54b8c61a79767d8cbe63de986abb2034da46e9a9e46ea03fbdd2847cdcae"
+   },
+   {
+      "name": "hc-voice-quality-readout",
+      "description": "Shows your call's ping, who is speaking and your mic level above the account row.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-quality-readout.wasm",
+      "sha256": "3503ea85a195cdba8084337a4f576720dc5795fb16ea5b54d330d96d192c5c31"
+   },
+   {
+      "name": "hc-voice-rejoin",
+      "description": "Puts you back in your voice channel if Discord closes or reloads. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-rejoin.wasm",
+      "sha256": "56c5289c2756529656ca822bd378b1f52527574064e2ea90be81f384ac13c5f9"
+   },
+   {
+      "name": "hc-voice-server-info",
+      "description": "Shows where the voice server you're on is. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-server-info.wasm",
+      "sha256": "84eb0841a84b7d11b31554948aa819eae38e19e0539a3f5b5638c6098e780fca"
+   },
+   {
+      "name": "hc-voice-stats",
+      "description": "Shows how long you've spent in voice with each person.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-stats.wasm",
+      "sha256": "f0f31843177b2b338be351ad02549586d74dcf0fed0fa29d62f2084f92551d43"
+   },
+   {
+      "name": "hc-voice-vu-meters",
+      "description": "Shows a live sound meter beside everyone in your voice call.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-voice-vu-meters.wasm",
+      "sha256": "46c0766998357a77e78b12a3b427e5f0470ddf24b93237dac691a47cd96e0f4f"
+   },
+   {
+      "name": "hc-volume-booster",
+      "description": "Lets the User Volume slider in a person's menu go to 400%. Off at first, because loud voices clip.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-volume-booster.wasm",
+      "sha256": "9e6e849b1827337ab2ad4c664ec7299a03aabf92c6ca30df9098aefa235d0388"
+   },
+   {
+      "name": "hc-wakatime",
+      "description": "Tracks your time on Discord in WakaTime. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-wakatime.wasm",
+      "sha256": "884f1bc13298822b0d617e7d848e4bac4dfa97bf0db00a7f683e5b4a981c85e3"
+   },
+   {
+      "name": "hc-webcam-start-notifier",
+      "description": "Tells you when someone in your call turns their camera on or off. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-webcam-start-notifier.wasm",
+      "sha256": "8a722ff7393fcb168b24986674d5e28e9c37e853ecf3a5cef40c79c45c72fe85"
+   },
+   {
+      "name": "hc-webhook-send",
+      "description": "Post messages through a webhook link. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-webhook-send.wasm",
+      "sha256": "d2ff2a8ed208de3b83d5318cba5d95e59a087647bf0d8952a1b8cc26215795ce"
+   },
+   {
+      "name": "hc-wellbeing",
+      "description": "Keeps track of your time on Discord and nudges you to take breaks. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-wellbeing.wasm",
+      "sha256": "3b095f04237d885eecb702a904096d5b4a9bb0304743955fce36965e2118721a"
+   },
+   {
+      "name": "hc-whos-watching",
+      "description": "Shows who is watching your stream and tells you when someone joins. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-whos-watching.wasm",
+      "sha256": "5f53415289fa63c3d5ca79d303f8a69f06284d42d7a9bbd2a9e5d49029d7c018"
+   },
+   {
+      "name": "hc-wiki-lookup",
+      "description": "`/wiki` shows the Wikipedia summary for a topic. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-wiki-lookup.wasm",
+      "sha256": "f0c833863347902902a193c3d60c0a209196817c2d98e66565cbe095e7f18ea1"
+   },
+   {
+      "name": "hc-word-bomb",
+      "description": "Finds words for word bomb games. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-word-bomb.wasm",
+      "sha256": "e25e35d90181d2532cf2e82014f675573d31b63e7ef90c382d5f6fea70f7c175"
+   },
+   {
+      "name": "hc-word-count",
+      "description": "Shows how many words a long message has. Off at first.",
+      "format": "wasm",
+      "url": "hc-word-count.wasm",
+      "sha256": "5c6311b02e82bfafc4711b836e7b8e371fdb123c6fa6f59c0f8ac8989c059d2f"
+   },
+   {
+      "name": "hc-write-upper-case",
+      "description": "Starts every sentence you send with a capital letter. Off at first.",
+      "format": "wasm",
+      "url": "hc-write-upper-case.wasm",
+      "sha256": "0f6519af06a61f5f3435b270efe00fbca8ecfc3eb9c4dba3ccef027be19a3fbb"
+   },
+   {
+      "name": "hc-yaoi",
+      "description": "`/yaoi` posts a random yaoi picture, only in age-restricted channels. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-yaoi.wasm",
+      "sha256": "d39e0a6ff52025feafdc8bc103349c744932c09189ec2eaadcf935c2230df032"
+   },
+   {
+      "name": "hc-yuri",
+      "description": "`/yuri` posts a random yuri picture, only in age-restricted channels. Off at first.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-yuri.wasm",
+      "sha256": "383cf395a997d7a5984561d7db9ff3393430626761aef533bd379b57d141935e"
+   },
+   {
+      "name": "hc-zero-width-sanitizer",
+      "description": "Removes hidden invisible characters from messages you send. Off at first.",
+      "format": "wasm",
+      "url": "hc-zero-width-sanitizer.wasm",
+      "sha256": "9022ca66e75769db428f938699eb9bf94ab3b36b6e1a4d6e5fe6113a70871736"
+   },
+   {
+      "name": "hc-zip-preview",
+      "description": "Shows what's inside a ZIP file sent in chat.",
+      "platform": ["desktop"],
+      "format": "wasm",
+      "url": "hc-zip-preview.wasm",
+      "sha256": "a5f1894ff8e5d844ce61d4e76c9e5019be7655fcb042ac24495a1ca044373377"
+   }
+]
