@@ -1,0 +1,1 @@
+- **Big File Upload Enhanced:** new plugin that uploads a file to Catbox or Litterbox with `/bigfile`, then sends or copies its link, with a preview of where it goes and a choice to hide link previews.
