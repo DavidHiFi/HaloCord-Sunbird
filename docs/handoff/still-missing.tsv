@@ -1,7 +1,6 @@
 plugin	what it needs	what it does
 AdvancedPermissions	needs-fork:new:settings-page-view-hook	Show advanced permissions card by default.
 AlwaysTrust	needs-fork:new:link-open-hook	Removes the annoying untrusted domain and suspicious file popup
-AutoZipper	needs-fork:I	Automatically zips specified file types and folders before uploading to Discord
 BetterAudioPlayer	needs-fork:new:attachment-canvas-slot	Adds a spectrograph and oscilloscope visualizer to audio attachment players.
 BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right click
 ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles and the member list to see which members have them.
@@ -25,7 +24,6 @@ AllConnectionsEnabled	needs-fork:new	Enables all connections
 BetterGifLoad	needs-fork:new	Change the quality of GIFs in the GIF picker. Improves performance and lowers internet usa
 BigFileUploadEnhanced	needs-fork:I	Bypass Discord's upload limit by uploading files to a third-party host and sending the lin
 ClickToUnmute	needs-fork:J	Click the mute icon next to a locally muted voice member to unmute them instantly, instead
-ClipUpload	needs-fork:I	Adds a button to upload a local video file as a Discord clip.
 CrashHandlerEnhanced	needs-fork:new	Advanced crash handling with detailed logging, statistics, preventive measures, and intell
 deraculpanellayout	needs-fork:new	(no description in source)
 DetectBlock	needs-fork:new	Detects users who have blocked you and warns when they appear in voice channels or group D
