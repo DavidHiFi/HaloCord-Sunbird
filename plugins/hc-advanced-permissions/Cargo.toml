@@ -12,5 +12,6 @@ crate-type = [ "cdylib" ]
 sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
-section = "Utility"
+section = "Chat"
 blurb   = '''**Advanced Permissions:** See what you can do in a channel at the top of Discord's permissions settings page.'''
+

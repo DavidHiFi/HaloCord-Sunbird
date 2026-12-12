@@ -76,7 +76,7 @@ fn cell_text(cell: Option<&Cell>) -> Option<String> {
    match cell? {
       Cell::Text(text) => Some(text.clone()),
       Cell::Integer(number) => Some(number.to_string()),
-      Cell::Blob(_) => None,
+      _ => None,
    }
 }
 

@@ -59,6 +59,7 @@ pub const PERMISSIONS: [(u64, &str); 47] = [
 /// Administrator, which grants every other permission.
 pub const ADMINISTRATOR: u64 = 1 << 3;
 /// View Channel, which a channel's overwrites most often take away.
+#[cfg(test)]
 pub const VIEW_CHANNEL: u64 = 1 << 10;
 
 /// One channel overwrite: who it is for, and what it allows and denies.
@@ -160,6 +161,7 @@ pub fn rows(allowed: u64, denied: bool, most: usize) -> Vec<(&'static str, bool)
 }
 
 /// A decimal bitfield, as Discord stores permissions, or 0.
+#[cfg(test)]
 #[must_use]
 pub fn bits(text: &str) -> u64 {
    text.trim().parse().unwrap_or(0)
