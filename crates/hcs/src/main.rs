@@ -781,9 +781,9 @@ fn sha256(bytes: &[u8]) -> String {
       message.push(0);
    }
    message.extend_from_slice(&((bytes.len() as u64) * 8).to_be_bytes());
-   for chunk in message.chunks_exact(64) {
+   for chunk in message.as_chunks::<64>().0 {
       let mut w = [0u32; 64];
-      for (word, bytes) in w.iter_mut().zip(chunk.chunks_exact(4)) {
+      for (word, bytes) in w.iter_mut().zip(chunk.as_chunks::<4>().0) {
          *word = u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]);
       }
       for i in 16..64 {
