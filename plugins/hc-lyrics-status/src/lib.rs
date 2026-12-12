@@ -452,7 +452,7 @@ fn follow(found: Option<Activity>) {
    if let Some(generation) = run_for {
       defer(Hook::Run.into(), generation);
    }
-   STATE.with_borrow(draw);
+   STATE.with_borrow_mut(draw);
 }
 
 async fn get_text(url: String) -> Result<(u16, String), String> {
@@ -599,7 +599,7 @@ async fn run(generation: u64) {
       let Some((status, wait, none)) = step else { return };
       if none {
          stopped();
-         STATE.with_borrow(draw);
+         STATE.with_borrow_mut(draw);
          return;
       }
       if let Some(status) = status {
@@ -614,7 +614,7 @@ async fn run(generation: u64) {
             });
             queue(logic::status_body(Some(&status)));
          }
-         STATE.with_borrow(draw);
+         STATE.with_borrow_mut(draw);
       }
       let Some(wait) = wait else { return };
       sleep(u32::try_from(wait.min(3_600_000)).unwrap_or(3_600_000)).await;
@@ -776,7 +776,7 @@ fn toggle() {
    } else {
       stopped();
    }
-   STATE.with_borrow(draw);
+   STATE.with_borrow_mut(draw);
 }
 
 struct LyricsStatus;
