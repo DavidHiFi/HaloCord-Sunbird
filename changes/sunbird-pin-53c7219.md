@@ -1,0 +1,1 @@
+- **Sunbird pin:** moves to the fork's main at 53c7219, for the settings-page decoration place and settings-page-name.
