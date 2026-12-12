@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Sunbird pin:** the plugins now build against fork `df168463`, which adds app links, multi-file picking, clipboard reads, drawn-message marks and send-as-account.
 **Copy Status URLs:** keep the plugin clippy-clean: the stream and song checks use let chains, and the cache's size helpers are test-only.
 **Mocha Look:** colour every surface Discord draws (cards, modals, popouts, inputs, tables, code blocks and the text and icons on them), not only the main panels, so a light base theme cannot leave white buttons, rows, panes or popouts.
 - **Plugins:** fill in the missing descriptions on 21 settings across Calendar, Channel Gallery, Client Side Badges and Quest Completer.
