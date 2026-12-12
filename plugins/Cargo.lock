@@ -2137,6 +2137,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-voice-messages"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-voice-quality-readout"
 version = "0.1.0"
 dependencies = [
