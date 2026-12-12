@@ -504,6 +504,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-detect-block"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-direct-message-opener"
 version = "0.1.0"
 dependencies = [
@@ -568,6 +575,13 @@ dependencies = [
 
 [[package]]
 name = "hc-expression-manager"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-fake-connections"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",
@@ -712,6 +726,14 @@ dependencies = [
 name = "hc-gif-collections"
 version = "0.1.0"
 dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-gif-transfer"
+version = "0.1.0"
+dependencies = [
+ "hcs-logic",
  "sunbird-sdk",
 ]
 
@@ -2449,7 +2471,7 @@ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 [[package]]
 name = "sunbird-sdk"
 version = "0.8.1"
-source = "git+https://github.com/DavidHiFi/sunbird?rev=df1684636ae5acbfd6125b586576d35ce97f6f38#df1684636ae5acbfd6125b586576d35ce97f6f38"
+source = "git+https://github.com/DavidHiFi/sunbird?rev=f950184ea8e344a4f61d27f0429966f7365acb7e#f950184ea8e344a4f61d27f0429966f7365acb7e"
 dependencies = [
  "sunbird-sdk-macros",
  "talc",
@@ -2459,7 +2481,7 @@ dependencies = [
 [[package]]
 name = "sunbird-sdk-macros"
 version = "0.8.1"
-source = "git+https://github.com/DavidHiFi/sunbird?rev=df1684636ae5acbfd6125b586576d35ce97f6f38#df1684636ae5acbfd6125b586576d35ce97f6f38"
+source = "git+https://github.com/DavidHiFi/sunbird?rev=f950184ea8e344a4f61d27f0429966f7365acb7e#f950184ea8e344a4f61d27f0429966f7365acb7e"
 dependencies = [
  "proc-macro2",
  "quote",

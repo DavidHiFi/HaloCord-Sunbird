@@ -37,7 +37,7 @@ use std::{
 /// HaloCord's Sunbird fork: upstream Sunbird plus the plugin hooks the ports need.
 const SUNBIRD_GIT: &str = "https://github.com/DavidHiFi/sunbird";
 /// The fork commit the plugins build against; plugin-pack comes from the same one.
-const SUNBIRD_REV: &str = "df1684636ae5acbfd6125b586576d35ce97f6f38";
+const SUNBIRD_REV: &str = "f950184ea8e344a4f61d27f0429966f7365acb7e";
 const BINARYEN: &str = "version_134.a";
 const SHELL: &str = "127.0.0.1:4242";
 
