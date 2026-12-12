@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Copy Status URLs:** keep the plugin clippy-clean: the stream and song checks use let chains, and the cache's size helpers are test-only.
+**Mocha Look:** colour every surface Discord draws (cards, modals, popouts, inputs, tables, code blocks and the text and icons on them), not only the main panels, so a light base theme cannot leave white buttons, rows, panes or popouts.
+- **Plugins:** fill in the missing descriptions on 21 settings across Calendar, Channel Gallery, Client Side Badges and Quest Completer.
+- **HaloCord Engine:** match the version in its plugin attribute to Cargo.toml (0.1.0).
+- **Bypass Status, Custom Folder Icons:** use `#[expect(dead_code, reason = ...)]` instead of a bare allow for the settings that wait on a Sunbird hook.
 - **Open In App, Performance and Caches, HaloBridge, Call Preferences, Voice guards:** the features that run Discord commands now turn on for any Sunbird build that grants the `commands-in-runtime` capability tweak (and `app-links` for Open In App's Discord row), checked once per start, instead of only on a version ending in `-halo`. Behaviour on a `-halo` build is unchanged.
 - **Better Formatting:** the button menu now formats the selected text (bold, italic, underline, strikethrough, spoiler, code, quote, list and every letter style), can sit in the header bar, and the marks on send can be switched off.
 - **Character Counter:** new plugin that shows how long your message is beside the message box, turning the accent colour near the limit and red at it.
