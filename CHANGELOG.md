@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Quest Completer:** finishes achievement quests, leaves quests you list alone, pauses finishing or accepting, mutes its notices, can claim finished rewards, waits out Discord's rate limits, and warns when another quest plugin's Hide setting is hiding quests from it.
 - **Disable Compression:** new plugin: `/sendraw` sends the files you pick exactly as they are, so Discord never shrinks or converts them. Off at first.
 - **Big File Upload:** brings in TestCord's BigFileUploadEnhanced settings that work on Sunbird: send the link as a message right away (off at first), show where the file goes when asking, and wrap video links so they play in chat (off at first). Image previews and an Upload row in the attach menu are left out: Sunbird has no place to draw a picture under a message and no attach menu slot. GoFile, FileFast and a custom ShareX host are left out too; TestCord's own code marks GoFile and FileFast as broken.
 - **Stereo Mode:** new plugin, off at first. A button by your name switches your mic to Discord's studio voice profile, with no echo cancelling, noise suppression or auto gain, and pressed again puts back the profile you had. The saved profile is kept in the plugin's settings, so it survives a restart. It does not turn on the stereo voice section in Voice & Video, which plugins cannot reach, so switch that on there once. The handoff lists drop StereoMode; Voice Quality Readout was already off them since it landed.
