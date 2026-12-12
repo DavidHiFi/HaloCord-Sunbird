@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Sunbird pin:** the plugins now build against fork `f950184e`, which lets Volume Booster raise User Volume past 200%.
 - **Volume Booster:** new plugin, off at first. The User Volume slider in a person's menu goes to 400% instead of 200%. Needs the Sunbird build with the volume boost switch; Stream Volume still stops at 200%.
 - **Detect Block:** new plugin that guesses who has blocked you and warns when they join your voice channel. Off at first.
 - **Fake Connections:** new plugin that adds made-up connections like GitHub or Steam to your own profile, only on your screen. Off at first.
