@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Auto Zipper:** new plugin. `/zip` packs up to 10 files you pick into one zip and sends it to the chat; `/zip auto` zips a file only when it is a kind on your list or too big. Off at first.
+- **Clip Upload:** new plugin. `/clipupload` sends an MP4 to the chat as a Discord clip, with a title, the people in it and an optional spoiler. Off at first.
 - **Fake Friends:** new plugin: `/fakefriend` shows anyone as your friend or as a friend request, on your screen only. Nothing is sent. Off at first.
 - **Handoff:** the missing list drops 21 plugins that are now ported, and the handoff page says where things stand on 12 December.
 - **No Onboarding:** new plugin: answers a server's onboarding questions for you, when you join or from the server's right-click menu. Off at first.

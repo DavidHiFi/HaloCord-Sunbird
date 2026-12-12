@@ -1,2 +1,0 @@
-- **Auto Zipper:** new plugin. `/zip` packs up to 10 files you pick into one zip and sends it to the chat; `/zip auto` zips a file only when it is a kind on your list or too big. Off at first.
-- **Clip Upload:** new plugin. `/clipupload` sends an MP4 to the chat as a Discord clip, with a title, the people in it and an optional spoiler. Off at first.

@@ -64,6 +64,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Add Attachments:** `/addfiles` adds a file to a message you already sent. Off at first.
 - **AI Chat:** `/ai` chats with an AI, using your own key. Only you see the answers. Off at first.
 - **At Someone:** Typing @someone mentions a random person in the channel. Off at first.
+- **Auto Zipper:** `/zip` packs files you pick into one zip and sends it to the chat. Off at first.
 - **Better Formatting:** Wrap text in marks like `^^small^^`, or style selected text from a button menu.
 - **Better Invites:** Shows who sent an invite and when it runs out, and lets you peek at the server first. Off at first.
 - **Big File Upload:** `/bigupload` puts a file too big for Discord on Catbox or Litterbox. Off at first.
@@ -71,6 +72,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Character Counter:** Shows how long your message is beside the box, turning red near the limit.
 - **ChatGPT:** `/chatgpt` asks ChatGPT a question using your own key.
 - **Chinese Whispers:** `/whisper` runs your text through a chain of languages for a garbled result.
+- **Clip Upload:** `/clipupload` sends a video file to the chat as a Discord clip. Off at first.
 - **Content Warning:** Hides messages with words you pick behind a spoiler.
 - **Custom Commands:** Make your own slash commands that send a saved message. Off at first.
 - **Dead Members:** Marks messages from people who have left the server.
