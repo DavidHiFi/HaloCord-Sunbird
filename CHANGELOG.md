@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **In Role:** asks Discord who has the role, so up to 100 people you have not loaded are listed too.
+- **Voice Buttons:** a Server button on each person in a server call, to mute or deafen them for everyone if you may.
 - **Sort Friends:** new plugin. `/friendrequests` lists your open friend requests, newest first, with dates. Off at first.
 - **In Role:** right-click a person in a server and pick Roles to see who else has one of their roles.
 - **Voice Messages:** `/voicemessage` now also sends Ogg and MP3 files.

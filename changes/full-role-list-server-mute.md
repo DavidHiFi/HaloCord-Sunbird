@@ -1,2 +1,0 @@
-- **In Role:** asks Discord who has the role, so up to 100 people you have not loaded are listed too.
-- **Voice Buttons:** a Server button on each person in a server call, to mute or deafen them for everyone if you may.
