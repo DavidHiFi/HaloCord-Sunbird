@@ -1,1 +1,0 @@
-- **No Onboarding:** new plugin that answers a server's join questions for you. Off at first.
