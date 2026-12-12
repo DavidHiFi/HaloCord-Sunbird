@@ -1,1 +1,0 @@
-- **Catalog:** the Catalog workflow also republishes weekly, and `cargo hcs index hc-<name>` writes the index for just the plugins named, so it can be tried without building all of them.
