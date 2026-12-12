@@ -1,1 +1,0 @@
-- **Better GIF Load:** new plugin that makes the GIF picker load smaller GIFs, with a setting for how small (Windows).

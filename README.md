@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (307)</b></summary>
+<summary><b>Every plugin (308)</b></summary>
 
 <br>
 
@@ -96,6 +96,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **At Someone:** Typing @someone mentions a random person in the channel. *(off)*
 - **Auto Zipper:** `/zip` packs files you pick into one zip and sends it to the chat. *(off)*
 - **Better Formatting:** Wrap text in marks like `^^small^^`, or style selected text from a button menu.
+- **Better GIF Load:** The GIF picker loads smaller GIFs, so it uses less data and memory. Pick how small in its settings. Off at first. Windows only.
 - **Better Invites:** Shows who sent an invite and when it runs out, and lets you peek at the server first. *(off)*
 - **Big File Upload:** `/bigupload` puts a file too big for Discord on Catbox or Litterbox. *(off)*
 - **Bookmarks:** Save messages privately with no 50-pin limit, and find them again with `/bookmarks`.
