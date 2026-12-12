@@ -1,5 +1,4 @@
 plugin	what it needs	what it does
-AdvancedPermissions	needs-fork:new:settings-page-view-hook	Show advanced permissions card by default.
 BetterAudioPlayer	needs-fork:new:attachment-canvas-slot	Adds a spectrograph and oscilloscope visualizer to audio attachment players.
 BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right click
 ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles and the member list to see which members have them.

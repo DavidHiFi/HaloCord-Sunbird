@@ -1,0 +1,1 @@
+- **Advanced Permissions:** new plugin that opens a channel's permissions page in its advanced view until you pick a view with its toggle (Windows).

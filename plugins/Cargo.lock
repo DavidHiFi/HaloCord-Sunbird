@@ -124,6 +124,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-advanced-permissions"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-always-trust"
 version = "0.1.0"
 dependencies = [
