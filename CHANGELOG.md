@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Account Panel Server Profile, Lyrics Status and Spotify Controls: their panels above your account row are added once the user area is ready and retried when it is not, instead of failing the plugin's start or never showing.
+- Quest Completer: warns you once when a quest it was finishing is missing from the quest list, which Questify's Hide setting can cause.
 - **Better GIF Load:** new plugin that makes the GIF picker load smaller GIFs, with a setting for how small (Windows).
 - **Mocha Look:** new "Menus and pop-ups" colour (default Mocha base `#1e1e2e`) for menus, tooltips, pop-outs, modals and cards, the glass tint MochaCord drew them with, instead of the lighter raised surface.
 - **Catalog:** the Catalog workflow also republishes weekly, and `cargo hcs index hc-<name>` writes the index for just the plugins named, so it can be tried without building all of them.
