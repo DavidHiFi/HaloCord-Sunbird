@@ -201,7 +201,6 @@ There's no download yet, so for now you build the plugins yourself:
 - **Voice Chat Utilities:** Mute, move or disconnect everyone in a voice channel at once. Off at first.
 - **Voice Count:** Shows how many people are in each voice channel.
 - **Voice Guards:** Fixes a stuck mute, turns your camera off when staff join, spots fake mutes. Off at first.
-- **Voice Quality Readout:** Shows your call's ping, who is speaking and your mic level above the account row.
 - **Voice Rejoin:** If Discord closes or reloads while you are in voice, it puts you back in the same channel when it starts again. Leaving on purpose is remembered too, so it won't pull you back in. Off at first.
 - **Voice Server Info:** Shows where the voice server you're on is. Off at first.
 - **Voice Stats:** Shows how long you've spent in voice with each person.

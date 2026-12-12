@@ -12,7 +12,7 @@ pub const fn fresh(fetched_at: u64, now: u64, minutes: u64) -> bool {
 
 /// A size setting as a whole number of pixels, kept sane.
 pub fn pixels(value: f64, fallback: u32) -> u32 {
-    if value.is_finite() && value >= 1.0 && value <= 4096.0 {
+    if value.is_finite() && (1.0..=4096.0).contains(&value) {
         value as u32
     } else {
         fallback
