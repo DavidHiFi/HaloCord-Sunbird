@@ -87,6 +87,7 @@ There's no download yet, so for now you build the plugins yourself.
 - **7TV Emotes:** Use 7TV emotes in your messages. Off at first.
 - **Add Attachments:** `/addfiles` adds a file to a message you already sent. Off at first.
 - **AI Chat:** `/ai` chats with an AI, using your own key. Only you see the answers. Off at first.
+- **Always Trust:** Opens links without the "Leaving Discord" popup and the suspicious file popup. Off at first. Windows only.
 - **At Someone:** Typing @someone mentions a random person in the channel. Off at first.
 - **Auto Zipper:** `/zip` packs files you pick into one zip and sends it to the chat. Off at first.
 - **Better Formatting:** Wrap text in marks like `^^small^^`, or style selected text from a button menu.

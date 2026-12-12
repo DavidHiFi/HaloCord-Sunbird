@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Always Trust:** new plugin that opens links without the "Leaving Discord" popup and the suspicious file popup (Windows).
 **Plain Folder Icon:** Skips folders with no servers in them, which stopped the client crashing on start with every plugin on.
 **Custom Folder Icons:** Only draws pictures on folders that still hold servers, and redraws once the folder list arrives.
 - **Message Click Actions:** new plugin. Double-click a message to reply to it, or your own to edit it, each a setting, with an optional key to hold.
