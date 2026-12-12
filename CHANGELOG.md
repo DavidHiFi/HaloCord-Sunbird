@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Detect Block:** new plugin that guesses who has blocked you and warns when they join your voice channel. Off at first.
+- **Fake Connections:** new plugin that adds made-up connections like GitHub or Steam to your own profile, only on your screen. Off at first.
+- **GIF Transfer:** new plugin that saves your favourite GIFs to a file and adds them back from one. Off at first.
 - **Handoff:** queue Y drops Fake Friends and No Onboarding, now ported.
 - **Plugins Shortcut:** the panel is added after the user area exists, with a bounded retry, instead of once at startup where the host could drop it.
 - **Auto Zipper:** new plugin. `/zip` packs up to 10 files you pick into one zip and sends it to the chat; `/zip auto` zips a file only when it is a kind on your list or too big. Off at first.

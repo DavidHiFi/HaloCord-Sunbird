@@ -1,1 +1,0 @@
-- **Detect Block:** new plugin that guesses who has blocked you and warns when they join your voice channel. Off at first.

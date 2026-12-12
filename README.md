@@ -234,11 +234,13 @@ There's no download yet, so for now you build the plugins yourself:
 - **Client Side Badges:** Shows badges you pick on your own profile. Only you can see them. Off at first.
 - **Copy Server:** Copies a server's info, roles and channels, or its emoji.
 - **Custom Folder Icons:** Set your own picture on any server folder.
+- **Detect Block:** Guesses who has blocked you and warns when they join your voice channel. Off at first.
 - **Direct Message Opener:** A button or `/opendm` opens a DM with anyone from their user ID.
 - **Disguise:** Your own names for people and made-up connections on your profile, only you see them. Off at first.
 - **Duplicate Category:** Copies a channel category, with its permissions if you want. Off at first.
 - **Edit Channels:** rename a channel or thread so only you see the new name.
 - **Event Pinner:** Brings back a server event if someone deletes or changes it. Off at first.
+- **Fake Connections:** Adds made-up connections like GitHub or Steam to your own profile, only on your screen. Off at first.
 - **Fake Friends:** Shows anyone as your friend or as a friend request, on your screen only. Nothing is sent. Off at first.
 - **Fast Delete Channels:** Delete a channel without the "are you sure" box. Off at first.
 - **Fast PFP:** Right-click a picture in chat to make it your profile picture or banner. Off at first.
@@ -306,6 +308,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Do Not Disturb While Gaming:** Your status goes to Do Not Disturb while you play, and back after. Off at first.
 - **Fake URL:** `/fakeurl` sends a link that shows one text but opens another page. Off at first.
 - **Ghost Typing:** Keeps "is typing" showing under your name until you turn it off. Off at first.
+- **GIF Transfer:** Saves your favourite GIFs to a file and adds them back from one. Off at first.
 - **Husk:** Reacts with the husk emoji in one click. Off at first.
 - **Ignore Activities:** Hides the games, music and streams you pick from your status. [How to add it](plugins/hc-ignore-activities/README.md).
 - **Ingtoninator:** Adds "ington" to a word in your messages. Off at first.
