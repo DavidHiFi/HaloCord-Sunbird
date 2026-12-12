@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Plugins Shortcut:** the panel is added after the user area exists, with a bounded retry, instead of once at startup where the host could drop it.
 - **Auto Zipper:** new plugin. `/zip` packs up to 10 files you pick into one zip and sends it to the chat; `/zip auto` zips a file only when it is a kind on your list or too big. Off at first.
 - **Clip Upload:** new plugin. `/clipupload` sends an MP4 to the chat as a Discord clip, with a title, the people in it and an optional spoiler. Off at first.
 - **Fake Friends:** new plugin: `/fakefriend` shows anyone as your friend or as a friend request, on your screen only. Nothing is sent. Off at first.

@@ -1,1 +1,0 @@
-- **Plugins Shortcut:** the panel is added after the user area exists, with a bounded retry, instead of once at startup where the host could drop it.
