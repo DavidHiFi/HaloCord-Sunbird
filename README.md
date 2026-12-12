@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (309)</b></summary>
+<summary><b>Every plugin (310)</b></summary>
 
 <br>
 
@@ -108,6 +108,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **Custom Commands:** Make your own slash commands that send a saved message. *(off)*
 - **Dead Members:** Marks messages from people who have left the server.
 - **Define:** `/define` looks up what a word means.
+- **Disable Compression:** `/sendraw` sends files you pick exactly as they are, never shrunk or converted. *(off)*
 - **DM Read Receipt:** Shows Seen under your last DM once the other person writes back.
 - **Embed Builder:** `/embedbuild` builds a fancy embed message and copies it for sites like Discohook.
 - **Encrypted Message:** Scrambles your messages so only people with this plugin can read them. It is not real security. *(off)*
