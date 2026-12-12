@@ -1,0 +1,1 @@
+- **Voice Messages:** `/voicemessage` now also sends Ogg and MP3 files.
