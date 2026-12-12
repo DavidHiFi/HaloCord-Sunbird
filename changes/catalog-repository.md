@@ -1,1 +1,0 @@
-- **Repository:** the plugins now install from Sunbird's Plugin Catalog: add `https://raw.githubusercontent.com/DavidHiFi/HaloCord-Sunbird/catalog/index.json` once with + Repository, and there are no more releases.
