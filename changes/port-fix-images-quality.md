@@ -1,1 +1,0 @@
-- **Fix Images Quality:** new plugin that loads chat images at the size they were uploaded at instead of scaled down (Windows).

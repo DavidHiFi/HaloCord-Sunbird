@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (306)</b></summary>
+<summary><b>Every plugin (307)</b></summary>
 
 <br>
 
@@ -117,6 +117,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **Find Reply:** A Find reply row on messages that jumps to the first reply to it, so you can follow old conversations.
 - **First Message Guard:** Asks you to press Enter twice for your first message in a new channel. *(off)*
 - **Fix File Extensions:** Renames files with odd endings like .mkv or .bmp before they upload, so Discord can preview them. *(off)*
+- **Fix Images Quality:** Loads chat images at the size they were uploaded at, so they look sharp instead of scaled down. Off at first. Windows only.
 - **Forward Details:** Shows where a forwarded message came from and when it was first sent.
 - **Freaky:** `/freakytransform` sends your text in curly letters. *(off)*
 - **Ghosted:** Shows a ghost next to people whose DMs you haven't answered.
