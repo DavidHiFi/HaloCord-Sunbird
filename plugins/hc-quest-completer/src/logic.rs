@@ -94,6 +94,25 @@ pub fn should_claim(on: bool, completed: bool, claimed: bool, tried: bool) -> bo
    on && completed && !claimed && !tried
 }
 
+/// Wait before another try at a request: Discord's own wait when it answered
+/// 429 with one, 30 seconds on a 429 without, 2.5 seconds otherwise. Zero
+/// means stop, after three tries.
+pub fn retry_wait_ms(status: u16, attempt: u32, retry_after: Option<f64>) -> u64 {
+   if attempt >= 3 {
+      return 0;
+   }
+   if status == 429 {
+      #[expect(
+         clippy::cast_possible_truncation,
+         clippy::cast_sign_loss,
+         reason = "clamped to a minute and a half"
+      )]
+      let wait = retry_after.map_or(30_000, |seconds| (seconds * 1000.0) as u64);
+      return wait.clamp(1_000, 600_000) + 250;
+   }
+   2_500
+}
+
 /// Whether a notice happens: only when it is wanted and notices are not muted.
 pub fn notice(muted: bool, wanted: bool) -> bool {
    !muted && wanted
@@ -439,6 +458,16 @@ mod tests {
       assert!(notice(false, true));
       assert!(!notice(true, true));
       assert!(!notice(false, false));
+   }
+
+   #[test]
+   fn waits_out_a_rate_limit() {
+      assert_eq!(retry_wait_ms(500, 1, None), 2_500);
+      assert_eq!(retry_wait_ms(429, 1, Some(2.0)), 2_250);
+      assert_eq!(retry_wait_ms(429, 1, None), 30_250);
+      assert_eq!(retry_wait_ms(429, 1, Some(9_999.0)), 600_250);
+      assert_eq!(retry_wait_ms(429, 3, Some(2.0)), 0);
+      assert_eq!(retry_wait_ms(500, 3, None), 0);
    }
 
    #[test]

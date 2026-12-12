@@ -1,1 +1,1 @@
-- **Quest Completer:** finishes achievement quests, leaves quests you list alone, pauses finishing or accepting, mutes its notices, can claim finished rewards, and warns when another quest plugin's Hide setting is hiding quests from it.
+- **Quest Completer:** finishes achievement quests, leaves quests you list alone, pauses finishing or accepting, mutes its notices, can claim finished rewards, waits out Discord's rate limits, and warns when another quest plugin's Hide setting is hiding quests from it.

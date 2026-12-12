@@ -424,7 +424,7 @@ async fn post(id: u64, what: &str, body: String) -> Option<Value> {
          path:   format!("/quests/{id}/{what}"),
          body:   Some(body.clone()),
       };
-      match send(request).await {
+      let wait = match send(request).await {
          Ok(response) if (200..300).contains(&response.status) => {
             let json = Value::parse(&response.body)?;
             return Some(json.get("user_status").unwrap_or(json));
@@ -433,18 +433,24 @@ async fn post(id: u64, what: &str, body: String) -> Option<Value> {
             log(&format!(
                "{what} for quest {id} refused (HTTP {}), try {attempt} of 3",
                response.status
-            ))
+            ));
+            let retry_after = Value::parse(&response.body)
+               .and_then(|json| json.get("retry_after"))
+               .and_then(|value| value.number());
+            logic::retry_wait_ms(response.status, attempt, retry_after)
          },
          Err(err) => {
             log(&format!(
                "{what} for quest {id} failed: {}, try {attempt} of 3",
                err.name()
-            ))
+            ));
+            logic::retry_wait_ms(0, attempt, None)
          },
+      };
+      if wait == 0 {
+         break;
       }
-      if attempt < 3 {
-         sleep(2500).await;
-      }
+      sleep(u32::try_from(wait).unwrap_or(2_500)).await;
    }
    None
 }
