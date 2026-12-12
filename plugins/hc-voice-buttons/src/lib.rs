@@ -12,6 +12,7 @@ use exports::sunbird::plugin::{
 use logic::{
    Person,
    Press,
+   ServerChange,
 };
 use sunbird::plugin::{
    commands::{
@@ -35,6 +36,7 @@ use sunbird::plugin::{
       Align,
       Button,
       ButtonStyle,
+      Choice,
       Component,
       Dialog,
       DialogSize,
@@ -46,6 +48,7 @@ use sunbird::plugin::{
       Text,
       TextStyle,
       UiError,
+      choose,
       navigate,
       open_dialog,
       toast,
@@ -69,6 +72,8 @@ struct State {
    command: Option<Command>,
    dialog:  Option<Mounted>,
    rows:    Vec<Row>,
+   /// The server the listed call is in, none in a DM or group call.
+   guild:   Option<u64>,
    /// Display names already looked up, by user id.
    known:   HashMap<u64, String>,
    /// Counts the boxes opened, so a name lookup for an old box drops its answer.
@@ -125,18 +130,21 @@ async fn lookup(user: u64) -> Option<String> {
    Some(name)
 }
 
-fn row_for(person: &Person, n: usize, muted: bool) -> Result<(Node, Row), UiError> {
+fn row_for(person: &Person, n: usize, muted: bool, server: bool) -> Result<(Node, Row), UiError> {
    let row = Node::create(ROOT, &Component::Row(stack(Space::Md, Align::Center)))?;
    let name = Node::create(logic::NAME_BASE + n as u32, &text(logic::line(person), TextStyle::Body))?;
    row.insert(&name, None);
    row.insert(&Node::create(logic::DM_BASE + n as u32, &button("Open DM", ButtonStyle::Secondary))?, None);
    let mute = Node::create(logic::MUTE_BASE + n as u32, &button(logic::mute_label(muted), ButtonStyle::Secondary))?;
    row.insert(&mute, None);
+   if server {
+      row.insert(&Node::create(logic::SERVER_BASE + n as u32, &button("Server", ButtonStyle::Secondary))?, None);
+   }
    Ok((row, Row { user: person.user, name, mute, muted }))
 }
 
 /// Opens the box for `people`, with how many more there were.
-async fn open(people: Vec<Person>, hidden: usize) -> Result<(), UiError> {
+async fn open(people: Vec<Person>, hidden: usize, guild: Option<u64>) -> Result<(), UiError> {
    let mut muted = Vec::with_capacity(people.len());
    for person in &people {
       muted.push(voice::local_mute(person.user).await.unwrap_or(false));
@@ -146,7 +154,7 @@ async fn open(people: Vec<Person>, hidden: usize) -> Result<(), UiError> {
    let mut rows = Vec::with_capacity(people.len());
    let mut shown = Vec::new();
    for (n, person) in people.iter().enumerate() {
-      let (row, kept) = row_for(person, n, muted[n])?;
+      let (row, kept) = row_for(person, n, muted[n], guild.is_some())?;
       list.insert(&row, None);
       rows.push(kept);
       shown.push(person.clone());
@@ -167,6 +175,7 @@ async fn open(people: Vec<Person>, hidden: usize) -> Result<(), UiError> {
    let opened = STATE.with_borrow_mut(|state| {
       state.dialog = Some(mounted);
       state.rows = rows;
+      state.guild = guild;
       state.opened += 1;
       state.opened
    });
@@ -197,6 +206,7 @@ async fn show() -> Option<String> {
       Ok(people) => people,
       Err(err) => return Some(format!("Voice Buttons: {}.", why(&err))),
    };
+   let guild = voice::state().await.ok().and_then(|state| state.guild);
    let known = STATE.with_borrow(|state| state.known.clone());
    let people = people
       .into_iter()
@@ -216,7 +226,7 @@ async fn show() -> Option<String> {
       state.dialog = None;
       state.rows.clear();
    });
-   open(people, hidden).await.err().map(|err| format!("Voice Buttons: could not open the box ({}).", err.name()))
+   open(people, hidden, guild).await.err().map(|err| format!("Voice Buttons: could not open the box ({}).", err.name()))
 }
 
 /// Opens the DM with `user` and shows it.
@@ -270,13 +280,52 @@ async fn toggle_mute(n: usize) {
    });
 }
 
+/// Asks whether to server mute or deafen row `n`'s person, then does it. What to offer comes from
+/// Discord, since the voice engine's "muted" mixes a server mute with the person's own.
+async fn server_change(n: usize) -> Result<(), String> {
+   let Some((user, guild)) = STATE.with_borrow(|state| Some((state.rows.get(n)?.user, state.guild?))) else {
+      return Ok(());
+   };
+   let reply = get(format!("/guilds/{guild}/voice-states/{user}")).await.map_err(|err| err.name().to_owned())?;
+   if reply.status != 200 {
+      return Err(logic::refusal(reply.status));
+   }
+   let seat = Value::parse(&reply.body).ok_or("Discord's answer was not readable")?;
+   let flag = |key: &str| seat.get(key).and_then(|on| on.boolean());
+   let (Some(muted), Some(deafened)) = (flag("mute"), flag("deaf")) else {
+      return Err("Discord did not say if they are muted".to_owned());
+   };
+   let offered = ServerChange::offered(muted, deafened);
+   let choices = offered
+      .iter()
+      .map(|change| Choice { label: change.label().to_owned(), icon: None, danger: false })
+      .collect();
+   let name = lookup(user).await.unwrap_or_else(|| logic::placeholder(user));
+   let picked = choose(Some(name), Some("Everyone in the call notices this.".to_owned()), choices).await;
+   let Some(change) = picked.and_then(|index| offered.get(index as usize)) else {
+      return Ok(());
+   };
+   let reply = send(Write {
+      method: WriteMethod::Patch,
+      path:   format!("/guilds/{guild}/members/{user}"),
+      body:   Some(change.body()),
+   })
+   .await
+   .map_err(|err| err.name().to_owned())?;
+   if reply.status >= 300 {
+      return Err(logic::refusal(reply.status));
+   }
+   toast(&format!("Done: {}", change.label()));
+   Ok(())
+}
+
 struct VoiceButtons;
 
 #[sunbird_sdk::plugin(
    platform: "desktop",
    grants: [voice, discord_read, discord_write],
    enabled: false,
-   warning: "/voicebuttons opens a DM or mutes someone for you only when you press its button",
+   warning: "/voicebuttons opens a DM or mutes someone only when you press its button. The Server button mutes or deafens them for everyone, if you may do that there.",
    description: "Voice Buttons: /voicebuttons lists your call with a DM button and a mute button on each person",
    version: "0.1.0",
    author: "Halo (from Equicord's VoiceButtons)",
@@ -310,6 +359,11 @@ impl Plugin for VoiceButtons {
                }
             },
             Some(Press::Mute(n)) => toggle_mute(n).await,
+            Some(Press::Server(n)) => {
+               if let Err(err) = server_change(n).await {
+                  toast(&format!("Voice Buttons: {err}."));
+               }
+            },
             None => {},
          },
          _ => {},

@@ -13,4 +13,4 @@ sunbird-sdk = { workspace = true }
 
 [package.metadata.hcs]
 section = "Voice"
-blurb   = '''**Voice Buttons:** `/voicebuttons` lists the people in your call in a box, with a button on each to open a DM and one to mute them for yourself. Off at first.'''
+blurb   = '''**Voice Buttons:** `/voicebuttons` lists your call, with buttons to DM or mute each person. Off at first.'''

@@ -1,8 +1,8 @@
 //! In Role: who has a role, from `/inrole`, a message that mentions the role, or the Roles row on
 //! a person's menu (Equicord's ClickableRoles).
 //!
-//! The list comes from the members the client has cached, like Equicord's: in a big server where
-//! you cannot see the member list, people who have not been loaded are missing.
+//! The list is the members the client has cached plus the ones Discord names when asked, which is at
+//! most 100 a role. For @everyone, or when Discord refuses, it is the cached members alone.
 
 mod logic;
 
@@ -20,7 +20,9 @@ use sunbird::plugin::{
       Outcome,
       declare_command,
    },
+   discord::get,
    entities::Message,
+   json::Value,
    log::{
       Level,
       write,
@@ -120,6 +122,12 @@ const MEMBERS: &str = "SELECT ltrim(substr(m.k, 22), '0'),
 const ROLE_NAME: &str = "SELECT json_extract(r.value, '$.name')
    FROM guilds g, json_each(CAST(g.v AS TEXT), '$.roles') r
    WHERE g.k = printf('%020d', ?1) AND json_extract(r.value, '$.id') = ?2";
+
+/// The users of JSON id list ?1 the cache can name. User keys are zero-padded to 20 digits.
+const NAMES: &str = "SELECT ltrim(u.k, '0'),
+   json_extract(CAST(u.v AS TEXT), '$.global_name'),
+   json_extract(CAST(u.v AS TEXT), '$.username')
+   FROM json_each(?1) want JOIN users u ON u.k = substr('00000000000000000000' || want.value, -20)";
 
 /// The id and name of each role member ?2 holds in server ?1, highest first.
 const THEIR_ROLES: &str = "SELECT json_extract(r.value, '$.id'), json_extract(r.value, '$.name')
@@ -269,6 +277,38 @@ fn button(tag: u32, label: &str) -> Result<Node, String> {
    }))
 }
 
+/// The ids Discord lists for `role`, at most [`logic::SERVER_MOST`].
+async fn server_ids(guild: u64, role: u64) -> Result<Vec<String>, String> {
+   let reply = get(format!("/guilds/{guild}/roles/{role}/member-ids"))
+      .await
+      .map_err(|err| err.name().to_owned())?;
+   if reply.status != 200 {
+      return Err(format!("Discord answered {}", reply.status));
+   }
+   let list = Value::parse(&reply.body).ok_or("Discord's answer was not readable")?.items();
+   Ok(list.iter().filter_map(|id| id.text()).filter(|id| logic::is_id(id)).collect())
+}
+
+/// `ids` with the best name the cache has for each.
+async fn named(ids: Vec<String>) -> Vec<(String, String)> {
+   let wanted = format!("[{}]", ids.iter().map(|id| format!("\"{id}\"")).collect::<Vec<_>>().join(","));
+   let rows = match sql(NAMES.to_owned(), vec![wanted]).await {
+      Ok(rows) => rows.rows,
+      Err(err) => {
+         write(Level::Warn, &format!("in-role: names: {err}"));
+         Vec::new()
+      },
+   };
+   ids.into_iter()
+      .map(|id| {
+         let row = rows.iter().find(|row| text(row.first()).as_deref() == Some(id.as_str()));
+         let cell = |n: usize| row.and_then(|row| text(row.get(n)));
+         let name = logic::label(None, cell(1).as_deref(), cell(2).as_deref(), &id);
+         (id, name)
+      })
+      .collect()
+}
+
 /// Opens the page of members of `guild` who hold `role`.
 async fn show(guild: u64, role: u64) -> Result<(), String> {
    let options = Options::load();
@@ -296,6 +336,23 @@ async fn show(guild: u64, role: u64) -> Result<(), String> {
          Some((id, name))
       })
       .collect();
+   let asked = if guild == role {
+      None
+   } else {
+      match server_ids(guild, role).await {
+         Ok(ids) => Some(ids),
+         Err(err) => {
+            write(Level::Warn, &format!("in-role: member ids: {err}"));
+            None
+         },
+      }
+   };
+   let note = logic::note(asked.as_ref().map(Vec::len));
+   let mut missing = asked.unwrap_or_default();
+   missing.retain(|id| !people.iter().any(|(known, _)| known == id));
+   if !missing.is_empty() {
+      people.extend(named(missing).await);
+   }
    people.sort_by_key(|(_, name)| name.to_lowercase());
    let total = people.len();
    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped")]
@@ -304,19 +361,14 @@ async fn show(guild: u64, role: u64) -> Result<(), String> {
 
    let root = node(PAGE, &Component::Column(stack(Space::Md, Align::Stretch)))?;
    let heading = match total {
-      0 => format!("Nobody loaded has @{role_name}."),
+      0 => format!("Nobody found with @{role_name}."),
       1 => format!("1 member has @{role_name}"),
       n if n > limit => format!("{n} members have @{role_name}, first {limit} shown"),
       n => format!("{n} members have @{role_name}"),
    };
    root.insert(&label_node(heading, TextStyle::Heading)?, None);
    root.insert(
-      &label_node(
-         "Only members this client has loaded are listed. In big servers, scroll the member \
-          list to load more."
-            .to_owned(),
-         TextStyle::Muted,
-      )?,
+      &label_node(note.to_owned(), TextStyle::Muted)?,
       None,
    );
    let list = node(STATIC, &Component::Scroll(Scroll {
@@ -348,7 +400,7 @@ struct InRole;
 #[sunbird_sdk::plugin(
    platform: "desktop",
    settings: Options,
-   grants: [gateway],
+   grants: [gateway, discord_read],
    description: "See who has a role, with /inrole, from a message that mentions it or from a person's menu",
    version: "0.1.0",
    author: "DavidHiFi",
