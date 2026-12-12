@@ -1,5 +1,10 @@
-//! Voice Messages' logic: reading a WAV file's length and loudness, the waveform Discord draws,
+//! Voice Messages' logic: reading a sound file's length and loudness, the waveform Discord draws,
 //! and the message JSON that makes it a voice message.
+
+#[path = "packed.rs"]
+mod packed;
+
+use packed::Packed;
 
 /// The message flag Discord uses for a voice message.
 pub const VOICE_MESSAGE_FLAG: u32 = 1 << 13;
@@ -18,12 +23,53 @@ pub struct Decoded {
    pub waveform:      Vec<u8>,
 }
 
+/// The sound files the plugin reads.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+   Wav,
+   Ogg,
+   Mp3,
+}
+
+impl Kind {
+   /// What the file begins like.
+   #[must_use]
+   pub fn of(bytes: &[u8]) -> Option<Self> {
+      if is_wav(bytes) {
+         Some(Self::Wav)
+      } else if packed::is_ogg(bytes) {
+         Some(Self::Ogg)
+      } else if packed::is_mp3(bytes) {
+         Some(Self::Mp3)
+      } else {
+         None
+      }
+   }
+
+   #[must_use]
+   pub const fn content_type(self) -> &'static str {
+      match self {
+         Self::Wav => "audio/wav",
+         Self::Ogg => "audio/ogg",
+         Self::Mp3 => "audio/mpeg",
+      }
+   }
+
+   const fn ending(self) -> &'static str {
+      match self {
+         Self::Wav => ".wav",
+         Self::Ogg => ".ogg",
+         Self::Mp3 => ".mp3",
+      }
+   }
+}
+
 /// Why a file can't be sent as a voice message.
 #[derive(Debug, PartialEq, Eq)]
 pub enum Refusal {
-   /// Not a WAV file: Ogg, MP3 and the like need a sound decoder this plugin doesn't carry.
-   NotWav,
-   /// A WAV the plugin can't read, with the reason.
+   /// Not a WAV, Ogg or MP3 file.
+   NotSound,
+   /// A file the plugin can't read, with the reason.
    Unreadable(&'static str),
    Empty,
    TooLong,
@@ -34,10 +80,8 @@ impl Refusal {
    #[must_use]
    pub fn text(&self) -> String {
       match self {
-         Self::NotWav => "only WAV files can be read here. Turn the sound into a WAV first (an \
-                          Ogg or MP3 would need a sound decoder this plugin doesn't carry)"
-            .to_owned(),
-         Self::Unreadable(why) => format!("couldn't read the WAV file: {why}"),
+         Self::NotSound => "only WAV, Ogg and MP3 files can be sent".to_owned(),
+         Self::Unreadable(why) => format!("couldn't read the file: {why}"),
          Self::Empty => "the file has no sound in it".to_owned(),
          Self::TooLong => "voice messages here are capped at 20 minutes".to_owned(),
       }
@@ -92,15 +136,55 @@ fn frame_level(format: &Format, frame: &[u8]) -> f64 {
    (sum / channels).min(1.0)
 }
 
+/// Reads a sound file of `kind`.
+///
+/// # Errors
+/// A [`Refusal`] saying why the file can't be used.
+pub fn decode(kind: Kind, bytes: &[u8]) -> Result<Decoded, Refusal> {
+   let read = match kind {
+      Kind::Wav => return wav(bytes),
+      Kind::Ogg => packed::ogg(bytes),
+      Kind::Mp3 => packed::mp3(bytes),
+   };
+   let Packed { duration_secs, levels } = read.map_err(Refusal::Unreadable)?;
+   if levels.is_empty() || duration_secs <= 0.0 {
+      return Err(Refusal::Empty);
+   }
+   if duration_secs > LONGEST_SECS {
+      return Err(Refusal::TooLong);
+   }
+   let points = points(duration_secs, levels.len());
+   let mut peaks = vec![0.0_f64; points];
+   for (index, level) in levels.iter().enumerate() {
+      let peak = &mut peaks[index * points / levels.len()];
+      *peak = peak.max(*level);
+   }
+   Ok(Decoded { duration_secs, waveform: waveform(&peaks) })
+}
+
+/// About ten points a second, at least one and at most Discord's 256 or one for each of `parts`.
+fn points(duration_secs: f64, parts: usize) -> usize {
+   #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "a small count")]
+   let wanted = (duration_secs * 10.0).ceil() as usize;
+   wanted.clamp(1, MAX_POINTS).min(parts)
+}
+
+/// `peaks` as 0 to 255, the loudest at full height so quiet recordings still show.
+fn waveform(peaks: &[f64]) -> Vec<u8> {
+   let loudest = peaks.iter().copied().fold(0.0_f64, f64::max);
+   #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "0 to 255")]
+   peaks
+      .iter()
+      .map(|peak| if loudest > 0.0 { (peak / loudest * 255.0).round() as u8 } else { 0 })
+      .collect()
+}
+
 /// Reads a WAV file (PCM of 8, 16, 24 or 32 bits, or 32 or 64-bit float) and works out its length
 /// and a waveform from its real samples.
 ///
 /// # Errors
 /// A [`Refusal`] saying why the file can't be used.
-pub fn decode(bytes: &[u8]) -> Result<Decoded, Refusal> {
-   if !is_wav(bytes) {
-      return Err(Refusal::NotWav);
-   }
+fn wav(bytes: &[u8]) -> Result<Decoded, Refusal> {
    let mut format = None;
    let mut data = None;
    let mut at = 12;
@@ -146,9 +230,7 @@ pub fn decode(bytes: &[u8]) -> Result<Decoded, Refusal> {
    if duration_secs > LONGEST_SECS {
       return Err(Refusal::TooLong);
    }
-   // About ten points a second, at least one and at most Discord's 256.
-   #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "a small count")]
-   let points = ((duration_secs * 10.0).ceil() as usize).clamp(1, MAX_POINTS).min(frames);
+   let points = points(duration_secs, frames);
    let mut peaks = vec![0.0_f64; points];
    for (index, frame) in data.chunks_exact(frame_size).enumerate() {
       let point = index * points / frames;
@@ -157,14 +239,7 @@ pub fn decode(bytes: &[u8]) -> Result<Decoded, Refusal> {
          peaks[point] = level;
       }
    }
-   // The loudest point is full height, so quiet recordings still show.
-   let loudest = peaks.iter().copied().fold(0.0_f64, f64::max);
-   #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "0 to 255")]
-   let waveform = peaks
-      .iter()
-      .map(|peak| if loudest > 0.0 { (peak / loudest * 255.0).round() as u8 } else { 0 })
-      .collect();
-   Ok(Decoded { duration_secs, waveform })
+   Ok(Decoded { duration_secs, waveform: waveform(&peaks) })
 }
 
 /// `bytes` as base64, with padding.
@@ -186,9 +261,10 @@ pub fn base64(bytes: &[u8]) -> String {
 }
 
 /// `name` for a file name Discord and a form header take: no folders, quotes or control
-/// characters, ending in `.wav`, `voice-message.wav` when nothing is left.
+/// characters, ending the way `kind` does, `voice-message` when nothing is left.
 #[must_use]
-pub fn sent_name(name: &str) -> String {
+pub fn sent_name(name: &str, kind: Kind) -> String {
+   let ending = kind.ending();
    let last = name.rsplit(['/', '\\']).next().unwrap_or_default();
    let cleaned: String = last
       .trim()
@@ -204,11 +280,11 @@ pub fn sent_name(name: &str) -> String {
       .collect();
    let cleaned = cleaned.trim().trim_matches('.').to_owned();
    if cleaned.is_empty() {
-      "voice-message.wav".to_owned()
-   } else if cleaned.to_lowercase().ends_with(".wav") {
+      format!("voice-message{ending}")
+   } else if cleaned.to_lowercase().ends_with(ending) {
       cleaned
    } else {
-      format!("{cleaned}.wav")
+      format!("{cleaned}{ending}")
    }
 }
 
@@ -302,7 +378,7 @@ mod tests {
    #[test]
    fn reads_length_from_the_samples() {
       let file = wav16(8000, &vec![1000; 16000]);
-      let decoded = decode(&file).unwrap();
+      let decoded = wav(&file).unwrap();
       assert!((decoded.duration_secs - 2.0).abs() < 1e-9);
       assert_eq!(decoded.waveform.len(), 20);
    }
@@ -312,7 +388,7 @@ mod tests {
       // One second of quiet, then one second at four times the level.
       let mut samples = vec![2000i16; 8000];
       samples.extend(vec![8000i16; 8000]);
-      let decoded = decode(&wav16(8000, &samples)).unwrap();
+      let decoded = wav(&wav16(8000, &samples)).unwrap();
       assert_eq!(decoded.waveform.len(), 20);
       assert_eq!(decoded.waveform[0], 64);
       assert_eq!(decoded.waveform[19], 255);
@@ -320,52 +396,55 @@ mod tests {
 
    #[test]
    fn silence_is_flat() {
-      let decoded = decode(&wav16(8000, &[0; 800])).unwrap();
+      let decoded = wav(&wav16(8000, &[0; 800])).unwrap();
       assert!(decoded.waveform.iter().all(|point| *point == 0));
    }
 
    #[test]
    fn caps_the_points() {
-      let decoded = decode(&wav16(8000, &vec![5; 8000 * 60])).unwrap();
+      let decoded = wav(&wav16(8000, &vec![5; 8000 * 60])).unwrap();
       assert_eq!(decoded.waveform.len(), 256);
    }
 
    #[test]
    fn takes_a_tiny_file() {
-      let decoded = decode(&wav16(8000, &[100, -200, 300])).unwrap();
+      let decoded = wav(&wav16(8000, &[100, -200, 300])).unwrap();
       assert_eq!(decoded.waveform.len(), 1);
    }
 
    #[test]
-   fn refuses_other_formats() {
-      assert_eq!(decode(b"OggS\0\x02rest of an ogg"), Err(Refusal::NotWav));
-      assert_eq!(decode(b"ID3\x04 an mp3"), Err(Refusal::NotWav));
-      assert_eq!(decode(b""), Err(Refusal::NotWav));
+   fn tells_kinds_apart() {
+      assert_eq!(Kind::of(b"fLaC and more"), None);
+      assert_eq!(Kind::of(b""), None);
+      assert_eq!(Kind::of(b"OggS\0\x02"), Some(Kind::Ogg));
+      assert_eq!(Kind::of(b"ID3\x04"), Some(Kind::Mp3));
+      assert_eq!(Kind::of(&wav16(8000, &[1])), Some(Kind::Wav));
+      assert!(decode(Kind::Ogg, b"OggS\0\x02cut").is_err());
    }
 
    #[test]
    fn refuses_compressed_and_empty_wavs() {
       let mut file = wav16(8000, &[1, 2, 3]);
       file[20] = 2; // ADPCM
-      assert!(matches!(decode(&file), Err(Refusal::Unreadable(_))));
-      assert_eq!(decode(&wav16(8000, &[])), Err(Refusal::Empty));
+      assert!(matches!(wav(&file), Err(Refusal::Unreadable(_))));
+      assert_eq!(wav(&wav16(8000, &[])), Err(Refusal::Empty));
    }
 
    #[test]
    fn refuses_too_long() {
       let file = wav16(8000, &vec![1; 8000 * 1201]);
-      assert_eq!(decode(&file), Err(Refusal::TooLong));
+      assert_eq!(wav(&file), Err(Refusal::TooLong));
    }
 
    #[test]
    fn survives_cut_files() {
       let mut file = wav16(8000, &vec![9; 100]);
       file.truncate(30);
-      assert!(decode(&file).is_err());
+      assert!(wav(&file).is_err());
       // A data size larger than what follows is read as far as it goes.
       let mut file = wav16(8000, &vec![9; 100]);
       file[40..44].copy_from_slice(&u32::MAX.to_le_bytes());
-      assert!(decode(&file).is_ok());
+      assert!(wav(&file).is_ok());
    }
 
    #[test]
@@ -376,7 +455,7 @@ mod tests {
       file.extend_from_slice(&3u32.to_le_bytes());
       file.extend_from_slice(&[1, 2, 3, 0]);
       file.extend_from_slice(&plain[36..]);
-      assert_eq!(decode(&file), decode(&plain));
+      assert_eq!(wav(&file), wav(&plain));
    }
 
    #[test]
@@ -394,7 +473,7 @@ mod tests {
       out.extend_from_slice(b"data");
       out.extend_from_slice(&(data.len() as u32).to_le_bytes());
       out.extend_from_slice(&data);
-      let decoded = decode(&out).unwrap();
+      let decoded = wav(&out).unwrap();
       assert!((decoded.duration_secs - 0.5).abs() < 1e-9);
       assert_eq!(decoded.waveform, vec![255, 128]);
    }
@@ -410,10 +489,10 @@ mod tests {
 
    #[test]
    fn cleans_names() {
-      assert_eq!(sent_name("C:\\a\\hello.wav"), "hello.wav");
-      assert_eq!(sent_name("hi\"x"), "hi_x.wav");
-      assert_eq!(sent_name(""), "voice-message.wav");
-      assert_eq!(sent_name("Song.WAV"), "Song.WAV");
+      assert_eq!(sent_name("C:\\a\\hello.wav", Kind::Wav), "hello.wav");
+      assert_eq!(sent_name("hi\"x", Kind::Ogg), "hi_x.ogg");
+      assert_eq!(sent_name("", Kind::Mp3), "voice-message.mp3");
+      assert_eq!(sent_name("Song.WAV", Kind::Wav), "Song.WAV");
    }
 
    #[test]
@@ -437,7 +516,7 @@ mod tests {
 
    #[test]
    fn says_why() {
-      assert!(Refusal::NotWav.text().contains("WAV"));
+      assert!(Refusal::NotSound.text().contains("WAV"));
       assert!(Refusal::TooLong.text().contains("20 minutes"));
    }
 }

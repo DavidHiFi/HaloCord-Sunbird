@@ -59,7 +59,7 @@ fn log(text: &str) {
 fn declare() -> Result<(), String> {
    let options = vec![CommandOption {
       name: "sound".to_owned(),
-      description: "The sound to send, a WAV file".to_owned(),
+      description: "The sound to send, a WAV, Ogg or MP3 file".to_owned(),
       kind: OptionKind::Attachment,
       required: true,
       ..Default::default()
@@ -67,7 +67,7 @@ fn declare() -> Result<(), String> {
    let command = declare_command(
       0,
       "voicemessage",
-      "Send a WAV file here as a voice message",
+      "Send a sound file here as a voice message",
       None,
       &CommandShape::Options(options),
    )
@@ -104,8 +104,9 @@ async fn run(invocation: Invocation, place: Place) -> Result<String, String> {
          _ => None,
       })
       .ok_or("no sound was picked")?;
-   let decoded = logic::decode(&file.bytes).map_err(|refusal| refusal.text())?;
-   let filename = logic::sent_name(&file.filename);
+   let kind = logic::Kind::of(&file.bytes).ok_or_else(|| logic::Refusal::NotSound.text())?;
+   let decoded = logic::decode(kind, &file.bytes).map_err(|refusal| refusal.text())?;
+   let filename = logic::sent_name(&file.filename, kind);
    let size = file.bytes.len();
    let question = logic::question(&filename, &decoded, size);
    let still_here = || current_place().channel == Some(channel) && current_user() == account;
@@ -125,7 +126,7 @@ async fn run(invocation: Invocation, place: Place) -> Result<String, String> {
    };
    let upload = Upload {
       filename,
-      content_type: "audio/wav".to_owned(),
+      content_type: kind.content_type().to_owned(),
       bytes: file.bytes,
    };
    match send_multipart(request, vec![upload]).await {
@@ -148,7 +149,7 @@ struct VoiceMessages;
    grants: [discord_write],
    enabled: false,
    warning: "/voicemessage sends the sound you pick to the open chat as you, after asking",
-   description: "Voice Messages: /voicemessage sends a WAV file here as a voice message",
+   description: "Voice Messages: /voicemessage sends a sound file here as a voice message",
    version: "0.1.0",
    author: "Halo (from Vencord's VoiceMessages)",
 )]
