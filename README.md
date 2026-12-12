@@ -232,6 +232,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **Voice Count:** Shows how many people are in each voice channel.
 - **Voice Fake Detector:** Marks people in your voice channel who show as muted or deafened but are still talking. *(off)*
 - **Voice Guards:** Fixes a stuck mute, turns your camera off when staff join, spots fake mutes. *(off)*
+- **Voice Quality Readout:** Shows your call's ping, who is speaking and your mic level above the account row.
 - **Voice Rejoin:** Puts you back in your voice channel if Discord closes or reloads. *(off)*
 - **Voice Server Info:** Shows where the voice server you're on is. *(off)*
 - **Voice Stats:** Shows how long you've spent in voice with each person.
