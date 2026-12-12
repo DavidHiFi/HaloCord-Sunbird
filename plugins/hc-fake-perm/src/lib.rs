@@ -194,7 +194,7 @@ fn place_command(shown: bool) {
       .inspect_err(|err| write(Level::Info, &format!("hc-fake-perm: no /fakeperm: {err:?}")))
       .ok()
       .flatten();
-   HELD.with_borrow_mut(|held| held.command = command);
+   HELD.with_borrow_mut(|held| held._command = command);
 }
 
 struct FakePerm;
