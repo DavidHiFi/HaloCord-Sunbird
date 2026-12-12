@@ -200,6 +200,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Voice Server Info:** Shows where the voice server you're on is. Off at first.
 - **Voice Stats:** Shows how long you've spent in voice with each person.
 - **Voice VU Meters:** Shows a live sound meter beside everyone in your voice call.
+- **Volume Booster:** Lets the User Volume slider in a person's menu go to 400%. Off at first, because loud voices clip.
 - **Webcam Start Notifier:** Tells you when someone in your call turns their camera on or off. Off at first.
 
 ### Notifications
