@@ -9,9 +9,9 @@
 //!   `[package.metadata.hcs]` (or `hcs.toml` for a script plugin); `--check` only
 //!   reports plugins that have none.
 //! - `changelog` moves the notes in `changes/*.md` into CHANGELOG.md under Unreleased.
-//! - `index [--check]` writes the plugin repository's `dist/index.json` for
-//!   Sunbird's catalog, with each built plugin's SHA-256; `--check` compares it
-//!   with the one already there.
+//! - `index [--check] [plugin...]` writes the plugin repository's `dist/index.json`
+//!   for Sunbird's catalog, with each built plugin's SHA-256; `--check` compares it
+//!   with the one already there, and naming plugins writes just those.
 //!
 //! Every program it starts runs without a window.
 
@@ -55,14 +55,14 @@ fn main() -> ExitCode {
       Some("status") => status(),
       Some("readme") => readme(&root, args.get(1).is_some_and(|flag| flag == "--check")),
       Some("changelog") => changelog(&root),
-      Some("index") => index(&root, args.get(1).is_some_and(|flag| flag == "--check")),
+      Some("index") => index(&root, &args[1..]),
       Some("list") => plugins(&root, &[]).map(|found| {
          for plugin in found {
             println!("{}", name(&plugin));
          }
       }),
       _ => {
-         eprintln!("usage: cargo hcs build [--dev] [plugin...] | install [plugin...] | status | list | readme [--check] | changelog | index [--check]");
+         eprintln!("usage: cargo hcs build [--dev] [plugin...] | install [plugin...] | status | list | readme [--check] | changelog | index [--check] [plugin...]");
          return ExitCode::from(2);
       },
    };
@@ -505,11 +505,20 @@ struct IndexEntry {
 }
 
 /// Writes `dist/index.json` for Sunbird's catalog, staging the script plugins
-/// in `dist/` too, or with `check` only verifies the index already there lists
-/// every built plugin with its current hash.
-fn index(root: &Path, check: bool) -> Result {
+/// in `dist/` too, or with `--check` only verifies the index already there
+/// lists every built plugin with its current hash. Naming plugins writes an
+/// index of just those, so the generator can be tried without building all.
+fn index(root: &Path, args: &[String]) -> Result {
+   let check = args.iter().any(|arg| arg == "--check");
+   let wanted: Vec<String> = args.iter().filter(|arg| !arg.starts_with("--")).cloned().collect();
+   if check && !wanted.is_empty() {
+      return Err("index --check compares the whole index; leave the plugin names out".to_owned());
+   }
    let dist = root.join("dist");
-   let built = plugins(root, &[])?;
+   let built = plugins(root, &[])?
+      .into_iter()
+      .filter(|plugin| wanted.is_empty() || wanted.contains(&name(plugin)))
+      .collect::<Vec<_>>();
    let mut entries = Vec::new();
    for plugin in &built {
       let name = name(plugin);
@@ -531,6 +540,9 @@ fn index(root: &Path, check: bool) -> Result {
    }
    for (folder, manifest) in plugin_folders(root) {
       let name = name(&folder);
+      if !wanted.is_empty() && !wanted.contains(&name) {
+         continue;
+      }
       if built.iter().any(|plugin| self::name(plugin) == name) {
          continue;
       }
@@ -555,6 +567,9 @@ fn index(root: &Path, check: bool) -> Result {
       });
    }
    entries.sort_by(|a, b| a.name.cmp(&b.name));
+   if let Some(missing) = wanted.iter().find(|want| !entries.iter().any(|entry| &entry.name == *want)) {
+      return Err(format!("no plugin called {missing}"));
+   }
    if let Some(entry) = entries.iter().find(|entry| entry.description.is_empty()) {
       return Err(format!(
          "{} has no [package.metadata.hcs] blurb, which the catalog shows",
@@ -644,7 +659,8 @@ fn index_json(entries: &[IndexEntry]) -> String {
          "      \"url\": {},\n",
          json_string(&format!("{}.{}", entry.name, entry.format))
       ));
-      out.push_str(&format!("      \"sha256\": \"{}\"\n", entry.sha256));      out.push_str(if position + 1 == entries.len() { "   }\n" } else { "   },\n" });
+      out.push_str(&format!("      \"sha256\": \"{}\"\n", entry.sha256));
+      out.push_str(if position + 1 == entries.len() { "   }\n" } else { "   },\n" });
    }
    out.push(']');
    out
@@ -985,7 +1001,7 @@ mod tests {
       .unwrap();
       std::fs::write(plugins.join("hc-b").join("hc-b.js"), "// @description Does b\n").unwrap();
       std::fs::write(root.join("dist").join("hc-a.wasm"), b"\0asm").unwrap();
-      index(&root, false).unwrap();
+      index(&root, &[]).unwrap();
       let text = std::fs::read_to_string(root.join("dist").join("index.json")).unwrap();
       assert!(text.contains("\"name\": \"hc-a\""));
       assert!(text.contains("\"description\": \"Does a.\""));
@@ -995,9 +1011,17 @@ mod tests {
          std::fs::read_to_string(root.join("dist").join("hc-b.js")).unwrap(),
          "// @description Does b\n"
       );
-      index(&root, true).unwrap();
+      // A named plugin writes an index of just that plugin.
+      index(&root, &["hc-a".to_owned()]).unwrap();
+      let sample = std::fs::read_to_string(root.join("dist").join("index.json")).unwrap();
+      assert!(sample.contains("\"name\": \"hc-a\""));
+      assert!(!sample.contains("\"name\": \"hc-b\""));
+      assert!(index(&root, &["hc-nope".to_owned()]).is_err());
+      assert!(index(&root, &["--check".to_owned(), "hc-a".to_owned()]).is_err());
+      index(&root, &[]).unwrap();
+      index(&root, &["--check".to_owned()]).unwrap();
       std::fs::write(root.join("dist").join("hc-a.wasm"), b"\0asm\0").unwrap();
-      assert!(index(&root, true).is_err());
+      assert!(index(&root, &["--check".to_owned()]).is_err());
       std::fs::remove_dir_all(&root).unwrap();
    }
 }

@@ -48,7 +48,7 @@ Every command below exists and runs without opening a window. Run them from the 
 | `cargo hcs status` | Asks Sunbird's debug shell whether it is up. |
 | `cargo hcs list` | Names the Rust plugins that `build` would pack. |
 | `cargo hcs readme [--check]` | Rebuilds the README's plugin list from each plugin's `[package.metadata.hcs]`. `--check` only fails on a plugin that has none. |
-| `cargo hcs index [--check]` | Writes `dist/index.json`, the repository index Sunbird's catalog reads, one entry per plugin with its SHA-256 (the script plugins are staged in `dist/` too). `--check` fails when the index there does not match the plugins. |
+| `cargo hcs index [--check] [plugin...]` | Writes `dist/index.json`, the repository index Sunbird's catalog reads, one entry per plugin with its SHA-256 (the script plugins are staged in `dist/` too). `--check` fails when the index there does not match the plugins. Naming plugins writes just those, to try it without building every plugin. |
 | `cargo hcs changelog` | Moves the lines in `changes/*.md` under `Unreleased` in `CHANGELOG.md` and deletes the notes. |
 | `cargo test` | Tests `crates/hcs` and `crates/hcs-logic`. |
 | `cargo clippy --all-targets` | Lints the host crates. |
