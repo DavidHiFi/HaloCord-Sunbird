@@ -1,0 +1,1 @@
+- **Always Trust:** new plugin that opens links without the "Leaving Discord" popup and the suspicious file popup (Windows).

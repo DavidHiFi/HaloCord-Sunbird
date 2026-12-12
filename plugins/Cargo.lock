@@ -124,6 +124,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-always-trust"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-animated-status"
 version = "0.1.0"
 dependencies = [
@@ -345,6 +352,13 @@ dependencies = [
 
 [[package]]
 name = "hc-clear-my-server-mute"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-click-to-unmute"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",
@@ -582,6 +596,21 @@ dependencies = [
 
 [[package]]
 name = "hc-fake-connections"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-fake-dms"
+version = "0.1.0"
+dependencies = [
+ "hcs-logic",
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-fake-perm"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",
@@ -1138,6 +1167,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-message-click-actions"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-message-colors"
 version = "0.1.0"
 dependencies = [
@@ -1287,6 +1323,13 @@ dependencies = [
 
 [[package]]
 name = "hc-no-typing-animation"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-no-unblock-to-jump"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",
@@ -1952,6 +1995,13 @@ dependencies = [
 
 [[package]]
 name = "hc-user-notes"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-usrbg"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",

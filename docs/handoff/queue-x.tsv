@@ -2,7 +2,6 @@ BetterUploadButton	needs-fork:H	Upload with a single click, open menu with right
 USRBG	needs-fork:K	Displays user banners from USRBG, allowing anyone to get a banner without Nitro
 FakeConnections	needs-fork:K	Add fake connections to your own profile, visible only to you. Supports custom display nam
 AdvancedPermissions	needs-fork:new:settings-page-view-hook	Show advanced permissions card by default.
-AlwaysTrust	needs-fork:new:link-open-hook	Removes the annoying untrusted domain and suspicious file popup
 BetterAudioPlayer	needs-fork:new:attachment-canvas-slot	Adds a spectrograph and oscilloscope visualizer to audio attachment players.
 ClickableRoles	needs-fork:new:profile-role-click	Click on roles in user profiles and the member list to see which members have them.
 FixImagesQuality	needs-fork:new:image-url-rewrite	Improves quality of images by loading them at their original resolution
