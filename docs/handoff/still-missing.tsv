@@ -17,7 +17,6 @@ HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and sc
 AllConnectionsEnabled	needs-fork:new	Enables all connections
 CrashHandlerEnhanced	not-needed:Sunbird already recovers from plugin crashes	Advanced crash handling with detailed logging, statistics, preventive measures, and intell
 deraculpanellayout	impossible:no source exists anywhere, nothing to port	(no description in source)
-DisableCompression	needs-fork:I	Disables the compression of attachments. Nothing covers it yet: no plugin touches upload compression
 FakeDM	needs-fork:new	Injects fake local messages and calls into any channel or DM with persistence across clien
 FakeIndicators	not-needed:the original is only an empty placeholder	Placeholder plugin scaffold for fake indicators.
 FakeUserSwitcher	needs-fork:new	Visually impersonate any Discord user client-side. Advanced status, activities, bio, and v
