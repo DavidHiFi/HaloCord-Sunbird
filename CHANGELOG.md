@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+Sunbird pin to 1611ba7: the fork's newest main (hooks E, F, H, I, J, K and the user-area rows).
 - **Fix Images Quality:** new plugin that loads chat images at the size they were uploaded at instead of scaled down (Windows).
 - **Home Typing:** new plugin, off at first. While someone is typing to you in your DMs, a button with typing dots shows right under Home in the server list, with their name (or how many people are typing). Click it to open that DM. It adds a button under Home rather than changing the Home icon itself, because Sunbird has no spot to restyle Home.
 - **Voice Quality Readout:** new plugin. A panel above the account row shows your call's ping, how many people are speaking and a bar of your mic level, each a setting, and it starts and stops with the call.
