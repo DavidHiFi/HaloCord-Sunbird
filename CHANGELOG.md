@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Handoff notes:** the Sunbird upstream notes no longer say stream events are missing; Who's Watching uses them.
 - **Who's Watching:** new plugin that shows who is watching your stream in a panel above your account, adds /watching, and tells you when someone starts watching.
 - **Sunbird pin:** the plugins now build against fork `d635853b`, which has the switches Always Trust, Fix Images Quality, Better GIF Load and Advanced Permissions turn on.
 - **Quest Completer:** one notice when quests are missing from the list, whether a running quest vanished or the list emptied, instead of two.
