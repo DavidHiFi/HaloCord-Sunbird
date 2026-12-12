@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "hc-better-formatting"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "sunbird-sdk",
 ]
@@ -309,6 +309,13 @@ dependencies = [
 
 [[package]]
 name = "hc-channel-gallery"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-character-counter"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",
@@ -863,6 +870,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-halo-profile-badges"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-halo-server-profiles-toolbox"
 version = "0.1.0"
 dependencies = [
@@ -878,7 +892,7 @@ dependencies = [
 
 [[package]]
 name = "hc-halo-staff-tag"
-version = "0.1.0"
+version = "0.2.2"
 dependencies = [
  "sunbird-sdk",
 ]
@@ -892,7 +906,7 @@ dependencies = [
 
 [[package]]
 name = "hc-halo-stream-proof"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "sunbird-sdk",
 ]
@@ -1208,6 +1222,13 @@ dependencies = [
 
 [[package]]
 name = "hc-no-edited-timestamp"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-no-masked-url-paste"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",
@@ -1625,7 +1646,7 @@ dependencies = [
 
 [[package]]
 name = "hc-solo-audio"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "sunbird-sdk",
 ]
@@ -2392,7 +2413,7 @@ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 [[package]]
 name = "sunbird-sdk"
 version = "0.8.1"
-source = "git+https://github.com/DavidHiFi/sunbird?rev=09630b2605a9f7dac9a5288876a54de39fd180ef#09630b2605a9f7dac9a5288876a54de39fd180ef"
+source = "git+https://github.com/DavidHiFi/sunbird?rev=df1684636ae5acbfd6125b586576d35ce97f6f38#df1684636ae5acbfd6125b586576d35ce97f6f38"
 dependencies = [
  "sunbird-sdk-macros",
  "talc",
@@ -2402,7 +2423,7 @@ dependencies = [
 [[package]]
 name = "sunbird-sdk-macros"
 version = "0.8.1"
-source = "git+https://github.com/DavidHiFi/sunbird?rev=09630b2605a9f7dac9a5288876a54de39fd180ef#09630b2605a9f7dac9a5288876a54de39fd180ef"
+source = "git+https://github.com/DavidHiFi/sunbird?rev=df1684636ae5acbfd6125b586576d35ce97f6f38#df1684636ae5acbfd6125b586576d35ce97f6f38"
 dependencies = [
  "proc-macro2",
  "quote",
