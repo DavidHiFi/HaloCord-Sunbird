@@ -10,6 +10,9 @@ pub const MUTE_BASE: u32 = 2000;
 /// First tag of the name texts, one per row.
 pub const NAME_BASE: u32 = 3000;
 
+/// First tag of the server buttons, one per row.
+pub const SERVER_BASE: u32 = 4000;
+
 /// Someone in the call.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Person {
@@ -27,6 +30,7 @@ pub struct Person {
 pub enum Press {
    Dm(usize),
    Mute(usize),
+   Server(usize),
 }
 
 /// Which row button `tag` is, if it is one.
@@ -37,6 +41,8 @@ pub fn press(tag: u32) -> Option<Press> {
       row(DM_BASE).map(Press::Dm)
    } else if (MUTE_BASE..NAME_BASE).contains(&tag) {
       row(MUTE_BASE).map(Press::Mute)
+   } else if tag >= SERVER_BASE {
+      row(SERVER_BASE).map(Press::Server)
    } else {
       None
    }
@@ -94,6 +100,50 @@ pub const fn mute_label(muted_for_me: bool) -> &'static str {
    if muted_for_me { "Unmute for me" } else { "Mute for me" }
 }
 
+/// A server mute or deafen to put on (`true`) or take off.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ServerChange {
+   Mute(bool),
+   Deafen(bool),
+}
+
+impl ServerChange {
+   /// The two changes that make sense for someone the server has muted or deafened like this.
+   #[must_use]
+   pub const fn offered(muted: bool, deafened: bool) -> [Self; 2] {
+      [Self::Mute(!muted), Self::Deafen(!deafened)]
+   }
+
+   #[must_use]
+   pub const fn label(self) -> &'static str {
+      match self {
+         Self::Mute(true) => "Mute for everyone",
+         Self::Mute(false) => "Lift server mute",
+         Self::Deafen(true) => "Deafen in this server",
+         Self::Deafen(false) => "Lift server deafen",
+      }
+   }
+
+   /// The JSON body of the member change.
+   #[must_use]
+   pub fn body(self) -> String {
+      match self {
+         Self::Mute(on) => format!("{{\"mute\":{on}}}"),
+         Self::Deafen(on) => format!("{{\"deaf\":{on}}}"),
+      }
+   }
+}
+
+/// Why Discord turned a server mute or deafen down.
+#[must_use]
+pub fn refusal(status: u16) -> String {
+   match status {
+      400 | 404 => "they are no longer in voice in this server".to_owned(),
+      403 => "you may not do that to them in this server".to_owned(),
+      status => format!("Discord said {status}"),
+   }
+}
+
 /// The box's title.
 #[must_use]
 pub fn title(count: usize) -> String {
@@ -106,7 +156,7 @@ pub fn title(count: usize) -> String {
 /// The note under the title.
 #[must_use]
 pub fn subtitle(hidden: usize) -> String {
-   let base = "Mute only changes what you hear, on this device.";
+   let base = "Mute for me only changes what you hear, on this device.";
    if hidden == 0 { base.to_owned() } else { format!("{base} {hidden} more not shown.") }
 }
 
@@ -140,6 +190,8 @@ mod tests {
       assert_eq!(press(MUTE_BASE + 3), Some(Press::Mute(3)));
       assert_eq!(press(MUTE_BASE + 50), None);
       assert_eq!(press(NAME_BASE), None);
+      assert_eq!(press(SERVER_BASE + 2), Some(Press::Server(2)));
+      assert_eq!(press(SERVER_BASE + 50), None);
       assert_eq!(press(5), None);
    }
 
@@ -172,6 +224,16 @@ mod tests {
       assert_eq!(line(&one), "Amy (speaking, deafened, camera on)");
       one.streaming = true;
       assert_eq!(status(&one), "speaking, deafened, streaming");
+   }
+
+   #[test]
+   fn offers_the_opposite_of_what_the_server_has_now() {
+      assert_eq!(ServerChange::offered(false, true), [ServerChange::Mute(true), ServerChange::Deafen(false)]);
+      assert_eq!(ServerChange::Mute(true).body(), r#"{"mute":true}"#);
+      assert_eq!(ServerChange::Deafen(false).body(), r#"{"deaf":false}"#);
+      assert_eq!(ServerChange::Deafen(false).label(), "Lift server deafen");
+      assert!(refusal(403).contains("may not"));
+      assert!(refusal(500).contains("500"));
    }
 
    #[test]
