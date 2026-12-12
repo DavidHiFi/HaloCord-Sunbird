@@ -15,7 +15,6 @@ HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and 
 HaloCord: MochaCord theme (CSS)	needs-fork:new	Colours done in hc-mocha-look (every Mana colour, button and row states). Still missing, each a layout hook: panels split apart with gaps, the chat bar lined up with the user panel, round avatars, per-part corners
 HaloCord: voice panel config (117 values)	needs-fork:A	Every voice, video and screen share value in config.json. hc-halo-engine covers only the EQ, reverb, bit rate and pan (Linux); second and third mics and speakers, spatial audio, VST chains, the limiter, video and screen share values are missing
 AllConnectionsEnabled	needs-fork:new	Enables all connections
-BigFileUploadEnhanced	needs-fork:I	Bypass Discord's upload limit by uploading files to a third-party host and sending the lin. hc-halo-big-upload covers Catbox and Litterbox with a confirm; GoFile, a custom host, image previews and video embeds are missing
 CrashHandlerEnhanced	not-needed:Sunbird already recovers from plugin crashes	Advanced crash handling with detailed logging, statistics, preventive measures, and intell
 deraculpanellayout	impossible:no source exists anywhere, nothing to port	(no description in source)
 DisableCompression	needs-fork:I	Disables the compression of attachments. Nothing covers it yet: no plugin touches upload compression
