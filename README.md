@@ -81,6 +81,8 @@ There's no download yet, so for now you build the plugins yourself:
 - **Embed Builder:** `/embedbuild` builds a fancy embed message and copies it for sites like Discohook.
 - **Encrypted Message:** Scrambles your messages so only people with this plugin can read them. It is not real security. Off at first.
 - **Export DM:** saves the open DM or channel as a web page, text, markdown, JSON or spreadsheet file.
+- **Fake DMs:** Puts a message in any chat that only you can see, from yourself or anyone you name.
+- **Fake Perm:** Hides a message or a person on your screen only, as if you had the power to, and it stays hidden after a restart.
 - **Femboy Command:** `/femboy` posts a random safe femboy picture. Off at first.
 - **Find Reply:** A Find reply row on messages that jumps to the first reply to it, so you can follow old conversations.
 - **First Message Guard:** Holds your first message in a new channel until you press Enter again, so it can't go to the wrong place. Off at first.
@@ -106,6 +108,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Leet Text:** `/leet` sends your text in 1337 speak. Off at first.
 - **Long Message to File:** a message too long for Discord goes out as a .txt file instead. Off at first.
 - **Message Cleaner:** Deletes your own messages in a channel, newest first. Off at first.
+- **Message Click Actions:** Double-click a message to reply to it, or your own to edit it.
 - **Message Colors:** Shows a colour swatch next to colour codes like #FF0042.
 - **Message Link Embeds:** Shows a preview of the message a Discord message link points to.
 - **Message Load Timer:** Shows how long a channel took to load.
@@ -119,6 +122,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **No Bullet Points:** Stops lines starting with `-` or `*` turning into a bullet list.
 - **No Edited Timestamp:** Hides the "(edited)" label on messages.
 - **No Masked URL Paste:** Pasting a link over selected text pastes the plain link, not a hidden one.
+- **No Unblock to Jump:** Jump to a message by its link, or to the message a reply answers, without unblocking anyone.
 - **Normalize Links:** Turns Canary and PTB message links into normal ones that open for everyone.
 - **Nyaaa:** Turns what you send into cute nya speak. Off at first.
 - **Open In App:** Opens music, Steam and Discord links from a message in their own app. Off at first.
@@ -181,6 +185,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Anti Move:** When someone else moves you to another voice channel or kicks you out of voice, it takes you back to where you were. Moves you make yourself are left alone. Off at first.
 - **Better User Tools:** Adds mic test and go quiet buttons beside your mute and deafen buttons. Off at first.
 - **Call Preferences:** Opens streams in your call and joins calls unmuted or deafened, as you choose. Off at first.
+- **Click to Unmute:** Right-click someone in a call to mute or unmute them for yourself.
 - **Fake Voice:** others see you as muted, deafened or on camera while your mic, sound and camera keep working. Off at first.
 - **Follow Majority:** When most of the people in your voice channel move to another channel, it moves you with them. Off at first.
 - **Follow User:** Right-click someone and pick Follow to join every voice channel they go to. Off at first.
@@ -359,6 +364,7 @@ These do things on your account, so most start off. Turn them on in Sunbird Sett
 - **Quick Theme Switcher:** Flick between your themes with a shortcut or `/theme`. Off at first.
 - **Restart Button:** A button in the top corner that restarts Discord.
 - **Top Bar:** A small bar with a clock, the date and your ping. Off at first.
+- **USRBG:** Shows someone's USRBG banner on their profile, so anyone can have a banner without Nitro.
 
 ### Stream Deck
 
