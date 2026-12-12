@@ -1,1 +1,0 @@
-- **Sunbird pin:** the plugins now build against fork `d635853b`, which has the switches Always Trust, Fix Images Quality, Better GIF Load and Advanced Permissions turn on.

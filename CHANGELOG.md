@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Sunbird pin:** the plugins now build against fork `d635853b`, which has the switches Always Trust, Fix Images Quality, Better GIF Load and Advanced Permissions turn on.
 - **Quest Completer:** one notice when quests are missing from the list, whether a running quest vanished or the list emptied, instead of two.
 - **Advanced Permissions:** new plugin that opens a channel's permissions page in its advanced view until you pick a view with its toggle (Windows).
 - **Sunbird pin:** moves to the fork's main at 53c7219, for the settings-page decoration place and settings-page-name.
