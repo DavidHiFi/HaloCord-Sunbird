@@ -1796,6 +1796,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-sort-friends"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-space-out"
 version = "0.1.0"
 dependencies = [
