@@ -14,7 +14,6 @@ SortFriends	needs-fork:new:friends-list-order	Sorts friend requests by date of r
 USRBG	needs-fork:K	Displays user banners from USRBG, allowing anyone to get a banner without Nitro
 VoiceButtons	needs-fork:new:voice-user-row-slot	Quickly DM, mute, or deafen any user right from the voice-call panel.
 VoiceMessages	needs-fork:new:voice-message-record	Allows you to send voice messages like on mobile. To do so, right click the upload button 
-VolumeBooster	needs-fork:J	Allows you to set the user and stream volume above the default maximum
 WhosWatching	needs-fork:new:stream-icon-hover-slot	Hover over the screenshare icon to view what users are watching your stream
 HaloCord: in-game overlay	needs-fork:new	Voice, quick actions and friends' activity widgets plus toasts over games
 HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and third mics and extra speakers with gain
