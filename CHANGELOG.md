@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Fake Friends:** new plugin: `/fakefriend` shows anyone as your friend or as a friend request, on your screen only. Nothing is sent. Off at first.
 - **Handoff:** the missing list drops 21 plugins that are now ported, and the handoff page says where things stand on 12 December.
 - **No Onboarding:** new plugin: answers a server's onboarding questions for you, when you join or from the server's right-click menu. Off at first.
 - **Sunbird pin:** the plugins now build against fork `df168463`, which adds app links, multi-file picking, clipboard reads, drawn-message marks and send-as-account.

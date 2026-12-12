@@ -237,6 +237,7 @@ There's no download yet, so for now you build the plugins yourself:
 - **Duplicate Category:** Copies a channel category, with its permissions if you want. Off at first.
 - **Edit Channels:** rename a channel or thread so only you see the new name.
 - **Event Pinner:** Brings back a server event if someone deletes or changes it. Off at first.
+- **Fake Friends:** Shows anyone as your friend or as a friend request, on your screen only. Nothing is sent. Off at first.
 - **Fast Delete Channels:** Delete a channel without the "are you sure" box. Off at first.
 - **Fast PFP:** Right-click a picture in chat to make it your profile picture or banner. Off at first.
 - **Freeze Presence:** Freezes everyone's status so the member list stops jumping while you read it.

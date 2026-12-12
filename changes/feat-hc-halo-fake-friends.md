@@ -1,1 +1,0 @@
-- **Fake Friends:** new plugin: `/fakefriend` shows anyone as your friend or as a friend request, on your screen only. Nothing is sent. Off at first.
