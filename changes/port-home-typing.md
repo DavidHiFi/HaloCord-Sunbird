@@ -1,1 +1,0 @@
-- **Home Typing:** new plugin, off at first. While someone is typing to you in your DMs, a button with typing dots shows right under Home in the server list, with their name (or how many people are typing). Click it to open that DM. It adds a button under Home rather than changing the Home icon itself, because Sunbird has no spot to restyle Home.

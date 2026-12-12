@@ -62,7 +62,7 @@ Adding the repository once is all it takes. New plugins and updates come from th
 <!-- plugins:start (made by `cargo hcs readme` from each plugin's [package.metadata.hcs]; edit those, not this list) -->
 
 <details>
-<summary><b>Every plugin (305)</b></summary>
+<summary><b>Every plugin (306)</b></summary>
 
 <br>
 
@@ -246,6 +246,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **Calendar:** A monthly calendar with notes and reminders for each day.
 - **Friend joins note:** Tells you when a friend joins a voice channel.
 - **Ghost Ping:** Tells you when someone pings you and then deletes the message.
+- **Home Typing:** Shows typing dots under Home when someone is typing to you in your DMs. *(off)*
 - **Ignore Calls:** Stops calls from people you pick from ringing. You can still join from the chat. [How to add it](plugins/hc-ignore-calls/README.md).
 - **Last Online:** Shows how long ago someone went offline, in your DM list.
 - **Mod alert:** Tells you when an admin or moderator joins your voice channel, and can turn your camera off when they do.

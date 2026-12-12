@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Home Typing:** new plugin, off at first. While someone is typing to you in your DMs, a button with typing dots shows right under Home in the server list, with their name (or how many people are typing). Click it to open that DM. It adds a button under Home rather than changing the Home icon itself, because Sunbird has no spot to restyle Home.
 - **Voice Quality Readout:** new plugin. A panel above the account row shows your call's ping, how many people are speaking and a bar of your mic level, each a setting, and it starts and stops with the call.
 - **Repository:** the plugins now install from Sunbird's Plugin Catalog: add `https://raw.githubusercontent.com/DavidHiFi/HaloCord-Sunbird/catalog/index.json` once with + Repository, and there are no more releases.
 - **Voice Fake Detector:** new plugin, off at first. It marks people in your voice channel who show as muted or deafened but keep talking, with a red label in the member list, a pop-up, and `/fakevoice` to list who is marked now. A mark needs several separate bursts of talk after a short grace, so a speaking light left on from before the mute never marks anyone, and it clears when they leave or really unmute. People you muted on your own device are never marked.
