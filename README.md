@@ -225,6 +225,7 @@ There's no download yet, so for now you build the plugins yourself.
 - **Voice Channel Search:** `/vcsearch` finds voice channels across all your servers.
 - **Voice Chat Utilities:** Mute, move or disconnect everyone in a voice channel at once. Off at first.
 - **Voice Count:** Shows how many people are in each voice channel.
+- **Voice Fake Detector:** Marks people in your voice channel who show as muted or deafened but are still talking. Off at first.
 - **Voice Guards:** Fixes a stuck mute, turns your camera off when staff join, spots fake mutes. Off at first.
 - **Voice Rejoin:** If Discord closes or reloads while you are in voice, it puts you back in the same channel when it starts again. Leaving on purpose is remembered too, so it won't pull you back in. Off at first.
 - **Voice Server Info:** Shows where the voice server you're on is. Off at first.
