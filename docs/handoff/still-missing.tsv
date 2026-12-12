@@ -33,7 +33,6 @@ DisableCompression	needs-fork:I	Disables the compression of attachments.
 Fake DMs	needs-fork:S	Adds messages that exist only on this computer, in any chat. A button in the chat's top ba
 FakeConnections	needs-fork:K	Add fake connections to your own profile, visible only to you. Supports custom display nam
 FakeDM	needs-fork:new	Injects fake local messages and calls into any channel or DM with persistence across clien
-FakeFriends	needs-fork:new	Locally simulates Discord friends and requests. Persistent between reloads.
 FakeIndicators	needs-fork:new	Placeholder plugin scaffold for fake indicators.
 FakePerm	needs-fork:S	Visually simulates moderation options in the right-click menu. No real action.
 FakeUserSwitcher	needs-fork:new	Visually impersonate any Discord user client-side. Advanced status, activities, bio, and v
