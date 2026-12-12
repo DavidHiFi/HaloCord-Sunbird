@@ -6,7 +6,7 @@ use sunbird::plugin::{
     gateway::{Filter, Payload, Subscription, subscribe},
     host::{current_user, now},
     json::Value,
-    log::{Level, write},
+    log::{Level as LogLevel, write},
     types::Place,
     ui::{Panel, PanelProgress, UserPanel, add_user_panel},
     voice::{self, Level, LevelWatch},
@@ -66,7 +66,7 @@ fn draw(ping: Option<u32>, speaking: usize, mine: f32) {
         if let Some(shown) = shown
             && let Err(err) = shown.panel.update(Some(&panel(ping, speaking, mine, &options)))
         {
-            write(Level::Info, &format!("hc-voice-quality-readout: could not draw: {}", err.name()));
+            write(LogLevel::Info, &format!("hc-voice-quality-readout: could not draw: {}", err.name()));
         }
     });
 }
@@ -80,7 +80,7 @@ fn start() {
     let watch = match voice::watch_levels(WATCH, fps(options.fps), false) {
         Ok(watch) => watch,
         Err(err) => {
-            write(Level::Info, &format!("hc-voice-quality-readout: not in a call ({})", err.name()));
+            write(LogLevel::Info, &format!("hc-voice-quality-readout: not in a call ({})", err.name()));
             return;
         }
     };
@@ -88,7 +88,7 @@ fn start() {
         Ok(panel) => SHOWN.with_borrow_mut(|shown| {
             *shown = Some(Shown { panel, _watch: Some(watch), ping: None, ping_at: 0 });
         }),
-        Err(err) => write(Level::Info, &format!("hc-voice-quality-readout: no account row panel: {}", err.name())),
+        Err(err) => write(LogLevel::Info, &format!("hc-voice-quality-readout: no account row panel: {}", err.name())),
     }
 }
 
@@ -129,7 +129,7 @@ impl Plugin for VoiceQualityReadout {
         let filter = Filter { channel: None, guild: None, author: None };
         match subscribe(VOICE, Event::VoiceStateUpdate.name(), filter) {
             Ok(hook) => HOOKS.with_borrow_mut(|hooks| hooks.push(hook)),
-            Err(err) => write(Level::Info, &format!("hc-voice-quality-readout: no voice state updates: {}", err.name())),
+            Err(err) => write(LogLevel::Info, &format!("hc-voice-quality-readout: no voice state updates: {}", err.name())),
         }
         start();
         Ok(())
@@ -169,7 +169,7 @@ impl Plugin for VoiceQualityReadout {
             _ => match voice::state().await {
                 Ok(state) => state.ping_ms,
                 Err(err) => {
-                    write(Level::Info, &format!("hc-voice-quality-readout: no voice state ({})", err.name()));
+                    write(LogLevel::Info, &format!("hc-voice-quality-readout: no voice state ({})", err.name()));
                     None
                 },
             },
