@@ -8,7 +8,6 @@ NotificationTitle	needs-fork:new:notification-text-hook	Makes desktop notificati
 SortFriends	needs-fork:new:friends-list-order	Sorts friend requests by date of receipt
 VoiceButtons	needs-fork:new:voice-user-row-slot	Quickly DM, mute, or deafen any user right from the voice-call panel.
 VoiceMessages	needs-fork:new:voice-message-record	Allows you to send voice messages like on mobile. To do so, right click the upload button 
-WhosWatching	needs-fork:new:stream-icon-hover-slot	Hover over the screenshare icon to view what users are watching your stream
 HaloCord: in-game overlay	impossible:no overlay window API; a plugin cannot draw over other programs	Voice, quick actions and friends' activity widgets plus toasts over games
 HaloCord: mic EQ and effects	needs-fork:A	16-band EQ, voice effects, second and third mics and extra speakers with gain. hc-halo-engine already has the 16-band EQ, reverb and output boost/pan (Linux only); the second and third mics, extra speakers with gain and Windows support are missing
 HaloCord: MochaCord theme (CSS)	needs-fork:new	Colours done in hc-mocha-look (every Mana colour, button and row states). Still missing, each a layout hook: panels split apart with gaps, the chat bar lined up with the user panel, round avatars, per-part corners
