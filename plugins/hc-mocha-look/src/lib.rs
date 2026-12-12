@@ -44,10 +44,19 @@ struct Options {
    #[setting(
       key = "bgElevated",
       title = "Raised background",
-      description = "Menus, popouts and cards",
+      description = "Buttons, banners, badges and raised chips",
       default = "#313244"
    )]
    bg_elevated:  String,
+   #[setting(
+      key = "popout",
+      title = "Menus and pop-ups",
+      description = "Menus, tooltips, pop-outs, modals and the cards inside them. MochaCord drew \
+                     these as glass over a blur; how see-through they are is set by Sunbird's \
+                     own window settings (menu opacity), this is the colour they take",
+      default = "#1e1e2e"
+   )]
+   popout:       String,
    #[setting(
       key = "accent",
       title = "Accent",
@@ -200,6 +209,7 @@ impl Options {
          bg_secondary: self.bg_secondary,
          bg_primary: self.bg_primary,
          bg_elevated: self.bg_elevated,
+         popout: self.popout,
          accent: self.accent,
          text: self.text,
          text_muted: self.text_muted,
@@ -257,7 +267,7 @@ struct MochaLook;
    grants: [],
    description: "MochaCord's colours for Discord's native client, with matching button, list and \
                  switch states, every colour adjustable",
-   version: "0.3.0",
+   version: "0.4.0",
    author: "DavidHiFi",
 )]
 impl Plugin for MochaLook {

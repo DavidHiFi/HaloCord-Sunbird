@@ -1,0 +1,1 @@
+- **Mocha Look:** new "Menus and pop-ups" colour (default Mocha base `#1e1e2e`) for menus, tooltips, pop-outs, modals and cards, the glass tint MochaCord drew them with, instead of the lighter raised surface.
