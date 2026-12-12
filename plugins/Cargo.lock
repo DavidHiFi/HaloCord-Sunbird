@@ -168,6 +168,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc-auto-zipper"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.8.9",
+ "sunbird-sdk",
+]
+
+[[package]]
 name = "hc-avatar-grabber"
 version = "0.1.0"
 dependencies = [
@@ -344,6 +352,13 @@ dependencies = [
 
 [[package]]
 name = "hc-client-side-badges"
+version = "0.1.0"
+dependencies = [
+ "sunbird-sdk",
+]
+
+[[package]]
+name = "hc-clip-upload"
 version = "0.1.0"
 dependencies = [
  "sunbird-sdk",
