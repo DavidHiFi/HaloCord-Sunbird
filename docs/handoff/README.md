@@ -11,11 +11,14 @@ On top of that: the stereo patcher inside Voice & Video, the Stream Deck functio
 
 ## Where it stands
 
-- `main` has 256 plugins, all building and passing the checks.
-- 78 plugins are still missing. They are in [still-missing.tsv](still-missing.tsv). The triage in [triage-2026-12-10.md](triage-2026-12-10.md) sorts each row into buildable now, partly buildable, or needs a new fork hook (and names the hook).
+Updated 12 December 2026.
+
+- `main` has 292 plugin folders, all building and passing the checks.
+- 50 plugins are still missing. They are in [still-missing.tsv](still-missing.tsv). The triage in [triage-2026-12-10.md](triage-2026-12-10.md) sorts each row into buildable now, partly buildable, or needs a new fork hook (and names the hook). Some hook letters there are now done: hook H (message box text) landed in fork `b9be8dce`.
+- On 12 December 21 rows came off the list because SickoHours and DavidHiFi ported them in #48 to #73 (Staff Tag, More User Tags, Pin DMs, Disguise, Stream Proof, Show Hidden Things, the HaloCord Engine voice tools and more).
 - [queue-x.tsv](queue-x.tsv) and [queue-y.tsv](queue-y.tsv) are the next two work queues, split so two people or agents can work side by side without touching the same files.
-- 23 plugins landed on 10 December in pull requests #34 to #45: Close All DMs, Better Joined Date, Quest Completer, Fix File Extensions, Better User Tools, DM Read Receipt, Voice VU Meters, No Typing Animation, Halo Keybinds, Jump To, Find Reply, Direct Message Opener, Last Active, Follow User, Solo Audio, Random Voice, Anti Move, Voice Rejoin, Follow Majority, Mod Alert (camera off), Custom RPC, Animated Status and Keep Current Channel.
-- The fork moved to `09630b2` and the plugin repo now builds against it. The installed app on Biszare's PC runs that loader with 224 plugins. Server Search is held out until its startup crash is proven fixed.
+- The fork's `main` is at `df168463` (SickoHours' app links, file picking, clipboard, drawn-message marks and send-as-account). The plugin pin moves there in its own pull request.
+- Server Search is held out of the installed set until its startup crash is proven fixed.
 
 ## The two repos
 
@@ -24,7 +27,9 @@ On top of that: the stereo patcher inside Voice & Video, the Stream Deck functio
 
 ## Open pull requests
 
-None. Every pull request opened up to #45 is merged. SickoHours has no open pull request or issue in either repo.
+- #72 Fake DMs (draft, DavidHiFi). Its fork change (sunbird#20) is merged, so it can move to the shared pin.
+- #66 HaloCord Engine studio input profile (draft, DavidHiFi).
+- sunbird#17 stereo on Linux (draft, SickoHours).
 
 ## Work in progress
 
