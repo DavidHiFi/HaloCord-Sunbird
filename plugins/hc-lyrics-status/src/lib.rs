@@ -336,7 +336,10 @@ fn button(tag: Hook, label: String, on: bool) -> PanelButton {
    PanelButton { tag: tag.into(), label, icon: None, active: on }
 }
 
-fn draw(state: &State) {
+fn draw(state: &mut State) {
+   if state.panel.is_none() {
+      state.panel = add_user_panel(None).ok();
+   }
    let Some(panel) = &state.panel else { return };
    let options = Options::load();
    let Some(track) = state.track.as_ref().filter(|_| options.show_panel_button) else {
@@ -801,10 +804,10 @@ impl Plugin for LyricsStatus {
          },
          Err(err) => return Err(format!("SESSIONS_REPLACE: {}", err.name())),
       };
-      let panel = add_user_panel(None).map_err(|err| err.name().to_owned())?;
+      let panel = add_user_panel(None).ok();
       STATE.with_borrow_mut(|state| {
          state.hooks = hooks;
-         state.panel = Some(panel);
+         state.panel = panel;
          state.delays = load_delays();
          state.wrote = storage::get("wrote").is_some();
       });

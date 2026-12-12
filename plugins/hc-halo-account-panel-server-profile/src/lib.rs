@@ -187,7 +187,20 @@ async fn watch() {
    if STATE.with_borrow_mut(|state| std::mem::replace(&mut state.running, true)) {
       return;
    }
+   let mut told = false;
    loop {
+      // The user area does not exist yet when plugins start, so the panel is
+      // added from the first look on and retried until the host holds it.
+      let held = STATE.with_borrow_mut(|state| {
+         if state.panel.is_none() {
+            state.panel = add_user_panel(None).ok();
+         }
+         state.panel.is_some()
+      });
+      if !held && !told {
+         told = true;
+         log("the user area is not ready, retrying");
+      }
       let guild = place_with_guild().await.guild;
       let due = STATE.with_borrow_mut(|state| {
          let due = state.stale || state.drawn != guild;
@@ -247,7 +260,6 @@ struct AccountPanelServerProfile;
 )]
 impl Plugin for AccountPanelServerProfile {
    async fn init() -> Result<(), String> {
-      let panel = add_user_panel(None).map_err(|err| err.name().to_owned())?;
       let mut hooks = Vec::new();
       let all = Filter {
          channel: None,
@@ -259,7 +271,6 @@ impl Plugin for AccountPanelServerProfile {
          hooks.push(hook);
       }
       STATE.with_borrow_mut(|state| {
-         state.panel = Some(panel);
          state.hooks = hooks;
          // The first look draws, even outside a server, so a reload clears an old panel.
          state.stale = true;
