@@ -9,13 +9,6 @@ pub fn loudness(db: f32) -> f32 {
     }
 }
 
-/// A block bar for `db`, `width` blocks long.
-pub fn bar(db: f32, width: usize) -> String {
-    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "bounded to width")]
-    let filled = ((loudness(db) * width as f32).round() as usize).min(width);
-    format!("{}{}", "█".repeat(filled), "░".repeat(width - filled))
-}
-
 /// How a ping reads.
 pub const fn ping_word(ms: u32) -> &'static str {
     if ms <= 60 {
@@ -39,11 +32,6 @@ pub fn subtitle(ping: Option<u32>, speaking: usize, show_ping: bool, show_speaki
     if parts.is_empty() { "In a call".to_owned() } else { parts.join(" · ") }
 }
 
-/// The loudest of the levels, or silence.
-pub fn loudest(levels: &[f32]) -> f32 {
-    levels.iter().copied().fold(-100.0, f32::max)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -55,14 +43,6 @@ mod tests {
         assert!((loudness(-50.0) - 0.5).abs() < f32::EPSILON);
         assert!((loudness(-200.0) - 0.0).abs() < f32::EPSILON);
         assert!((loudness(f32::NAN) - 0.0).abs() < f32::EPSILON);
-    }
-
-    #[test]
-    fn the_bar_fills_from_the_left() {
-        assert_eq!(bar(0.0, 4), "████");
-        assert_eq!(bar(-100.0, 4), "░░░░");
-        assert_eq!(bar(-50.0, 4), "██░░");
-        assert_eq!(bar(f32::NAN, 3), "░░░");
     }
 
     #[test]
@@ -82,11 +62,5 @@ mod tests {
         assert_eq!(subtitle(None, 1, true, true), "1 speaking");
         assert_eq!(subtitle(None, 0, true, true), "In a call");
         assert_eq!(subtitle(Some(42), 0, false, false), "In a call");
-    }
-
-    #[test]
-    fn the_loudest_wins() {
-        assert_eq!(loudest(&[]), -100.0);
-        assert!((loudest(&[-40.0, -12.5, -60.0]) + 12.5).abs() < f32::EPSILON);
     }
 }
