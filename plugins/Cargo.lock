@@ -2549,7 +2549,7 @@ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 [[package]]
 name = "sunbird-sdk"
 version = "0.8.1"
-source = "git+https://github.com/DavidHiFi/sunbird?rev=f950184ea8e344a4f61d27f0429966f7365acb7e#f950184ea8e344a4f61d27f0429966f7365acb7e"
+source = "git+https://github.com/DavidHiFi/sunbird?rev=1611ba7fba260d6ad957725b860ddde81f84267d#1611ba7fba260d6ad957725b860ddde81f84267d"
 dependencies = [
  "sunbird-sdk-macros",
  "talc",
@@ -2559,7 +2559,7 @@ dependencies = [
 [[package]]
 name = "sunbird-sdk-macros"
 version = "0.8.1"
-source = "git+https://github.com/DavidHiFi/sunbird?rev=f950184ea8e344a4f61d27f0429966f7365acb7e#f950184ea8e344a4f61d27f0429966f7365acb7e"
+source = "git+https://github.com/DavidHiFi/sunbird?rev=1611ba7fba260d6ad957725b860ddde81f84267d#1611ba7fba260d6ad957725b860ddde81f84267d"
 dependencies = [
  "proc-macro2",
  "quote",
