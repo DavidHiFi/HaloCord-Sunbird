@@ -1,0 +1,2 @@
+- **Sort Friends:** new plugin. `/friendrequests` lists your open friend requests, newest first, with dates. Off at first.
+- **In Role:** right-click a person in a server and pick Roles to see who else has one of their roles.
