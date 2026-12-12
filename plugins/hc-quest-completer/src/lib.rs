@@ -677,10 +677,10 @@ async fn run_play(id: u64, plan: &Plan, generation: u64) -> bool {
 
 async fn complete(id: u64, generation: u64) {
    let options = Options::load();
-   let Some(quest) = quest(id).await else {
+   let Some(entry) = quest(id).await else {
       return;
    };
-   let Some(plan) = plan(&quest, &options) else {
+   let Some(plan) = plan(&entry, &options) else {
       remember_running(id, false);
       return;
    };
