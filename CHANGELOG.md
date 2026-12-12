@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Mocha Look:** new "Menus and pop-ups" colour (default Mocha base `#1e1e2e`) for menus, tooltips, pop-outs, modals and cards, the glass tint MochaCord drew them with, instead of the lighter raised surface.
 - **Catalog:** the Catalog workflow also republishes weekly, and `cargo hcs index hc-<name>` writes the index for just the plugins named, so it can be tried without building all of them.
 Sunbird pin to 1611ba7: the fork's newest main (hooks E, F, H, I, J, K and the user-area rows).
 - **Fix Images Quality:** new plugin that loads chat images at the size they were uploaded at instead of scaled down (Windows).
