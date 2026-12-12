@@ -205,7 +205,7 @@ One line each. *(off)* means it starts switched off: turn it on in **User Settin
 - **VAnalyzer:** Checks the links and files in a message for scams. *(off)*
 - **Vaporwave Text:** `/vaporwave` writes your message in wide letters. *(off)*
 - **Vibe Check:** `/vibe` picks a random mood. *(off)*
-- **Voice Messages:** `/voicemessage` sends a WAV file you pick as a Discord voice message, with its length and waveform worked out from the file. *(off)*
+- **Voice Messages:** `/voicemessage` sends a WAV, Ogg or MP3 file you pick as a Discord voice message. *(off)*
 - **Webhook Send:** Post messages through a webhook link. *(off)*
 - **Wiki Lookup:** `/wiki` shows the Wikipedia summary for a topic. *(off)*
 - **Word Bomb:** Finds words for word bomb games. *(off)*
